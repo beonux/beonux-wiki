@@ -129,10 +129,10 @@ changefreq: "weekly"
 layout: "doc"
 related_1_href: "/building/"
 related_1_label: "Build from source"
-related_2_href: "/apps/"
-related_2_label: "Apps and containers"
-related_3_href: "/ai-search/"
-related_3_label: "Local AI and search"
+related_2_href: "/ai-search/"
+related_2_label: "Local AI and search"
+related_3_href: "/architecture/"
+related_3_label: "Safe A/B updates"
 ---
 
 ## What ships in 0.0.1

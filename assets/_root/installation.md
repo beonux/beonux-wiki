@@ -49,7 +49,7 @@ The live ISO never mounts your internal disk on boot. It keeps logs in RAM so yo
 
 ## Run the installer
 
-Open the launcher with **Super + Space** and click **Install Beonux OS**. Calamares checks your CPU, sets up Btrfs with `zstd:1`, and lets you turn on disk lock (LUKS2).
+Open the launcher with **Super + Space** and click **Install Beonux OS**. `beonux-install` checks for `x86-64-v3`, verifies an unused target disk, and checks SHA-256 sums. A guided `beonux-calamares` profile also supports custom Btrfs and LUKS2 encryption.
 
 Prefer the command line for a pre-built A/B disk image? Run `beonux-install`:
 

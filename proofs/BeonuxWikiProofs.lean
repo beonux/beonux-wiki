@@ -1,3 +1,4 @@
 import BeonuxWikiProofs.Domain
 import BeonuxWikiProofs.I18n
 import BeonuxWikiProofs.Version
+import BeonuxWikiProofs.Security

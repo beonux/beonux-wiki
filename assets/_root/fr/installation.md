@@ -49,7 +49,7 @@ L'ISO Live ne monte jamais votre disque interne. Les logs restent en RAM pour un
 
 ## Lancer l'installateur
 
-Ouvrez le lanceur avec **Super + Espace** puis cliquez sur **Install Beonux OS**. Calamares détecte votre puce, crée Btrfs en `zstd:1` et propose le chiffrement LUKS2.
+Ouvrez le lanceur avec **Super + Espace** puis cliquez sur **Install Beonux OS**. `beonux-install` vérifie `x86-64-v3`, valide un disque entier libre et contrôle le SHA-256. Un profil `beonux-calamares` existe aussi pour Btrfs et le chiffrement LUKS2.
 
 En terminal, utilisez `beonux-install` pour écrire une image A/B prête :
 
