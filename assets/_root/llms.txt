@@ -1,0 +1,32 @@
+# Beonux Wiki
+
+> Official Beonux OS handbook: installation on Intel Mac and AMD Zen 4, immutable EROFS + dm-verity A/B architecture, Niri + Beonux Shell desktop, AppImage & Distrobox workflows, offline local AI, and security hardening.
+
+Official Beonux OS documentation served at https://wiki.beonux.com. Every link below is a plain Markdown copy of the corresponding handbook page.
+
+## Get started
+
+- [Installation guide](installation.md): Boot Beonux OS live without touching your internal drive, verify the ISO checksum, and install on bare metal with Calamares or the atomic image CLI.
+- [First steps & shortcuts](quickstart.md): Learn the core Niri scrollable-tiling gestures, switch between Dusk and Porcelain, and verify your system posture on your very first sign-in.
+
+## Desktop & hardware
+
+- [Kernel & system tuning](configuration.md): How beonux-settings delivers CachyOS-grade desktop responsiveness, low-latency audio, and fast local LLM memory mapping out of the box.
+- [Apps, AppImage & Distrobox](apps.md): Install desktop apps cleanly with AppImage, run full Arch pacman and AUR toolchains in Distrobox, layer optional extensions with systemd-sysext, and orchestrate coding agents with Claude Squad.
+- [Hardware compatibility](hardware.md): First-class support for both Apple Intel T2 laptops (such as the 2019 MacBook Air) and modern AMD Ryzen Zen 4 desktops (such as the Geekom A9).
+
+## Architecture & AI
+
+- [Immutable A/B & recovery](architecture.md): How Beonux pairs a cryptographically verified read-only /usr with automatic A/B rollbacks and Btrfs user data snapshots.
+- [Offline AI & system search](ai-search.md): Ask for help on your own machine with zero cloud telemetry, share one SQLite FTS5 search index across desktop and terminal, and control exactly what the assistant can read.
+- [Security & PQC SSH](security.md): Defense in depth by default: zero listening ports, default-deny nftables, hybrid post-quantum SSH key agreement, and encrypted Network Time Security.
+
+## Reference & support
+
+- [Troubleshooting & recovery](troubleshooting.md): Step-by-step recovery procedures for boot failures, graphics issues, Wi-Fi setup, and resetting user desktop settings.
+- [Building from source](building.md): Every component of Beonux OS is open source across 12 modular repositories under github.com/beonux.
+- [Release notes](changelog.md): Version history and release milestones for Beonux OS.
+
+## Optional
+
+- [llms-full.txt](llms-full.txt): every Beonux Wiki page in reading order, in one file
