@@ -45,3 +45,11 @@ test: check
 
 clean:
 	@rm -rf public
+
+.PHONY: bench
+bench:
+	@bash scripts/bench.sh
+
+.PHONY: coverage
+coverage:
+	@bash scripts/coverage.sh

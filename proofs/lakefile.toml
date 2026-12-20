@@ -1,0 +1,6 @@
+name = "beonuxwikiproofs"
+version = "0.0.1"
+defaultTargets = ["BeonuxWikiProofs"]
+
+[[lean_lib]]
+name = "BeonuxWikiProofs"
