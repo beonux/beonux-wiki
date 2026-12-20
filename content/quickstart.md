@@ -2,9 +2,12 @@
 language: "en"
 lang_code: "EN"
 lang_change: "Change language"
+site_path: "/"
 locale_path: "/"
 base_path: "/"
 home_rel: ""
+en_current: " aria-current=\"true\""
+fr_current: ""
 site_url: "https://wiki.beonux.com/"
 form_origin: "https://wiki.beonux.com"
 name: "Beonux Wiki"
@@ -45,37 +48,37 @@ label_search: "Search the Beonux Wiki"
 search_placeholder: "Search or ask Beonux Wiki"
 find_results: "Sections"
 find_answer: "Answer from Beonux Wiki"
-find_answer_note: "Quoted directly from Beonux Wiki pages. Runs locally in your browser."
+find_answer_note: "Quoted from Beonux Wiki. Runs in your browser."
 find_sources: "Sources"
-find_none: "No section matches. Try fewer or different keywords."
-find_no_answer: "No direct sentence match. The closest handbook sections are below."
+find_none: "No section matches. Try fewer or simpler words."
+find_no_answer: "No direct match. Read the closest guides below."
 find_count: "{n} sections found"
 find_hint: "Enter to open, Esc to close"
 find_loading: "Loading wiki index"
 nav_home: "Home"
 nav_start: "Install"
 nav_guides: "Guides"
-nav_concepts: "Architecture"
+nav_concepts: "Core"
 nav_ref: "Reference"
 nav_changes: "Releases"
 grp_start: "Get started"
-grp_guides: "Desktop & hardware"
-grp_concepts: "Architecture & AI"
-grp_ref: "Reference & support"
-side_install: "Installation guide"
-side_quickstart: "First steps & shortcuts"
-side_config: "Kernel & system tuning"
-side_apps: "Apps, AppImage & Distrobox"
-side_hardware: "Hardware (Apple T2 & Zen 4)"
-side_arch: "Immutable A/B & recovery"
-side_ai: "Offline AI & system search"
-side_security: "Security & PQC SSH"
-side_trouble: "Troubleshooting & recovery"
-side_build: "Building from source"
+grp_guides: "Desktop and hardware"
+grp_concepts: "Core and local AI"
+grp_ref: "Help and source"
+side_install: "Install Beonux"
+side_quickstart: "First steps"
+side_config: "Speed and tuning"
+side_apps: "Apps and containers"
+side_hardware: "Mac and Zen 4"
+side_arch: "Safe A/B updates"
+side_ai: "Local AI and search"
+side_security: "Security and SSH"
+side_trouble: "Fix common issues"
+side_build: "Build from source"
 side_changes: "Release notes"
-footer_note: "Beonux OS combines CachyOS CPU-tuned performance with an immutable EROFS + dm-verity A/B core, Niri + Beonux Shell, and offline local AI."
-copyright: "© 2026 Sebastien Rousseau & Beonux Contributors. MIT Licence."
-screenshot_alt: "Beonux OS Dusk boot and desktop interface."
+footer_note: "Beonux OS pairs fast CachyOS builds with safe A/B updates, Niri, and local AI."
+copyright: "© 2026 Sebastien Rousseau and Beonux Contributors. MIT Licence."
+screenshot_alt: "Beonux OS boot and desktop screen."
 issues_href: "https://github.com/beonux/beonux-wiki/issues"
 licence_href: "https://github.com/beonux/beonux-wiki/blob/feat/v0.0.1/LICENSE"
 security_href: "https://github.com/beonux/beonux-wiki/blob/feat/v0.0.1/SECURITY.md"
@@ -103,70 +106,68 @@ cur_security: ""
 cur_trouble: ""
 cur_build: ""
 cur_changes: ""
-title: "First Steps & Shortcuts | Beonux Wiki"
-description: "First sign-in behaviour, Niri scrollable-tiling shortcuts, Dusk & Porcelain theme switching, and Beonux Shell basics."
-keywords: "beonux shortcuts, niri keybindings, beonux shell, dusk porcelain theme"
+title: "First Steps | Beonux Wiki"
+description: "Learn what runs on first sign-in, key Niri shortcuts, and how to switch Dusk and Porcelain themes."
+keywords: "beonux shortcuts, niri keys, dusk porcelain"
 translation_key: "quickstart"
-headline: "First steps & shortcuts"
-lead: "Learn the core Niri scrollable-tiling gestures, switch between Dusk and Porcelain, and verify your system posture on your very first sign-in."
-crumb: "First steps & shortcuts"
+headline: "First steps"
+lead: "Sign in to a ready Niri desktop, learn nine quick shortcuts, and pick Dusk or Porcelain."
+crumb: "First steps"
 group_label: "Get started"
-toc_1: "What happens on first sign-in"
-toc_1_id: "what-happens-on-first-sign-in"
-toc_2: "Essential keyboard shortcuts"
-toc_2_id: "essential-keyboard-shortcuts"
-toc_3: "Switching Dusk and Porcelain"
-toc_3_id: "switching-dusk-and-porcelain"
-toc_4: "Verify your fresh installation"
-toc_4_id: "verify-your-fresh-installation"
+toc_1: "Your first sign-in"
+toc_1_id: "your-first-sign-in"
+toc_2: "Key desktop shortcuts"
+toc_2_id: "key-desktop-shortcuts"
+toc_3: "Switch Dusk and Porcelain"
+toc_3_id: "switch-dusk-and-porcelain"
+toc_4: "Run a quick health check"
+toc_4_id: "run-a-quick-health-check"
 prev_href: "/installation/"
-prev_label: "Installation guide"
+prev_label: "Install Beonux"
 next_href: "/configuration/"
-next_label: "Kernel & system tuning"
+next_label: "Speed and tuning"
 md_url: "/quickstart.md"
 edit_href: "https://github.com/beonux/beonux-wiki/blob/feat/v0.0.1/content/quickstart.md"
 schema: "page"
 changefreq: "weekly"
 layout: "doc"
-related_1_href: "/ai-search/"
-related_1_label: "Offline AI & system search"
-related_2_href: "/changelog/"
-related_2_label: "Release notes"
-related_3_href: "/building/"
-related_3_label: "Building from source"
+related_1_href: "/troubleshooting/"
+related_1_label: "Fix common issues"
+related_2_href: "/ai-search/"
+related_2_label: "Local AI and search"
+related_3_href: "/changelog/"
+related_3_label: "Release notes"
 ---
 
-## What happens on first sign-in
+## Your first sign-in
 
-During boot, `beonux-plymouth` hides console clutter behind the centered plain **b** mark and a hairline progress bar (press **Esc** at any time for text boot logs). After you sign in through `greetd`, `beonux-first-login` runs once offline:
+At startup, Beonux shows a clean centered **b** mark with a slim bar. Press **Esc** any time to watch the boot text log instead.
 
-- Creates `~/Applications` for portable AppImages and `~/.local/share/beonux/models` for local AI weights.
-- Seeds default configs for Niri, Beonux Shell, Kitty, Starship, Mise, Fontconfig, GTK, `~/.config/beonux/ai-policy.json`, and `~/.aiignore`.
-- Never overwrites any file you have already customized, and makes **zero network requests**.
+When you sign in the first time, Beonux creates `~/Applications` and copies default configs for Niri, Shell, Kitty, and search. It never touches files you edit later. It also makes zero web calls at login.
 
-## Essential keyboard shortcuts
+## Key desktop shortcuts
 
-Niri arranges windows in an infinite horizontal strip so opening a new app never crushes your existing columns.
+Niri lines up your windows in a smooth strip from left to right. New windows open beside old ones, so nothing shrinks.
 
-| Shortcut | Action |
+| Keys | What it does |
 | --- | --- |
-| `Super + Space` | Open Beonux Shell Spotlight launcher & BeonuxAI |
-| `Super + Enter` | Open Kitty terminal (Zsh + Starship + Rust CLI tools) |
-| `Super + E` | Open Yazi file manager |
-| `Super + H` / `Super + L` | Focus column left / right |
-| `Super + Shift + H` / `L` | Move column left / right |
-| `Super + Tab` | Open Niri workspace overview |
-| `Super + A` | Open Beonux Shell Control Centre |
-| `Super + Q` | Close focused window |
-| `Shift + Tab` (in Zsh) | Inline offline AI command suggestions (never auto-executes) |
+| `Super + Space` | Open search, app launcher, and BeonuxAI |
+| `Super + Enter` | Open Kitty terminal |
+| `Super + E` | Open Yazi files |
+| `Super + H` / `L` | Move focus left or right |
+| `Super + Shift + H` / `L` | Move the window left or right |
+| `Super + Tab` | Show all open spaces |
+| `Super + A` | Open the Control Centre |
+| `Super + Q` | Close the current window |
+| `Shift + Tab` (in Zsh) | Show command hints without running them |
 
-## Switching Dusk and Porcelain
+## Switch Dusk and Porcelain
 
-Press **Super + A** to open the Control Centre, then open **Settings → Appearance → Theme & colors**. Choose **Dusk** (`#0d0d18`) for low-light focus or **Porcelain** (`#f7f6f2`) for bright daylight. Both themes pair with matching wallpapers and `beonux-icons`.
+Press **Super + A** to open the Control Centre. Open **Settings**, then **Appearance**, then pick **Dusk** for dark rooms or **Porcelain** for daylight. Both modes swap wall art and icons right away.
 
-## Verify your fresh installation
+## Run a quick health check
 
-Open Kitty (`Super + Enter`) and run:
+Press **Super + Enter** to open Kitty and run three fast checks:
 
 ```bash
 beonux-upgrade status
@@ -174,4 +175,4 @@ ss -tulnp
 ssh -G example.invalid | grep '^kexalgorithms '
 ```
 
-A healthy default system reports active A/B slot status, **zero listening network ports**, and `mlkem768x25519-sha256` first in the SSH key-exchange list.
+A clean system shows your active boot slot, zero open ports, and `mlkem768x25519-sha256` at the front of SSH.

@@ -10,7 +10,7 @@ build: search
 	@ssg build -f ssg.toml
 	@mkdir -p public/images public/assets
 	@cp -a images/. public/images/
-	@cp -a assets/docs-search.js assets/search-en.json public/assets/
+	@cp -a assets/docs-search.js assets/search-en.json assets/search-fr.json public/assets/
 	@cp -a assets/marks public/assets/
 	@cp -a assets/_root/. public/
 	@cp CNAME public/CNAME
@@ -33,10 +33,13 @@ test: check
 		test -f public/hardware/index.html && \
 		test -f public/security/index.html && \
 		test -f public/assets/search-en.json && \
+		test -f public/assets/search-fr.json && \
+		test -f public/fr/index.html && \
 		test -f public/llms.txt && \
 		test -f public/sitemap.xml && \
 		test -f public/robots.txt && \
-		echo "[test] ssg full build verified (wiki.beonux.com)."; \
+		python3 scripts/check-readability-and-layout.py --public public --baseline docs/QUALITY-BASELINE.md && \
+		echo "[test] ssg full build and EN/FR readability + browser gate verified (wiki.beonux.com)."; \
 	fi
 	@echo "[test] beonux-wiki tests passed."
 

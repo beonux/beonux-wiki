@@ -2,9 +2,12 @@
 language: "en"
 lang_code: "EN"
 lang_change: "Change language"
+site_path: "/"
 locale_path: "/"
 base_path: "/"
 home_rel: ""
+en_current: " aria-current=\"true\""
+fr_current: ""
 site_url: "https://wiki.beonux.com/"
 form_origin: "https://wiki.beonux.com"
 name: "Beonux Wiki"
@@ -45,37 +48,37 @@ label_search: "Search the Beonux Wiki"
 search_placeholder: "Search or ask Beonux Wiki"
 find_results: "Sections"
 find_answer: "Answer from Beonux Wiki"
-find_answer_note: "Quoted directly from Beonux Wiki pages. Runs locally in your browser."
+find_answer_note: "Quoted from Beonux Wiki. Runs in your browser."
 find_sources: "Sources"
-find_none: "No section matches. Try fewer or different keywords."
-find_no_answer: "No direct sentence match. The closest handbook sections are below."
+find_none: "No section matches. Try fewer or simpler words."
+find_no_answer: "No direct match. Read the closest guides below."
 find_count: "{n} sections found"
 find_hint: "Enter to open, Esc to close"
 find_loading: "Loading wiki index"
 nav_home: "Home"
 nav_start: "Install"
 nav_guides: "Guides"
-nav_concepts: "Architecture"
+nav_concepts: "Core"
 nav_ref: "Reference"
 nav_changes: "Releases"
 grp_start: "Get started"
-grp_guides: "Desktop & hardware"
-grp_concepts: "Architecture & AI"
-grp_ref: "Reference & support"
-side_install: "Installation guide"
-side_quickstart: "First steps & shortcuts"
-side_config: "Kernel & system tuning"
-side_apps: "Apps, AppImage & Distrobox"
-side_hardware: "Hardware (Apple T2 & Zen 4)"
-side_arch: "Immutable A/B & recovery"
-side_ai: "Offline AI & system search"
-side_security: "Security & PQC SSH"
-side_trouble: "Troubleshooting & recovery"
-side_build: "Building from source"
+grp_guides: "Desktop and hardware"
+grp_concepts: "Core and local AI"
+grp_ref: "Help and source"
+side_install: "Install Beonux"
+side_quickstart: "First steps"
+side_config: "Speed and tuning"
+side_apps: "Apps and containers"
+side_hardware: "Mac and Zen 4"
+side_arch: "Safe A/B updates"
+side_ai: "Local AI and search"
+side_security: "Security and SSH"
+side_trouble: "Fix common issues"
+side_build: "Build from source"
 side_changes: "Release notes"
-footer_note: "Beonux OS combines CachyOS CPU-tuned performance with an immutable EROFS + dm-verity A/B core, Niri + Beonux Shell, and offline local AI."
-copyright: "© 2026 Sebastien Rousseau & Beonux Contributors. MIT Licence."
-screenshot_alt: "Beonux OS Dusk boot and desktop interface."
+footer_note: "Beonux OS pairs fast CachyOS builds with safe A/B updates, Niri, and local AI."
+copyright: "© 2026 Sebastien Rousseau and Beonux Contributors. MIT Licence."
+screenshot_alt: "Beonux OS boot and desktop screen."
 issues_href: "https://github.com/beonux/beonux-wiki/issues"
 licence_href: "https://github.com/beonux/beonux-wiki/blob/feat/v0.0.1/LICENSE"
 security_href: "https://github.com/beonux/beonux-wiki/blob/feat/v0.0.1/SECURITY.md"
@@ -103,104 +106,95 @@ cur_security: ""
 cur_trouble: ""
 cur_build: ""
 cur_changes: ""
-title: "Installation Guide | Beonux Wiki"
-description: "Hardware requirements, SHA-256 ISO verification, USB flashing (Rufus, Etcher, Ventoy, dd), Live boot, and Beonux Calamares or CLI installation."
-keywords: "install beonux os, live iso usb, ventoy, rufus, calamares, beonux-install"
+title: "Install Beonux | Beonux Wiki"
+description: "Check hardware needs, verify the ISO hash, flash a USB stick, and install Beonux OS."
+keywords: "install beonux, live usb, ventoy, rufus, calamares"
 translation_key: "install"
-headline: "Installation guide"
-lead: "Boot Beonux OS live without touching your internal drive, verify the ISO checksum, and install on bare metal with Calamares or the atomic image CLI."
-crumb: "Installation guide"
+headline: "Install Beonux"
+lead: "Boot Beonux live from a USB stick without changing your disk, then install in minutes."
+crumb: "Install Beonux"
 group_label: "Get started"
-toc_1: "Hardware requirements"
-toc_1_id: "hardware-requirements"
-toc_2: "Verify the Live ISO"
-toc_2_id: "verify-the-live-iso"
-toc_3: "Create a bootable USB drive"
-toc_3_id: "create-a-bootable-usb-drive"
-toc_4: "Boot the live Wayland session"
-toc_4_id: "boot-the-live-wayland-session"
-toc_5: "Install with Beonux Calamares or CLI"
-toc_5_id: "install-with-beonux-calamares-or-cli"
+toc_1: "What you need"
+toc_1_id: "what-you-need"
+toc_2: "Check the ISO hash"
+toc_2_id: "check-the-iso-hash"
+toc_3: "Flash a USB stick"
+toc_3_id: "flash-a-usb-stick"
+toc_4: "Boot the live desktop"
+toc_4_id: "boot-the-live-desktop"
+toc_5: "Run the installer"
+toc_5_id: "run-the-installer"
 prev_href: "/"
 prev_label: "Home"
 next_href: "/quickstart/"
-next_label: "First steps & shortcuts"
+next_label: "First steps"
 md_url: "/installation.md"
 edit_href: "https://github.com/beonux/beonux-wiki/blob/feat/v0.0.1/content/installation.md"
 schema: "page"
 changefreq: "weekly"
 layout: "doc"
 related_1_href: "/hardware/"
-related_1_label: "Hardware (Apple T2 & Zen 4)"
-related_2_href: "/changelog/"
-related_2_label: "Release notes"
+related_1_label: "Mac and Zen 4"
+related_2_href: "/configuration/"
+related_2_label: "Speed and tuning"
 related_3_href: "/troubleshooting/"
-related_3_label: "Troubleshooting & recovery"
+related_3_label: "Fix common issues"
 ---
 
-## Hardware requirements
+## What you need
 
-Bare-metal installation is strongly recommended over virtual machines for GPU acceleration, audio latency, and hardware security testing.
+Install Beonux on real hardware for best speed and clean GPU drivers. You need at least 3 GB of RAM, 30 GB of disk space, and an 8 GB USB drive. For daily work, use 8 GB of RAM and a 50 GB SSD or NVMe drive.
 
-| Resource | Minimum | Recommended |
+| Part | Minimum | Best choice |
 | --- | --- | --- |
-| CPU | 64-bit `x86-64-v3` (AVX2, e.g. Intel Haswell+ / Apple MacBook Air 2019) | AMD Ryzen Zen 4/5 (`znver4`) or modern Intel Core |
-| Memory (RAM) | 3 GB | 8 GB or more (16 GB+ for local 7B LLMs) |
-| Storage | 30 GB | 50 GB+ NVMe / SSD |
-| USB media | 8 GB+ USB 3.0 flash drive | 16 GB+ USB 3.0 flash drive |
-| Firmware | UEFI 64-bit | UEFI with TPM 2.0 |
-| Network | Stable internet for online Calamares install | Wired Ethernet or Wi-Fi (`iwd`) |
+| CPU | 64-bit `x86-64-v3` (Intel Haswell+ or MacBook Air 2019) | AMD Ryzen Zen 4 (`znver4`) or newer Intel |
+| RAM | 3 GB | 8 GB or more |
+| Disk | 30 GB | 50 GB+ SSD or NVMe |
+| USB stick | 8 GB USB 3.0 | 16 GB USB 3.0 |
+| Network | Internet for online install | Wired LAN or Wi-Fi |
 
-## Verify the Live ISO
+## Check the ISO hash
 
-Always verify the SHA-256 digest before flashing your USB drive.
+Always check the SHA-256 hash before you write the ISO to USB. This proves your file matches the official release.
 
 ```bash
 shasum -a 256 -c beonux-live-0.0.1-x86_64.iso.sha256
-# Or use the built-in helper from beonux-iso:
 ./scripts/verify-iso.sh beonux-live-0.0.1-x86_64.iso
 ```
 
-## Create a bootable USB drive
+## Flash a USB stick
 
-Use any standard raw/ISO image writer:
-
-- **Linux (`dd` or `flash-usb.sh`):**
+Pick the flashing tool for your current OS. On Linux, list your drives first so you pick the right device.
 
 ```bash
 lsblk -d -o NAME,SIZE,MODEL,TRAN
 sudo ./scripts/flash-usb.sh beonux-live-0.0.1-x86_64.iso /dev/sdX
 ```
 
-- **Windows:** Use **Rufus** in **ISO image mode** (or DD mode) or **balenaEtcher**.
-- **macOS:** Use **balenaEtcher** or `diskutil unmountDisk` followed by `dd`.
-- **Multi-boot USB:** Drop the ISO directly onto a **Ventoy** drive (`archiso/grub/loopback.cfg` is included out of the box).
+On Windows, use Rufus in ISO mode or balenaEtcher. On macOS, use balenaEtcher. You can also drop the ISO file right onto a Ventoy drive.
 
-## Boot the live Wayland session
+## Boot the live desktop
 
-Disable Secure Boot temporarily if you have not enrolled Beonux signing keys, then select the USB drive from your UEFI boot menu (hold **Option / Alt** at startup on Intel Macs).
+Open your UEFI boot menu at power-on and pick your USB stick. On an Intel Mac, hold Option (Alt) as the Mac turns on.
 
-The Live ISO provides four systemd-boot entries:
+The live menu gives you four boot choices:
 
-1. **Beonux OS Live (CachyOS BORE kernel)** — default for modern AMD and Intel hardware.
-2. **Beonux OS Live (Apple Intel T2 / MacBook Air 2019)** — passes T2-safe PCI/EFI flags and loads `apple-bce`.
-3. **Beonux OS Live (LTS kernel)** — broad compatibility fallback.
-4. **Beonux OS Live (Safe graphics / nomodeset)** — diagnostic fallback for problematic GPUs.
+1. **Beonux Live (CachyOS BORE)** for most AMD and Intel PCs.
+2. **Beonux Live (Apple Intel T2)** for the 2019 MacBook Air.
+3. **Beonux Live (LTS kernel)** for older or picky parts.
+4. **Beonux Live (Safe graphics)** if your screen stays blank.
 
-<div class="callout callout-note" role="note">
-<p><strong class="callout-h">Non-destructive live boot</strong> The Live ISO masks <code>systemd-gpt-auto-generator</code> and stores journal logs in RAM, guaranteeing that booting the live environment never auto-mounts or modifies files on your internal hard drive.</p>
-</div>
+The live ISO never mounts your internal disk on boot. It keeps logs in RAM so you can test Beonux with zero risk.
 
-## Install with Beonux Calamares or CLI
+## Run the installer
 
-Once on the live Niri + Beonux Shell desktop:
+Open the launcher with **Super + Space** and click **Install Beonux OS**. Calamares checks your CPU, sets up Btrfs with `zstd:1`, and lets you turn on disk lock (LUKS2).
 
-- **Graphical Installer (`beonux-calamares`):** Launch **Install Beonux OS** from the Super+Space launcher. Calamares automatically detects `znver4` vs `x86-64-v3` and Apple T2 hardware, formats Btrfs with `zstd:1` compression and a dedicated `@ai_models` (`/var/lib/ai-models`) subvolume, optionally configures LUKS2 encryption, and installs Niri + Beonux Shell.
-- **Immutable Image CLI (`beonux-install`):** To write a pre-built verified EROFS + `dm-verity` A/B disk image directly:
+Prefer the command line for a pre-built A/B disk image? Run `beonux-install`:
 
 ```bash
 beonux-install --detect
 sudo beonux-install --disk /dev/nvme0n1
 ```
 
-Continue to [First steps & shortcuts](/quickstart/) after rebooting into your new system.
+Next, read [First steps](/quickstart/) to learn your key desktop shortcuts.

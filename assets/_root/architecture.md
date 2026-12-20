@@ -1,24 +1,24 @@
-# Immutable A/B & recovery
+# Safe A/B updates
 
-> How Beonux pairs a cryptographically verified read-only /usr with automatic A/B rollbacks and Btrfs user data snapshots.
+> Beonux locks your core OS read-only, installs updates into a spare slot, and rolls back if boot fails.
 
-## Storage and partition layout
+## How the disk splits data
 
-Beonux separates verified OS binaries from mutable state and large local AI weights:
+Beonux keeps system files apart from your personal files and large AI models. Your `/usr` folder stays read-only on EROFS with SHA-256 `dm-verity` checks.
 
-| Partition / Subvolume | Filesystem | Mount Point | Purpose |
+| Volume | Format | Mount | What lives there |
 | --- | --- | --- | --- |
-| EFI System Partition | `vfat` (2 GiB) | `/efi` | `systemd-boot`, signed Unified Kernel Images (UKIs), and recovery UKI |
-| `/usr` Slot A & Slot B | `EROFS` + `dm-verity` (SHA-256) | `/usr` | Read-only cryptographically verified OS image swapped atomically |
-| `@home` | `Btrfs` (`zstd:1`) | `/home` | User files, `~/Applications`, and Distrobox environments |
-| `@var` | `Btrfs` (`zstd:1`) | `/var` | Mutable system state, Podman storage, and logs |
-| `@ai_models` | `Btrfs` (`nodatacow,noatime`) | `/var/lib/ai-models` | Multi-GB GGUF weights kept isolated from OS rollbacks |
+| EFI | `vfat` (2 GB) | `/efi` | `systemd-boot` and signed UKIs |
+| Slot A & B | `EROFS` + `dm-verity` | `/usr` | Read-only OS images |
+| `@home` | `Btrfs` (`zstd:1`) | `/home` | Your files, AppImages, Distrobox |
+| `@var` | `Btrfs` (`zstd:1`) | `/var` | Logs, caches, Podman data |
+| `@ai_models` | `Btrfs` (`nodatacow`) | `/var/lib/ai-models` | Large GGUF model files |
 
-**dm-verity algorithm:** Per the systemd Discoverable Partitions Specification (`repart.d`), Beonux uses SHA-256 Merkle trees for `dm-verity` block verification of `/usr`.
+Because AI models sit in `@ai_models`, OS rollbacks never delete or re-copy multi-GB weights.
 
-## Atomic updates with `beonux-upgrade`
+## Run an atomic update
 
-`beonux-upgrade` is a zero-dependency Rust utility (`#![forbid(unsafe_code)]`) managing A/B slot updates, SHA-256 manifest verification, and recovery partition refreshes:
+`beonux-upgrade` is a small Rust tool that checks hashes and updates your spare slot while you keep working.
 
 ```bash
 beonux-upgrade status
@@ -27,28 +27,22 @@ beonux-upgrade check
 sudo beonux-upgrade update
 ```
 
-Updates download into the inactive slot in the background without disturbing your running desktop. On reboot, `systemd-boot` boots the new UKI with automatic boot-counting (`+3-0`).
+Nothing changes on your live slot until you reboot.
 
-## Automatic A/B rollback
+## Roll back a bad boot
 
-After booting into a new slot, `beonux-health.service` runs before `systemd-bless-boot.service`:
+On reboot, `beonux-health.service` checks your core services and read-only `/usr` before blessing the new slot. If a new build fails three times, the boot loader picks your last good slot.
 
-- Verifies read-only `/usr` mount & `dm-verity` status.
-- Verifies critical services (`nftables`, `greetd`, `systemd-networkd`, `systemd-resolved`).
-- Only marks the slot as good once all health checks pass. If a new update fails to boot 3 times, `systemd-boot` automatically falls back to the previous known-good slot.
-
-You can also trigger a manual rollback at any time:
+You can also roll back by hand any time:
 
 ```bash
 sudo beonux-upgrade rollback
 ```
 
-## Dedicated recovery partition
+## Refresh the recovery slot
 
-Refresh or verify the on-disk recovery environment atomically with:
+Update the on-disk recovery image with full SHA-256 checks:
 
 ```bash
 sudo beonux-upgrade recovery --manifest SHA256SUMS --recovery-dir /efi/EFI/Linux
 ```
-
-`beonux-upgrade` verifies the SHA-256 digest of the new recovery image before atomically replacing the active recovery entry and updating `beonux-recovery.conf`.

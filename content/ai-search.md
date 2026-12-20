@@ -2,9 +2,12 @@
 language: "en"
 lang_code: "EN"
 lang_change: "Change language"
+site_path: "/"
 locale_path: "/"
 base_path: "/"
 home_rel: ""
+en_current: " aria-current=\"true\""
+fr_current: ""
 site_url: "https://wiki.beonux.com/"
 form_origin: "https://wiki.beonux.com"
 name: "Beonux Wiki"
@@ -45,37 +48,37 @@ label_search: "Search the Beonux Wiki"
 search_placeholder: "Search or ask Beonux Wiki"
 find_results: "Sections"
 find_answer: "Answer from Beonux Wiki"
-find_answer_note: "Quoted directly from Beonux Wiki pages. Runs locally in your browser."
+find_answer_note: "Quoted from Beonux Wiki. Runs in your browser."
 find_sources: "Sources"
-find_none: "No section matches. Try fewer or different keywords."
-find_no_answer: "No direct sentence match. The closest handbook sections are below."
+find_none: "No section matches. Try fewer or simpler words."
+find_no_answer: "No direct match. Read the closest guides below."
 find_count: "{n} sections found"
 find_hint: "Enter to open, Esc to close"
 find_loading: "Loading wiki index"
 nav_home: "Home"
 nav_start: "Install"
 nav_guides: "Guides"
-nav_concepts: "Architecture"
+nav_concepts: "Core"
 nav_ref: "Reference"
 nav_changes: "Releases"
 grp_start: "Get started"
-grp_guides: "Desktop & hardware"
-grp_concepts: "Architecture & AI"
-grp_ref: "Reference & support"
-side_install: "Installation guide"
-side_quickstart: "First steps & shortcuts"
-side_config: "Kernel & system tuning"
-side_apps: "Apps, AppImage & Distrobox"
-side_hardware: "Hardware (Apple T2 & Zen 4)"
-side_arch: "Immutable A/B & recovery"
-side_ai: "Offline AI & system search"
-side_security: "Security & PQC SSH"
-side_trouble: "Troubleshooting & recovery"
-side_build: "Building from source"
+grp_guides: "Desktop and hardware"
+grp_concepts: "Core and local AI"
+grp_ref: "Help and source"
+side_install: "Install Beonux"
+side_quickstart: "First steps"
+side_config: "Speed and tuning"
+side_apps: "Apps and containers"
+side_hardware: "Mac and Zen 4"
+side_arch: "Safe A/B updates"
+side_ai: "Local AI and search"
+side_security: "Security and SSH"
+side_trouble: "Fix common issues"
+side_build: "Build from source"
 side_changes: "Release notes"
-footer_note: "Beonux OS combines CachyOS CPU-tuned performance with an immutable EROFS + dm-verity A/B core, Niri + Beonux Shell, and offline local AI."
-copyright: "© 2026 Sebastien Rousseau & Beonux Contributors. MIT Licence."
-screenshot_alt: "Beonux OS Dusk boot and desktop interface."
+footer_note: "Beonux OS pairs fast CachyOS builds with safe A/B updates, Niri, and local AI."
+copyright: "© 2026 Sebastien Rousseau and Beonux Contributors. MIT Licence."
+screenshot_alt: "Beonux OS boot and desktop screen."
 issues_href: "https://github.com/beonux/beonux-wiki/issues"
 licence_href: "https://github.com/beonux/beonux-wiki/blob/feat/v0.0.1/LICENSE"
 security_href: "https://github.com/beonux/beonux-wiki/blob/feat/v0.0.1/SECURITY.md"
@@ -103,71 +106,65 @@ cur_security: ""
 cur_trouble: ""
 cur_build: ""
 cur_changes: ""
-title: "Offline AI & System Search | Beonux Wiki"
-description: "Local-first offline AI assistant (beonux-assist), SQLite FTS5 system-wide search (beonux-search), .aiignore privacy controls, Shift+Tab Zsh widget, and Super+Space BeonuxAI."
-keywords: "beonux-assist, beonux-search, sqlite fts5, llama.cpp linux, qwen2.5-1.5b, shift+tab zsh"
+title: "Local AI and Search | Beonux Wiki"
+description: "Use Super + Space BeonuxAI, Shift + Tab Zsh hints, SQLite FTS5 search, and SHA-256 verified local models."
+keywords: "beonux-assist, beonux-search, sqlite fts5, qwen2.5, shift+tab"
 translation_key: "ai-search"
-headline: "Offline AI & system search"
-lead: "Ask for help on your own machine with zero cloud telemetry, share one SQLite FTS5 search index across desktop and terminal, and control exactly what the assistant can read."
-crumb: "Offline AI & system search"
-group_label: "Architecture & AI"
-toc_1: "Enabling the local LLM"
-toc_1_id: "enabling-the-local-llm"
-toc_2: "Super+Space BeonuxAI launcher"
-toc_2_id: "superspace-beonuxai-launcher"
-toc_3: "Shift+Tab terminal suggestions"
-toc_3_id: "shifttab-terminal-suggestions"
-toc_4: "Shared SQLite FTS5 search & privacy"
-toc_4_id: "shared-sqlite-fts5-search-privacy"
+headline: "Local AI and search"
+lead: "Ask questions offline, search files and apps in one place, and control what the assistant can read."
+crumb: "Local AI and search"
+group_label: "Core and local AI"
+toc_1: "Turn on the local model"
+toc_1_id: "turn-on-the-local-model"
+toc_2: "Use Super + Space BeonuxAI"
+toc_2_id: "use-super-space-beonuxai"
+toc_3: "Use Shift + Tab in Zsh"
+toc_3_id: "use-shift-tab-in-zsh"
+toc_4: "Control search and privacy"
+toc_4_id: "control-search-and-privacy"
 prev_href: "/architecture/"
-prev_label: "Immutable A/B & recovery"
+prev_label: "Safe A/B updates"
 next_href: "/security/"
-next_label: "Security & PQC SSH"
+next_label: "Security and SSH"
 md_url: "/ai-search.md"
 edit_href: "https://github.com/beonux/beonux-wiki/blob/feat/v0.0.1/content/ai-search.md"
 schema: "page"
 changefreq: "weekly"
 layout: "doc"
-related_1_href: "/changelog/"
-related_1_label: "Release notes"
-related_2_href: "/quickstart/"
-related_2_label: "First steps & shortcuts"
-related_3_href: "/apps/"
-related_3_label: "Apps, AppImage & Distrobox"
+related_1_href: "/quickstart/"
+related_1_label: "First steps"
+related_2_href: "/changelog/"
+related_2_label: "Release notes"
+related_3_href: "/architecture/"
+related_3_label: "Safe A/B updates"
 ---
 
-## Enabling the local LLM
+## Turn on the local model
 
-Beonux ships `llama.cpp` (`llama-server`) and the `beonux-ai.service` user unit pre-wired to listen **strictly on `127.0.0.1:11434`** (never exposed to the network).
+Beonux ships `llama.cpp` wired to `127.0.0.1:11434`. It only listens on your own machine and never talks to the web.
 
-To download the default **Qwen2.5-1.5B-Instruct (Q4_K_M)** model on demand with full SHA-256 verification (`6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e`) and start `beonux-ai.service`:
+To fetch the default **Qwen2.5-1.5B-Instruct** model with a full SHA-256 check and start the local service, run:
 
 ```bash
 beonux-assist setup
 systemctl --user status beonux-ai.service
 ```
 
-You can also click **Set Up Local Offline AI** in the Live ISO or installed application launcher (`beonux-ai-setup.desktop`). Even without a GGUF model downloaded, `beonux-assist` answers core Beonux OS questions instantly from its built-in offline knowledge base.
+You can also click **Set Up Local Offline AI** in the Live ISO launcher. Even before you download a model, `beonux-assist` answers core OS questions from its built-in guide.
 
-## Super+Space BeonuxAI launcher
+## Use Super + Space BeonuxAI
 
-Press **Super + Space** to open the Beonux Shell Spotlight-style launcher:
+Press **Super + Space** anywhere on your desktop. Type a file name or app name to jump right to it. Start with `?` to ask your local assistant a question without opening a browser.
 
-- Type an app name or filename for instant results from `beonux-search`.
-- Prefix a query with `?` (or select **BeonuxAI**) to ask your local offline assistant without opening a browser.
+## Use Shift + Tab in Zsh
 
-## Shift+Tab terminal suggestions
+In Kitty, type part of a command and press **Shift + Tab**. Beonux shows safe command ideas with short notes right under your prompt.
 
-In any Zsh session (configured via `/etc/zsh/beonux-shift-tab.zsh`):
+Nothing runs until you press **Enter**. Normal **Tab** file completion still works the same way.
 
-1. Type a partial command (for example `distrobox` or `beonux-upgrade`).
-2. Press **Shift + Tab**.
-3. Inline command suggestions appear below your prompt, each with a concise explanation.
-4. **Nothing executes until you press Enter**, and standard **Tab** completion stays untouched.
+## Control search and privacy
 
-## Shared SQLite FTS5 search & privacy
-
-`beonux-search` maintains one fast SQLite FTS5 index at `~/.local/share/beonux/search.db` shared by Files, Beonux Shell, Kitty, and `beonux-assist`:
+One SQLite FTS5 index at `~/.local/share/beonux/search.db` serves Files, the desktop, Kitty, and your assistant. You choose which folders stay private.
 
 ```bash
 beonux-search "dm-verity" --reindex
@@ -176,4 +173,4 @@ beonux-assist policy --allow-read false
 beonux-assist policy --exclude "~/Private"
 ```
 
-Sensitive paths (`.ssh/`, `.gnupg/`, `.config/beonux/secrets/`, `*.key`, `*.pem`, `*.kdbx`, `.env`) are excluded by default via `~/.aiignore` and `~/.config/beonux/ai-policy.json`.
+By default, `~/.aiignore` hides `.ssh/`, `.gnupg/`, `*.key`, `*.pem`, `*.kdbx`, and `.env` files.

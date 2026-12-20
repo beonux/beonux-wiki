@@ -1,25 +1,29 @@
-# Building from source
+# Build from source
 
-> Every component of Beonux OS is open source across 12 modular repositories under github.com/beonux.
+> Every part of Beonux lives in open GitHub repos. Build disk images or Live ISOs on your own machine.
 
-## Repository map
+## Explore the 12 repos
 
-| Repository | Responsibility |
+We split Beonux into clear, small repos under `github.com/beonux` so anyone can read, test, and send fixes fast.
+
+| Repo | What it builds |
 | --- | --- |
-| `beonux/beonux-src` | `mkosi` immutable EROFS + `dm-verity` image builder (`x86-64-v3`, `znver4`) |
-| `beonux/beonux-iso` | Archiso Live ISO builder (`sudo ./buildiso.sh -p desktop -v -w`) & `beonux-install` |
-| `beonux/beonux-calamares` | Guided Calamares installer configs, Dusk branding, and CPU/T2 detection |
-| `beonux/beonux-settings` | System tuning (`sysctl`, `udev`, `zram`, `ntpd-rs`), Niri/Shell defaults, AI tools |
-| `beonux/beonux-plymouth` | Apple-inspired Dusk & Porcelain Plymouth boot themes |
-| `beonux/beonux-upgrade` | Zero-dependency Rust A/B update, health-check, and recovery CLI |
-| `beonux/beonux-shell` | Dusk & Porcelain desktop shell + `BeonuxAI` Spotlight plugin |
-| `beonux/beonux-icons` | Canonical plain `b` mark and Dusk/Porcelain icon themes |
-| `beonux/beonux.github.io` | Marketing site (`beonux.com`) |
-| `beonux/beonux-wiki` | This handbook (`wiki.beonux.com`) |
-| `beonux/beonux-press` | Press kit, reviewer's guide, and launch artefacts |
-| `beonux/.github` | Organization profile and shared standards |
+| `beonux-src` | `mkosi` EROFS + `dm-verity` OS images |
+| `beonux-iso` | Live USB ISO builder (`buildiso.sh`) |
+| `beonux-calamares` | Guided desktop installer configs and Dusk theme |
+| `beonux-settings` | Kernel tuning, Niri defaults, and AI tools |
+| `beonux-plymouth` | Dusk and Porcelain centered `b` boot splash |
+| `beonux-upgrade` | Rust A/B update and recovery tool |
+| `beonux-shell` | Beonux Shell and BeonuxAI Spotlight plugin |
+| `beonux-icons` | Plain `b` logo and Dusk/Porcelain icons |
+| `beonux.github.io` | Main site (`beonux.com`) |
+| `beonux-wiki` | This handbook (`wiki.beonux.com`) |
+| `beonux-press` | Press kit and launch guide |
+| `.github` | Org profile and standards |
 
-## Building the immutable OS image
+## Build the OS disk image
+
+Clone `beonux-src`, pull the shell and icon assets, run the checks, and build with `mkosi`:
 
 ```bash
 git clone --branch feat/v0.0.1 https://github.com/beonux/beonux-src.git
@@ -30,9 +34,9 @@ make test
 sudo mkosi --profile x86-64-v3 build
 ```
 
-## Building the Live ISO
+## Build the Live ISO
 
-Install `archiso`, `mkinitcpio-archiso`, `git`, `squashfs-tools`, and `grub` on an Arch/CachyOS host, then run:
+Install `archiso`, `mkinitcpio-archiso`, `git`, `squashfs-tools`, and `grub` on an Arch or CachyOS host, then run:
 
 ```bash
 git clone --branch feat/v0.0.1 https://github.com/beonux/beonux-iso.git
@@ -41,6 +45,6 @@ sudo ./buildiso.sh -p desktop -v -w
 ./testiso.sh
 ```
 
-## Running repository test suites
+## Run automated tests
 
-Every Beonux repository exposes a standard `make test` target that runs syntax checks, structural validators, unit tests, and staged `DESTDIR` install verification without touching your host system.
+Every Beonux repo supports `make test`. It checks syntax, runs unit tests, and stages installs into a temp folder without touching your host.

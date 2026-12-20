@@ -1,39 +1,33 @@
-# Offline AI & system search
+# Local AI and search
 
-> Ask for help on your own machine with zero cloud telemetry, share one SQLite FTS5 search index across desktop and terminal, and control exactly what the assistant can read.
+> Ask questions offline, search files and apps in one place, and control what the assistant can read.
 
-## Enabling the local LLM
+## Turn on the local model
 
-Beonux ships `llama.cpp` (`llama-server`) and the `beonux-ai.service` user unit pre-wired to listen **strictly on `127.0.0.1:11434`** (never exposed to the network).
+Beonux ships `llama.cpp` wired to `127.0.0.1:11434`. It only listens on your own machine and never talks to the web.
 
-To download the default **Qwen2.5-1.5B-Instruct (Q4_K_M)** model on demand with full SHA-256 verification (`6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e`) and start `beonux-ai.service`:
+To fetch the default **Qwen2.5-1.5B-Instruct** model with a full SHA-256 check and start the local service, run:
 
 ```bash
 beonux-assist setup
 systemctl --user status beonux-ai.service
 ```
 
-You can also click **Set Up Local Offline AI** in the Live ISO or installed application launcher (`beonux-ai-setup.desktop`). Even without a GGUF model downloaded, `beonux-assist` answers core Beonux OS questions instantly from its built-in offline knowledge base.
+You can also click **Set Up Local Offline AI** in the Live ISO launcher. Even before you download a model, `beonux-assist` answers core OS questions from its built-in guide.
 
-## Super+Space BeonuxAI launcher
+## Use Super + Space BeonuxAI
 
-Press **Super + Space** to open the Beonux Shell Spotlight-style launcher:
+Press **Super + Space** anywhere on your desktop. Type a file name or app name to jump right to it. Start with `?` to ask your local assistant a question without opening a browser.
 
-- Type an app name or filename for instant results from `beonux-search`.
-- Prefix a query with `?` (or select **BeonuxAI**) to ask your local offline assistant without opening a browser.
+## Use Shift + Tab in Zsh
 
-## Shift+Tab terminal suggestions
+In Kitty, type part of a command and press **Shift + Tab**. Beonux shows safe command ideas with short notes right under your prompt.
 
-In any Zsh session (configured via `/etc/zsh/beonux-shift-tab.zsh`):
+Nothing runs until you press **Enter**. Normal **Tab** file completion still works the same way.
 
-1. Type a partial command (for example `distrobox` or `beonux-upgrade`).
-2. Press **Shift + Tab**.
-3. Inline command suggestions appear below your prompt, each with a concise explanation.
-4. **Nothing executes until you press Enter**, and standard **Tab** completion stays untouched.
+## Control search and privacy
 
-## Shared SQLite FTS5 search & privacy
-
-`beonux-search` maintains one fast SQLite FTS5 index at `~/.local/share/beonux/search.db` shared by Files, Beonux Shell, Kitty, and `beonux-assist`:
+One SQLite FTS5 index at `~/.local/share/beonux/search.db` serves Files, the desktop, Kitty, and your assistant. You choose which folders stay private.
 
 ```bash
 beonux-search "dm-verity" --reindex
@@ -42,4 +36,4 @@ beonux-assist policy --allow-read false
 beonux-assist policy --exclude "~/Private"
 ```
 
-Sensitive paths (`.ssh/`, `.gnupg/`, `.config/beonux/secrets/`, `*.key`, `*.pem`, `*.kdbx`, `.env`) are excluded by default via `~/.aiignore` and `~/.config/beonux/ai-policy.json`.
+By default, `~/.aiignore` hides `.ssh/`, `.gnupg/`, `*.key`, `*.pem`, `*.kdbx`, and `.env` files.

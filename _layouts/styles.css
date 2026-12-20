@@ -709,6 +709,8 @@ kbd {
 /* The topic navigator: a quiet column with a hairline edge, scrolling on
  * its own beside the article. */
 .doc-side {
+  grid-column: 1;
+  grid-row: 1;
   align-self: start;
   position: sticky;
   top: var(--masthead-h);
@@ -743,6 +745,8 @@ kbd {
 /* The article is a grid of its own so the contents list sits in a right
  * column beside the reading column without leaving the article. */
 .doc-main {
+  grid-column: 2;
+  grid-row: 1;
   display: grid;
   grid-template-columns: minmax(0, 1fr) var(--toc);
   column-gap: var(--space-l);
@@ -1003,15 +1007,16 @@ kbd {
   .site-nav { order: 4; width: 100%; }
   :root:not(.no-js) .site-nav:not(.is-open) { display: none; }
   .nav-list { flex-direction: column; padding-bottom: var(--space-2xs); }
+  .no-js .nav-list { flex-direction: row; flex-wrap: wrap; gap: 0.25rem 0.9rem; }
   .nav-list a { font-size: var(--step-0); padding-inline: 0; }
 }
 @media (max-width: 56rem) {
   .doc-shell { grid-template-columns: minmax(0, 1fr); gap: 0; }
-  .doc-side { position: static; max-height: none; margin-top: var(--space-s); padding: var(--space-3xs) 0; border: 0; border-radius: var(--space-s); background: var(--surface); }
+  .doc-main { grid-column: 1; grid-row: 1; padding-top: var(--space-m); }
+  .doc-side { grid-column: 1; grid-row: 2; position: static; max-height: none; margin-top: var(--space-l); padding: var(--space-3xs) 0; border: 0; border-radius: var(--space-s); background: var(--surface); }
   .doc-side .fold-h { display: flex; align-items: center; min-height: 44px; padding: 0 var(--space-s); font-weight: 600; cursor: pointer; }
   .doc-side nav { padding: 0 var(--space-3xs) var(--space-2xs); }
   .doc-side .side-list a[aria-current] { background: var(--bg); }
-  .doc-main { padding-top: var(--space-l); }
   .footer-in { grid-template-columns: minmax(0, 1fr); }
   .footer-nav ul { justify-content: flex-start; }
 }

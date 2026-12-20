@@ -1,10 +1,10 @@
-# Troubleshooting & recovery
+# Fix common issues
 
-> Step-by-step recovery procedures for boot failures, graphics issues, Wi-Fi setup, and resetting user desktop settings.
+> Check boot logs, roll back a broken slot, fix display glitches, or reset your desktop files fast.
 
-## Inspecting current-boot errors
+## Read boot error logs
 
-Press **Esc** during the Plymouth splash screen to view live systemd startup logs, or run from Kitty / TTY:
+Press **Esc** during the boot splash to watch live startup lines. After you log in, check failed units and boot errors in Kitty:
 
 ```bash
 journalctl -p 3 -xb
@@ -12,27 +12,29 @@ systemctl --failed
 systemctl --user --failed
 ```
 
-## Rolling back an OS update
+## Boot your last good slot
 
-If a new OS update fails health checks, `systemd-boot` automatically falls back after 3 failed attempts. To roll back manually:
-
-1. Hold **Space** during power-on to open the `systemd-boot` menu and pick the previous versioned UKI or **Beonux Recovery**.
-2. Once booted, inspect slots and pin the previous slot with:
+Hold **Space** at power-on to open the `systemd-boot` menu. Pick your last working Beonux entry or **Beonux Recovery**. Once logged in, pin that slot:
 
 ```bash
 beonux-upgrade slots
 sudo beonux-upgrade rollback
 ```
 
-## Graphics and display issues
+## Fix a blank screen
 
-- On Live USB boot, select **Beonux OS Live (Safe graphics / nomodeset)** if the display stays black.
-- On Apple Intel T2 MacBooks, always select **Beonux OS Live (Apple Intel T2)** so `apple-bce` and T2 PCI quirks load cleanly.
-- Check active DRM devices with `ls -la /dev/dri` and compositor logs with `journalctl --user -u dms.service -b`.
+On the Live USB, pick **Beonux Live (Safe graphics)** if the screen stays dark. On a 2019 MacBook Air, always pick the **Apple Intel T2** entry so Mac drivers load.
 
-## Resetting desktop defaults safely
+Check GPU devices and shell logs with:
 
-Because `/usr/share/beonux` holds pristine read-only defaults and `beonux-first-login` only copies missing files, resetting any single component is as simple as moving your user file aside and re-running the seeder:
+```bash
+ls -la /dev/dri
+journalctl --user -u dms.service -b
+```
+
+## Reset your desktop settings
+
+Beonux keeps clean defaults inside read-only `/usr/share/beonux`. Move any broken file aside and run the first-login script to get a fresh copy:
 
 ```bash
 mv ~/.config/niri/config.kdl ~/.config/niri/config.kdl.bak

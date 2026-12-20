@@ -6,26 +6,26 @@ Official Beonux OS documentation served at https://wiki.beonux.com. Every link b
 
 ## Get started
 
-- [Installation guide](installation.md): Boot Beonux OS live without touching your internal drive, verify the ISO checksum, and install on bare metal with Calamares or the atomic image CLI.
-- [First steps & shortcuts](quickstart.md): Learn the core Niri scrollable-tiling gestures, switch between Dusk and Porcelain, and verify your system posture on your very first sign-in.
+- [Install Beonux](installation.md): Boot Beonux live from a USB stick without changing your disk, then install in minutes.
+- [First steps](quickstart.md): Sign in to a ready Niri desktop, learn nine quick shortcuts, and pick Dusk or Porcelain.
 
-## Desktop & hardware
+## Desktop and hardware
 
-- [Kernel & system tuning](configuration.md): How beonux-settings delivers CachyOS-grade desktop responsiveness, low-latency audio, and fast local LLM memory mapping out of the box.
-- [Apps, AppImage & Distrobox](apps.md): Install desktop apps cleanly with AppImage, run full Arch pacman and AUR toolchains in Distrobox, layer optional extensions with systemd-sysext, and orchestrate coding agents with Claude Squad.
-- [Hardware compatibility](hardware.md): First-class support for both Apple Intel T2 laptops (such as the 2019 MacBook Air) and modern AMD Ryzen Zen 4 desktops (such as the Geekom A9).
+- [Speed and tuning](configuration.md): Beonux ships pre-tuned for fast frames, low sound lag, and smooth local AI on day one.
+- [Apps and containers](apps.md): Run AppImages right from your home folder, use AUR in Distrobox, and manage coding agents in Kitty.
+- [Mac and Zen 4 hardware](hardware.md): Beonux runs smoothly on Apple Intel T2 laptops and AMD Ryzen Zen 4 desktops right out of the box.
 
-## Architecture & AI
+## Core and local AI
 
-- [Immutable A/B & recovery](architecture.md): How Beonux pairs a cryptographically verified read-only /usr with automatic A/B rollbacks and Btrfs user data snapshots.
-- [Offline AI & system search](ai-search.md): Ask for help on your own machine with zero cloud telemetry, share one SQLite FTS5 search index across desktop and terminal, and control exactly what the assistant can read.
-- [Security & PQC SSH](security.md): Defense in depth by default: zero listening ports, default-deny nftables, hybrid post-quantum SSH key agreement, and encrypted Network Time Security.
+- [Safe A/B updates](architecture.md): Beonux locks your core OS read-only, installs updates into a spare slot, and rolls back if boot fails.
+- [Local AI and search](ai-search.md): Ask questions offline, search files and apps in one place, and control what the assistant can read.
+- [Security and SSH](security.md): Beonux blocks all inbound traffic, turns off SSH login, locks root, and prefers post-quantum SSH keys.
 
-## Reference & support
+## Help and source
 
-- [Troubleshooting & recovery](troubleshooting.md): Step-by-step recovery procedures for boot failures, graphics issues, Wi-Fi setup, and resetting user desktop settings.
-- [Building from source](building.md): Every component of Beonux OS is open source across 12 modular repositories under github.com/beonux.
-- [Release notes](changelog.md): Version history and release milestones for Beonux OS.
+- [Fix common issues](troubleshooting.md): Check boot logs, roll back a broken slot, fix display glitches, or reset your desktop files fast.
+- [Build from source](building.md): Every part of Beonux lives in open GitHub repos. Build disk images or Live ISOs on your own machine.
+- [Release notes](changelog.md): See what ships in our first Beonux OS 0.0.1 release across all 12 repos.
 
 ## Optional
 

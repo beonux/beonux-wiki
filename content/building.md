@@ -2,9 +2,12 @@
 language: "en"
 lang_code: "EN"
 lang_change: "Change language"
+site_path: "/"
 locale_path: "/"
 base_path: "/"
 home_rel: ""
+en_current: " aria-current=\"true\""
+fr_current: ""
 site_url: "https://wiki.beonux.com/"
 form_origin: "https://wiki.beonux.com"
 name: "Beonux Wiki"
@@ -45,37 +48,37 @@ label_search: "Search the Beonux Wiki"
 search_placeholder: "Search or ask Beonux Wiki"
 find_results: "Sections"
 find_answer: "Answer from Beonux Wiki"
-find_answer_note: "Quoted directly from Beonux Wiki pages. Runs locally in your browser."
+find_answer_note: "Quoted from Beonux Wiki. Runs in your browser."
 find_sources: "Sources"
-find_none: "No section matches. Try fewer or different keywords."
-find_no_answer: "No direct sentence match. The closest handbook sections are below."
+find_none: "No section matches. Try fewer or simpler words."
+find_no_answer: "No direct match. Read the closest guides below."
 find_count: "{n} sections found"
 find_hint: "Enter to open, Esc to close"
 find_loading: "Loading wiki index"
 nav_home: "Home"
 nav_start: "Install"
 nav_guides: "Guides"
-nav_concepts: "Architecture"
+nav_concepts: "Core"
 nav_ref: "Reference"
 nav_changes: "Releases"
 grp_start: "Get started"
-grp_guides: "Desktop & hardware"
-grp_concepts: "Architecture & AI"
-grp_ref: "Reference & support"
-side_install: "Installation guide"
-side_quickstart: "First steps & shortcuts"
-side_config: "Kernel & system tuning"
-side_apps: "Apps, AppImage & Distrobox"
-side_hardware: "Hardware (Apple T2 & Zen 4)"
-side_arch: "Immutable A/B & recovery"
-side_ai: "Offline AI & system search"
-side_security: "Security & PQC SSH"
-side_trouble: "Troubleshooting & recovery"
-side_build: "Building from source"
+grp_guides: "Desktop and hardware"
+grp_concepts: "Core and local AI"
+grp_ref: "Help and source"
+side_install: "Install Beonux"
+side_quickstart: "First steps"
+side_config: "Speed and tuning"
+side_apps: "Apps and containers"
+side_hardware: "Mac and Zen 4"
+side_arch: "Safe A/B updates"
+side_ai: "Local AI and search"
+side_security: "Security and SSH"
+side_trouble: "Fix common issues"
+side_build: "Build from source"
 side_changes: "Release notes"
-footer_note: "Beonux OS combines CachyOS CPU-tuned performance with an immutable EROFS + dm-verity A/B core, Niri + Beonux Shell, and offline local AI."
-copyright: "© 2026 Sebastien Rousseau & Beonux Contributors. MIT Licence."
-screenshot_alt: "Beonux OS Dusk boot and desktop interface."
+footer_note: "Beonux OS pairs fast CachyOS builds with safe A/B updates, Niri, and local AI."
+copyright: "© 2026 Sebastien Rousseau and Beonux Contributors. MIT Licence."
+screenshot_alt: "Beonux OS boot and desktop screen."
 issues_href: "https://github.com/beonux/beonux-wiki/issues"
 licence_href: "https://github.com/beonux/beonux-wiki/blob/feat/v0.0.1/LICENSE"
 security_href: "https://github.com/beonux/beonux-wiki/blob/feat/v0.0.1/SECURITY.md"
@@ -103,24 +106,24 @@ cur_security: ""
 cur_trouble: ""
 cur_build: " aria-current=\"page\""
 cur_changes: ""
-title: "Building from Source | Beonux Wiki"
-description: "How to build Beonux OS images (beonux-src), Live ISOs (beonux-iso), settings, Plymouth themes, Calamares, and beonux-upgrade from source."
-keywords: "build beonux from source, mkosi, buildiso.sh, archiso, beonux-src, beonux-iso"
+title: "Build from Source | Beonux Wiki"
+description: "Clone the 12 Beonux repos, build OS images with mkosi, build Live ISOs, and run make test."
+keywords: "build beonux, mkosi, buildiso.sh, archiso, open source"
 translation_key: "building"
-headline: "Building from source"
-lead: "Every component of Beonux OS is open source across 12 modular repositories under github.com/beonux."
-crumb: "Building from source"
-group_label: "Reference & support"
-toc_1: "Repository map"
-toc_1_id: "repository-map"
-toc_2: "Building the immutable OS image"
-toc_2_id: "building-the-immutable-os-image"
-toc_3: "Building the Live ISO"
-toc_3_id: "building-the-live-iso"
-toc_4: "Running repository test suites"
-toc_4_id: "running-repository-test-suites"
+headline: "Build from source"
+lead: "Every part of Beonux lives in open GitHub repos. Build disk images or Live ISOs on your own machine."
+crumb: "Build from source"
+group_label: "Help and source"
+toc_1: "Explore the 12 repos"
+toc_1_id: "explore-the-12-repos"
+toc_2: "Build the OS disk image"
+toc_2_id: "build-the-os-disk-image"
+toc_3: "Build the Live ISO"
+toc_3_id: "build-the-live-iso"
+toc_4: "Run automated tests"
+toc_4_id: "run-automated-tests"
 prev_href: "/troubleshooting/"
-prev_label: "Troubleshooting & recovery"
+prev_label: "Fix common issues"
 next_href: "/changelog/"
 next_label: "Release notes"
 md_url: "/building.md"
@@ -131,29 +134,33 @@ layout: "doc"
 related_1_href: "/changelog/"
 related_1_label: "Release notes"
 related_2_href: "/quickstart/"
-related_2_label: "First steps & shortcuts"
-related_3_href: "/installation/"
-related_3_label: "Installation guide"
+related_2_label: "First steps"
+related_3_href: "/architecture/"
+related_3_label: "Safe A/B updates"
 ---
 
-## Repository map
+## Explore the 12 repos
 
-| Repository | Responsibility |
+We split Beonux into clear, small repos under `github.com/beonux` so anyone can read, test, and send fixes fast.
+
+| Repo | What it builds |
 | --- | --- |
-| `beonux/beonux-src` | `mkosi` immutable EROFS + `dm-verity` image builder (`x86-64-v3`, `znver4`) |
-| `beonux/beonux-iso` | Archiso Live ISO builder (`sudo ./buildiso.sh -p desktop -v -w`) & `beonux-install` |
-| `beonux/beonux-calamares` | Guided Calamares installer configs, Dusk branding, and CPU/T2 detection |
-| `beonux/beonux-settings` | System tuning (`sysctl`, `udev`, `zram`, `ntpd-rs`), Niri/Shell defaults, AI tools |
-| `beonux/beonux-plymouth` | Apple-inspired Dusk & Porcelain Plymouth boot themes |
-| `beonux/beonux-upgrade` | Zero-dependency Rust A/B update, health-check, and recovery CLI |
-| `beonux/beonux-shell` | Dusk & Porcelain desktop shell + `BeonuxAI` Spotlight plugin |
-| `beonux/beonux-icons` | Canonical plain `b` mark and Dusk/Porcelain icon themes |
-| `beonux/beonux.github.io` | Marketing site (`beonux.com`) |
-| `beonux/beonux-wiki` | This handbook (`wiki.beonux.com`) |
-| `beonux/beonux-press` | Press kit, reviewer's guide, and launch artefacts |
-| `beonux/.github` | Organization profile and shared standards |
+| `beonux-src` | `mkosi` EROFS + `dm-verity` OS images |
+| `beonux-iso` | Live USB ISO builder (`buildiso.sh`) |
+| `beonux-calamares` | Guided desktop installer configs and Dusk theme |
+| `beonux-settings` | Kernel tuning, Niri defaults, and AI tools |
+| `beonux-plymouth` | Dusk and Porcelain centered `b` boot splash |
+| `beonux-upgrade` | Rust A/B update and recovery tool |
+| `beonux-shell` | Beonux Shell and BeonuxAI Spotlight plugin |
+| `beonux-icons` | Plain `b` logo and Dusk/Porcelain icons |
+| `beonux.github.io` | Main site (`beonux.com`) |
+| `beonux-wiki` | This handbook (`wiki.beonux.com`) |
+| `beonux-press` | Press kit and launch guide |
+| `.github` | Org profile and standards |
 
-## Building the immutable OS image
+## Build the OS disk image
+
+Clone `beonux-src`, pull the shell and icon assets, run the checks, and build with `mkosi`:
 
 ```bash
 git clone --branch feat/v0.0.1 https://github.com/beonux/beonux-src.git
@@ -164,9 +171,9 @@ make test
 sudo mkosi --profile x86-64-v3 build
 ```
 
-## Building the Live ISO
+## Build the Live ISO
 
-Install `archiso`, `mkinitcpio-archiso`, `git`, `squashfs-tools`, and `grub` on an Arch/CachyOS host, then run:
+Install `archiso`, `mkinitcpio-archiso`, `git`, `squashfs-tools`, and `grub` on an Arch or CachyOS host, then run:
 
 ```bash
 git clone --branch feat/v0.0.1 https://github.com/beonux/beonux-iso.git
@@ -175,6 +182,6 @@ sudo ./buildiso.sh -p desktop -v -w
 ./testiso.sh
 ```
 
-## Running repository test suites
+## Run automated tests
 
-Every Beonux repository exposes a standard `make test` target that runs syntax checks, structural validators, unit tests, and staged `DESTDIR` install verification without touching your host system.
+Every Beonux repo supports `make test`. It checks syntax, runs unit tests, and stages installs into a temp folder without touching your host.

@@ -1,14 +1,12 @@
-# Apps, AppImage & Distrobox
+# Apps and containers
 
-> Install desktop apps cleanly with AppImage, run full Arch pacman and AUR toolchains in Distrobox, layer optional extensions with systemd-sysext, and orchestrate coding agents with Claude Squad.
+> Run AppImages right from your home folder, use AUR in Distrobox, and manage coding agents in Kitty.
 
-## Desktop apps: AppImage-first
+## Desktop apps with AppImage
 
-Because `/usr` is read-only EROFS + `dm-verity`, Beonux adopts an **AppImage-first** model for desktop applications:
+Beonux keeps `/usr` read-only, so desktop apps run best as AppImages. Each AppImage brings its own libs and saves your data in normal XDG folders.
 
-- Zero Flatpak runtime lock-in or portal friction.
-- Native XDG directories (`~/.config`, `~/.local/share`) work directly.
-- Both `fuse2` and `fuse3` are pre-installed, and `~/Applications` is provisioned automatically on first login.
+Both `fuse2` and `fuse3` come pre-installed. Drop any `.AppImage` file into `~/Applications`, mark it runnable, and launch it:
 
 ```bash
 mv ~/Downloads/MyApp.AppImage ~/Applications/
@@ -16,37 +14,33 @@ chmod +x ~/Applications/MyApp.AppImage
 ~/Applications/MyApp.AppImage
 ```
 
-## Pacman and AUR via Distrobox
+## Pacman and AUR in Distrobox
 
-Need full Arch `pacman`, `paru`, or AUR build toolchains without mutating the verified host OS? Create a persistent container in your home directory using **Distrobox** and **Podman**:
+Need full Arch `pacman` or AUR tools? Create an Arch box inside your home folder with Distrobox and Podman. Your host OS stays clean and safe.
 
 ```bash
 distrobox create --name dev --image archlinux:latest
 distrobox enter dev
-
-# Inside the container, pacman and AUR helpers work normally:
 sudo pacman -Syu base-devel git
 distrobox-export --app code
 ```
 
-Your `$HOME` is shared seamlessly, and upgrading or rolling back Beonux OS never wipes your Distrobox containers.
+OS updates and rollbacks never touch your Distrobox setups or home files.
 
-## System extensions (`systemd-sysext`)
+## Add system layers with sysext
 
-Optional signed OS extensions (such as virtualization stacks, gaming extras, or specialized toolchains) can be placed in `/var/lib/extensions/` and merged cleanly over `/usr` without rebuilding the base image or breaking A/B slot sync:
+Power users can drop signed OS add-on images into `/var/lib/extensions/`. Run `systemd-sysext` to merge them over `/usr` without rebuilding the base OS.
 
 ```bash
 systemd-sysext status
 sudo systemd-sysext refresh
 ```
 
-## Multi-agent terminal workflows (Claude Squad)
+## Run coding agents with Claude Squad
 
-Beonux bundles **Claude Squad** (`claude-squad`) alongside `tmux` and `git` so developers can orchestrate multiple interactive AI coding CLIs in parallel right from Kitty:
+Beonux includes `claude-squad`, `tmux`, and `git` out of the box. You can run many coding CLIs at once from one clean terminal view.
 
-- Every worker task gets its own isolated `git worktree`, branch, and `tmux` session.
-- Pre-configured environment variables (`95-beonux-ai-env.sh`) point `OPENAI_API_BASE` and `BEONUX_AI_ENDPOINT` at your local offline `127.0.0.1:11434/v1` server by default.
-- Works with Claude Code, Codex, Gemini CLI, Aider, or local OpenAI-compatible CLIs via `-p`:
+Each task gets its own Git branch, folder (`git worktree`), and `tmux` session. Agents edit code in parallel without clashing. By default, Beonux points local AI variables to `127.0.0.1:11434/v1`.
 
 ```bash
 claude-squad

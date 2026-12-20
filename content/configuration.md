@@ -2,9 +2,12 @@
 language: "en"
 lang_code: "EN"
 lang_change: "Change language"
+site_path: "/"
 locale_path: "/"
 base_path: "/"
 home_rel: ""
+en_current: " aria-current=\"true\""
+fr_current: ""
 site_url: "https://wiki.beonux.com/"
 form_origin: "https://wiki.beonux.com"
 name: "Beonux Wiki"
@@ -45,37 +48,37 @@ label_search: "Search the Beonux Wiki"
 search_placeholder: "Search or ask Beonux Wiki"
 find_results: "Sections"
 find_answer: "Answer from Beonux Wiki"
-find_answer_note: "Quoted directly from Beonux Wiki pages. Runs locally in your browser."
+find_answer_note: "Quoted from Beonux Wiki. Runs in your browser."
 find_sources: "Sources"
-find_none: "No section matches. Try fewer or different keywords."
-find_no_answer: "No direct sentence match. The closest handbook sections are below."
+find_none: "No section matches. Try fewer or simpler words."
+find_no_answer: "No direct match. Read the closest guides below."
 find_count: "{n} sections found"
 find_hint: "Enter to open, Esc to close"
 find_loading: "Loading wiki index"
 nav_home: "Home"
 nav_start: "Install"
 nav_guides: "Guides"
-nav_concepts: "Architecture"
+nav_concepts: "Core"
 nav_ref: "Reference"
 nav_changes: "Releases"
 grp_start: "Get started"
-grp_guides: "Desktop & hardware"
-grp_concepts: "Architecture & AI"
-grp_ref: "Reference & support"
-side_install: "Installation guide"
-side_quickstart: "First steps & shortcuts"
-side_config: "Kernel & system tuning"
-side_apps: "Apps, AppImage & Distrobox"
-side_hardware: "Hardware (Apple T2 & Zen 4)"
-side_arch: "Immutable A/B & recovery"
-side_ai: "Offline AI & system search"
-side_security: "Security & PQC SSH"
-side_trouble: "Troubleshooting & recovery"
-side_build: "Building from source"
+grp_guides: "Desktop and hardware"
+grp_concepts: "Core and local AI"
+grp_ref: "Help and source"
+side_install: "Install Beonux"
+side_quickstart: "First steps"
+side_config: "Speed and tuning"
+side_apps: "Apps and containers"
+side_hardware: "Mac and Zen 4"
+side_arch: "Safe A/B updates"
+side_ai: "Local AI and search"
+side_security: "Security and SSH"
+side_trouble: "Fix common issues"
+side_build: "Build from source"
 side_changes: "Release notes"
-footer_note: "Beonux OS combines CachyOS CPU-tuned performance with an immutable EROFS + dm-verity A/B core, Niri + Beonux Shell, and offline local AI."
-copyright: "© 2026 Sebastien Rousseau & Beonux Contributors. MIT Licence."
-screenshot_alt: "Beonux OS Dusk boot and desktop interface."
+footer_note: "Beonux OS pairs fast CachyOS builds with safe A/B updates, Niri, and local AI."
+copyright: "© 2026 Sebastien Rousseau and Beonux Contributors. MIT Licence."
+screenshot_alt: "Beonux OS boot and desktop screen."
 issues_href: "https://github.com/beonux/beonux-wiki/issues"
 licence_href: "https://github.com/beonux/beonux-wiki/blob/feat/v0.0.1/LICENSE"
 security_href: "https://github.com/beonux/beonux-wiki/blob/feat/v0.0.1/SECURITY.md"
@@ -103,66 +106,66 @@ cur_security: ""
 cur_trouble: ""
 cur_build: ""
 cur_changes: ""
-title: "Kernel & System Tuning | Beonux Wiki"
-description: "CachyOS BORE kernel, x86-64-v3 and znver4 CPU tiers, sysctl performance and hardening, udev NVMe/SSD/HDD I/O schedulers, zram, and Wayland environment."
-keywords: "cachyos bore kernel, sysctl tuning, udev io scheduler, zram zstd, transparent hugepages"
+title: "Speed and Tuning | Beonux Wiki"
+description: "How Beonux tunes CPU tiers, the CachyOS BORE kernel, disk rules, zram swap, and Wayland."
+keywords: "cachyos bore, sysctl, udev, zram, wayland"
 translation_key: "config"
-headline: "Kernel & system tuning"
-lead: "How beonux-settings delivers CachyOS-grade desktop responsiveness, low-latency audio, and fast local LLM memory mapping out of the box."
-crumb: "Kernel & system tuning"
-group_label: "Desktop & hardware"
-toc_1: "CPU microarchitecture tiers"
-toc_1_id: "cpu-microarchitecture-tiers"
-toc_2: "Sysctl performance and hardening"
-toc_2_id: "sysctl-performance-and-hardening"
-toc_3: "Storage I/O schedulers and zram"
-toc_3_id: "storage-io-schedulers-and-zram"
-toc_4: "Wayland, audio, and shell defaults"
-toc_4_id: "wayland-audio-and-shell-defaults"
+headline: "Speed and tuning"
+lead: "Beonux ships pre-tuned for fast frames, low sound lag, and smooth local AI on day one."
+crumb: "Speed and tuning"
+group_label: "Desktop and hardware"
+toc_1: "Two focused CPU tiers"
+toc_1_id: "two-focused-cpu-tiers"
+toc_2: "Kernel and network speed"
+toc_2_id: "kernel-and-network-speed"
+toc_3: "Disk rules and zram swap"
+toc_3_id: "disk-rules-and-zram-swap"
+toc_4: "Wayland and clean audio"
+toc_4_id: "wayland-and-clean-audio"
 prev_href: "/quickstart/"
-prev_label: "First steps & shortcuts"
+prev_label: "First steps"
 next_href: "/apps/"
-next_label: "Apps, AppImage & Distrobox"
+next_label: "Apps and containers"
 md_url: "/configuration.md"
 edit_href: "https://github.com/beonux/beonux-wiki/blob/feat/v0.0.1/content/configuration.md"
 schema: "page"
 changefreq: "weekly"
 layout: "doc"
 related_1_href: "/installation/"
-related_1_label: "Installation guide"
+related_1_label: "Install Beonux"
 related_2_href: "/hardware/"
-related_2_label: "Hardware (Apple T2 & Zen 4)"
+related_2_label: "Mac and Zen 4"
 related_3_href: "/changelog/"
 related_3_label: "Release notes"
 ---
 
-## CPU microarchitecture tiers
+## Two focused CPU tiers
 
-Beonux intentionally ships **one desktop** (`Niri` + `beonux-shell`) across **two CPU tiers** to maximize compiler optimizations without mirror bloat:
+Beonux builds one desktop for two CPU targets. This keeps builds small while giving your chip full speed.
 
-| Tier | Target Hardware | Key ISA Features |
+| Tier | Best for | Key chip support |
 | --- | --- | --- |
-| `x86-64-v3` | Universal modern Intel & AMD, including Apple Intel MacBook Air 2019 | AVX2, BMI2, FMA, F16C |
-| `znver4` | AMD Ryzen 7000/8000/9000 & Geekom A9 | AVX-512, Zen 4 pipeline scheduling |
+| `x86-64-v3` | Most Intel and AMD PCs, plus MacBook Air 2019 | AVX2, FMA, BMI2 |
+| `znver4` | AMD Ryzen 7000/8000/9000 and Geekom A9 | AVX-512, Zen 4 tuning |
 
-Both tiers ship with the **CachyOS BORE** kernel (`linux-cachyos`) for smooth interactive latency even while CPU cores are saturated by Rust builds or local LLM token generation, plus `linux-cachyos-lts` as a fallback on Live media.
+Both builds run the CachyOS BORE kernel. Your mouse and windows stay smooth even when all CPU cores run heavy jobs.
 
-## Sysctl performance and hardening
+## Kernel and network speed
 
-`beonux-settings` separates performance and hardening into two non-overlapping drop-ins under `/usr/lib/sysctl.d/`:
+Beonux splits kernel rules into two clean files under `/usr/lib/sysctl.d/`. They never clash.
 
-- `70-beonux-performance.conf`: enables `net.core.default_qdisc = cake`, `net.ipv4.tcp_congestion_control = bbr`, `net.ipv4.tcp_fastopen = 3`, `vm.vfs_cache_pressure = 50`, bounded dirty writeback (`256 MiB` / `64 MiB`), `kernel.nmi_watchdog = 0`, and high `fs.inotify.max_user_watches = 524288`.
-- `99-beonux-hardening.conf`: enforces `kernel.kptr_restrict = 2`, `kernel.dmesg_restrict = 1`, `kernel.yama.ptrace_scope = 2`, `vm.max_map_count = 2147483642` (for gaming and `mmap` LLM weights), `vm.swappiness = 150`, and `vm.page-cluster = 0`.
+The speed file turns on `cake` queueing and `bbr` for steady web speed. It also raises file watch caps for large code repos and keeps disk writes smooth. The hardening file sets `vm.max_map_count = 2147483642` for games and local AI models.
 
-## Storage I/O schedulers and zram
+## Disk rules and zram swap
 
-- **udev I/O schedulers** (`60-beonux-ioschedulers.rules`): automatically assigns `none` to NVMe namespaces, `mq-deadline` to non-rotational SATA/VirtIO SSDs, and `bfq` to spinning disks.
-- **Compressed zram swap** (`zram-generator.conf`): creates a `zstd`-compressed swap device up to `min(ram, 16384)` MiB at priority 100.
-- **Transparent Hugepages** (`20-beonux-thp.conf`): configures `madvise` with `defer+madvise` defragmentation so `llama.cpp` and compilers benefit from hugepages without desktop compaction stalls.
-- **Journal & coredump caps**: limits persistent systemd journals to `100M` and coredumps to `512M` total.
+Beonux picks the best disk queue for each drive on boot via udev rules:
 
-## Wayland, audio, and shell defaults
+- NVMe drives use `none` for direct speed.
+- SATA and VirtIO SSDs use `mq-deadline`.
+- Hard drives use `bfq` so your desktop stays snappy.
 
-- `10-beonux-wayland.conf` exports `MOZ_ENABLE_WAYLAND=1`, `QT_QPA_PLATFORM=wayland;xcb`, `SDL_VIDEODRIVER=wayland,x11`, and `ELECTRON_OZONE_PLATFORM_HINT=auto`.
-- `20-beonux-audio.conf` and `50-beonux-audio-latency.rules` grant `@audio` and `@wheel` realtime priority (`rtprio 95`) and `memlock unlimited` for glitch-free PipeWire audio.
-- `90-beonux-rust-userland.sh` sets `EDITOR=hx` and wires `eza`, `bat`, `ripgrep`, `fd`, `dust`, `duf`, `procs`, `zoxide`, and `starship` in interactive shells.
+Beonux also turns on `zstd` compressed zram swap up to 16 GB. It sets Hugepages to `madvise` so `llama.cpp` loads fast without hitching your desktop. Log files cap at 100 MB so they never fill your drive.
+
+## Wayland and clean audio
+
+Beonux sets native Wayland flags for Firefox, Qt, SDL, and Electron apps. Audio rules grant PipeWire real-time rights so sound stays crisp under load. Interactive shells load `eza`, `bat`, `rg`, `fd`, and `starship` by default.

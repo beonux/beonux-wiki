@@ -2,9 +2,12 @@
 language: "en"
 lang_code: "EN"
 lang_change: "Change language"
+site_path: "/"
 locale_path: "/"
 base_path: "/"
 home_rel: ""
+en_current: " aria-current=\"true\""
+fr_current: ""
 site_url: "https://wiki.beonux.com/"
 form_origin: "https://wiki.beonux.com"
 name: "Beonux Wiki"
@@ -45,37 +48,37 @@ label_search: "Search the Beonux Wiki"
 search_placeholder: "Search or ask Beonux Wiki"
 find_results: "Sections"
 find_answer: "Answer from Beonux Wiki"
-find_answer_note: "Quoted directly from Beonux Wiki pages. Runs locally in your browser."
+find_answer_note: "Quoted from Beonux Wiki. Runs in your browser."
 find_sources: "Sources"
-find_none: "No section matches. Try fewer or different keywords."
-find_no_answer: "No direct sentence match. The closest handbook sections are below."
+find_none: "No section matches. Try fewer or simpler words."
+find_no_answer: "No direct match. Read the closest guides below."
 find_count: "{n} sections found"
 find_hint: "Enter to open, Esc to close"
 find_loading: "Loading wiki index"
 nav_home: "Home"
 nav_start: "Install"
 nav_guides: "Guides"
-nav_concepts: "Architecture"
+nav_concepts: "Core"
 nav_ref: "Reference"
 nav_changes: "Releases"
 grp_start: "Get started"
-grp_guides: "Desktop & hardware"
-grp_concepts: "Architecture & AI"
-grp_ref: "Reference & support"
-side_install: "Installation guide"
-side_quickstart: "First steps & shortcuts"
-side_config: "Kernel & system tuning"
-side_apps: "Apps, AppImage & Distrobox"
-side_hardware: "Hardware (Apple T2 & Zen 4)"
-side_arch: "Immutable A/B & recovery"
-side_ai: "Offline AI & system search"
-side_security: "Security & PQC SSH"
-side_trouble: "Troubleshooting & recovery"
-side_build: "Building from source"
+grp_guides: "Desktop and hardware"
+grp_concepts: "Core and local AI"
+grp_ref: "Help and source"
+side_install: "Install Beonux"
+side_quickstart: "First steps"
+side_config: "Speed and tuning"
+side_apps: "Apps and containers"
+side_hardware: "Mac and Zen 4"
+side_arch: "Safe A/B updates"
+side_ai: "Local AI and search"
+side_security: "Security and SSH"
+side_trouble: "Fix common issues"
+side_build: "Build from source"
 side_changes: "Release notes"
-footer_note: "Beonux OS combines CachyOS CPU-tuned performance with an immutable EROFS + dm-verity A/B core, Niri + Beonux Shell, and offline local AI."
-copyright: "© 2026 Sebastien Rousseau & Beonux Contributors. MIT Licence."
-screenshot_alt: "Beonux OS Dusk boot and desktop interface."
+footer_note: "Beonux OS pairs fast CachyOS builds with safe A/B updates, Niri, and local AI."
+copyright: "© 2026 Sebastien Rousseau and Beonux Contributors. MIT Licence."
+screenshot_alt: "Beonux OS boot and desktop screen."
 issues_href: "https://github.com/beonux/beonux-wiki/issues"
 licence_href: "https://github.com/beonux/beonux-wiki/blob/feat/v0.0.1/LICENSE"
 security_href: "https://github.com/beonux/beonux-wiki/blob/feat/v0.0.1/SECURITY.md"
@@ -103,26 +106,26 @@ cur_security: " aria-current=\"page\""
 cur_trouble: ""
 cur_build: ""
 cur_changes: ""
-title: "Security & PQC SSH | Beonux Wiki"
-description: "Zero listening network ports, default-deny nftables firewall, hybrid post-quantum ML-KEM768 + X25519 SSH, NTS encrypted time sync, AppArmor, and locked root."
-keywords: "zero listening ports, nftables default deny, post-quantum ssh mlkem768, ntpd-rs nts, apparmor"
+title: "Security and SSH | Beonux Wiki"
+description: "Zero open ports, default-deny nftables firewall, post-quantum SSH keys, NTS clock sync, and locked root."
+keywords: "nftables, zero ports, post-quantum ssh, mlkem768, ntpd-rs"
 translation_key: "security"
-headline: "Security & PQC SSH"
-lead: "Defense in depth by default: zero listening ports, default-deny nftables, hybrid post-quantum SSH key agreement, and encrypted Network Time Security."
-crumb: "Security & PQC SSH"
-group_label: "Architecture & AI"
-toc_1: "Zero listening ports & nftables"
-toc_1_id: "zero-listening-ports-nftables"
-toc_2: "Post-quantum SSH key agreement"
-toc_2_id: "post-quantum-ssh-key-agreement"
-toc_3: "Encrypted time sync (NTS) & AppArmor"
-toc_3_id: "encrypted-time-sync-nts-apparmor"
-toc_4: "Kernel hardening & locked root"
-toc_4_id: "kernel-hardening-locked-root"
+headline: "Security and SSH"
+lead: "Beonux blocks all inbound traffic, turns off SSH login, locks root, and prefers post-quantum SSH keys."
+crumb: "Security and SSH"
+group_label: "Core and local AI"
+toc_1: "Zero open network ports"
+toc_1_id: "zero-open-network-ports"
+toc_2: "Post-quantum SSH client keys"
+toc_2_id: "post-quantum-ssh-client-keys"
+toc_3: "Signed time and encrypted DNS"
+toc_3_id: "signed-time-and-encrypted-dns"
+toc_4: "Locked root and kernel guards"
+toc_4_id: "locked-root-and-kernel-guards"
 prev_href: "/ai-search/"
-prev_label: "Offline AI & system search"
+prev_label: "Local AI and search"
 next_href: "/troubleshooting/"
-next_label: "Troubleshooting & recovery"
+next_label: "Fix common issues"
 md_url: "/security.md"
 edit_href: "https://github.com/beonux/beonux-wiki/blob/feat/v0.0.1/content/security.md"
 schema: "page"
@@ -130,51 +133,39 @@ changefreq: "weekly"
 layout: "doc"
 related_1_href: "/changelog/"
 related_1_label: "Release notes"
-related_2_href: "/configuration/"
-related_2_label: "Kernel & system tuning"
+related_2_href: "/apps/"
+related_2_label: "Apps and containers"
 related_3_href: "/ai-search/"
-related_3_label: "Offline AI & system search"
+related_3_label: "Local AI and search"
 ---
 
-## Zero listening ports & nftables
+## Zero open network ports
 
-Beonux ships with `sshd.service` disabled and a strict default-deny inbound firewall at `/etc/nftables.conf`:
+Beonux ships with `sshd` off and a strict `nftables` firewall in `/etc/nftables.conf`. The firewall drops all unknown inbound packets by default.
 
-- **Input chain policy:** `drop` (allows only `lo`, `established,related`, required ICMPv6 neighbor discovery, and DHCPv6 client responses).
-- **Forward chain policy:** `drop`.
-- **Verification:** Run `ss -tulnp` on a fresh boot to verify zero exposed network listeners. (When you enable the optional local AI daemon, `llama-server` binds strictly to loopback `127.0.0.1:11434`.)
+Verify your live socket list and firewall rules any time:
 
 ```bash
 ss -tulnp
 sudo nft list ruleset
 ```
 
-## Post-quantum SSH key agreement
+If you turn on the optional local AI service, it binds only to loopback `127.0.0.1:11434`.
 
-`/etc/ssh/ssh_config.d/10-beonux-pqc.conf` configures the OpenSSH client to prefer NIST FIPS 203 hybrid post-quantum key exchange before classical fallbacks:
+## Post-quantum SSH client keys
 
-```text
-Host *
-    KexAlgorithms mlkem768x25519-sha256,sntrup761x25519-sha512,curve25519-sha256,curve25519-sha256@libssh.org
-```
+When you connect out with SSH, Beonux prefers `mlkem768x25519-sha256` first. This hybrid key swap pairs ML-KEM-768 with X25519 to guard sessions against future decryption. Older servers still connect using standard X25519.
 
-Verify effective client configuration with:
+Check your active SSH policy with one command:
 
 ```bash
 ssh -G example.invalid | grep '^kexalgorithms '
 ```
 
-<div class="callout callout-note" role="note">
-<p><strong class="callout-h">Scope</strong> This policy applies to outbound OpenSSH key exchange. Older servers gracefully negotiate the classical X25519 fallback.</p>
-</div>
+## Signed time and encrypted DNS
 
-## Encrypted time sync (NTS) & AppArmor
+Beonux uses `ntpd-rs` with Network Time Security (NTS) to check your clock against signed time servers. It also turns on DNS-over-TLS in `systemd-resolved` and disables LLMNR and mDNS.
 
-- **Network Time Security (`ntpd-rs`):** `/etc/ntpd-rs/ntp.toml` authenticates clock synchronization via NTS against `time.cloudflare.com`, `nts.netnod.se`, and `ptbtime1.ptb.de`, replacing unauthenticated NTP.
-- **DNS-over-TLS (`systemd-resolved`):** `/etc/systemd/resolved.conf.d/10-beonux-dot.conf` enables opportunistic DNS-over-TLS and disables LLMNR/mDNS spoofing vectors.
-- **AppArmor:** Enabled at boot via `10-beonux.preset`.
+## Locked root and kernel guards
 
-## Kernel hardening & locked root
-
-- The `root` account is locked at build and install time; administrative tasks use your user account in the `wheel` group via `sudo` (`/etc/sudoers.d/10-wheel`, mode `0440`).
-- `/usr/lib/sysctl.d/99-beonux-hardening.conf` restricts kernel pointers, `dmesg`, unprivileged eBPF, `kexec_load`, `ptrace`, and hardlink/symlink attacks.
+Beonux locks the `root` account at build and install time. Your user account runs admin tasks through `sudo` via the `wheel` group. Kernel sysctl guards also hide kernel pointers, restrict `dmesg`, and block unprivileged eBPF.

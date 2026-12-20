@@ -35,11 +35,13 @@ class TestBeonuxWiki(unittest.TestCase):
         ]
         for fname in expected:
             self.assertTrue((ROOT / "content" / fname).is_file(), f"Missing content/{fname}")
+            self.assertTrue((ROOT / "content/fr" / fname).is_file(), f"Missing content/fr/{fname}")
 
     def test_search_index_and_llms_txt_generated(self) -> None:
-        idx = json.loads((ROOT / "assets/search-en.json").read_text(encoding="utf-8"))
-        self.assertEqual(len(idx["pages"]), 11)
-        self.assertGreater(len(idx["s"]), 30)
+        for locale in ("en", "fr"):
+            idx = json.loads((ROOT / f"assets/search-{locale}.json").read_text(encoding="utf-8"))
+            self.assertEqual(len(idx["pages"]), 11)
+            self.assertGreater(len(idx["s"]), 30)
         llms = (ROOT / "assets/_root/llms.txt").read_text(encoding="utf-8")
         self.assertIn("Beonux Wiki", llms)
         self.assertIn("installation.md", llms)

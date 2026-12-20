@@ -1,35 +1,6 @@
 {{#extends "base"}}
 {{#block "main"}}
 <div class="lu-wide doc-shell">
-  <details class="doc-side fold" open>
-    <summary class="fold-h">{{label_docs}}</summary>
-    <nav aria-label="{{label_docs_nav}}">
-      <p class="side-h">{{grp_start}}</p>
-      <ul class="side-list">
-        <li><a href="{{locale_path}}{{slug_install}}/"{{!cur_install}}>{{side_install}}</a></li>
-        <li><a href="{{locale_path}}{{slug_quickstart}}/"{{!cur_quickstart}}>{{side_quickstart}}</a></li>
-      </ul>
-      <p class="side-h">{{grp_guides}}</p>
-      <ul class="side-list">
-        <li><a href="{{locale_path}}{{slug_config}}/"{{!cur_config}}>{{side_config}}</a></li>
-        <li><a href="{{locale_path}}{{slug_apps}}/"{{!cur_apps}}>{{side_apps}}</a></li>
-        <li><a href="{{locale_path}}{{slug_hardware}}/"{{!cur_hardware}}>{{side_hardware}}</a></li>
-      </ul>
-      <p class="side-h">{{grp_concepts}}</p>
-      <ul class="side-list">
-        <li><a href="{{locale_path}}{{slug_arch}}/"{{!cur_arch}}>{{side_arch}}</a></li>
-        <li><a href="{{locale_path}}{{slug_ai}}/"{{!cur_ai}}>{{side_ai}}</a></li>
-        <li><a href="{{locale_path}}{{slug_security}}/"{{!cur_security}}>{{side_security}}</a></li>
-      </ul>
-      <p class="side-h">{{grp_ref}}</p>
-      <ul class="side-list">
-        <li><a href="{{locale_path}}{{slug_trouble}}/"{{!cur_trouble}}>{{side_trouble}}</a></li>
-        <li><a href="{{locale_path}}{{slug_build}}/"{{!cur_build}}>{{side_build}}</a></li>
-        <li><a href="{{locale_path}}{{slug_changes}}/"{{!cur_changes}}>{{side_changes}}</a></li>
-      </ul>
-    </nav>
-  </details>
-
   <article class="doc-main">
     <p class="doc-kind">{{group_label}}</p>
     <h1 class="doc-h">{{headline}}</h1>
@@ -85,5 +56,34 @@
       </a>{{/if}}
     </nav>
   </article>
+
+  <details class="doc-side fold" open>
+    <summary class="fold-h">{{label_docs}}</summary>
+    <nav aria-label="{{label_docs_nav}}">
+      <p class="side-h">{{grp_start}}</p>
+      <ul class="side-list">
+        <li><a href="{{locale_path}}{{slug_install}}/"{{!cur_install}}>{{side_install}}</a></li>
+        <li><a href="{{locale_path}}{{slug_quickstart}}/"{{!cur_quickstart}}>{{side_quickstart}}</a></li>
+      </ul>
+      <p class="side-h">{{grp_guides}}</p>
+      <ul class="side-list">
+        <li><a href="{{locale_path}}{{slug_config}}/"{{!cur_config}}>{{side_config}}</a></li>
+        <li><a href="{{locale_path}}{{slug_apps}}/"{{!cur_apps}}>{{side_apps}}</a></li>
+        <li><a href="{{locale_path}}{{slug_hardware}}/"{{!cur_hardware}}>{{side_hardware}}</a></li>
+      </ul>
+      <p class="side-h">{{grp_concepts}}</p>
+      <ul class="side-list">
+        <li><a href="{{locale_path}}{{slug_arch}}/"{{!cur_arch}}>{{side_arch}}</a></li>
+        <li><a href="{{locale_path}}{{slug_ai}}/"{{!cur_ai}}>{{side_ai}}</a></li>
+        <li><a href="{{locale_path}}{{slug_security}}/"{{!cur_security}}>{{side_security}}</a></li>
+      </ul>
+      <p class="side-h">{{grp_ref}}</p>
+      <ul class="side-list">
+        <li><a href="{{locale_path}}{{slug_trouble}}/"{{!cur_trouble}}>{{side_trouble}}</a></li>
+        <li><a href="{{locale_path}}{{slug_build}}/"{{!cur_build}}>{{side_build}}</a></li>
+        <li><a href="{{locale_path}}{{slug_changes}}/"{{!cur_changes}}>{{side_changes}}</a></li>
+      </ul>
+    </nav>
+  </details>
 </div>
 {{/block}}

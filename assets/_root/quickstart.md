@@ -1,38 +1,36 @@
-# First steps & shortcuts
+# First steps
 
-> Learn the core Niri scrollable-tiling gestures, switch between Dusk and Porcelain, and verify your system posture on your very first sign-in.
+> Sign in to a ready Niri desktop, learn nine quick shortcuts, and pick Dusk or Porcelain.
 
-## What happens on first sign-in
+## Your first sign-in
 
-During boot, `beonux-plymouth` hides console clutter behind the centered plain **b** mark and a hairline progress bar (press **Esc** at any time for text boot logs). After you sign in through `greetd`, `beonux-first-login` runs once offline:
+At startup, Beonux shows a clean centered **b** mark with a slim bar. Press **Esc** any time to watch the boot text log instead.
 
-- Creates `~/Applications` for portable AppImages and `~/.local/share/beonux/models` for local AI weights.
-- Seeds default configs for Niri, Beonux Shell, Kitty, Starship, Mise, Fontconfig, GTK, `~/.config/beonux/ai-policy.json`, and `~/.aiignore`.
-- Never overwrites any file you have already customized, and makes **zero network requests**.
+When you sign in the first time, Beonux creates `~/Applications` and copies default configs for Niri, Shell, Kitty, and search. It never touches files you edit later. It also makes zero web calls at login.
 
-## Essential keyboard shortcuts
+## Key desktop shortcuts
 
-Niri arranges windows in an infinite horizontal strip so opening a new app never crushes your existing columns.
+Niri lines up your windows in a smooth strip from left to right. New windows open beside old ones, so nothing shrinks.
 
-| Shortcut | Action |
+| Keys | What it does |
 | --- | --- |
-| `Super + Space` | Open Beonux Shell Spotlight launcher & BeonuxAI |
-| `Super + Enter` | Open Kitty terminal (Zsh + Starship + Rust CLI tools) |
-| `Super + E` | Open Yazi file manager |
-| `Super + H` / `Super + L` | Focus column left / right |
-| `Super + Shift + H` / `L` | Move column left / right |
-| `Super + Tab` | Open Niri workspace overview |
-| `Super + A` | Open Beonux Shell Control Centre |
-| `Super + Q` | Close focused window |
-| `Shift + Tab` (in Zsh) | Inline offline AI command suggestions (never auto-executes) |
+| `Super + Space` | Open search, app launcher, and BeonuxAI |
+| `Super + Enter` | Open Kitty terminal |
+| `Super + E` | Open Yazi files |
+| `Super + H` / `L` | Move focus left or right |
+| `Super + Shift + H` / `L` | Move the window left or right |
+| `Super + Tab` | Show all open spaces |
+| `Super + A` | Open the Control Centre |
+| `Super + Q` | Close the current window |
+| `Shift + Tab` (in Zsh) | Show command hints without running them |
 
-## Switching Dusk and Porcelain
+## Switch Dusk and Porcelain
 
-Press **Super + A** to open the Control Centre, then open **Settings → Appearance → Theme & colors**. Choose **Dusk** (`#0d0d18`) for low-light focus or **Porcelain** (`#f7f6f2`) for bright daylight. Both themes pair with matching wallpapers and `beonux-icons`.
+Press **Super + A** to open the Control Centre. Open **Settings**, then **Appearance**, then pick **Dusk** for dark rooms or **Porcelain** for daylight. Both modes swap wall art and icons right away.
 
-## Verify your fresh installation
+## Run a quick health check
 
-Open Kitty (`Super + Enter`) and run:
+Press **Super + Enter** to open Kitty and run three fast checks:
 
 ```bash
 beonux-upgrade status
@@ -40,4 +38,4 @@ ss -tulnp
 ssh -G example.invalid | grep '^kexalgorithms '
 ```
 
-A healthy default system reports active A/B slot status, **zero listening network ports**, and `mlkem768x25519-sha256` first in the SSH key-exchange list.
+A clean system shows your active boot slot, zero open ports, and `mlkem768x25519-sha256` at the front of SSH.

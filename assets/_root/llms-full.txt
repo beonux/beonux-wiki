@@ -2,110 +2,101 @@
 
 > Official Beonux OS handbook: installation on Intel Mac and AMD Zen 4, immutable EROFS + dm-verity A/B architecture, Niri + Beonux Shell desktop, AppImage & Distrobox workflows, offline local AI, and security hardening.
 
-# Installation guide
+# Install Beonux
 
-> Boot Beonux OS live without touching your internal drive, verify the ISO checksum, and install on bare metal with Calamares or the atomic image CLI.
+> Boot Beonux live from a USB stick without changing your disk, then install in minutes.
 
-## Hardware requirements
+## What you need
 
-Bare-metal installation is strongly recommended over virtual machines for GPU acceleration, audio latency, and hardware security testing.
+Install Beonux on real hardware for best speed and clean GPU drivers. You need at least 3 GB of RAM, 30 GB of disk space, and an 8 GB USB drive. For daily work, use 8 GB of RAM and a 50 GB SSD or NVMe drive.
 
-| Resource | Minimum | Recommended |
+| Part | Minimum | Best choice |
 | --- | --- | --- |
-| CPU | 64-bit `x86-64-v3` (AVX2, e.g. Intel Haswell+ / Apple MacBook Air 2019) | AMD Ryzen Zen 4/5 (`znver4`) or modern Intel Core |
-| Memory (RAM) | 3 GB | 8 GB or more (16 GB+ for local 7B LLMs) |
-| Storage | 30 GB | 50 GB+ NVMe / SSD |
-| USB media | 8 GB+ USB 3.0 flash drive | 16 GB+ USB 3.0 flash drive |
-| Firmware | UEFI 64-bit | UEFI with TPM 2.0 |
-| Network | Stable internet for online Calamares install | Wired Ethernet or Wi-Fi (`iwd`) |
+| CPU | 64-bit `x86-64-v3` (Intel Haswell+ or MacBook Air 2019) | AMD Ryzen Zen 4 (`znver4`) or newer Intel |
+| RAM | 3 GB | 8 GB or more |
+| Disk | 30 GB | 50 GB+ SSD or NVMe |
+| USB stick | 8 GB USB 3.0 | 16 GB USB 3.0 |
+| Network | Internet for online install | Wired LAN or Wi-Fi |
 
-## Verify the Live ISO
+## Check the ISO hash
 
-Always verify the SHA-256 digest before flashing your USB drive.
+Always check the SHA-256 hash before you write the ISO to USB. This proves your file matches the official release.
 
 ```bash
 shasum -a 256 -c beonux-live-0.0.1-x86_64.iso.sha256
-# Or use the built-in helper from beonux-iso:
 ./scripts/verify-iso.sh beonux-live-0.0.1-x86_64.iso
 ```
 
-## Create a bootable USB drive
+## Flash a USB stick
 
-Use any standard raw/ISO image writer:
-
-- **Linux (`dd` or `flash-usb.sh`):**
+Pick the flashing tool for your current OS. On Linux, list your drives first so you pick the right device.
 
 ```bash
 lsblk -d -o NAME,SIZE,MODEL,TRAN
 sudo ./scripts/flash-usb.sh beonux-live-0.0.1-x86_64.iso /dev/sdX
 ```
 
-- **Windows:** Use **Rufus** in **ISO image mode** (or DD mode) or **balenaEtcher**.
-- **macOS:** Use **balenaEtcher** or `diskutil unmountDisk` followed by `dd`.
-- **Multi-boot USB:** Drop the ISO directly onto a **Ventoy** drive (`archiso/grub/loopback.cfg` is included out of the box).
+On Windows, use Rufus in ISO mode or balenaEtcher. On macOS, use balenaEtcher. You can also drop the ISO file right onto a Ventoy drive.
 
-## Boot the live Wayland session
+## Boot the live desktop
 
-Disable Secure Boot temporarily if you have not enrolled Beonux signing keys, then select the USB drive from your UEFI boot menu (hold **Option / Alt** at startup on Intel Macs).
+Open your UEFI boot menu at power-on and pick your USB stick. On an Intel Mac, hold Option (Alt) as the Mac turns on.
 
-The Live ISO provides four systemd-boot entries:
+The live menu gives you four boot choices:
 
-1. **Beonux OS Live (CachyOS BORE kernel)** — default for modern AMD and Intel hardware.
-2. **Beonux OS Live (Apple Intel T2 / MacBook Air 2019)** — passes T2-safe PCI/EFI flags and loads `apple-bce`.
-3. **Beonux OS Live (LTS kernel)** — broad compatibility fallback.
-4. **Beonux OS Live (Safe graphics / nomodeset)** — diagnostic fallback for problematic GPUs.
+1. **Beonux Live (CachyOS BORE)** for most AMD and Intel PCs.
+2. **Beonux Live (Apple Intel T2)** for the 2019 MacBook Air.
+3. **Beonux Live (LTS kernel)** for older or picky parts.
+4. **Beonux Live (Safe graphics)** if your screen stays blank.
 
-**Non-destructive live boot:** The Live ISO masks `systemd-gpt-auto-generator` and stores journal logs in RAM, guaranteeing that booting the live environment never auto-mounts or modifies files on your internal hard drive.
+The live ISO never mounts your internal disk on boot. It keeps logs in RAM so you can test Beonux with zero risk.
 
-## Install with Beonux Calamares or CLI
+## Run the installer
 
-Once on the live Niri + Beonux Shell desktop:
+Open the launcher with **Super + Space** and click **Install Beonux OS**. Calamares checks your CPU, sets up Btrfs with `zstd:1`, and lets you turn on disk lock (LUKS2).
 
-- **Graphical Installer (`beonux-calamares`):** Launch **Install Beonux OS** from the Super+Space launcher. Calamares automatically detects `znver4` vs `x86-64-v3` and Apple T2 hardware, formats Btrfs with `zstd:1` compression and a dedicated `@ai_models` (`/var/lib/ai-models`) subvolume, optionally configures LUKS2 encryption, and installs Niri + Beonux Shell.
-- **Immutable Image CLI (`beonux-install`):** To write a pre-built verified EROFS + `dm-verity` A/B disk image directly:
+Prefer the command line for a pre-built A/B disk image? Run `beonux-install`:
 
 ```bash
 beonux-install --detect
 sudo beonux-install --disk /dev/nvme0n1
 ```
 
-Continue to [First steps & shortcuts](/quickstart/) after rebooting into your new system.
+Next, read [First steps](/quickstart/) to learn your key desktop shortcuts.
 
-# First steps & shortcuts
+# First steps
 
-> Learn the core Niri scrollable-tiling gestures, switch between Dusk and Porcelain, and verify your system posture on your very first sign-in.
+> Sign in to a ready Niri desktop, learn nine quick shortcuts, and pick Dusk or Porcelain.
 
-## What happens on first sign-in
+## Your first sign-in
 
-During boot, `beonux-plymouth` hides console clutter behind the centered plain **b** mark and a hairline progress bar (press **Esc** at any time for text boot logs). After you sign in through `greetd`, `beonux-first-login` runs once offline:
+At startup, Beonux shows a clean centered **b** mark with a slim bar. Press **Esc** any time to watch the boot text log instead.
 
-- Creates `~/Applications` for portable AppImages and `~/.local/share/beonux/models` for local AI weights.
-- Seeds default configs for Niri, Beonux Shell, Kitty, Starship, Mise, Fontconfig, GTK, `~/.config/beonux/ai-policy.json`, and `~/.aiignore`.
-- Never overwrites any file you have already customized, and makes **zero network requests**.
+When you sign in the first time, Beonux creates `~/Applications` and copies default configs for Niri, Shell, Kitty, and search. It never touches files you edit later. It also makes zero web calls at login.
 
-## Essential keyboard shortcuts
+## Key desktop shortcuts
 
-Niri arranges windows in an infinite horizontal strip so opening a new app never crushes your existing columns.
+Niri lines up your windows in a smooth strip from left to right. New windows open beside old ones, so nothing shrinks.
 
-| Shortcut | Action |
+| Keys | What it does |
 | --- | --- |
-| `Super + Space` | Open Beonux Shell Spotlight launcher & BeonuxAI |
-| `Super + Enter` | Open Kitty terminal (Zsh + Starship + Rust CLI tools) |
-| `Super + E` | Open Yazi file manager |
-| `Super + H` / `Super + L` | Focus column left / right |
-| `Super + Shift + H` / `L` | Move column left / right |
-| `Super + Tab` | Open Niri workspace overview |
-| `Super + A` | Open Beonux Shell Control Centre |
-| `Super + Q` | Close focused window |
-| `Shift + Tab` (in Zsh) | Inline offline AI command suggestions (never auto-executes) |
+| `Super + Space` | Open search, app launcher, and BeonuxAI |
+| `Super + Enter` | Open Kitty terminal |
+| `Super + E` | Open Yazi files |
+| `Super + H` / `L` | Move focus left or right |
+| `Super + Shift + H` / `L` | Move the window left or right |
+| `Super + Tab` | Show all open spaces |
+| `Super + A` | Open the Control Centre |
+| `Super + Q` | Close the current window |
+| `Shift + Tab` (in Zsh) | Show command hints without running them |
 
-## Switching Dusk and Porcelain
+## Switch Dusk and Porcelain
 
-Press **Super + A** to open the Control Centre, then open **Settings → Appearance → Theme & colors**. Choose **Dusk** (`#0d0d18`) for low-light focus or **Porcelain** (`#f7f6f2`) for bright daylight. Both themes pair with matching wallpapers and `beonux-icons`.
+Press **Super + A** to open the Control Centre. Open **Settings**, then **Appearance**, then pick **Dusk** for dark rooms or **Porcelain** for daylight. Both modes swap wall art and icons right away.
 
-## Verify your fresh installation
+## Run a quick health check
 
-Open Kitty (`Super + Enter`) and run:
+Press **Super + Enter** to open Kitty and run three fast checks:
 
 ```bash
 beonux-upgrade status
@@ -113,54 +104,52 @@ ss -tulnp
 ssh -G example.invalid | grep '^kexalgorithms '
 ```
 
-A healthy default system reports active A/B slot status, **zero listening network ports**, and `mlkem768x25519-sha256` first in the SSH key-exchange list.
+A clean system shows your active boot slot, zero open ports, and `mlkem768x25519-sha256` at the front of SSH.
 
-# Kernel & system tuning
+# Speed and tuning
 
-> How beonux-settings delivers CachyOS-grade desktop responsiveness, low-latency audio, and fast local LLM memory mapping out of the box.
+> Beonux ships pre-tuned for fast frames, low sound lag, and smooth local AI on day one.
 
-## CPU microarchitecture tiers
+## Two focused CPU tiers
 
-Beonux intentionally ships **one desktop** (`Niri` + `beonux-shell`) across **two CPU tiers** to maximize compiler optimizations without mirror bloat:
+Beonux builds one desktop for two CPU targets. This keeps builds small while giving your chip full speed.
 
-| Tier | Target Hardware | Key ISA Features |
+| Tier | Best for | Key chip support |
 | --- | --- | --- |
-| `x86-64-v3` | Universal modern Intel & AMD, including Apple Intel MacBook Air 2019 | AVX2, BMI2, FMA, F16C |
-| `znver4` | AMD Ryzen 7000/8000/9000 & Geekom A9 | AVX-512, Zen 4 pipeline scheduling |
+| `x86-64-v3` | Most Intel and AMD PCs, plus MacBook Air 2019 | AVX2, FMA, BMI2 |
+| `znver4` | AMD Ryzen 7000/8000/9000 and Geekom A9 | AVX-512, Zen 4 tuning |
 
-Both tiers ship with the **CachyOS BORE** kernel (`linux-cachyos`) for smooth interactive latency even while CPU cores are saturated by Rust builds or local LLM token generation, plus `linux-cachyos-lts` as a fallback on Live media.
+Both builds run the CachyOS BORE kernel. Your mouse and windows stay smooth even when all CPU cores run heavy jobs.
 
-## Sysctl performance and hardening
+## Kernel and network speed
 
-`beonux-settings` separates performance and hardening into two non-overlapping drop-ins under `/usr/lib/sysctl.d/`:
+Beonux splits kernel rules into two clean files under `/usr/lib/sysctl.d/`. They never clash.
 
-- `70-beonux-performance.conf`: enables `net.core.default_qdisc = cake`, `net.ipv4.tcp_congestion_control = bbr`, `net.ipv4.tcp_fastopen = 3`, `vm.vfs_cache_pressure = 50`, bounded dirty writeback (`256 MiB` / `64 MiB`), `kernel.nmi_watchdog = 0`, and high `fs.inotify.max_user_watches = 524288`.
-- `99-beonux-hardening.conf`: enforces `kernel.kptr_restrict = 2`, `kernel.dmesg_restrict = 1`, `kernel.yama.ptrace_scope = 2`, `vm.max_map_count = 2147483642` (for gaming and `mmap` LLM weights), `vm.swappiness = 150`, and `vm.page-cluster = 0`.
+The speed file turns on `cake` queueing and `bbr` for steady web speed. It also raises file watch caps for large code repos and keeps disk writes smooth. The hardening file sets `vm.max_map_count = 2147483642` for games and local AI models.
 
-## Storage I/O schedulers and zram
+## Disk rules and zram swap
 
-- **udev I/O schedulers** (`60-beonux-ioschedulers.rules`): automatically assigns `none` to NVMe namespaces, `mq-deadline` to non-rotational SATA/VirtIO SSDs, and `bfq` to spinning disks.
-- **Compressed zram swap** (`zram-generator.conf`): creates a `zstd`-compressed swap device up to `min(ram, 16384)` MiB at priority 100.
-- **Transparent Hugepages** (`20-beonux-thp.conf`): configures `madvise` with `defer+madvise` defragmentation so `llama.cpp` and compilers benefit from hugepages without desktop compaction stalls.
-- **Journal & coredump caps**: limits persistent systemd journals to `100M` and coredumps to `512M` total.
+Beonux picks the best disk queue for each drive on boot via udev rules:
 
-## Wayland, audio, and shell defaults
+- NVMe drives use `none` for direct speed.
+- SATA and VirtIO SSDs use `mq-deadline`.
+- Hard drives use `bfq` so your desktop stays snappy.
 
-- `10-beonux-wayland.conf` exports `MOZ_ENABLE_WAYLAND=1`, `QT_QPA_PLATFORM=wayland;xcb`, `SDL_VIDEODRIVER=wayland,x11`, and `ELECTRON_OZONE_PLATFORM_HINT=auto`.
-- `20-beonux-audio.conf` and `50-beonux-audio-latency.rules` grant `@audio` and `@wheel` realtime priority (`rtprio 95`) and `memlock unlimited` for glitch-free PipeWire audio.
-- `90-beonux-rust-userland.sh` sets `EDITOR=hx` and wires `eza`, `bat`, `ripgrep`, `fd`, `dust`, `duf`, `procs`, `zoxide`, and `starship` in interactive shells.
+Beonux also turns on `zstd` compressed zram swap up to 16 GB. It sets Hugepages to `madvise` so `llama.cpp` loads fast without hitching your desktop. Log files cap at 100 MB so they never fill your drive.
 
-# Apps, AppImage & Distrobox
+## Wayland and clean audio
 
-> Install desktop apps cleanly with AppImage, run full Arch pacman and AUR toolchains in Distrobox, layer optional extensions with systemd-sysext, and orchestrate coding agents with Claude Squad.
+Beonux sets native Wayland flags for Firefox, Qt, SDL, and Electron apps. Audio rules grant PipeWire real-time rights so sound stays crisp under load. Interactive shells load `eza`, `bat`, `rg`, `fd`, and `starship` by default.
 
-## Desktop apps: AppImage-first
+# Apps and containers
 
-Because `/usr` is read-only EROFS + `dm-verity`, Beonux adopts an **AppImage-first** model for desktop applications:
+> Run AppImages right from your home folder, use AUR in Distrobox, and manage coding agents in Kitty.
 
-- Zero Flatpak runtime lock-in or portal friction.
-- Native XDG directories (`~/.config`, `~/.local/share`) work directly.
-- Both `fuse2` and `fuse3` are pre-installed, and `~/Applications` is provisioned automatically on first login.
+## Desktop apps with AppImage
+
+Beonux keeps `/usr` read-only, so desktop apps run best as AppImages. Each AppImage brings its own libs and saves your data in normal XDG folders.
+
+Both `fuse2` and `fuse3` come pre-installed. Drop any `.AppImage` file into `~/Applications`, mark it runnable, and launch it:
 
 ```bash
 mv ~/Downloads/MyApp.AppImage ~/Applications/
@@ -168,72 +157,65 @@ chmod +x ~/Applications/MyApp.AppImage
 ~/Applications/MyApp.AppImage
 ```
 
-## Pacman and AUR via Distrobox
+## Pacman and AUR in Distrobox
 
-Need full Arch `pacman`, `paru`, or AUR build toolchains without mutating the verified host OS? Create a persistent container in your home directory using **Distrobox** and **Podman**:
+Need full Arch `pacman` or AUR tools? Create an Arch box inside your home folder with Distrobox and Podman. Your host OS stays clean and safe.
 
 ```bash
 distrobox create --name dev --image archlinux:latest
 distrobox enter dev
-
-# Inside the container, pacman and AUR helpers work normally:
 sudo pacman -Syu base-devel git
 distrobox-export --app code
 ```
 
-Your `$HOME` is shared seamlessly, and upgrading or rolling back Beonux OS never wipes your Distrobox containers.
+OS updates and rollbacks never touch your Distrobox setups or home files.
 
-## System extensions (`systemd-sysext`)
+## Add system layers with sysext
 
-Optional signed OS extensions (such as virtualization stacks, gaming extras, or specialized toolchains) can be placed in `/var/lib/extensions/` and merged cleanly over `/usr` without rebuilding the base image or breaking A/B slot sync:
+Power users can drop signed OS add-on images into `/var/lib/extensions/`. Run `systemd-sysext` to merge them over `/usr` without rebuilding the base OS.
 
 ```bash
 systemd-sysext status
 sudo systemd-sysext refresh
 ```
 
-## Multi-agent terminal workflows (Claude Squad)
+## Run coding agents with Claude Squad
 
-Beonux bundles **Claude Squad** (`claude-squad`) alongside `tmux` and `git` so developers can orchestrate multiple interactive AI coding CLIs in parallel right from Kitty:
+Beonux includes `claude-squad`, `tmux`, and `git` out of the box. You can run many coding CLIs at once from one clean terminal view.
 
-- Every worker task gets its own isolated `git worktree`, branch, and `tmux` session.
-- Pre-configured environment variables (`95-beonux-ai-env.sh`) point `OPENAI_API_BASE` and `BEONUX_AI_ENDPOINT` at your local offline `127.0.0.1:11434/v1` server by default.
-- Works with Claude Code, Codex, Gemini CLI, Aider, or local OpenAI-compatible CLIs via `-p`:
+Each task gets its own Git branch, folder (`git worktree`), and `tmux` session. Agents edit code in parallel without clashing. By default, Beonux points local AI variables to `127.0.0.1:11434/v1`.
 
 ```bash
 claude-squad
 claude-squad -p "aider --model openai/local"
 ```
 
-# Hardware compatibility
+# Mac and Zen 4 hardware
 
-> First-class support for both Apple Intel T2 laptops (such as the 2019 MacBook Air) and modern AMD Ryzen Zen 4 desktops (such as the Geekom A9).
+> Beonux runs smoothly on Apple Intel T2 laptops and AMD Ryzen Zen 4 desktops right out of the box.
 
-## Apple Intel T2 (MacBook Air 2019)
+## Apple MacBook Air 2019
 
-Beonux OS explicitly supports `x86-64-v3` Apple Intel T2 hardware (`MacBookAir8,2`, `MacBookPro15,*`, `MacBookPro16,*`):
+You can boot and install Beonux on an Intel MacBook Air 2019 (`MacBookAir8,2`) in four quick steps:
 
-1. Before booting the Live USB, open macOS **Startup Security Utility** (hold `Cmd + R` at boot), set **Secure Boot** to **No Security**, and enable **Allow booting from external or removable media**.
-2. Hold **Option / Alt** on startup and select **EFI Boot**.
-3. Pick **Beonux OS Live (Apple Intel T2)** (`02-beonux-t2.conf`) from the boot menu.
-4. Both `beonux-calamares` (`beonux-calamares-hwdetect.sh`) and `beonux-install --detect` automatically identify Apple T2 DMI IDs, select the `x86-64-v3` package tier, and write `/etc/modules-load.d/beonux-apple-t2.conf` (`apple-bce`, `hid-apple`).
+1. Start macOS Recovery (**Cmd + R**) and open **Startup Security Utility**.
+2. Set Secure Boot to **No Security** and allow USB boot.
+3. Restart while holding **Option (Alt)** and pick **EFI Boot**.
+4. Choose **Beonux Live (Apple Intel T2)** from the menu.
+
+Our installer spots Apple T2 Macs on its own. It picks the `x86-64-v3` build and loads `apple-bce` and `hid-apple` for your keyboard and trackpad.
 
 ## AMD Ryzen Zen 4 (Geekom A9)
 
-AMD Ryzen 7000/8000/9000 systems (including mini-PCs like the **Geekom A9**) are detected automatically via `AuthenticAMD` + `avx512f` + `avx512vl` CPU flags:
+On AMD Ryzen 7000, 8000, and 9000 PCs like the Geekom A9, Beonux spots AVX-512 flags and picks `znver4`. Open `amdgpu` and Mesa Vulkan drivers work right away with no extra setup.
 
-- Selects the `znver4` optimized image and package tier.
-- Uses open-source `amdgpu` + Mesa RADV Vulkan drivers out of the box.
-- Pairs cleanly with unified system RAM for local `llama.cpp` inference.
+## Sharp Retina and 4K screens
 
-## Displays and HiDPI scaling
+The Beonux boot splash loads crisp `@2x` art on screens at or above `2200×1350`. This keeps the **b** mark razor-sharp on MacBook Retina screens and 4K monitors. You can set per-screen scale in `~/.config/niri/config.kdl`.
 
-- `beonux-plymouth` automatically switches to `logo@2x.png` on panels at or above `2200×1350` (including the 2560×1600 Retina display on the 2019 MacBook Air and 4K monitors).
-- Niri supports per-output fractional scaling directly in `~/.config/niri/config.kdl`.
+## Connect Wi-Fi with iwd
 
-## Wi-Fi (`iwd`) and Bluetooth
-
-Beonux uses `systemd-networkd`, `systemd-resolved` (DNS-over-TLS), and `iwd` for fast, low-overhead wireless connectivity:
+Click the Wi-Fi tile in the Control Centre (**Super + A**) to join a network. From Kitty, you can also use `iwctl`:
 
 ```bash
 iwctl station wlan0 scan
@@ -241,29 +223,27 @@ iwctl station wlan0 get-networks
 iwctl station wlan0 connect "YourNetwork"
 ```
 
-You can also connect graphically through the **Beonux Shell Control Centre** (`Super + A`).
+# Safe A/B updates
 
-# Immutable A/B & recovery
+> Beonux locks your core OS read-only, installs updates into a spare slot, and rolls back if boot fails.
 
-> How Beonux pairs a cryptographically verified read-only /usr with automatic A/B rollbacks and Btrfs user data snapshots.
+## How the disk splits data
 
-## Storage and partition layout
+Beonux keeps system files apart from your personal files and large AI models. Your `/usr` folder stays read-only on EROFS with SHA-256 `dm-verity` checks.
 
-Beonux separates verified OS binaries from mutable state and large local AI weights:
-
-| Partition / Subvolume | Filesystem | Mount Point | Purpose |
+| Volume | Format | Mount | What lives there |
 | --- | --- | --- | --- |
-| EFI System Partition | `vfat` (2 GiB) | `/efi` | `systemd-boot`, signed Unified Kernel Images (UKIs), and recovery UKI |
-| `/usr` Slot A & Slot B | `EROFS` + `dm-verity` (SHA-256) | `/usr` | Read-only cryptographically verified OS image swapped atomically |
-| `@home` | `Btrfs` (`zstd:1`) | `/home` | User files, `~/Applications`, and Distrobox environments |
-| `@var` | `Btrfs` (`zstd:1`) | `/var` | Mutable system state, Podman storage, and logs |
-| `@ai_models` | `Btrfs` (`nodatacow,noatime`) | `/var/lib/ai-models` | Multi-GB GGUF weights kept isolated from OS rollbacks |
+| EFI | `vfat` (2 GB) | `/efi` | `systemd-boot` and signed UKIs |
+| Slot A & B | `EROFS` + `dm-verity` | `/usr` | Read-only OS images |
+| `@home` | `Btrfs` (`zstd:1`) | `/home` | Your files, AppImages, Distrobox |
+| `@var` | `Btrfs` (`zstd:1`) | `/var` | Logs, caches, Podman data |
+| `@ai_models` | `Btrfs` (`nodatacow`) | `/var/lib/ai-models` | Large GGUF model files |
 
-**dm-verity algorithm:** Per the systemd Discoverable Partitions Specification (`repart.d`), Beonux uses SHA-256 Merkle trees for `dm-verity` block verification of `/usr`.
+Because AI models sit in `@ai_models`, OS rollbacks never delete or re-copy multi-GB weights.
 
-## Atomic updates with `beonux-upgrade`
+## Run an atomic update
 
-`beonux-upgrade` is a zero-dependency Rust utility (`#![forbid(unsafe_code)]`) managing A/B slot updates, SHA-256 manifest verification, and recovery partition refreshes:
+`beonux-upgrade` is a small Rust tool that checks hashes and updates your spare slot while you keep working.
 
 ```bash
 beonux-upgrade status
@@ -272,68 +252,56 @@ beonux-upgrade check
 sudo beonux-upgrade update
 ```
 
-Updates download into the inactive slot in the background without disturbing your running desktop. On reboot, `systemd-boot` boots the new UKI with automatic boot-counting (`+3-0`).
+Nothing changes on your live slot until you reboot.
 
-## Automatic A/B rollback
+## Roll back a bad boot
 
-After booting into a new slot, `beonux-health.service` runs before `systemd-bless-boot.service`:
+On reboot, `beonux-health.service` checks your core services and read-only `/usr` before blessing the new slot. If a new build fails three times, the boot loader picks your last good slot.
 
-- Verifies read-only `/usr` mount & `dm-verity` status.
-- Verifies critical services (`nftables`, `greetd`, `systemd-networkd`, `systemd-resolved`).
-- Only marks the slot as good once all health checks pass. If a new update fails to boot 3 times, `systemd-boot` automatically falls back to the previous known-good slot.
-
-You can also trigger a manual rollback at any time:
+You can also roll back by hand any time:
 
 ```bash
 sudo beonux-upgrade rollback
 ```
 
-## Dedicated recovery partition
+## Refresh the recovery slot
 
-Refresh or verify the on-disk recovery environment atomically with:
+Update the on-disk recovery image with full SHA-256 checks:
 
 ```bash
 sudo beonux-upgrade recovery --manifest SHA256SUMS --recovery-dir /efi/EFI/Linux
 ```
 
-`beonux-upgrade` verifies the SHA-256 digest of the new recovery image before atomically replacing the active recovery entry and updating `beonux-recovery.conf`.
+# Local AI and search
 
-# Offline AI & system search
+> Ask questions offline, search files and apps in one place, and control what the assistant can read.
 
-> Ask for help on your own machine with zero cloud telemetry, share one SQLite FTS5 search index across desktop and terminal, and control exactly what the assistant can read.
+## Turn on the local model
 
-## Enabling the local LLM
+Beonux ships `llama.cpp` wired to `127.0.0.1:11434`. It only listens on your own machine and never talks to the web.
 
-Beonux ships `llama.cpp` (`llama-server`) and the `beonux-ai.service` user unit pre-wired to listen **strictly on `127.0.0.1:11434`** (never exposed to the network).
-
-To download the default **Qwen2.5-1.5B-Instruct (Q4_K_M)** model on demand with full SHA-256 verification (`6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e`) and start `beonux-ai.service`:
+To fetch the default **Qwen2.5-1.5B-Instruct** model with a full SHA-256 check and start the local service, run:
 
 ```bash
 beonux-assist setup
 systemctl --user status beonux-ai.service
 ```
 
-You can also click **Set Up Local Offline AI** in the Live ISO or installed application launcher (`beonux-ai-setup.desktop`). Even without a GGUF model downloaded, `beonux-assist` answers core Beonux OS questions instantly from its built-in offline knowledge base.
+You can also click **Set Up Local Offline AI** in the Live ISO launcher. Even before you download a model, `beonux-assist` answers core OS questions from its built-in guide.
 
-## Super+Space BeonuxAI launcher
+## Use Super + Space BeonuxAI
 
-Press **Super + Space** to open the Beonux Shell Spotlight-style launcher:
+Press **Super + Space** anywhere on your desktop. Type a file name or app name to jump right to it. Start with `?` to ask your local assistant a question without opening a browser.
 
-- Type an app name or filename for instant results from `beonux-search`.
-- Prefix a query with `?` (or select **BeonuxAI**) to ask your local offline assistant without opening a browser.
+## Use Shift + Tab in Zsh
 
-## Shift+Tab terminal suggestions
+In Kitty, type part of a command and press **Shift + Tab**. Beonux shows safe command ideas with short notes right under your prompt.
 
-In any Zsh session (configured via `/etc/zsh/beonux-shift-tab.zsh`):
+Nothing runs until you press **Enter**. Normal **Tab** file completion still works the same way.
 
-1. Type a partial command (for example `distrobox` or `beonux-upgrade`).
-2. Press **Shift + Tab**.
-3. Inline command suggestions appear below your prompt, each with a concise explanation.
-4. **Nothing executes until you press Enter**, and standard **Tab** completion stays untouched.
+## Control search and privacy
 
-## Shared SQLite FTS5 search & privacy
-
-`beonux-search` maintains one fast SQLite FTS5 index at `~/.local/share/beonux/search.db` shared by Files, Beonux Shell, Kitty, and `beonux-assist`:
+One SQLite FTS5 index at `~/.local/share/beonux/search.db` serves Files, the desktop, Kitty, and your assistant. You choose which folders stay private.
 
 ```bash
 beonux-search "dm-verity" --reindex
@@ -342,60 +310,50 @@ beonux-assist policy --allow-read false
 beonux-assist policy --exclude "~/Private"
 ```
 
-Sensitive paths (`.ssh/`, `.gnupg/`, `.config/beonux/secrets/`, `*.key`, `*.pem`, `*.kdbx`, `.env`) are excluded by default via `~/.aiignore` and `~/.config/beonux/ai-policy.json`.
+By default, `~/.aiignore` hides `.ssh/`, `.gnupg/`, `*.key`, `*.pem`, `*.kdbx`, and `.env` files.
 
-# Security & PQC SSH
+# Security and SSH
 
-> Defense in depth by default: zero listening ports, default-deny nftables, hybrid post-quantum SSH key agreement, and encrypted Network Time Security.
+> Beonux blocks all inbound traffic, turns off SSH login, locks root, and prefers post-quantum SSH keys.
 
-## Zero listening ports & nftables
+## Zero open network ports
 
-Beonux ships with `sshd.service` disabled and a strict default-deny inbound firewall at `/etc/nftables.conf`:
+Beonux ships with `sshd` off and a strict `nftables` firewall in `/etc/nftables.conf`. The firewall drops all unknown inbound packets by default.
 
-- **Input chain policy:** `drop` (allows only `lo`, `established,related`, required ICMPv6 neighbor discovery, and DHCPv6 client responses).
-- **Forward chain policy:** `drop`.
-- **Verification:** Run `ss -tulnp` on a fresh boot to verify zero exposed network listeners. (When you enable the optional local AI daemon, `llama-server` binds strictly to loopback `127.0.0.1:11434`.)
+Verify your live socket list and firewall rules any time:
 
 ```bash
 ss -tulnp
 sudo nft list ruleset
 ```
 
-## Post-quantum SSH key agreement
+If you turn on the optional local AI service, it binds only to loopback `127.0.0.1:11434`.
 
-`/etc/ssh/ssh_config.d/10-beonux-pqc.conf` configures the OpenSSH client to prefer NIST FIPS 203 hybrid post-quantum key exchange before classical fallbacks:
+## Post-quantum SSH client keys
 
-```text
-Host *
-    KexAlgorithms mlkem768x25519-sha256,sntrup761x25519-sha512,curve25519-sha256,curve25519-sha256@libssh.org
-```
+When you connect out with SSH, Beonux prefers `mlkem768x25519-sha256` first. This hybrid key swap pairs ML-KEM-768 with X25519 to guard sessions against future decryption. Older servers still connect using standard X25519.
 
-Verify effective client configuration with:
+Check your active SSH policy with one command:
 
 ```bash
 ssh -G example.invalid | grep '^kexalgorithms '
 ```
 
-**Scope:** This policy applies to outbound OpenSSH key exchange. Older servers gracefully negotiate the classical X25519 fallback.
+## Signed time and encrypted DNS
 
-## Encrypted time sync (NTS) & AppArmor
+Beonux uses `ntpd-rs` with Network Time Security (NTS) to check your clock against signed time servers. It also turns on DNS-over-TLS in `systemd-resolved` and disables LLMNR and mDNS.
 
-- **Network Time Security (`ntpd-rs`):** `/etc/ntpd-rs/ntp.toml` authenticates clock synchronization via NTS against `time.cloudflare.com`, `nts.netnod.se`, and `ptbtime1.ptb.de`, replacing unauthenticated NTP.
-- **DNS-over-TLS (`systemd-resolved`):** `/etc/systemd/resolved.conf.d/10-beonux-dot.conf` enables opportunistic DNS-over-TLS and disables LLMNR/mDNS spoofing vectors.
-- **AppArmor:** Enabled at boot via `10-beonux.preset`.
+## Locked root and kernel guards
 
-## Kernel hardening & locked root
+Beonux locks the `root` account at build and install time. Your user account runs admin tasks through `sudo` via the `wheel` group. Kernel sysctl guards also hide kernel pointers, restrict `dmesg`, and block unprivileged eBPF.
 
-- The `root` account is locked at build and install time; administrative tasks use your user account in the `wheel` group via `sudo` (`/etc/sudoers.d/10-wheel`, mode `0440`).
-- `/usr/lib/sysctl.d/99-beonux-hardening.conf` restricts kernel pointers, `dmesg`, unprivileged eBPF, `kexec_load`, `ptrace`, and hardlink/symlink attacks.
+# Fix common issues
 
-# Troubleshooting & recovery
+> Check boot logs, roll back a broken slot, fix display glitches, or reset your desktop files fast.
 
-> Step-by-step recovery procedures for boot failures, graphics issues, Wi-Fi setup, and resetting user desktop settings.
+## Read boot error logs
 
-## Inspecting current-boot errors
-
-Press **Esc** during the Plymouth splash screen to view live systemd startup logs, or run from Kitty / TTY:
+Press **Esc** during the boot splash to watch live startup lines. After you log in, check failed units and boot errors in Kitty:
 
 ```bash
 journalctl -p 3 -xb
@@ -403,55 +361,61 @@ systemctl --failed
 systemctl --user --failed
 ```
 
-## Rolling back an OS update
+## Boot your last good slot
 
-If a new OS update fails health checks, `systemd-boot` automatically falls back after 3 failed attempts. To roll back manually:
-
-1. Hold **Space** during power-on to open the `systemd-boot` menu and pick the previous versioned UKI or **Beonux Recovery**.
-2. Once booted, inspect slots and pin the previous slot with:
+Hold **Space** at power-on to open the `systemd-boot` menu. Pick your last working Beonux entry or **Beonux Recovery**. Once logged in, pin that slot:
 
 ```bash
 beonux-upgrade slots
 sudo beonux-upgrade rollback
 ```
 
-## Graphics and display issues
+## Fix a blank screen
 
-- On Live USB boot, select **Beonux OS Live (Safe graphics / nomodeset)** if the display stays black.
-- On Apple Intel T2 MacBooks, always select **Beonux OS Live (Apple Intel T2)** so `apple-bce` and T2 PCI quirks load cleanly.
-- Check active DRM devices with `ls -la /dev/dri` and compositor logs with `journalctl --user -u dms.service -b`.
+On the Live USB, pick **Beonux Live (Safe graphics)** if the screen stays dark. On a 2019 MacBook Air, always pick the **Apple Intel T2** entry so Mac drivers load.
 
-## Resetting desktop defaults safely
+Check GPU devices and shell logs with:
 
-Because `/usr/share/beonux` holds pristine read-only defaults and `beonux-first-login` only copies missing files, resetting any single component is as simple as moving your user file aside and re-running the seeder:
+```bash
+ls -la /dev/dri
+journalctl --user -u dms.service -b
+```
+
+## Reset your desktop settings
+
+Beonux keeps clean defaults inside read-only `/usr/share/beonux`. Move any broken file aside and run the first-login script to get a fresh copy:
 
 ```bash
 mv ~/.config/niri/config.kdl ~/.config/niri/config.kdl.bak
 /usr/libexec/beonux-first-login
 ```
 
-# Building from source
+# Build from source
 
-> Every component of Beonux OS is open source across 12 modular repositories under github.com/beonux.
+> Every part of Beonux lives in open GitHub repos. Build disk images or Live ISOs on your own machine.
 
-## Repository map
+## Explore the 12 repos
 
-| Repository | Responsibility |
+We split Beonux into clear, small repos under `github.com/beonux` so anyone can read, test, and send fixes fast.
+
+| Repo | What it builds |
 | --- | --- |
-| `beonux/beonux-src` | `mkosi` immutable EROFS + `dm-verity` image builder (`x86-64-v3`, `znver4`) |
-| `beonux/beonux-iso` | Archiso Live ISO builder (`sudo ./buildiso.sh -p desktop -v -w`) & `beonux-install` |
-| `beonux/beonux-calamares` | Guided Calamares installer configs, Dusk branding, and CPU/T2 detection |
-| `beonux/beonux-settings` | System tuning (`sysctl`, `udev`, `zram`, `ntpd-rs`), Niri/Shell defaults, AI tools |
-| `beonux/beonux-plymouth` | Apple-inspired Dusk & Porcelain Plymouth boot themes |
-| `beonux/beonux-upgrade` | Zero-dependency Rust A/B update, health-check, and recovery CLI |
-| `beonux/beonux-shell` | Dusk & Porcelain desktop shell + `BeonuxAI` Spotlight plugin |
-| `beonux/beonux-icons` | Canonical plain `b` mark and Dusk/Porcelain icon themes |
-| `beonux/beonux.github.io` | Marketing site (`beonux.com`) |
-| `beonux/beonux-wiki` | This handbook (`wiki.beonux.com`) |
-| `beonux/beonux-press` | Press kit, reviewer's guide, and launch artefacts |
-| `beonux/.github` | Organization profile and shared standards |
+| `beonux-src` | `mkosi` EROFS + `dm-verity` OS images |
+| `beonux-iso` | Live USB ISO builder (`buildiso.sh`) |
+| `beonux-calamares` | Guided desktop installer configs and Dusk theme |
+| `beonux-settings` | Kernel tuning, Niri defaults, and AI tools |
+| `beonux-plymouth` | Dusk and Porcelain centered `b` boot splash |
+| `beonux-upgrade` | Rust A/B update and recovery tool |
+| `beonux-shell` | Beonux Shell and BeonuxAI Spotlight plugin |
+| `beonux-icons` | Plain `b` logo and Dusk/Porcelain icons |
+| `beonux.github.io` | Main site (`beonux.com`) |
+| `beonux-wiki` | This handbook (`wiki.beonux.com`) |
+| `beonux-press` | Press kit and launch guide |
+| `.github` | Org profile and standards |
 
-## Building the immutable OS image
+## Build the OS disk image
+
+Clone `beonux-src`, pull the shell and icon assets, run the checks, and build with `mkosi`:
 
 ```bash
 git clone --branch feat/v0.0.1 https://github.com/beonux/beonux-src.git
@@ -462,9 +426,9 @@ make test
 sudo mkosi --profile x86-64-v3 build
 ```
 
-## Building the Live ISO
+## Build the Live ISO
 
-Install `archiso`, `mkinitcpio-archiso`, `git`, `squashfs-tools`, and `grub` on an Arch/CachyOS host, then run:
+Install `archiso`, `mkinitcpio-archiso`, `git`, `squashfs-tools`, and `grub` on an Arch or CachyOS host, then run:
 
 ```bash
 git clone --branch feat/v0.0.1 https://github.com/beonux/beonux-iso.git
@@ -473,24 +437,24 @@ sudo ./buildiso.sh -p desktop -v -w
 ./testiso.sh
 ```
 
-## Running repository test suites
+## Run automated tests
 
-Every Beonux repository exposes a standard `make test` target that runs syntax checks, structural validators, unit tests, and staged `DESTDIR` install verification without touching your host system.
+Every Beonux repo supports `make test`. It checks syntax, runs unit tests, and stages installs into a temp folder without touching your host.
 
 # Release notes
 
-> Version history and release milestones for Beonux OS.
+> See what ships in our first Beonux OS 0.0.1 release across all 12 repos.
 
-## v0.0.1 Preview Release
+## What ships in 0.0.1
 
-Initial coordinated release across all 12 `github.com/beonux` repositories:
+Beonux OS 0.0.1 launches all 12 repos in lockstep:
 
-- **Immutable A/B Core (`beonux-src`, `beonux-upgrade`):** Read-only EROFS + `dm-verity` `/usr`, Btrfs `/home` & `/var` + `@ai_models`, `systemd-sysupdate` atomic swaps, `beonux-health.service` automatic rollback, and zero-dependency Rust `beonux-upgrade` CLI.
-- **Live Media & Guided Installer (`beonux-iso`, `beonux-calamares`):** Non-destructive Wayland Live ISO with CachyOS BORE + LTS kernels, Apple Intel T2 MacBook Air 2019 & AMD Zen 4 (`znver4`) auto-detection, Ventoy loopback support, and Dusk-branded Calamares.
-- **Desktop & Boot Experience (`beonux-shell`, `beonux-icons`, `beonux-plymouth`, `beonux-settings`):** Niri scrollable-tiling desktop, Dusk & Porcelain themes, Apple-inspired HiDPI `b` Plymouth splash, CachyOS-grade `sysctl`/`udev`/`zram` tuning, and NTS time sync.
-- **Apps & Offline Local AI:** AppImage-first `~/Applications`, Distrobox + Podman for Pacman/AUR, `systemd-sysext` overlays, `claude-squad` multi-agent terminal orchestration, SQLite FTS5 `beonux-search`, `Shift+Tab` Zsh suggestions, `Super+Space` `BeonuxAI`, and SHA-256 verified `Qwen2.5-1.5B-Instruct` via `beonux-assist setup`.
-- **Security Posture:** Zero listening ports (`ss -tulnp`), default-deny `nftables`, hybrid post-quantum `mlkem768x25519-sha256` SSH, AppArmor, and locked root.
+- **Safe A/B core:** Read-only EROFS + `dm-verity` `/usr`, Btrfs `/home` and `@ai_models`, and the Rust `beonux-upgrade` tool.
+- **Live ISO and installer:** Wayland Live ISO with BORE and LTS kernels, Apple T2 and Zen 4 support, and Dusk Calamares.
+- **Calm desktop:** Niri, Beonux Shell in Dusk and Porcelain, HiDPI `b` Plymouth splash, and pre-tuned sysctl, udev, and zram.
+- **Apps and local AI:** AppImages in `~/Applications`, Distrobox for AUR, Claude Squad, FTS5 search, `Shift + Tab` hints, and `Qwen2.5-1.5B`.
+- **Strong defaults:** Zero open ports, default-deny `nftables`, post-quantum SSH keys, NTS time sync, and locked root.
 
-## Versioning policy
+## How we version releases
 
-Beonux repositories start at `0.0.1` and increment by `0.0.1` (`0.0.999` → `0.1.0`) under `feat/v<next-version>` pull requests verified by automated CI before merging to `main`.
+Every Beonux repo starts at `0.0.1` and steps up by `0.0.1` (`0.0.999` moves to `0.1.0`). Each change goes through a `feat/v<next>` pull request with green checks before merge.

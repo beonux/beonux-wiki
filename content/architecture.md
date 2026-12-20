@@ -2,9 +2,12 @@
 language: "en"
 lang_code: "EN"
 lang_change: "Change language"
+site_path: "/"
 locale_path: "/"
 base_path: "/"
 home_rel: ""
+en_current: " aria-current=\"true\""
+fr_current: ""
 site_url: "https://wiki.beonux.com/"
 form_origin: "https://wiki.beonux.com"
 name: "Beonux Wiki"
@@ -45,37 +48,37 @@ label_search: "Search the Beonux Wiki"
 search_placeholder: "Search or ask Beonux Wiki"
 find_results: "Sections"
 find_answer: "Answer from Beonux Wiki"
-find_answer_note: "Quoted directly from Beonux Wiki pages. Runs locally in your browser."
+find_answer_note: "Quoted from Beonux Wiki. Runs in your browser."
 find_sources: "Sources"
-find_none: "No section matches. Try fewer or different keywords."
-find_no_answer: "No direct sentence match. The closest handbook sections are below."
+find_none: "No section matches. Try fewer or simpler words."
+find_no_answer: "No direct match. Read the closest guides below."
 find_count: "{n} sections found"
 find_hint: "Enter to open, Esc to close"
 find_loading: "Loading wiki index"
 nav_home: "Home"
 nav_start: "Install"
 nav_guides: "Guides"
-nav_concepts: "Architecture"
+nav_concepts: "Core"
 nav_ref: "Reference"
 nav_changes: "Releases"
 grp_start: "Get started"
-grp_guides: "Desktop & hardware"
-grp_concepts: "Architecture & AI"
-grp_ref: "Reference & support"
-side_install: "Installation guide"
-side_quickstart: "First steps & shortcuts"
-side_config: "Kernel & system tuning"
-side_apps: "Apps, AppImage & Distrobox"
-side_hardware: "Hardware (Apple T2 & Zen 4)"
-side_arch: "Immutable A/B & recovery"
-side_ai: "Offline AI & system search"
-side_security: "Security & PQC SSH"
-side_trouble: "Troubleshooting & recovery"
-side_build: "Building from source"
+grp_guides: "Desktop and hardware"
+grp_concepts: "Core and local AI"
+grp_ref: "Help and source"
+side_install: "Install Beonux"
+side_quickstart: "First steps"
+side_config: "Speed and tuning"
+side_apps: "Apps and containers"
+side_hardware: "Mac and Zen 4"
+side_arch: "Safe A/B updates"
+side_ai: "Local AI and search"
+side_security: "Security and SSH"
+side_trouble: "Fix common issues"
+side_build: "Build from source"
 side_changes: "Release notes"
-footer_note: "Beonux OS combines CachyOS CPU-tuned performance with an immutable EROFS + dm-verity A/B core, Niri + Beonux Shell, and offline local AI."
-copyright: "© 2026 Sebastien Rousseau & Beonux Contributors. MIT Licence."
-screenshot_alt: "Beonux OS Dusk boot and desktop interface."
+footer_note: "Beonux OS pairs fast CachyOS builds with safe A/B updates, Niri, and local AI."
+copyright: "© 2026 Sebastien Rousseau and Beonux Contributors. MIT Licence."
+screenshot_alt: "Beonux OS boot and desktop screen."
 issues_href: "https://github.com/beonux/beonux-wiki/issues"
 licence_href: "https://github.com/beonux/beonux-wiki/blob/feat/v0.0.1/LICENSE"
 security_href: "https://github.com/beonux/beonux-wiki/blob/feat/v0.0.1/SECURITY.md"
@@ -103,58 +106,56 @@ cur_security: ""
 cur_trouble: ""
 cur_build: ""
 cur_changes: ""
-title: "Immutable A/B & Recovery | Beonux Wiki"
-description: "Read-only EROFS + dm-verity /usr, atomic A/B slots via systemd-sysupdate, automatic beonux-health rollback, beonux-upgrade CLI, and Btrfs /home & @ai_models."
-keywords: "erofs dm-verity, systemd-sysupdate, atomic a/b rollback, beonux-upgrade, btrfs ai_models"
+title: "Safe A/B Updates | Beonux Wiki"
+description: "How read-only EROFS + dm-verity, dual A/B slots, Btrfs /home, and automatic rollbacks work."
+keywords: "erofs, dm-verity, a/b updates, beonux-upgrade, rollback, btrfs"
 translation_key: "architecture"
-headline: "Immutable A/B & recovery"
-lead: "How Beonux pairs a cryptographically verified read-only /usr with automatic A/B rollbacks and Btrfs user data snapshots."
-crumb: "Immutable A/B & recovery"
-group_label: "Architecture & AI"
-toc_1: "Storage and partition layout"
-toc_1_id: "storage-and-partition-layout"
-toc_2: "Atomic updates with beonux-upgrade"
-toc_2_id: "atomic-updates-with-beonux-upgrade"
-toc_3: "Automatic A/B rollback"
-toc_3_id: "automatic-ab-rollback"
-toc_4: "Dedicated recovery partition"
-toc_4_id: "dedicated-recovery-partition"
+headline: "Safe A/B updates"
+lead: "Beonux locks your core OS read-only, installs updates into a spare slot, and rolls back if boot fails."
+crumb: "Safe A/B updates"
+group_label: "Core and local AI"
+toc_1: "How the disk splits data"
+toc_1_id: "how-the-disk-splits-data"
+toc_2: "Run an atomic update"
+toc_2_id: "run-an-atomic-update"
+toc_3: "Roll back a bad boot"
+toc_3_id: "roll-back-a-bad-boot"
+toc_4: "Refresh the recovery slot"
+toc_4_id: "refresh-the-recovery-slot"
 prev_href: "/hardware/"
-prev_label: "Hardware (Apple T2 & Zen 4)"
+prev_label: "Mac and Zen 4"
 next_href: "/ai-search/"
-next_label: "Offline AI & system search"
+next_label: "Local AI and search"
 md_url: "/architecture.md"
 edit_href: "https://github.com/beonux/beonux-wiki/blob/feat/v0.0.1/content/architecture.md"
 schema: "page"
 changefreq: "weekly"
 layout: "doc"
 related_1_href: "/troubleshooting/"
-related_1_label: "Troubleshooting & recovery"
-related_2_href: "/changelog/"
-related_2_label: "Release notes"
-related_3_href: "/installation/"
-related_3_label: "Installation guide"
+related_1_label: "Fix common issues"
+related_2_href: "/apps/"
+related_2_label: "Apps and containers"
+related_3_href: "/changelog/"
+related_3_label: "Release notes"
 ---
 
-## Storage and partition layout
+## How the disk splits data
 
-Beonux separates verified OS binaries from mutable state and large local AI weights:
+Beonux keeps system files apart from your personal files and large AI models. Your `/usr` folder stays read-only on EROFS with SHA-256 `dm-verity` checks.
 
-| Partition / Subvolume | Filesystem | Mount Point | Purpose |
+| Volume | Format | Mount | What lives there |
 | --- | --- | --- | --- |
-| EFI System Partition | `vfat` (2 GiB) | `/efi` | `systemd-boot`, signed Unified Kernel Images (UKIs), and recovery UKI |
-| `/usr` Slot A & Slot B | `EROFS` + `dm-verity` (SHA-256) | `/usr` | Read-only cryptographically verified OS image swapped atomically |
-| `@home` | `Btrfs` (`zstd:1`) | `/home` | User files, `~/Applications`, and Distrobox environments |
-| `@var` | `Btrfs` (`zstd:1`) | `/var` | Mutable system state, Podman storage, and logs |
-| `@ai_models` | `Btrfs` (`nodatacow,noatime`) | `/var/lib/ai-models` | Multi-GB GGUF weights kept isolated from OS rollbacks |
+| EFI | `vfat` (2 GB) | `/efi` | `systemd-boot` and signed UKIs |
+| Slot A & B | `EROFS` + `dm-verity` | `/usr` | Read-only OS images |
+| `@home` | `Btrfs` (`zstd:1`) | `/home` | Your files, AppImages, Distrobox |
+| `@var` | `Btrfs` (`zstd:1`) | `/var` | Logs, caches, Podman data |
+| `@ai_models` | `Btrfs` (`nodatacow`) | `/var/lib/ai-models` | Large GGUF model files |
 
-<div class="callout callout-note" role="note">
-<p><strong class="callout-h">dm-verity algorithm</strong> Per the systemd Discoverable Partitions Specification (<code>repart.d</code>), Beonux uses SHA-256 Merkle trees for <code>dm-verity</code> block verification of <code>/usr</code>.</p>
-</div>
+Because AI models sit in `@ai_models`, OS rollbacks never delete or re-copy multi-GB weights.
 
-## Atomic updates with `beonux-upgrade`
+## Run an atomic update
 
-`beonux-upgrade` is a zero-dependency Rust utility (`#![forbid(unsafe_code)]`) managing A/B slot updates, SHA-256 manifest verification, and recovery partition refreshes:
+`beonux-upgrade` is a small Rust tool that checks hashes and updates your spare slot while you keep working.
 
 ```bash
 beonux-upgrade status
@@ -163,28 +164,22 @@ beonux-upgrade check
 sudo beonux-upgrade update
 ```
 
-Updates download into the inactive slot in the background without disturbing your running desktop. On reboot, `systemd-boot` boots the new UKI with automatic boot-counting (`+3-0`).
+Nothing changes on your live slot until you reboot.
 
-## Automatic A/B rollback
+## Roll back a bad boot
 
-After booting into a new slot, `beonux-health.service` runs before `systemd-bless-boot.service`:
+On reboot, `beonux-health.service` checks your core services and read-only `/usr` before blessing the new slot. If a new build fails three times, the boot loader picks your last good slot.
 
-- Verifies read-only `/usr` mount & `dm-verity` status.
-- Verifies critical services (`nftables`, `greetd`, `systemd-networkd`, `systemd-resolved`).
-- Only marks the slot as good once all health checks pass. If a new update fails to boot 3 times, `systemd-boot` automatically falls back to the previous known-good slot.
-
-You can also trigger a manual rollback at any time:
+You can also roll back by hand any time:
 
 ```bash
 sudo beonux-upgrade rollback
 ```
 
-## Dedicated recovery partition
+## Refresh the recovery slot
 
-Refresh or verify the on-disk recovery environment atomically with:
+Update the on-disk recovery image with full SHA-256 checks:
 
 ```bash
 sudo beonux-upgrade recovery --manifest SHA256SUMS --recovery-dir /efi/EFI/Linux
 ```
-
-`beonux-upgrade` verifies the SHA-256 digest of the new recovery image before atomically replacing the active recovery entry and updating `beonux-recovery.conf`.

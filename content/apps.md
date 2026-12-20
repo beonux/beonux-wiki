@@ -2,9 +2,12 @@
 language: "en"
 lang_code: "EN"
 lang_change: "Change language"
+site_path: "/"
 locale_path: "/"
 base_path: "/"
 home_rel: ""
+en_current: " aria-current=\"true\""
+fr_current: ""
 site_url: "https://wiki.beonux.com/"
 form_origin: "https://wiki.beonux.com"
 name: "Beonux Wiki"
@@ -45,37 +48,37 @@ label_search: "Search the Beonux Wiki"
 search_placeholder: "Search or ask Beonux Wiki"
 find_results: "Sections"
 find_answer: "Answer from Beonux Wiki"
-find_answer_note: "Quoted directly from Beonux Wiki pages. Runs locally in your browser."
+find_answer_note: "Quoted from Beonux Wiki. Runs in your browser."
 find_sources: "Sources"
-find_none: "No section matches. Try fewer or different keywords."
-find_no_answer: "No direct sentence match. The closest handbook sections are below."
+find_none: "No section matches. Try fewer or simpler words."
+find_no_answer: "No direct match. Read the closest guides below."
 find_count: "{n} sections found"
 find_hint: "Enter to open, Esc to close"
 find_loading: "Loading wiki index"
 nav_home: "Home"
 nav_start: "Install"
 nav_guides: "Guides"
-nav_concepts: "Architecture"
+nav_concepts: "Core"
 nav_ref: "Reference"
 nav_changes: "Releases"
 grp_start: "Get started"
-grp_guides: "Desktop & hardware"
-grp_concepts: "Architecture & AI"
-grp_ref: "Reference & support"
-side_install: "Installation guide"
-side_quickstart: "First steps & shortcuts"
-side_config: "Kernel & system tuning"
-side_apps: "Apps, AppImage & Distrobox"
-side_hardware: "Hardware (Apple T2 & Zen 4)"
-side_arch: "Immutable A/B & recovery"
-side_ai: "Offline AI & system search"
-side_security: "Security & PQC SSH"
-side_trouble: "Troubleshooting & recovery"
-side_build: "Building from source"
+grp_guides: "Desktop and hardware"
+grp_concepts: "Core and local AI"
+grp_ref: "Help and source"
+side_install: "Install Beonux"
+side_quickstart: "First steps"
+side_config: "Speed and tuning"
+side_apps: "Apps and containers"
+side_hardware: "Mac and Zen 4"
+side_arch: "Safe A/B updates"
+side_ai: "Local AI and search"
+side_security: "Security and SSH"
+side_trouble: "Fix common issues"
+side_build: "Build from source"
 side_changes: "Release notes"
-footer_note: "Beonux OS combines CachyOS CPU-tuned performance with an immutable EROFS + dm-verity A/B core, Niri + Beonux Shell, and offline local AI."
-copyright: "© 2026 Sebastien Rousseau & Beonux Contributors. MIT Licence."
-screenshot_alt: "Beonux OS Dusk boot and desktop interface."
+footer_note: "Beonux OS pairs fast CachyOS builds with safe A/B updates, Niri, and local AI."
+copyright: "© 2026 Sebastien Rousseau and Beonux Contributors. MIT Licence."
+screenshot_alt: "Beonux OS boot and desktop screen."
 issues_href: "https://github.com/beonux/beonux-wiki/issues"
 licence_href: "https://github.com/beonux/beonux-wiki/blob/feat/v0.0.1/LICENSE"
 security_href: "https://github.com/beonux/beonux-wiki/blob/feat/v0.0.1/SECURITY.md"
@@ -103,46 +106,44 @@ cur_security: ""
 cur_trouble: ""
 cur_build: ""
 cur_changes: ""
-title: "Apps, AppImage & Distrobox | Beonux Wiki"
-description: "Installing desktop applications via AppImage in ~/Applications, full pacman and AUR workflows inside Distrobox, systemd-sysext overlays, and Claude Squad multi-agent orchestration."
-keywords: "appimage linux, distrobox aur, systemd-sysext, claude-squad, podman beonux"
+title: "Apps and Containers | Beonux Wiki"
+description: "Run AppImages in ~/Applications, use pacman and AUR in Distrobox, add sysext layers, and run Claude Squad."
+keywords: "appimage, distrobox, aur, sysext, claude-squad"
 translation_key: "apps"
-headline: "Apps, AppImage & Distrobox"
-lead: "Install desktop apps cleanly with AppImage, run full Arch pacman and AUR toolchains in Distrobox, layer optional extensions with systemd-sysext, and orchestrate coding agents with Claude Squad."
-crumb: "Apps, AppImage & Distrobox"
-group_label: "Desktop & hardware"
-toc_1: "Desktop apps: AppImage-first"
-toc_1_id: "desktop-apps-appimage-first"
-toc_2: "Pacman and AUR via Distrobox"
-toc_2_id: "pacman-and-aur-via-distrobox"
-toc_3: "System extensions (systemd-sysext)"
-toc_3_id: "system-extensions-systemd-sysext"
-toc_4: "Multi-agent terminal workflows (Claude Squad)"
-toc_4_id: "multi-agent-terminal-workflows-claude-squad"
+headline: "Apps and containers"
+lead: "Run AppImages right from your home folder, use AUR in Distrobox, and manage coding agents in Kitty."
+crumb: "Apps and containers"
+group_label: "Desktop and hardware"
+toc_1: "Desktop apps with AppImage"
+toc_1_id: "desktop-apps-with-appimage"
+toc_2: "Pacman and AUR in Distrobox"
+toc_2_id: "pacman-and-aur-in-distrobox"
+toc_3: "Add system layers with sysext"
+toc_3_id: "add-system-layers-with-sysext"
+toc_4: "Run coding agents with Claude Squad"
+toc_4_id: "run-coding-agents-with-claude-squad"
 prev_href: "/configuration/"
-prev_label: "Kernel & system tuning"
+prev_label: "Speed and tuning"
 next_href: "/hardware/"
-next_label: "Hardware (Apple T2 & Zen 4)"
+next_label: "Mac and Zen 4"
 md_url: "/apps.md"
 edit_href: "https://github.com/beonux/beonux-wiki/blob/feat/v0.0.1/content/apps.md"
 schema: "page"
 changefreq: "weekly"
 layout: "doc"
-related_1_href: "/changelog/"
-related_1_label: "Release notes"
-related_2_href: "/ai-search/"
-related_2_label: "Offline AI & system search"
-related_3_href: "/architecture/"
-related_3_label: "Immutable A/B & recovery"
+related_1_href: "/architecture/"
+related_1_label: "Safe A/B updates"
+related_2_href: "/changelog/"
+related_2_label: "Release notes"
+related_3_href: "/building/"
+related_3_label: "Build from source"
 ---
 
-## Desktop apps: AppImage-first
+## Desktop apps with AppImage
 
-Because `/usr` is read-only EROFS + `dm-verity`, Beonux adopts an **AppImage-first** model for desktop applications:
+Beonux keeps `/usr` read-only, so desktop apps run best as AppImages. Each AppImage brings its own libs and saves your data in normal XDG folders.
 
-- Zero Flatpak runtime lock-in or portal friction.
-- Native XDG directories (`~/.config`, `~/.local/share`) work directly.
-- Both `fuse2` and `fuse3` are pre-installed, and `~/Applications` is provisioned automatically on first login.
+Both `fuse2` and `fuse3` come pre-installed. Drop any `.AppImage` file into `~/Applications`, mark it runnable, and launch it:
 
 ```bash
 mv ~/Downloads/MyApp.AppImage ~/Applications/
@@ -150,37 +151,33 @@ chmod +x ~/Applications/MyApp.AppImage
 ~/Applications/MyApp.AppImage
 ```
 
-## Pacman and AUR via Distrobox
+## Pacman and AUR in Distrobox
 
-Need full Arch `pacman`, `paru`, or AUR build toolchains without mutating the verified host OS? Create a persistent container in your home directory using **Distrobox** and **Podman**:
+Need full Arch `pacman` or AUR tools? Create an Arch box inside your home folder with Distrobox and Podman. Your host OS stays clean and safe.
 
 ```bash
 distrobox create --name dev --image archlinux:latest
 distrobox enter dev
-
-# Inside the container, pacman and AUR helpers work normally:
 sudo pacman -Syu base-devel git
 distrobox-export --app code
 ```
 
-Your `$HOME` is shared seamlessly, and upgrading or rolling back Beonux OS never wipes your Distrobox containers.
+OS updates and rollbacks never touch your Distrobox setups or home files.
 
-## System extensions (`systemd-sysext`)
+## Add system layers with sysext
 
-Optional signed OS extensions (such as virtualization stacks, gaming extras, or specialized toolchains) can be placed in `/var/lib/extensions/` and merged cleanly over `/usr` without rebuilding the base image or breaking A/B slot sync:
+Power users can drop signed OS add-on images into `/var/lib/extensions/`. Run `systemd-sysext` to merge them over `/usr` without rebuilding the base OS.
 
 ```bash
 systemd-sysext status
 sudo systemd-sysext refresh
 ```
 
-## Multi-agent terminal workflows (Claude Squad)
+## Run coding agents with Claude Squad
 
-Beonux bundles **Claude Squad** (`claude-squad`) alongside `tmux` and `git` so developers can orchestrate multiple interactive AI coding CLIs in parallel right from Kitty:
+Beonux includes `claude-squad`, `tmux`, and `git` out of the box. You can run many coding CLIs at once from one clean terminal view.
 
-- Every worker task gets its own isolated `git worktree`, branch, and `tmux` session.
-- Pre-configured environment variables (`95-beonux-ai-env.sh`) point `OPENAI_API_BASE` and `BEONUX_AI_ENDPOINT` at your local offline `127.0.0.1:11434/v1` server by default.
-- Works with Claude Code, Codex, Gemini CLI, Aider, or local OpenAI-compatible CLIs via `-p`:
+Each task gets its own Git branch, folder (`git worktree`), and `tmux` session. Agents edit code in parallel without clashing. By default, Beonux points local AI variables to `127.0.0.1:11434/v1`.
 
 ```bash
 claude-squad
