@@ -1,0 +1,32 @@
+# Beonux Wiki
+
+> Official Beonux OS handbook: installation on Intel Mac and AMD Zen 4, immutable EROFS + dm-verity A/B architecture, Niri + Beonux Shell desktop, AppImage & Distrobox workflows, offline local AI, and security hardening.
+
+Official Beonux OS documentation served at https://wiki.beonux.com. Every link below is a plain Markdown copy of the corresponding handbook page.
+
+## Get started
+
+- [Install Beonux](installation.md): Boot Beonux live from a USB stick without changing your disk, then install in minutes.
+- [First steps](quickstart.md): Sign in to a ready Niri desktop, learn nine quick shortcuts, and pick Dusk or Porcelain.
+
+## Desktop and hardware
+
+- [Speed and tuning](configuration.md): Beonux ships pre-tuned for fast frames, low sound lag, and smooth local AI on day one.
+- [Apps and containers](apps.md): Run AppImages right from your home folder, use AUR in Distrobox, and manage coding agents in Kitty.
+- [Mac and Zen 4 hardware](hardware.md): Beonux runs smoothly on Apple Intel T2 laptops and AMD Ryzen Zen 4 desktops right out of the box.
+
+## Core and local AI
+
+- [Safe A/B updates](architecture.md): Beonux locks your core OS read-only, installs updates into a spare slot, and rolls back if boot fails.
+- [Local AI and search](ai-search.md): Ask questions offline, search files and apps in one place, and control what the assistant can read.
+- [Security and SSH](security.md): Beonux blocks all inbound traffic, turns off SSH login, locks root, and prefers post-quantum SSH keys.
+
+## Help and source
+
+- [Fix common issues](troubleshooting.md): Check boot logs, roll back a broken slot, fix display glitches, or reset your desktop files fast.
+- [Build from source](building.md): Every part of Beonux lives in open GitHub repos. Build disk images or Live ISOs on your own machine.
+- [Release notes](changelog.md): See what ships in our first Beonux OS 0.0.1 release across all 12 repos.
+
+## Optional
+
+- [llms-full.txt](llms-full.txt): every Beonux Wiki page in reading order, in one file
