@@ -80,8 +80,8 @@ footer_note: "Beonux OS allie vitesse CachyOS, mises à jour A/B sûres, Niri et
 copyright: "© 2026 Sebastien Rousseau et contributeurs Beonux. Licence MIT."
 screenshot_alt: "Écran de démarrage et bureau Beonux OS."
 issues_href: "https://github.com/beonux/beonux-wiki/issues"
-licence_href: "https://github.com/beonux/beonux-wiki/blob/feat/v0.0.1/LICENSE"
-security_href: "https://github.com/beonux/beonux-wiki/blob/feat/v0.0.1/SECURITY.md"
+licence_href: "https://github.com/beonux/beonux-wiki/blob/main/LICENSE"
+security_href: "https://github.com/beonux/beonux-wiki/blob/main/SECURITY.md"
 date: "2026-12-20"
 date_label: "20 décembre 2026"
 slug_install: "installation"
@@ -129,7 +129,7 @@ prev_label: "Accueil"
 next_href: "/fr/quickstart/"
 next_label: "Premiers pas"
 md_url: "/fr/installation.md"
-edit_href: "https://github.com/beonux/beonux-wiki/blob/feat/v0.0.1/content/fr/installation.md"
+edit_href: "https://github.com/beonux/beonux-wiki/blob/main/content/fr/installation.md"
 schema: "page"
 changefreq: "weekly"
 layout: "doc"
@@ -137,8 +137,8 @@ related_1_href: "/fr/hardware/"
 related_1_label: "Mac et Zen 4"
 related_2_href: "/fr/configuration/"
 related_2_label: "Vitesse et réglages"
-related_3_href: "/fr/troubleshooting/"
-related_3_label: "Dépannage"
+related_3_href: "/fr/quickstart/"
+related_3_label: "Premiers pas"
 ---
 
 ## Ce qu'il vous faut
@@ -155,46 +155,32 @@ Installez Beonux sur un vrai PC pour un GPU fluide et un son net. Prévoyez 3 Go
 
 ## Vérifier le hash ISO
 
-Contrôlez toujours la somme SHA-256 avant de graver la clé USB. Cela prouve que le fichier vient bien du projet.
+Dès la publication, téléchargez l’ISO de votre processeur et ses fichiers .sha256 et .sig depuis les [versions Beonux](https://github.com/beonux/beonux-iso/releases). Vérifiez l’empreinte de la clé publique auprès du projet par un canal indépendant. Dans le dépôt beonux-iso, lancez cette commande.
 
 ```bash
-shasum -a 256 -c beonux-live-0.0.1-x86_64.iso.sha256
-./scripts/verify-iso.sh beonux-live-0.0.1-x86_64.iso
+iso=beonux-desktop-0.0.1-x86_64-beonux-v3.iso
+key=/path/to/trusted-release.pub
+./scripts/verify-iso.sh "$iso" --pubkey "$key"
 ```
 
 ## Graver la clé USB
 
-Choisissez l'outil adapté à votre OS actuel. Sous Linux, listez vos disques avant de copier l'ISO :
+Identifiez votre clé USB par sa taille et son modèle. Remplacez /dev/sdX par la clé entière. Son contenu sera effacé.
 
 ```bash
 lsblk -d -o NAME,SIZE,MODEL,TRAN
-sudo ./scripts/flash-usb.sh beonux-live-0.0.1-x86_64.iso /dev/sdX
+sudo ./scripts/flash-usb.sh --iso "$iso" --device /dev/sdX --pubkey "$key"
 ```
-
-Sous Windows, utilisez Rufus en mode ISO ou balenaEtcher. Sous macOS, prenez balenaEtcher. Vous pouvez aussi poser l'ISO sur une clé Ventoy.
 
 ## Lancer la session Live
 
-Ouvrez le menu UEFI au démarrage et choisissez votre clé USB. Sur un Mac Intel, gardez la touche Option (Alt) enfoncée.
-
-Le menu Live offre quatre choix :
-
-1. **Beonux Live (CachyOS BORE)** pour la plupart des PC AMD et Intel.
-2. **Beonux Live (Apple Intel T2)** pour le MacBook Air 2019.
-3. **Beonux Live (noyau LTS)** pour un vieux PC.
-4. **Beonux Live (mode graphique sûr)** si l'écran reste noir.
-
-L'ISO Live ne monte jamais votre disque interne. Les logs restent en RAM pour un test sans risque.
+Choisissez la clé dans le menu UEFI. Sur un Mac Intel, maintenez Option au démarrage. Fermez la fenêtre d’installation pour essayer le clavier, l’écran, le son et le réseau. Laissez les disques internes démontés.
 
 ## Lancer l'installateur
 
-Ouvrez le lanceur avec **Super + Espace** puis cliquez sur **Install Beonux OS**. `beonux-install` vérifie `x86-64-v3`, valide un disque entier libre et contrôle le SHA-256. Un profil `beonux-calamares` existe aussi pour Btrfs et le chiffrement LUKS2.
-
-En terminal, utilisez `beonux-install` pour écrire une image A/B prête :
+Sauvegardez le disque cible. Inspectez le matériel, puis lancez l’installation guidée. Vérifiez le nom du disque avant de confirmer son effacement.
 
 ```bash
 beonux-install --detect
-sudo beonux-install --disk /dev/nvme0n1
+sudo beonux-install
 ```
-
-Lisez ensuite [Premiers pas](/fr/quickstart/) pour les touches utiles.
