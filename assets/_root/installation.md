@@ -16,46 +16,32 @@ Install Beonux on real hardware for best speed and clean GPU drivers. You need a
 
 ## Check the ISO hash
 
-Always check the SHA-256 hash before you write the ISO to USB. This proves your file matches the official release.
+Find your CPU tier on [Beonux ISO releases](https://github.com/beonux/beonux-iso/releases) once the release is available. Download the ISO and its .sha256 and .sig files. Confirm the public key fingerprint with the project through an independent channel. From the matching beonux-iso checkout, run the following command.
 
 ```bash
-shasum -a 256 -c beonux-live-0.0.1-x86_64.iso.sha256
-./scripts/verify-iso.sh beonux-live-0.0.1-x86_64.iso
+iso=beonux-desktop-0.0.1-x86_64-beonux-v3.iso
+key=/path/to/trusted-release.pub
+./scripts/verify-iso.sh "$iso" --pubkey "$key"
 ```
 
 ## Flash a USB stick
 
-Pick the flashing tool for your current OS. On Linux, list your drives first so you pick the right device.
+Identify the USB stick by its size and model. Replace /dev/sdX with the whole USB device. Writing the ISO erases that stick.
 
 ```bash
 lsblk -d -o NAME,SIZE,MODEL,TRAN
-sudo ./scripts/flash-usb.sh beonux-live-0.0.1-x86_64.iso /dev/sdX
+sudo ./scripts/flash-usb.sh --iso "$iso" --device /dev/sdX --pubkey "$key"
 ```
-
-On Windows, use Rufus in ISO mode or balenaEtcher. On macOS, use balenaEtcher. You can also drop the ISO file right onto a Ventoy drive.
 
 ## Boot the live desktop
 
-Open your UEFI boot menu at power-on and pick your USB stick. On an Intel Mac, hold Option (Alt) as the Mac turns on.
-
-The live menu gives you four boot choices:
-
-1. **Beonux Live (CachyOS BORE)** for most AMD and Intel PCs.
-2. **Beonux Live (Apple Intel T2)** for the 2019 MacBook Air.
-3. **Beonux Live (LTS kernel)** for older or picky parts.
-4. **Beonux Live (Safe graphics)** if your screen stays blank.
-
-The live ISO never mounts your internal disk on boot. It keeps logs in RAM so you can test Beonux with zero risk.
+Select the USB stick in the UEFI boot menu. On an Intel Mac, hold Option at startup. Close the installer window to try the keyboard, display, sound and network. Leave internal volumes unmounted.
 
 ## Run the installer
 
-Open the launcher with **Super + Space** and click **Install Beonux OS**. `beonux-install` checks for `x86-64-v3`, verifies an unused target disk, and checks SHA-256 sums. A guided `beonux-calamares` profile also supports custom Btrfs and LUKS2 encryption.
-
-Prefer the command line for a pre-built A/B disk image? Run `beonux-install`:
+Back up the destination disk first. Inspect the hardware, then start the guided installer. Check the drive name before confirming that you want to erase it.
 
 ```bash
 beonux-install --detect
-sudo beonux-install --disk /dev/nvme0n1
+sudo beonux-install
 ```
-
-Next, read [First steps](/quickstart/) to learn your key desktop shortcuts.
