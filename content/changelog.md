@@ -111,7 +111,7 @@ description: "See what ships in Beonux OS 0.0.1 and how version numbers advance.
 keywords: "beonux 0.0.1, release notes, changelog"
 translation_key: "changelog"
 headline: "Release notes"
-lead: "See what ships in our first Beonux OS 0.0.1 release across all 12 repos."
+lead: "See what ships in our first Beonux OS 0.0.1 release across all 15 repos."
 crumb: "Release notes"
 group_label: "Help and source"
 toc_1: "What ships in 0.0.1"
@@ -129,15 +129,15 @@ changefreq: "weekly"
 layout: "doc"
 related_1_href: "/building/"
 related_1_label: "Build from source"
-related_2_href: "/architecture/"
-related_2_label: "Safe A/B updates"
-related_3_href: "/apps/"
-related_3_label: "Apps and containers"
+related_2_href: "/apps/"
+related_2_label: "Apps and containers"
+related_3_href: "/architecture/"
+related_3_label: "Safe A/B updates"
 ---
 
 ## What ships in 0.0.1
 
-Beonux OS 0.0.1 launches all 12 repos in lockstep:
+Beonux OS 0.0.1 launches all 15 repos in lockstep:
 
 - **Safe A/B core:** Read-only EROFS + `dm-verity` `/usr`, Btrfs `/home` and `@ai_models`, and the Rust `beonux-upgrade` tool.
 - **Live ISO and installer:** Wayland Live ISO with BORE and LTS kernels, Apple T2 and Zen 4 support, and Dusk Calamares.

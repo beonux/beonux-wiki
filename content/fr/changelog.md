@@ -111,7 +111,7 @@ description: "Ce qu'apporte Beonux OS 0.0.1 et comment avancent les numéros de 
 keywords: "beonux 0.0.1, notes de version, changelog"
 translation_key: "changelog"
 headline: "Notes de version"
-lead: "Découvrez le contenu de Beonux OS 0.0.1 sur nos 12 dépôts."
+lead: "Découvrez le contenu de Beonux OS 0.0.1 sur nos 15 dépôts."
 crumb: "Notes de version"
 group_label: "Aide et code source"
 toc_1: "Nouveautés de la 0.0.1"
@@ -137,7 +137,7 @@ related_3_label: "Compiler les sources"
 
 ## Nouveautés de la 0.0.1
 
-Beonux OS 0.0.1 sort ensemble sur les 12 dépôts :
+Beonux OS 0.0.1 sort ensemble sur les 15 dépôts :
 
 - **Cœur A/B sûr :** `/usr` en lecture seule EROFS + `dm-verity`, Btrfs `/home` et `@ai_models`, outil Rust `beonux-upgrade`.
 - **ISO Live et installateur :** Session Wayland Live avec noyaux BORE et LTS, support Apple T2 et Zen 4, Calamares Dusk.

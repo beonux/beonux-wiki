@@ -135,8 +135,8 @@ related_1_href: "/fr/changelog/"
 related_1_label: "Notes de version"
 related_2_href: "/fr/apps/"
 related_2_label: "Apps et conteneurs"
-related_3_href: "/fr/ai-search/"
-related_3_label: "IA locale et recherche"
+related_3_href: "/fr/building/"
+related_3_label: "Compiler les sources"
 ---
 
 ## Découpage du disque

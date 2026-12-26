@@ -133,10 +133,10 @@ changefreq: "weekly"
 layout: "doc"
 related_1_href: "/apps/"
 related_1_label: "Apps and containers"
-related_2_href: "/troubleshooting/"
-related_2_label: "Fix common issues"
-related_3_href: "/changelog/"
-related_3_label: "Release notes"
+related_2_href: "/changelog/"
+related_2_label: "Release notes"
+related_3_href: "/troubleshooting/"
+related_3_label: "Fix common issues"
 ---
 
 ## How the disk splits data

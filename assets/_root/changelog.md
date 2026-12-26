@@ -1,10 +1,10 @@
 # Release notes
 
-> See what ships in our first Beonux OS 0.0.1 release across all 12 repos.
+> See what ships in our first Beonux OS 0.0.1 release across all 15 repos.
 
 ## What ships in 0.0.1
 
-Beonux OS 0.0.1 launches all 12 repos in lockstep:
+Beonux OS 0.0.1 launches all 15 repos in lockstep:
 
 - **Safe A/B core:** Read-only EROFS + `dm-verity` `/usr`, Btrfs `/home` and `@ai_models`, and the Rust `beonux-upgrade` tool.
 - **Live ISO and installer:** Wayland Live ISO with BORE and LTS kernels, Apple T2 and Zen 4 support, and Dusk Calamares.

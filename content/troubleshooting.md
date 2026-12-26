@@ -131,12 +131,12 @@ edit_href: "https://github.com/beonux/beonux-wiki/blob/main/content/troubleshoot
 schema: "page"
 changefreq: "weekly"
 layout: "doc"
-related_1_href: "/architecture/"
-related_1_label: "Safe A/B updates"
-related_2_href: "/hardware/"
-related_2_label: "Mac and Zen 4"
-related_3_href: "/quickstart/"
-related_3_label: "First steps"
+related_1_href: "/hardware/"
+related_1_label: "Mac and Zen 4"
+related_2_href: "/quickstart/"
+related_2_label: "First steps"
+related_3_href: "/architecture/"
+related_3_label: "Safe A/B updates"
 ---
 
 ## Read boot error logs

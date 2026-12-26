@@ -1,10 +1,10 @@
 # Notes de version
 
-> Découvrez le contenu de Beonux OS 0.0.1 sur nos 12 dépôts.
+> Découvrez le contenu de Beonux OS 0.0.1 sur nos 15 dépôts.
 
 ## Nouveautés de la 0.0.1
 
-Beonux OS 0.0.1 sort ensemble sur les 12 dépôts :
+Beonux OS 0.0.1 sort ensemble sur les 15 dépôts :
 
 - **Cœur A/B sûr :** `/usr` en lecture seule EROFS + `dm-verity`, Btrfs `/home` et `@ai_models`, outil Rust `beonux-upgrade`.
 - **ISO Live et installateur :** Session Wayland Live avec noyaux BORE et LTS, support Apple T2 et Zen 4, Calamares Dusk.

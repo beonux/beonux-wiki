@@ -107,15 +107,15 @@ cur_trouble: ""
 cur_build: " aria-current=\"page\""
 cur_changes: ""
 title: "Build from Source | Beonux Wiki"
-description: "Clone the 12 Beonux repos, build OS images with mkosi, build Live ISOs, and run make test."
+description: "Clone the 15 Beonux repos, build OS images with mkosi, build Live ISOs, and run make test."
 keywords: "build beonux, mkosi, buildiso.sh, archiso, open source"
 translation_key: "building"
 headline: "Build from source"
 lead: "Every part of Beonux lives in open GitHub repos. Build disk images or Live ISOs on your own machine."
 crumb: "Build from source"
 group_label: "Help and source"
-toc_1: "Explore the 12 repos"
-toc_1_id: "explore-the-12-repos"
+toc_1: "Explore the 15 repos"
+toc_1_id: "explore-the-15-repos"
 toc_2: "Build the OS disk image"
 toc_2_id: "build-the-os-disk-image"
 toc_3: "Build the Live ISO"
@@ -133,26 +133,29 @@ changefreq: "weekly"
 layout: "doc"
 related_1_href: "/changelog/"
 related_1_label: "Release notes"
-related_2_href: "/quickstart/"
-related_2_label: "First steps"
-related_3_href: "/architecture/"
-related_3_label: "Safe A/B updates"
+related_2_href: "/architecture/"
+related_2_label: "Safe A/B updates"
+related_3_href: "/quickstart/"
+related_3_label: "First steps"
 ---
 
-## Explore the 12 repos
+## Explore the 15 repos
 
 We split Beonux into clear, small repos under `github.com/beonux` so anyone can read, test, and send fixes fast.
 
 | Repo | What it builds |
 | --- | --- |
-| `beonux-src` | `mkosi` EROFS + `dm-verity` OS images |
+| `beonux-core` | `mkosi` EROFS + `dm-verity` OS images |
 | `beonux-iso` | Live USB ISO builder (`buildiso.sh`) |
 | `beonux-calamares` | Guided desktop installer configs and Dusk theme |
 | `beonux-settings` | Kernel tuning, Niri defaults, and AI tools |
 | `beonux-plymouth` | Dusk and Porcelain centered `b` boot splash |
 | `beonux-upgrade` | Rust A/B update and recovery tool |
+| `beonux-recovery` | EFI recovery tools for boot slots and snapshots |
+| `beonux-decisions` | Rules for updates and rollback, with proofs |
 | `beonux-shell` | Beonux Shell and BeonuxAI Spotlight plugin |
 | `beonux-icons` | Plain `b` logo and Dusk/Porcelain icons |
+| `beonux-fonts` | Beonux Sans and the language fonts |
 | `beonux.github.io` | Main site (`beonux.com`) |
 | `beonux-wiki` | This handbook (`wiki.beonux.com`) |
 | `beonux-press` | Press kit and launch guide |
@@ -160,11 +163,11 @@ We split Beonux into clear, small repos under `github.com/beonux` so anyone can 
 
 ## Build the OS disk image
 
-Clone `beonux-src`, pull the shell and icon assets, run the checks, and build with `mkosi`:
+Clone `beonux-core`, pull the shell and icon assets, run the checks, and build with `mkosi`:
 
 ```bash
-git clone --branch feat/v0.0.1 https://github.com/beonux/beonux-src.git
-cd beonux-src
+git clone --branch feat/v0.0.1 https://github.com/beonux/beonux-core.git
+cd beonux-core
 ./scripts/fetch-beonux-shell.sh
 ./scripts/fetch-beonux-icons.sh
 make test

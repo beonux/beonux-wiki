@@ -25,7 +25,7 @@ Official Beonux OS documentation served at https://wiki.beonux.com. Every link b
 
 - [Fix common issues](troubleshooting.md): Check boot logs, roll back a broken slot, fix display glitches, or reset your desktop files fast.
 - [Build from source](building.md): Every part of Beonux lives in open GitHub repos. Build disk images or Live ISOs on your own machine.
-- [Release notes](changelog.md): See what ships in our first Beonux OS 0.0.1 release across all 12 repos.
+- [Release notes](changelog.md): See what ships in our first Beonux OS 0.0.1 release across all 15 repos.
 
 ## Optional
 
