@@ -1,0 +1,171 @@
+---
+language: "en"
+lang_code: "EN"
+lang_change: "Change language"
+site_path: "/"
+locale_path: "/"
+base_path: "/"
+home_rel: ""
+en_current: " aria-current=\"true\""
+fr_current: ""
+site_url: "https://wiki.beonux.com/"
+form_origin: "https://wiki.beonux.com"
+name: "Beonux Wiki"
+short_name: "Beonux Wiki"
+version_label: "v0.0.1"
+author: "Beonux Project"
+label_version: "Release notes for Beonux OS 0.0.1"
+label_skip: "Skip to main content"
+label_menu: "Menu"
+label_nav: "Main"
+label_langs: "Language"
+label_theme: "Theme"
+label_theme_system: "System"
+label_theme_light: "Porcelain"
+label_theme_dark: "Dusk"
+label_docs: "Handbook"
+label_docs_nav: "Beonux Wiki sections"
+label_footer_nav: "Handbook"
+label_project: "Project"
+label_crumbs: "Breadcrumb"
+label_pager: "Previous and next page"
+label_prev: "Previous"
+label_next: "Next"
+label_toc: "On this page"
+label_updated: "Updated"
+label_edit: "Edit this page on GitHub"
+label_report: "Report an issue"
+label_licence: "Licence"
+label_security: "Security"
+label_copy: "Copy"
+label_copied: "Copied"
+label_copy_page: "Copy page"
+label_copy_page_title: "Copy this page as Markdown"
+label_view_md: "View as Markdown"
+label_related: "Related pages"
+label_ask: "Ask the wiki"
+label_search: "Search the Beonux Wiki"
+search_placeholder: "Search or ask Beonux Wiki"
+find_results: "Sections"
+find_answer: "Answer from Beonux Wiki"
+find_answer_note: "Quoted from Beonux Wiki. Runs in your browser."
+find_sources: "Sources"
+find_none: "No section matches. Try fewer or simpler words."
+find_no_answer: "No direct match. Read the closest guides below."
+find_count: "{n} sections found"
+find_hint: "Enter to open, Esc to close"
+find_loading: "Loading wiki index"
+nav_home: "Home"
+nav_start: "Install"
+nav_guides: "Guides"
+nav_concepts: "Core"
+nav_ref: "Reference"
+nav_changes: "Releases"
+grp_start: "Get started"
+grp_guides: "Desktop and hardware"
+grp_concepts: "Core and local AI"
+grp_ref: "Help and source"
+side_install: "Install Beonux"
+side_quickstart: "First steps"
+side_config: "Speed and tuning"
+side_apps: "Apps and containers"
+side_hardware: "Mac and Zen 4"
+side_arch: "Safe A/B updates"
+side_ai: "Local AI and search"
+side_security: "Security and SSH"
+side_trouble: "Fix common issues"
+side_build: "Build from source"
+side_changes: "Release notes"
+footer_note: "Beonux OS pairs fast CachyOS builds with safe A/B updates, Niri, and local AI."
+copyright: "© 2026 Sebastien Rousseau and Beonux Contributors. MIT Licence."
+screenshot_alt: "Beonux OS boot and desktop screen."
+issues_href: "https://github.com/beonux/beonux-wiki/issues"
+licence_href: "https://github.com/beonux/beonux-wiki/blob/main/LICENSE"
+security_href: "https://github.com/beonux/beonux-wiki/blob/main/SECURITY.md"
+date: "2026-12-20"
+date_label: "20 December 2026"
+slug_install: "installation"
+slug_quickstart: "quickstart"
+slug_config: "configuration"
+slug_apps: "apps"
+slug_hardware: "hardware"
+slug_arch: "architecture"
+slug_ai: "ai-search"
+slug_security: "security"
+slug_trouble: "troubleshooting"
+slug_build: "building"
+slug_changes: "changelog"
+cur_install: ""
+cur_quickstart: ""
+cur_config: " aria-current=\"page\""
+cur_apps: ""
+cur_hardware: ""
+cur_arch: ""
+cur_ai: ""
+cur_security: ""
+cur_trouble: ""
+cur_build: ""
+cur_changes: ""
+title: "Speed and Tuning | Beonux Wiki"
+description: "How Beonux tunes CPU tiers, the CachyOS BORE kernel, disk rules, zram swap, and Wayland."
+keywords: "cachyos bore, sysctl, udev, zram, wayland"
+translation_key: "config"
+headline: "Speed and tuning"
+lead: "Beonux ships pre-tuned for fast frames, low sound lag, and smooth local AI on day one."
+crumb: "Speed and tuning"
+group_label: "Desktop and hardware"
+toc_1: "Two focused CPU tiers"
+toc_1_id: "two-focused-cpu-tiers"
+toc_2: "Kernel and network speed"
+toc_2_id: "kernel-and-network-speed"
+toc_3: "Disk rules and zram swap"
+toc_3_id: "disk-rules-and-zram-swap"
+toc_4: "Wayland and clean audio"
+toc_4_id: "wayland-and-clean-audio"
+prev_href: "/quickstart/"
+prev_label: "First steps"
+next_href: "/apps/"
+next_label: "Apps and containers"
+md_url: "/configuration.md"
+edit_href: "https://github.com/beonux/beonux-wiki/blob/main/content/configuration.md"
+schema: "page"
+changefreq: "weekly"
+layout: "doc"
+related_1_href: "/hardware/"
+related_1_label: "Mac and Zen 4"
+related_2_href: "/installation/"
+related_2_label: "Install Beonux"
+related_3_href: "/changelog/"
+related_3_label: "Release notes"
+---
+
+## Two focused CPU tiers
+
+Beonux builds one desktop for two CPU targets. This keeps builds small while giving your chip full speed.
+
+| Tier | Best for | Key chip support |
+| --- | --- | --- |
+| `x86-64-v3` | Most Intel and AMD PCs, plus MacBook Air 2019 | AVX2, FMA, BMI2 |
+| `znver4` | AMD Ryzen 7000/8000/9000 and Geekom A9 | AVX-512, Zen 4 tuning |
+
+Both builds run the CachyOS BORE kernel. Your mouse and windows stay smooth even when all CPU cores run heavy jobs.
+
+## Kernel and network speed
+
+Beonux splits kernel rules into two clean files under `/usr/lib/sysctl.d/`. They never clash.
+
+The speed file turns on `cake` queueing and `bbr` for steady web speed. It also raises file watch caps for large code repos and keeps disk writes smooth. The hardening file sets `vm.max_map_count = 2147483642` for games and local AI models.
+
+## Disk rules and zram swap
+
+Beonux picks the best disk queue for each drive on boot via udev rules:
+
+- NVMe drives use `none` for direct speed.
+- SATA and VirtIO SSDs use `mq-deadline`.
+- Hard drives use `bfq` so your desktop stays snappy.
+
+Beonux also turns on `zstd` compressed zram swap up to 16 GB. It sets Hugepages to `madvise` so `llama.cpp` loads fast without hitching your desktop. Log files cap at 100 MB so they never fill your drive.
+
+## Wayland and clean audio
+
+Beonux sets native Wayland flags for Firefox, Qt, SDL, and Electron apps. Audio rules grant PipeWire real-time rights so sound stays crisp under load. Interactive shells load `eza`, `bat`, `rg`, `fd`, and `starship` by default.
