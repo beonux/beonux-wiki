@@ -9,7 +9,7 @@ Beonux OS 0.0.1 launches all 15 repos in lockstep:
 - **Safe A/B core:** Read-only EROFS + `dm-verity` `/usr`, Btrfs `/home` and `@ai_models`, and the Rust `beonux-upgrade` tool.
 - **Live ISO and installer:** Wayland Live ISO with BORE and LTS kernels, Apple T2 and Zen 4 support, and Dusk Calamares.
 - **Calm desktop:** Niri, Beonux Shell in Dusk and Porcelain, HiDPI `b` Plymouth splash, and pre-tuned sysctl, udev, and zram.
-- **Apps and local AI:** AppImages in `~/Applications`, Distrobox for AUR, Claude Squad, FTS5 search, `Shift + Tab` hints, and `Qwen2.5-1.5B`.
+- **Apps and local AI:** AppImages in `~/Applications`, Distrobox for AUR, FTS5 search, `Shift + Tab` hints, and `Qwen2.5-1.5B`.
 - **Strong defaults:** Zero open ports, default-deny `nftables`, post-quantum SSH keys, NTS time sync, and locked root.
 
 ## How we version releases

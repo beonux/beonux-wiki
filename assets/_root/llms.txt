@@ -12,7 +12,7 @@ Official Beonux OS documentation served at https://wiki.beonux.com. Every link b
 ## Desktop and hardware
 
 - [Speed and tuning](configuration.md): Beonux ships pre-tuned for fast frames, low sound lag, and smooth local AI on day one.
-- [Apps and containers](apps.md): Run AppImages right from your home folder, use AUR in Distrobox, and manage coding agents in Kitty.
+- [Apps and containers](apps.md): Run AppImages right from your home folder and use AUR in Distrobox.
 - [Mac and Zen 4 hardware](hardware.md): Beonux runs smoothly on Apple Intel T2 laptops and AMD Ryzen Zen 4 desktops right out of the box.
 
 ## Core and local AI

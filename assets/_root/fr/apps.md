@@ -1,6 +1,6 @@
 # Apps et conteneurs
 
-> Lancez vos apps en AppImage, utilisez AUR dans Distrobox et pilotez vos agents code dans Kitty.
+> Lancez vos apps en AppImage et utilisez AUR dans Distrobox.
 
 ## Apps bureau en AppImage
 
@@ -34,15 +34,4 @@ Posez des images d'extension signées dans `/var/lib/extensions/`. Lancez `syste
 ```bash
 systemd-sysext status
 sudo systemd-sysext refresh
-```
-
-## Agents code avec Claude Squad
-
-Beonux inclut `claude-squad`, `tmux` et `git`. Vous pouvez gérer plusieurs agents de code en même temps depuis un seul écran.
-
-Chaque tâche reçoit sa branche Git, son dossier (`git worktree`) et sa session `tmux`. Par défaut, les variables IA pointent vers `127.0.0.1:11434/v1`.
-
-```bash
-claude-squad
-claude-squad -p "aider --model openai/local"
 ```

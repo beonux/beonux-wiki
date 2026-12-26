@@ -1,6 +1,6 @@
 # Apps and containers
 
-> Run AppImages right from your home folder, use AUR in Distrobox, and manage coding agents in Kitty.
+> Run AppImages right from your home folder and use AUR in Distrobox.
 
 ## Desktop apps with AppImage
 
@@ -34,15 +34,4 @@ Power users can drop signed OS add-on images into `/var/lib/extensions/`. Run `s
 ```bash
 systemd-sysext status
 sudo systemd-sysext refresh
-```
-
-## Run coding agents with Claude Squad
-
-Beonux includes `claude-squad`, `tmux`, and `git` out of the box. You can run many coding CLIs at once from one clean terminal view.
-
-Each task gets its own Git branch, folder (`git worktree`), and `tmux` session. Agents edit code in parallel without clashing. By default, Beonux points local AI variables to `127.0.0.1:11434/v1`.
-
-```bash
-claude-squad
-claude-squad -p "aider --model openai/local"
 ```

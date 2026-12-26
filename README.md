@@ -143,7 +143,7 @@ See [verification notes](docs/BENCHMARKS.md).
 
 ### CachyOS-Wiki depth tailored to Beonux OS
 
-Covers every workflow users need from bare-metal USB flashing and Apple Intel T2 setup to Btrfs `@ai_models` subvolumes, `beonux-upgrade` A/B rollbacks, AppImage + Distrobox + `systemd-sysext`, `claude-squad` multi-agent terminal orchestration, offline `Qwen2.5-1.5B` AI setup, and PQC SSH verification.
+Covers every workflow users need from bare-metal USB flashing and Apple Intel T2 setup to Btrfs `@ai_models` subvolumes, `beonux-upgrade` A/B rollbacks, AppImage + Distrobox + `systemd-sysext`, offline `Qwen2.5-1.5B` AI setup, and PQC SSH verification.
 
 ### Zero-telemetry browser search and `llms.txt`
 

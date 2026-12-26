@@ -107,11 +107,11 @@ cur_trouble: ""
 cur_build: ""
 cur_changes: ""
 title: "Apps et conteneurs | Beonux Wiki"
-description: "AppImages dans ~/Applications, pacman et AUR dans Distrobox, sysext et Claude Squad."
-keywords: "appimage, distrobox, aur, sysext, claude-squad"
+description: "AppImages dans ~/Applications, pacman et AUR dans Distrobox, et couches sysext."
+keywords: "appimage, distrobox, aur, sysext"
 translation_key: "apps"
 headline: "Apps et conteneurs"
-lead: "Lancez vos apps en AppImage, utilisez AUR dans Distrobox et pilotez vos agents code dans Kitty."
+lead: "Lancez vos apps en AppImage et utilisez AUR dans Distrobox."
 crumb: "Apps et conteneurs"
 group_label: "Bureau et matériel"
 toc_1: "Apps bureau en AppImage"
@@ -120,8 +120,6 @@ toc_2: "Pacman et AUR via Distrobox"
 toc_2_id: "pacman-et-aur-via-distrobox"
 toc_3: "Couches système sysext"
 toc_3_id: "couches-systeme-sysext"
-toc_4: "Agents code avec Claude Squad"
-toc_4_id: "agents-code-avec-claude-squad"
 prev_href: "/fr/configuration/"
 prev_label: "Vitesse et réglages"
 next_href: "/fr/hardware/"
@@ -135,8 +133,8 @@ related_1_href: "/fr/architecture/"
 related_1_label: "Mises à jour A/B"
 related_2_href: "/fr/changelog/"
 related_2_label: "Notes de version"
-related_3_href: "/fr/ai-search/"
-related_3_label: "IA locale et recherche"
+related_3_href: "/fr/building/"
+related_3_label: "Compiler les sources"
 ---
 
 ## Apps bureau en AppImage
@@ -171,15 +169,4 @@ Posez des images d'extension signées dans `/var/lib/extensions/`. Lancez `syste
 ```bash
 systemd-sysext status
 sudo systemd-sysext refresh
-```
-
-## Agents code avec Claude Squad
-
-Beonux inclut `claude-squad`, `tmux` et `git`. Vous pouvez gérer plusieurs agents de code en même temps depuis un seul écran.
-
-Chaque tâche reçoit sa branche Git, son dossier (`git worktree`) et sa session `tmux`. Par défaut, les variables IA pointent vers `127.0.0.1:11434/v1`.
-
-```bash
-claude-squad
-claude-squad -p "aider --model openai/local"
 ```

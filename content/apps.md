@@ -107,11 +107,11 @@ cur_trouble: ""
 cur_build: ""
 cur_changes: ""
 title: "Apps and Containers | Beonux Wiki"
-description: "Run AppImages in ~/Applications, use pacman and AUR in Distrobox, add sysext layers, and run Claude Squad."
-keywords: "appimage, distrobox, aur, sysext, claude-squad"
+description: "Run AppImages in ~/Applications, use pacman and AUR in Distrobox, and add sysext layers."
+keywords: "appimage, distrobox, aur, sysext"
 translation_key: "apps"
 headline: "Apps and containers"
-lead: "Run AppImages right from your home folder, use AUR in Distrobox, and manage coding agents in Kitty."
+lead: "Run AppImages right from your home folder and use AUR in Distrobox."
 crumb: "Apps and containers"
 group_label: "Desktop and hardware"
 toc_1: "Desktop apps with AppImage"
@@ -120,8 +120,6 @@ toc_2: "Pacman and AUR in Distrobox"
 toc_2_id: "pacman-and-aur-in-distrobox"
 toc_3: "Add system layers with sysext"
 toc_3_id: "add-system-layers-with-sysext"
-toc_4: "Run coding agents with Claude Squad"
-toc_4_id: "run-coding-agents-with-claude-squad"
 prev_href: "/configuration/"
 prev_label: "Speed and tuning"
 next_href: "/hardware/"
@@ -171,15 +169,4 @@ Power users can drop signed OS add-on images into `/var/lib/extensions/`. Run `s
 ```bash
 systemd-sysext status
 sudo systemd-sysext refresh
-```
-
-## Run coding agents with Claude Squad
-
-Beonux includes `claude-squad`, `tmux`, and `git` out of the box. You can run many coding CLIs at once from one clean terminal view.
-
-Each task gets its own Git branch, folder (`git worktree`), and `tmux` session. Agents edit code in parallel without clashing. By default, Beonux points local AI variables to `127.0.0.1:11434/v1`.
-
-```bash
-claude-squad
-claude-squad -p "aider --model openai/local"
 ```
