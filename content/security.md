@@ -135,8 +135,8 @@ related_1_href: "/changelog/"
 related_1_label: "Release notes"
 related_2_href: "/ai-search/"
 related_2_label: "Local AI and search"
-related_3_href: "/configuration/"
-related_3_label: "Speed and tuning"
+related_3_href: "/quickstart/"
+related_3_label: "First steps"
 ---
 
 ## Zero open network ports

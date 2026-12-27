@@ -107,14 +107,14 @@ cur_trouble: ""
 cur_build: " aria-current=\"page\""
 cur_changes: ""
 title: "Compiler les sources | Beonux Wiki"
-description: "Explorer les 15 dépôts Beonux, créer une image mkosi, bâtir l'ISO Live et lancer make test."
+description: "Explorer les 16 dépôts Beonux, créer une image mkosi, bâtir l'ISO Live et lancer make test."
 keywords: "compiler beonux, mkosi, buildiso.sh, archiso"
 translation_key: "building"
 headline: "Compiler les sources"
 lead: "Tout le code de Beonux est libre sur GitHub. Créez vos propres images disque ou ISO Live chez vous."
 crumb: "Compiler les sources"
 group_label: "Aide et code source"
-toc_1: "Les 15 dépôts Beonux"
+toc_1: "Les 16 dépôts Beonux"
 toc_1_id: "les-15-depots-beonux"
 toc_2: "Créer l'image disque OS"
 toc_2_id: "creer-limage-disque-os"
@@ -139,21 +139,22 @@ related_3_href: "/fr/installation/"
 related_3_label: "Installer Beonux"
 ---
 
-## Les 15 dépôts Beonux
+## Les 16 dépôts Beonux
 
-Nous rangeons Beonux en 15 petits dépôts clairs sous `github.com/beonux` pour lire et tester vite.
+Nous rangeons Beonux en 16 petits dépôts clairs sous `github.com/beonux` pour lire et tester vite.
 
 | Dépôt | Rôle |
 | --- | --- |
 | `beonux-core` | Images OS EROFS + `dm-verity` (`mkosi`) |
 | `beonux-iso` | Outil ISO Live (`buildiso.sh`) |
 | `beonux-calamares` | Installateur graphique et thème Dusk |
-| `beonux-settings` | Réglages noyau, Niri et outils IA |
+| `beonux-settings` | Réglages noyau, Niri et Réglages Système |
+| `beonux-ai` | L'assistant hors ligne, éteint tant que vous ne l'activez pas |
 | `beonux-plymouth` | Écran de démarrage `b` Dusk et Porcelaine |
 | `beonux-upgrade` | Outil Rust de mise à jour A/B et secours |
 | `beonux-recovery` | Outils de secours EFI pour le démarrage et les instantanés |
 | `beonux-decisions` | Règles de mise à jour et de retour arrière, avec preuves |
-| `beonux-shell` | Bureau Beonux Shell et plugin BeonuxAI |
+| `beonux-shell` | Bureau Beonux Shell |
 | `beonux-icons` | Logo `b` pur et thèmes d'icônes |
 | `beonux-fonts` | Beonux Sans et les polices par langue |
 | `beonux.github.io` | Site principal (`beonux.com`) |
