@@ -147,7 +147,7 @@ Installez Beonux sur un vrai PC pour un GPU fluide et un son net. Prévoyez 3 Go
 
 | Matériel | Minimum | Idéal |
 | --- | --- | --- |
-| CPU | 64-bit `x86-64-v3` (Intel ou MacBook Air 2019) | AMD Ryzen Zen 4 (`znver4`) |
+| CPU | 64-bit `x86-64-v3` (Intel ; Mac Intel pas encore testés) | AMD Ryzen Zen 4 (`znver4`) |
 | RAM | 3 Go | 8 Go ou plus |
 | Disque | 30 Go | SSD / NVMe 50 Go+ |
 | Clé USB | 8 Go USB 3.0 | 16 Go USB 3.0 |

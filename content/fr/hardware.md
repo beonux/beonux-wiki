@@ -107,7 +107,7 @@ cur_trouble: ""
 cur_build: ""
 cur_changes: ""
 title: "Matériel Mac et Zen 4 | Beonux Wiki"
-description: "Guide pour MacBook Air 2019 (T2), AMD Ryzen Zen 4 (Geekom A9), écrans Retina et Wi-Fi iwd."
+description: "Guide pour AMD Ryzen Zen 4 (Geekom A9), écrans Retina et Wi-Fi iwd, et essais à faire sur MacBook Air 2019 (T2)."
 keywords: "macbook air 2019 linux, apple t2, amd zen 4, geekom a9, iwd"
 translation_key: "hardware"
 headline: "Matériel Mac et Zen 4"
@@ -131,17 +131,17 @@ edit_href: "https://github.com/beonux/beonux-wiki/blob/main/content/fr/hardware.
 schema: "page"
 changefreq: "weekly"
 layout: "doc"
-related_1_href: "/fr/troubleshooting/"
-related_1_label: "Dépannage"
-related_2_href: "/fr/installation/"
-related_2_label: "Installer Beonux"
+related_1_href: "/fr/installation/"
+related_1_label: "Installer Beonux"
+related_2_href: "/fr/troubleshooting/"
+related_2_label: "Dépannage"
 related_3_href: "/fr/configuration/"
 related_3_label: "Vitesse et réglages"
 ---
 
 ## MacBook Air 2019
 
-Démarrez Beonux sur un MacBook Air 2019 (`MacBookAir8,2`) en quatre étapes :
+Personne n'a encore testé Beonux sur ce Mac. Gardez macOS et essayez la clé Live avant toute installation. Sur un MacBook Air 2019 (`MacBookAir8,2`), les étapes devraient être :
 
 1. Ouvrez macOS Recovery (**Cmd + R**) puis **Utilitaire Sécurité au démarrage**.
 2. Choisissez **Aucune sécurité** et activez le boot USB.

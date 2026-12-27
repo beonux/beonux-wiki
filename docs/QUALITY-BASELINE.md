@@ -18,13 +18,13 @@ Measured **26** built pages (13 EN, 13 FR). Failing pages: **0**.
 | `/fr/building/` | FR | 95.6 | 16w | 2 | 19w | 0.0% | n/a | **PASS** | — |
 | `/fr/changelog/` | FR | 110.5 | 13w | 2 | 13w | 0.0% | n/a | **PASS** | — |
 | `/fr/configuration/` | FR | 100.1 | 17w | 3 | 17w | 0.0% | n/a | **PASS** | — |
-| `/fr/hardware/` | FR | 97.7 | 19w | 3 | 19w | 0.0% | n/a | **PASS** | — |
+| `/fr/hardware/` | FR | 96.2 | 19w | 3 | 19w | 0.0% | n/a | **PASS** | — |
 | `/fr/` | FR | 92.5 | 14w | 3 | 14w | 0.0% | n/a | **PASS** | — |
 | `/fr/installation/` | FR | 82.5 | 18w | 4 | 13w | 5.9% | n/a | **PASS** | — |
 | `/fr/quickstart/` | FR | 92.8 | 15w | 3 | 14w | 0.0% | n/a | **PASS** | — |
 | `/fr/security/` | FR | 92.4 | 15w | 3 | 15w | 0.0% | n/a | **PASS** | — |
 | `/fr/troubleshooting/` | FR | 85.4 | 19w | 3 | 19w | 0.0% | n/a | **PASS** | — |
-| `/hardware/` | EN | 85.5 | 19w | 3 | 19w | 0.0% | n/a | **PASS** | — |
+| `/hardware/` | EN | 85.1 | 19w | 3 | 19w | 0.0% | n/a | **PASS** | — |
 | `/` | EN | 79.7 | 16w | 3 | 16w | 0.0% | n/a | **PASS** | — |
 | `/installation/` | EN | 81.8 | 19w | 4 | 15w | 0.0% | n/a | **PASS** | — |
 | `/quickstart/` | EN | 83.4 | 19w | 3 | 16w | 0.0% | n/a | **PASS** | — |

@@ -107,7 +107,7 @@ cur_trouble: ""
 cur_build: ""
 cur_changes: ""
 title: "Mac and Zen 4 Hardware | Beonux Wiki"
-description: "Run Beonux cleanly on Apple MacBook Air 2019 (T2), AMD Zen 4 (Geekom A9), Retina screens, and Wi-Fi."
+description: "Set up Beonux on AMD Zen 4 (Geekom A9), Retina screens and Wi-Fi, and see what to try on a MacBook Air 2019 (T2)."
 keywords: "macbook air 2019 linux, apple t2, amd zen 4, geekom a9, iwd wifi"
 translation_key: "hardware"
 headline: "Mac and Zen 4 hardware"
@@ -141,7 +141,7 @@ related_3_label: "Install Beonux"
 
 ## Apple MacBook Air 2019
 
-You can boot and install Beonux on an Intel MacBook Air 2019 (`MacBookAir8,2`) in four quick steps:
+Nobody has tested Beonux on this Mac yet. Keep macOS, and try the Live USB before you install anything. For an Intel MacBook Air 2019 (`MacBookAir8,2`), the steps should be:
 
 1. Start macOS Recovery (**Cmd + R**) and open **Startup Security Utility**.
 2. Set Secure Boot to **No Security** and allow USB boot.

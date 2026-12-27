@@ -4,7 +4,7 @@
 
 ## Apple MacBook Air 2019
 
-You can boot and install Beonux on an Intel MacBook Air 2019 (`MacBookAir8,2`) in four quick steps:
+Nobody has tested Beonux on this Mac yet. Keep macOS, and try the Live USB before you install anything. For an Intel MacBook Air 2019 (`MacBookAir8,2`), the steps should be:
 
 1. Start macOS Recovery (**Cmd + R**) and open **Startup Security Utility**.
 2. Set Secure Boot to **No Security** and allow USB boot.

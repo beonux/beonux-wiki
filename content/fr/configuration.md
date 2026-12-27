@@ -145,7 +145,7 @@ Beonux compile un seul bureau pour deux familles de puces. Cela réduit le poids
 
 | Palier | Pour qui | Fonctions clés |
 | --- | --- | --- |
-| `x86-64-v3` | PC Intel et AMD courants, MacBook Air 2019 | AVX2, FMA, BMI2 |
+| `x86-64-v3` | PC Intel et AMD courants. MacBook Air 2019 pas encore testé | AVX2, FMA, BMI2 |
 | `znver4` | AMD Ryzen 7000/8000/9000 et Geekom A9 | AVX-512, Zen 4 |
 
 Les deux versions tournent sur le noyau CachyOS BORE. Votre souris reste fluide même quand tous les cœurs travaillent fort.

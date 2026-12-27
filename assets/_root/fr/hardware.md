@@ -4,7 +4,7 @@
 
 ## MacBook Air 2019
 
-Démarrez Beonux sur un MacBook Air 2019 (`MacBookAir8,2`) en quatre étapes :
+Personne n'a encore testé Beonux sur ce Mac. Gardez macOS et essayez la clé Live avant toute installation. Sur un MacBook Air 2019 (`MacBookAir8,2`), les étapes devraient être :
 
 1. Ouvrez macOS Recovery (**Cmd + R**) puis **Utilitaire Sécurité au démarrage**.
 2. Choisissez **Aucune sécurité** et activez le boot USB.

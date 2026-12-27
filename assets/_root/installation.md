@@ -8,7 +8,7 @@ Install Beonux on real hardware for best speed and clean GPU drivers. You need a
 
 | Part | Minimum | Best choice |
 | --- | --- | --- |
-| CPU | 64-bit `x86-64-v3` (Intel Haswell+ or MacBook Air 2019) | AMD Ryzen Zen 4 (`znver4`) or newer Intel |
+| CPU | 64-bit `x86-64-v3` (Intel Haswell or newer; Intel Macs are not tested yet) | AMD Ryzen Zen 4 (`znver4`) or newer Intel |
 | RAM | 3 GB | 8 GB or more |
 | Disk | 30 GB | 50 GB+ SSD or NVMe |
 | USB stick | 8 GB USB 3.0 | 16 GB USB 3.0 |
