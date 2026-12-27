@@ -16,6 +16,7 @@ build: search
 	@cp CNAME public/CNAME
 
 check:
+	@python3 scripts/check-diagrams.py
 	@python3 scripts/check-readme.py
 	@python3 tools/build_search.py --check
 	@python3 -c 'import tomllib; tomllib.load(open("ssg.toml", "rb"))'
