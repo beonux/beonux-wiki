@@ -20,7 +20,7 @@
 </p>
 
 <p align="center">
-  <img src="https://cloudcdn.pro/beonux-shell/v1/images/demo-0.0.1.gif" alt="Beonux OS desktop documented in the official Beonux Wiki." width="100%" />
+  <img src="https://cloudcdn.pro/beonux-shell/v1/images/demo-1200-0.0.1.webp" alt="Beonux OS desktop documented in the official Beonux Wiki." width="100%" />
 </p>
 
 ---
