@@ -9,7 +9,7 @@ Beonux builds one desktop for two CPU targets. This keeps builds small while giv
 | Tier | Best for | Key chip support |
 | --- | --- | --- |
 | `x86-64-v3` | Most Intel and AMD PCs. The MacBook Air 2019 is not tested yet | AVX2, FMA, BMI2 |
-| `znver4` | AMD Ryzen 7000/8000/9000 and Geekom A9 | AVX-512, Zen 4 tuning |
+| `znver4` | AMD Ryzen 7000/8000/9000 | AVX-512, Zen 4 tuning |
 
 Both builds run the CachyOS BORE kernel. Your mouse and windows stay smooth even when all CPU cores run heavy jobs.
 
