@@ -58,26 +58,26 @@ find_loading: "Loading wiki index"
 nav_home: "Home"
 nav_start: "Install"
 nav_guides: "Guides"
-nav_concepts: "Core"
+nav_concepts: "How it works"
 nav_ref: "Reference"
 nav_changes: "Releases"
 grp_start: "Get started"
 grp_guides: "Desktop and hardware"
-grp_concepts: "Core and local AI"
+grp_concepts: "How it works"
 grp_ref: "Help and source"
 side_install: "Install Beonux"
 side_quickstart: "First steps"
 side_config: "Speed and tuning"
 side_apps: "Apps and containers"
 side_hardware: "Mac and Zen 4"
-side_arch: "Safe A/B updates"
+side_arch: "Updates"
 side_ai: "Local AI and search"
 side_security: "Security and SSH"
 side_trouble: "Fix common issues"
 side_build: "Build from source"
 side_changes: "Release notes"
-footer_note: "Beonux OS pairs fast CachyOS builds with safe A/B updates, Niri, and local AI."
-copyright: "© 2026 Sebastien Rousseau and Beonux Contributors. MIT Licence."
+footer_note: "Beonux OS pairs fast CachyOS builds with safe A/B updates, scrolling windows, and local AI."
+copyright: "Code under MIT or Apache-2.0."
 screenshot_alt: "Beonux OS boot and desktop screen."
 issues_href: "https://github.com/beonux/beonux-wiki/issues"
 licence_href: "https://github.com/beonux/beonux-wiki/blob/main/LICENSE"
@@ -107,11 +107,11 @@ cur_trouble: ""
 cur_build: ""
 cur_changes: ""
 title: "First Steps | Beonux Wiki"
-description: "Learn what runs on first sign-in, key Niri shortcuts, and how to switch Dusk and Porcelain themes."
-keywords: "beonux shortcuts, niri keys, dusk porcelain"
+description: "Sign in for the first time, learn the keyboard shortcuts, switch between light and dark, and check that your system is healthy."
+keywords: "beonux shortcuts, scrolling windows, dusk porcelain"
 translation_key: "quickstart"
 headline: "First steps"
-lead: "Sign in to a ready Niri desktop, learn nine quick shortcuts, and pick Dusk or Porcelain."
+lead: "Your first ten minutes: sign in, move between windows and choose a light or dark look."
 crumb: "First steps"
 group_label: "Get started"
 toc_1: "Your first sign-in"
@@ -131,8 +131,8 @@ edit_href: "https://github.com/beonux/beonux-wiki/blob/main/content/quickstart.m
 schema: "page"
 changefreq: "weekly"
 layout: "doc"
-related_1_href: "/ai-search/"
-related_1_label: "Local AI and search"
+related_1_href: "/hardware/"
+related_1_label: "Mac and Zen 4"
 related_2_href: "/troubleshooting/"
 related_2_label: "Fix common issues"
 related_3_href: "/changelog/"
@@ -141,29 +141,37 @@ related_3_label: "Release notes"
 
 ## Your first sign-in
 
-At startup, Beonux shows a clean centered **b** mark with a slim bar. Press **Esc** any time to watch the boot text log instead.
+At startup you see the **b** mark and a thin bar. Press **Esc** to read the startup messages instead.
 
-When you sign in the first time, Beonux creates `~/Applications` and copies default configs for Niri, Shell, Kitty, and search. It never touches files you edit later. It also makes zero web calls at login.
+When you sign in the first time, Beonux creates `~/Applications` and copies default configs for windows, shell, Kitty, and search. It never touches files you edit later. This first sign-in needs no network. After that, the desktop goes online for the time, updates and weather.
 
 ## Key desktop shortcuts
 
-Niri lines up your windows in a smooth strip from left to right. New windows open beside old ones, so nothing shrinks.
+Your windows stand side by side in one long row. Open another and the rest keep their width.
 
 | Keys | What it does |
 | --- | --- |
-| `Super + Space` | Open search, app launcher, and BeonuxAI |
-| `Super + Enter` | Open Kitty terminal |
-| `Super + E` | Open Yazi files |
-| `Super + H` / `L` | Move focus left or right |
-| `Super + Shift + H` / `L` | Move the window left or right |
-| `Super + Tab` | Show all open spaces |
-| `Super + A` | Open the Control Centre |
-| `Super + Q` | Close the current window |
-| `Shift + Tab` (in Zsh) | Show command hints without running them |
+| `Super + Space` | Open an app |
+| `Super + Enter` | Open Kitty, the terminal |
+| `Super + Alt + E` | Open Files |
+| `Super + Alt + ←` or `→` | Go to the window on the left or right |
+| `Ctrl + Super + Alt + ←` or `→` | Move the window left or right |
+| `Super + Alt + R` | Change the width of the window |
+| `Super + Alt + F` | Make the window as wide as the screen |
+| `Super + Tab` | See every window at once |
+| `Super + Alt + V` | See what you copied |
+| `Super + Alt + I` | Read your notifications |
+| `Super + Alt + Space` | Open the Control Centre |
+| `Super + Shift + 4` | Take a picture of part of the screen |
+| `Super + Q` | Close the window |
+| `Super + Escape` | Lock the screen |
+| `Shift + Tab` (in Zsh) | See command hints without running them |
+
+Super is the Windows key on a PC keyboard and Command on a Mac keyboard.
 
 ## Switch Dusk and Porcelain
 
-Press **Super + A** to open the Control Centre. Open **Settings**, then **Appearance**, then pick **Dusk** for dark rooms or **Porcelain** for daylight. Both modes swap wall art and icons right away.
+Prefer a dark screen at night? Press **Super + Alt + Space** to open the Control Centre. Open **Settings**, then **Appearance**, and pick **Dusk**. **Porcelain** is the light look.
 
 ## Run a quick health check
 

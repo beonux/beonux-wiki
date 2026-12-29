@@ -58,26 +58,26 @@ find_loading: "Chargement de l'index"
 nav_home: "Accueil"
 nav_start: "Installer"
 nav_guides: "Guides"
-nav_concepts: "Cœur"
+nav_concepts: "Fonctionnement"
 nav_ref: "Aide"
 nav_changes: "Versions"
 grp_start: "Démarrer"
 grp_guides: "Bureau et matériel"
-grp_concepts: "Cœur et IA locale"
+grp_concepts: "Le fonctionnement"
 grp_ref: "Aide et code source"
 side_install: "Installer Beonux"
 side_quickstart: "Premiers pas"
 side_config: "Vitesse et réglages"
 side_apps: "Apps et conteneurs"
 side_hardware: "Mac et Zen 4"
-side_arch: "Mises à jour A/B"
+side_arch: "Mises à jour"
 side_ai: "IA locale et recherche"
 side_security: "Sécurité et SSH"
 side_trouble: "Dépannage"
 side_build: "Compiler les sources"
 side_changes: "Notes de version"
-footer_note: "Beonux OS allie vitesse CachyOS, mises à jour A/B sûres, Niri et IA locale."
-copyright: "© 2026 Sebastien Rousseau et contributeurs Beonux. Licence MIT."
+footer_note: "Beonux OS allie vitesse CachyOS, mises à jour A/B sûres, fenêtres défilantes et IA locale."
+copyright: "Code sous licence MIT ou Apache-2.0."
 screenshot_alt: "Écran de démarrage et bureau Beonux OS."
 issues_href: "https://github.com/beonux/beonux-wiki/issues"
 licence_href: "https://github.com/beonux/beonux-wiki/blob/main/LICENSE"
@@ -107,23 +107,23 @@ cur_trouble: ""
 cur_build: ""
 cur_changes: ""
 title: "IA locale et recherche | Beonux Wiki"
-description: "Assistant hors ligne, recherche SQLite FTS5, Maj + Tab dans Zsh et modèle Qwen2.5-1.5B vérifié."
+description: "Trouvez vos applis avec Super + Espace, obtenez des idées de commandes et activez un assistant local qui reste sur votre PC."
 keywords: "beonux-assist, beonux-search, sqlite fts5, qwen2.5, maj tab"
 translation_key: "ai-search"
-headline: "IA locale et recherche"
-lead: "Posez vos questions hors ligne, cherchez partout vite et gardez la main sur vos fichiers privés."
+headline: "Demandez et trouvez, sur votre PC"
+lead: "Beonux a un assistant, mais il vous attend. Vous le téléchargez vous-même, et il ne lit vos fichiers que si vous l'autorisez."
 crumb: "IA locale et recherche"
-group_label: "Cœur et IA locale"
+group_label: "Le fonctionnement"
 toc_1: "Activer le modèle local"
 toc_1_id: "activer-le-modele-local"
-toc_2: "Ouvrir BeonuxAI avec Super + Espace"
-toc_2_id: "ouvrir-beonuxai-avec-super-espace"
+toc_2: "Demander avec Super + Espace"
+toc_2_id: "demander-avec-super-espace"
 toc_3: "Idées de commande avec Maj + Tab"
 toc_3_id: "idees-de-commande-avec-maj-tab"
 toc_4: "Gérer la recherche et la vie privée"
 toc_4_id: "gerer-la-recherche-et-la-vie-privee"
 prev_href: "/fr/architecture/"
-prev_label: "Mises à jour A/B"
+prev_label: "Mises à jour"
 next_href: "/fr/security/"
 next_label: "Sécurité et SSH"
 md_url: "/fr/ai-search.md"
@@ -136,14 +136,14 @@ related_1_label: "Premiers pas"
 related_2_href: "/fr/changelog/"
 related_2_label: "Notes de version"
 related_3_href: "/fr/architecture/"
-related_3_label: "Mises à jour A/B"
+related_3_label: "Mises à jour"
 ---
 
 ## Activer le modèle local
 
-Beonux inclut `llama.cpp` réglé sur `127.0.0.1:11434`. Le service écoute uniquement votre PC et n'envoie rien sur le web.
+L'assistant est éteint tant que vous ne l'installez pas. Son modèle tourne sur votre ordinateur, avec `llama.cpp`.
 
-Pour télécharger **Qwen2.5-1.5B-Instruct** avec contrôle SHA-256 et lancer le service local, tapez :
+Cette commande télécharge le modèle **Qwen2.5-1.5B-Instruct**, le vérifie avec SHA-256 et lance le service :
 
 ```bash
 beonux-assist setup
@@ -152,9 +152,15 @@ systemctl --user status beonux-ai.service
 
 Cliquez aussi sur **Set Up Local Offline AI** dans le menu de l'ISO Live. Même sans modèle, `beonux-assist` répond déjà aux questions clés sur Beonux.
 
-## Ouvrir BeonuxAI avec Super + Espace
+Le modèle tourne sous votre compte, et non comme un service du système. Il n’a aucun port réseau : les autres ordinateurs ne peuvent pas l’atteindre. Il répond par un seul fichier privé, dans un dossier que seul votre compte peut ouvrir.
 
-Appuyez sur **Super + Espace** sur le bureau. Tapez un nom d'app ou de fichier pour l'ouvrir vite. Commencez par `?` pour poser une question à votre assistant local.
+Cinq minutes après votre dernière question, le modèle quitte la mémoire. La question suivante le fait revenir.
+
+## Demander avec Super + Espace
+
+Appuyez sur **Super + Espace** sur le bureau. Tapez le nom d'une appli pour l'ouvrir. Commencez par `?` pour poser une question à votre assistant local.
+
+Le même `?` trouve aussi vos fichiers, si vous l'autorisez. Ouvrez System Settings, puis **Beonux AI**, et activez **Read your files**. Avant cela, aucun fichier n'est lu.
 
 ## Idées de commande avec Maj + Tab
 

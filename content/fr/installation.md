@@ -58,26 +58,26 @@ find_loading: "Chargement de l'index"
 nav_home: "Accueil"
 nav_start: "Installer"
 nav_guides: "Guides"
-nav_concepts: "Cœur"
+nav_concepts: "Fonctionnement"
 nav_ref: "Aide"
 nav_changes: "Versions"
 grp_start: "Démarrer"
 grp_guides: "Bureau et matériel"
-grp_concepts: "Cœur et IA locale"
+grp_concepts: "Le fonctionnement"
 grp_ref: "Aide et code source"
 side_install: "Installer Beonux"
 side_quickstart: "Premiers pas"
 side_config: "Vitesse et réglages"
 side_apps: "Apps et conteneurs"
 side_hardware: "Mac et Zen 4"
-side_arch: "Mises à jour A/B"
+side_arch: "Mises à jour"
 side_ai: "IA locale et recherche"
 side_security: "Sécurité et SSH"
 side_trouble: "Dépannage"
 side_build: "Compiler les sources"
 side_changes: "Notes de version"
 footer_note: "Beonux OS allie vitesse CachyOS, mises à jour A/B sûres, Niri et IA locale."
-copyright: "© 2026 Sebastien Rousseau et contributeurs Beonux. Licence MIT."
+copyright: "Code sous licence MIT ou Apache-2.0."
 screenshot_alt: "Écran de démarrage et bureau Beonux OS."
 issues_href: "https://github.com/beonux/beonux-wiki/issues"
 licence_href: "https://github.com/beonux/beonux-wiki/blob/main/LICENSE"
@@ -111,19 +111,19 @@ description: "Prérequis matériel, contrôle SHA-256, clé USB et installation 
 keywords: "installer beonux, cle usb, ventoy, rufus, calamares"
 translation_key: "install"
 headline: "Installer Beonux"
-lead: "Testez Beonux sur clé USB sans toucher à votre disque, puis installez vite."
+lead: "Essayez Beonux depuis une clé USB, sans toucher à votre disque. Installez-le ensuite s'il vous convient."
 crumb: "Installer Beonux"
 group_label: "Démarrer"
 toc_1: "Ce qu'il vous faut"
-toc_1_id: "ce-quil-vous-faut"
-toc_2: "Vérifier le hash ISO"
-toc_2_id: "verifier-le-hash-iso"
-toc_3: "Graver la clé USB"
-toc_3_id: "graver-la-cle-usb"
+toc_1_id: "ce-qu-il-vous-faut"
+toc_2: "Vérifier le fichier téléchargé"
+toc_2_id: "verifier-le-fichier-telecharge"
+toc_3: "Écrire la clé USB"
+toc_3_id: "ecrire-la-cle-usb"
 toc_4: "Lancer la session Live"
 toc_4_id: "lancer-la-session-live"
 toc_5: "Lancer l'installateur"
-toc_5_id: "lancer-linstallateur"
+toc_5_id: "lancer-l-installateur"
 prev_href: "/fr/"
 prev_label: "Accueil"
 next_href: "/fr/quickstart/"
@@ -137,23 +137,28 @@ related_1_href: "/fr/hardware/"
 related_1_label: "Mac et Zen 4"
 related_2_href: "/fr/configuration/"
 related_2_label: "Vitesse et réglages"
-related_3_href: "/fr/quickstart/"
-related_3_label: "Premiers pas"
+related_3_href: "/fr/changelog/"
+related_3_label: "Notes de version"
 ---
 
 ## Ce qu'il vous faut
 
-Installez Beonux sur un vrai PC pour un GPU fluide et un son net. Prévoyez 3 Go de RAM, 30 Go de disque et une clé USB de 8 Go. Pour un usage fluide, visez 8 Go de RAM et un SSD de 50 Go.
+Installez Beonux sur un vrai ordinateur plutôt que dans une machine virtuelle. Prévoyez 30 Go de disque et une clé USB de 8 Go.
+
+Nous conseillons 8 Go de mémoire, et nous testons avec 4 Go dans une machine virtuelle. Le pilote de NVIDIA n'est pas encore inclus, et aucune carte NVIDIA n'a été essayée.
+
+**Sur un PC avec Windows, commencez par ceci.** Trouvez votre clé de récupération BitLocker et gardez-la ailleurs que sur ce PC. Désactivez ensuite Secure Boot, car Beonux n'est pas signé pour lui.
 
 | Matériel | Minimum | Idéal |
 | --- | --- | --- |
 | CPU | 64-bit `x86-64-v3` (Intel ; Mac Intel pas encore testés) | AMD Ryzen Zen 4 (`znver4`) |
-| RAM | 3 Go | 8 Go ou plus |
+| Mémoire | 4 Go (le minimum testé) | 8 Go ou plus |
+| Carte graphique | Intel ou AMD | Intel ou AMD |
 | Disque | 30 Go | SSD / NVMe 50 Go+ |
 | Clé USB | 8 Go USB 3.0 | 16 Go USB 3.0 |
-| Réseau | Web pour l'install en ligne | Câble ou Wi-Fi |
+| Réseau | Connexion Internet pour l'installation en ligne | Câble ou Wi-Fi |
 
-## Vérifier le hash ISO
+## Vérifier le fichier téléchargé
 
 Dès la publication, téléchargez l’ISO de votre processeur et ses fichiers .sha256 et .sig depuis les [versions Beonux](https://github.com/beonux/beonux-iso/releases). Vérifiez l’empreinte de la clé publique auprès du projet par un canal indépendant. Dans le dépôt beonux-iso, lancez cette commande.
 
@@ -163,7 +168,9 @@ key=/path/to/trusted-release.pub
 ./scripts/verify-iso.sh "$iso" --pubkey "$key"
 ```
 
-## Graver la clé USB
+## Écrire la clé USB
+
+Sous Windows ou sur un Mac, suivez le [guide USB sur beonux.com](https://beonux.com/fr/live-usb/#usb). Les commandes ci-dessous sont pour Linux.
 
 Identifiez votre clé USB par sa taille et son modèle. Remplacez /dev/sdX par la clé entière. Son contenu sera effacé.
 

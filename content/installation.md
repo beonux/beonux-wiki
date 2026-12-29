@@ -58,26 +58,26 @@ find_loading: "Loading wiki index"
 nav_home: "Home"
 nav_start: "Install"
 nav_guides: "Guides"
-nav_concepts: "Core"
+nav_concepts: "How it works"
 nav_ref: "Reference"
 nav_changes: "Releases"
 grp_start: "Get started"
 grp_guides: "Desktop and hardware"
-grp_concepts: "Core and local AI"
+grp_concepts: "How it works"
 grp_ref: "Help and source"
 side_install: "Install Beonux"
 side_quickstart: "First steps"
 side_config: "Speed and tuning"
 side_apps: "Apps and containers"
 side_hardware: "Mac and Zen 4"
-side_arch: "Safe A/B updates"
+side_arch: "Updates"
 side_ai: "Local AI and search"
 side_security: "Security and SSH"
 side_trouble: "Fix common issues"
 side_build: "Build from source"
 side_changes: "Release notes"
 footer_note: "Beonux OS pairs fast CachyOS builds with safe A/B updates, Niri, and local AI."
-copyright: "© 2026 Sebastien Rousseau and Beonux Contributors. MIT Licence."
+copyright: "Code under MIT or Apache-2.0."
 screenshot_alt: "Beonux OS boot and desktop screen."
 issues_href: "https://github.com/beonux/beonux-wiki/issues"
 licence_href: "https://github.com/beonux/beonux-wiki/blob/main/LICENSE"
@@ -116,8 +116,8 @@ crumb: "Install Beonux"
 group_label: "Get started"
 toc_1: "What you need"
 toc_1_id: "what-you-need"
-toc_2: "Check the ISO hash"
-toc_2_id: "check-the-iso-hash"
+toc_2: "Check the file you downloaded"
+toc_2_id: "check-the-file-you-downloaded"
 toc_3: "Flash a USB stick"
 toc_3_id: "flash-a-usb-stick"
 toc_4: "Boot the live desktop"
@@ -133,27 +133,32 @@ edit_href: "https://github.com/beonux/beonux-wiki/blob/main/content/installation
 schema: "page"
 changefreq: "weekly"
 layout: "doc"
-related_1_href: "/configuration/"
-related_1_label: "Speed and tuning"
-related_2_href: "/hardware/"
-related_2_label: "Mac and Zen 4"
-related_3_href: "/troubleshooting/"
-related_3_label: "Fix common issues"
+related_1_href: "/hardware/"
+related_1_label: "Mac and Zen 4"
+related_2_href: "/configuration/"
+related_2_label: "Speed and tuning"
+related_3_href: "/changelog/"
+related_3_label: "Release notes"
 ---
 
 ## What you need
 
-Install Beonux on real hardware for best speed and clean GPU drivers. You need at least 3 GB of RAM, 30 GB of disk space, and an 8 GB USB drive. For daily work, use 8 GB of RAM and a 50 GB SSD or NVMe drive.
+Install Beonux on a real computer rather than in a virtual machine. You need 30 GB of disk space and an 8 GB USB stick.
+
+We advise 8 GB of memory, and we test with 4 GB in a virtual machine. NVIDIA's own driver is not included yet, and no NVIDIA card has been tried.
+
+**On a PC with Windows, do this first.** Find your BitLocker recovery key and keep it somewhere other than this PC. Then turn Secure Boot off, because Beonux is not signed for it.
 
 | Part | Minimum | Best choice |
 | --- | --- | --- |
 | CPU | 64-bit `x86-64-v3` (Intel Haswell or newer; Intel Macs are not tested yet) | AMD Ryzen Zen 4 (`znver4`) or newer Intel |
-| RAM | 3 GB | 8 GB or more |
+| Memory | 4 GB (the least we test) | 8 GB or more |
+| Graphics | Intel or AMD | Intel or AMD |
 | Disk | 30 GB | 50 GB+ SSD or NVMe |
 | USB stick | 8 GB USB 3.0 | 16 GB USB 3.0 |
 | Network | Internet for online install | Wired LAN or Wi-Fi |
 
-## Check the ISO hash
+## Check the file you downloaded
 
 Find your CPU tier on [Beonux ISO releases](https://github.com/beonux/beonux-iso/releases) once the release is available. Download the ISO and its .sha256 and .sig files. Confirm the public key fingerprint with the project through an independent channel. From the matching beonux-iso checkout, run the following command.
 
@@ -164,6 +169,8 @@ key=/path/to/trusted-release.pub
 ```
 
 ## Flash a USB stick
+
+On Windows or a Mac, follow the [USB guide on beonux.com](https://beonux.com/live-usb/#usb). The commands below are for Linux.
 
 Identify the USB stick by its size and model. Replace /dev/sdX with the whole USB device. Writing the ISO erases that stick.
 

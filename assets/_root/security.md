@@ -1,6 +1,6 @@
 # Security and SSH
 
-> Beonux blocks all inbound traffic, turns off SSH login, locks root, and prefers post-quantum SSH keys.
+> Nobody signs in to your computer from the network. Here is what Beonux closes, and how to check it yourself.
 
 ## Zero open network ports
 
@@ -13,8 +13,6 @@ ss -tulnp
 sudo nft list ruleset
 ```
 
-If you turn on the optional local AI service, it binds only to loopback `127.0.0.1:11434`.
-
 ## Post-quantum SSH client keys
 
 When you connect out with SSH, Beonux prefers `mlkem768x25519-sha256` first. This hybrid key swap pairs ML-KEM-768 with X25519 to guard sessions against future decryption. Older servers still connect using standard X25519.
@@ -25,9 +23,13 @@ Check your active SSH policy with one command:
 ssh -G example.invalid | grep '^kexalgorithms '
 ```
 
-## Signed time and encrypted DNS
+## Signed time and name lookups
 
-Beonux uses `ntpd-rs` with Network Time Security (NTS) to check your clock against signed time servers. It also turns on DNS-over-TLS in `systemd-resolved` and disables LLMNR and mDNS.
+Beonux uses `ntpd-rs` with Network Time Security (NTS) to check your clock against signed time servers. `systemd-resolved` leaves LLMNR and mDNS off.
+
+Your router looks up the addresses of websites. For encrypted lookups (DNS-over-TLS) at Cloudflare, open System Settings, then **Privacy & security**, and turn on **Private lookups**.
+
+While it is on, Beonux may not find devices at home or at work by name. Turn it off to reach the sign-in page of a hotel's Wi-Fi.
 
 ## Locked root and kernel guards
 

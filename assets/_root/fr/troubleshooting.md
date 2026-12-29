@@ -1,6 +1,6 @@
-# Dépannage
+# Un souci ? Commencez ici.
 
-> Lisez les logs du boot, revenez au bon slot, réglez un écran noir ou remettez vos configs à neuf.
+> Lisez ce qui a échoué et revenez à la version qui marchait. Réglez un écran noir ou remettez le bureau à neuf.
 
 ## Lire les erreurs du boot
 
@@ -12,18 +12,18 @@ systemctl --failed
 systemctl --user --failed
 ```
 
-## Repartir sur le bon slot
+## Démarrer la version qui marchait
 
-Tenez **Espace** au démarrage pour ouvrir `systemd-boot`. Choisissez l'entrée Beonux précédente ou **Beonux Recovery**. Puis fixez ce slot :
+Maintenez **Espace** au démarrage. Une liste s'ouvre : choisissez l'entrée Beonux précédente, ou **Beonux Recovery**. Une fois la session ouverte, faites de cette version celle qui démarre :
 
 ```bash
-beonux-upgrade slots
+beonux-upgrade status
 sudo beonux-upgrade rollback
 ```
 
 ## Corriger un écran noir
 
-Sur la clé Live, choisissez **Beonux Live (Safe graphics)** si l'écran reste noir. Sur un MacBook Air 2019, prenez toujours l'entrée **Apple Intel T2**.
+Sur la clé Live, choisissez **Beonux Live (Safe Graphics / nomodeset)** si l'écran reste noir. Sur un MacBook Air 2019, prenez toujours l'entrée **Apple T2**.
 
 Vérifiez le GPU et le shell dans Kitty :
 

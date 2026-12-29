@@ -58,26 +58,26 @@ find_loading: "Chargement de l'index"
 nav_home: "Accueil"
 nav_start: "Installer"
 nav_guides: "Guides"
-nav_concepts: "Cœur"
+nav_concepts: "Fonctionnement"
 nav_ref: "Aide"
 nav_changes: "Versions"
 grp_start: "Démarrer"
 grp_guides: "Bureau et matériel"
-grp_concepts: "Cœur et IA locale"
+grp_concepts: "Le fonctionnement"
 grp_ref: "Aide et code source"
 side_install: "Installer Beonux"
 side_quickstart: "Premiers pas"
 side_config: "Vitesse et réglages"
 side_apps: "Apps et conteneurs"
 side_hardware: "Mac et Zen 4"
-side_arch: "Mises à jour A/B"
+side_arch: "Mises à jour"
 side_ai: "IA locale et recherche"
 side_security: "Sécurité et SSH"
 side_trouble: "Dépannage"
 side_build: "Compiler les sources"
 side_changes: "Notes de version"
-footer_note: "Beonux OS allie vitesse CachyOS, mises à jour A/B sûres, Niri et IA locale."
-copyright: "© 2026 Sebastien Rousseau et contributeurs Beonux. Licence MIT."
+footer_note: "Beonux OS allie vitesse CachyOS, mises à jour A/B sûres, fenêtres défilantes et IA locale."
+copyright: "Code sous licence MIT ou Apache-2.0."
 screenshot_alt: "Écran de démarrage et bureau Beonux OS."
 issues_href: "https://github.com/beonux/beonux-wiki/issues"
 licence_href: "https://github.com/beonux/beonux-wiki/blob/main/LICENSE"
@@ -107,11 +107,11 @@ cur_trouble: ""
 cur_build: ""
 cur_changes: ""
 title: "Premiers pas | Beonux Wiki"
-description: "Première session, raccourcis Niri et choix des thèmes Dusk et Porcelaine."
-keywords: "raccourcis beonux, niri, dusk porcelaine"
+description: "Ouvrez votre première session, apprenez les raccourcis, passez du clair au sombre et vérifiez que votre système va bien."
+keywords: "raccourcis beonux, fenêtres défilantes, dusk porcelaine"
 translation_key: "quickstart"
 headline: "Premiers pas"
-lead: "Ouvrez votre bureau Niri, mémorisez neuf touches clés et passez de Dusk à Porcelaine."
+lead: "Vos dix premières minutes : ouvrez une session, passez d'une fenêtre à l'autre et choisissez un thème clair ou sombre."
 crumb: "Premiers pas"
 group_label: "Démarrer"
 toc_1: "Votre première session"
@@ -133,37 +133,45 @@ changefreq: "weekly"
 layout: "doc"
 related_1_href: "/fr/troubleshooting/"
 related_1_label: "Dépannage"
-related_2_href: "/fr/ai-search/"
-related_2_label: "IA locale et recherche"
-related_3_href: "/fr/changelog/"
-related_3_label: "Notes de version"
+related_2_href: "/fr/hardware/"
+related_2_label: "Mac et Zen 4"
+related_3_href: "/fr/ai-search/"
+related_3_label: "IA locale et recherche"
 ---
 
 ## Votre première session
 
-Au démarrage, Beonux affiche le logo **b** au centre avec une fine barre. Appuyez sur **Échap** pour voir les lignes texte du noyau.
+Au démarrage, vous voyez le logo **b** et une fine barre. Appuyez sur **Échap** pour lire les messages de démarrage.
 
-Lors du premier login, Beonux crée `~/Applications` et copie les réglages de base. Il ne remplace jamais vos propres fichiers. Il ne lance aucun appel réseau au login.
+Lors du premier login, Beonux crée `~/Applications` et copie les réglages de base. Il ne remplace jamais vos propres fichiers. Cette première session se passe de réseau. Ensuite, le bureau va en ligne pour l'heure, les mises à jour et la météo.
 
 ## Raccourcis clés du bureau
 
-Niri place vos fenêtres sur une bande fluide de gauche à droite. Chaque nouvelle app garde sa place sans tasser les autres.
+Vos fenêtres se suivent sur une longue rangée. Ouvrez-en une autre : les premières gardent leur largeur.
 
 | Touches | Action |
 | --- | --- |
-| `Super + Espace` | Ouvrir la recherche et BeonuxAI |
-| `Super + Entrée` | Ouvrir le terminal Kitty |
-| `Super + E` | Ouvrir les fichiers Yazi |
-| `Super + H` / `L` | Aller à gauche ou à droite |
-| `Super + Maj + H` / `L` | Déplacer la fenêtre |
-| `Super + Tab` | Voir tous les espaces |
-| `Super + A` | Ouvrir le Centre de contrôle |
-| `Super + Q` | Fermer la fenêtre active |
-| `Maj + Tab` (Zsh) | Voir des idées de commande sans lancer |
+| `Super + Espace` | Ouvrir une appli |
+| `Super + Entrée` | Ouvrir Kitty, le terminal |
+| `Super + Alt + E` | Ouvrir Fichiers |
+| `Super + Alt + ←` ou `→` | Aller à la fenêtre de gauche ou de droite |
+| `Ctrl + Super + Alt + ←` ou `→` | Déplacer la fenêtre à gauche ou à droite |
+| `Super + Alt + R` | Changer la largeur de la fenêtre |
+| `Super + Alt + F` | Donner toute la largeur à la fenêtre |
+| `Super + Tab` | Voir toutes les fenêtres à la fois |
+| `Super + Alt + V` | Revoir vos copies |
+| `Super + Alt + I` | Lire vos notifications |
+| `Super + Alt + Espace` | Ouvrir le Centre de contrôle |
+| `Super + Maj + 4` | Capturer une partie de l'écran |
+| `Super + Q` | Fermer la fenêtre |
+| `Super + Échap` | Verrouiller l'écran |
+| `Maj + Tab` (Zsh) | Voir des idées de commande sans les lancer |
+
+Super est la touche Windows d'un clavier PC et la touche Commande d'un clavier Mac.
 
 ## Choisir Dusk ou Porcelaine
 
-Faites **Super + A** pour ouvrir le Centre de contrôle. Ouvrez **Réglages**, puis **Apparence**, et choisissez **Dusk** la nuit ou **Porcelaine** le jour. Le fond d'écran et les icônes changent tout de suite.
+Un écran sombre le soir ? Faites **Super + Alt + Espace** pour ouvrir le Centre de contrôle. Ouvrez **Réglages**, puis **Apparence**, et choisissez **Dusk**. **Porcelaine** est le thème clair.
 
 ## Vérifier votre PC
 

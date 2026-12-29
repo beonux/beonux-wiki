@@ -58,26 +58,26 @@ find_loading: "Loading wiki index"
 nav_home: "Home"
 nav_start: "Install"
 nav_guides: "Guides"
-nav_concepts: "Core"
+nav_concepts: "How it works"
 nav_ref: "Reference"
 nav_changes: "Releases"
 grp_start: "Get started"
 grp_guides: "Desktop and hardware"
-grp_concepts: "Core and local AI"
+grp_concepts: "How it works"
 grp_ref: "Help and source"
 side_install: "Install Beonux"
 side_quickstart: "First steps"
 side_config: "Speed and tuning"
 side_apps: "Apps and containers"
 side_hardware: "Mac and Zen 4"
-side_arch: "Safe A/B updates"
+side_arch: "Updates"
 side_ai: "Local AI and search"
 side_security: "Security and SSH"
 side_trouble: "Fix common issues"
 side_build: "Build from source"
 side_changes: "Release notes"
 footer_note: "Beonux OS pairs fast CachyOS builds with safe A/B updates, Niri, and local AI."
-copyright: "© 2026 Sebastien Rousseau and Beonux Contributors. MIT Licence."
+copyright: "Code under MIT or Apache-2.0."
 screenshot_alt: "Beonux OS boot and desktop screen."
 issues_href: "https://github.com/beonux/beonux-wiki/issues"
 licence_href: "https://github.com/beonux/beonux-wiki/blob/main/LICENSE"
@@ -125,16 +125,16 @@ toc_4_id: "connect-wi-fi-with-iwd"
 prev_href: "/apps/"
 prev_label: "Apps and containers"
 next_href: "/architecture/"
-next_label: "Safe A/B updates"
+next_label: "Updates"
 md_url: "/hardware.md"
 edit_href: "https://github.com/beonux/beonux-wiki/blob/main/content/hardware.md"
 schema: "page"
 changefreq: "weekly"
 layout: "doc"
-related_1_href: "/troubleshooting/"
-related_1_label: "Fix common issues"
-related_2_href: "/installation/"
-related_2_label: "Install Beonux"
+related_1_href: "/installation/"
+related_1_label: "Install Beonux"
+related_2_href: "/quickstart/"
+related_2_label: "First steps"
 related_3_href: "/configuration/"
 related_3_label: "Speed and tuning"
 ---
@@ -148,7 +148,7 @@ Nobody has tested Beonux on this Mac yet. Keep macOS, and try the Live USB befor
 3. Restart while holding **Option (Alt)** and pick **EFI Boot**.
 4. Choose **Beonux Live (Apple Intel T2)** from the menu.
 
-The installed system does not yet have the driver (`apple-bce`) for the keyboard, trackpad and sound inside a T2 Mac, so you need a USB keyboard and mouse. It has no Wi-Fi files for these Macs either, because Apple does not let others share them.
+The drivers for a T2 Mac's own keyboard, trackpad and sound are in the system. Nobody has tried them on a real Mac yet, and the sound may be wrong. Keep a USB keyboard and mouse at hand. Wi-Fi needs files from your own macOS, and there is no tool to copy them yet.
 
 ## AMD Ryzen Zen 4 and newer
 
@@ -156,11 +156,11 @@ The `znver4` build is for PCs with an AMD Ryzen 7000, 8000 or 9000 processor. It
 
 ## Sharp Retina and 4K screens
 
-The Beonux boot splash loads crisp `@2x` art on screens at or above `2200×1350`. This keeps the **b** mark razor-sharp on MacBook Retina screens and 4K monitors. You can set per-screen scale in `~/.config/niri/config.kdl`.
+The startup screen loads `@2x` art on screens at or above `2200×1350`. The **b** mark then stays sharp on Retina and 4K screens. You can set per-screen scale in `~/.config/niri/config.kdl`.
 
 ## Connect Wi-Fi with iwd
 
-Click the Wi-Fi tile in the Control Centre (**Super + A**) to join a network. From Kitty, you can also use `iwctl`:
+Click the Wi-Fi tile in the Control Centre (**Super + Alt + Space**) to join a network. From Kitty, you can also use `iwctl`:
 
 ```bash
 iwctl station wlan0 scan

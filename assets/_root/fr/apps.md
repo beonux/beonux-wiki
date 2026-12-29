@@ -1,10 +1,12 @@
 # Apps et conteneurs
 
-> Lancez vos apps en AppImage et utilisez AUR dans Distrobox.
+> Prenez la plupart des applis dans la boutique. Pour les autres, un seul fichier, ou un espace Arch à part.
 
 ## Apps bureau en AppImage
 
-Beonux garde `/usr` en lecture seule. Le format AppImage garde vos apps simples et portables. Chaque fichier sauve ses réglages dans vos dossiers XDG normaux.
+Pour la plupart des apps, ouvrez **Bazaar**, la boutique, et cherchez un nom. Elle les installe depuis Flathub.
+
+Les AppImages sont l'autre solution, car Beonux garde `/usr` en lecture seule. Chaque fichier sauve ses réglages dans vos dossiers XDG normaux.
 
 Beonux inclut `fuse2` et `fuse3`. Posez votre `.AppImage` dans `~/Applications`, rendez-le exécutable et lancez-le :
 
@@ -26,6 +28,10 @@ distrobox-export --app code
 ```
 
 Les mises à jour Beonux ne touchent jamais vos conteneurs ni vos fichiers perso.
+
+## Les apps qui ont besoin de X11
+
+Beonux n'inclut pas X11, un ancien système d'affichage. Steam et les autres apps qui en dépendent ne s'ouvrent pas, quelle que soit la façon de les installer.
 
 ## Couches système sysext
 

@@ -58,26 +58,26 @@ find_loading: "Loading wiki index"
 nav_home: "Home"
 nav_start: "Install"
 nav_guides: "Guides"
-nav_concepts: "Core"
+nav_concepts: "How it works"
 nav_ref: "Reference"
 nav_changes: "Releases"
 grp_start: "Get started"
 grp_guides: "Desktop and hardware"
-grp_concepts: "Core and local AI"
+grp_concepts: "How it works"
 grp_ref: "Help and source"
 side_install: "Install Beonux"
 side_quickstart: "First steps"
 side_config: "Speed and tuning"
 side_apps: "Apps and containers"
 side_hardware: "Mac and Zen 4"
-side_arch: "Safe A/B updates"
+side_arch: "Updates"
 side_ai: "Local AI and search"
 side_security: "Security and SSH"
 side_trouble: "Fix common issues"
 side_build: "Build from source"
 side_changes: "Release notes"
-footer_note: "Beonux OS pairs fast CachyOS builds with safe A/B updates, Niri, and local AI."
-copyright: "© 2026 Sebastien Rousseau and Beonux Contributors. MIT Licence."
+footer_note: "Beonux OS pairs fast CachyOS builds with safe A/B updates, scrolling windows, and local AI."
+copyright: "Code under MIT or Apache-2.0."
 screenshot_alt: "Beonux OS boot and desktop screen."
 issues_href: "https://github.com/beonux/beonux-wiki/issues"
 licence_href: "https://github.com/beonux/beonux-wiki/blob/main/LICENSE"
@@ -107,19 +107,19 @@ cur_trouble: ""
 cur_build: ""
 cur_changes: ""
 title: "Security and SSH | Beonux Wiki"
-description: "Zero open ports, default-deny nftables firewall, post-quantum SSH keys, NTS clock sync, and locked root."
+description: "See what protects a Beonux computer: no open ports, a firewall that refuses by default, post-quantum SSH, signed time and a locked root."
 keywords: "nftables, zero ports, post-quantum ssh, mlkem768, ntpd-rs"
 translation_key: "security"
 headline: "Security and SSH"
-lead: "Beonux blocks all inbound traffic, turns off SSH login, locks root, and prefers post-quantum SSH keys."
+lead: "Nobody signs in to your computer from the network. Here is what Beonux closes, and how to check it yourself."
 crumb: "Security and SSH"
-group_label: "Core and local AI"
+group_label: "How it works"
 toc_1: "Zero open network ports"
 toc_1_id: "zero-open-network-ports"
 toc_2: "Post-quantum SSH client keys"
 toc_2_id: "post-quantum-ssh-client-keys"
-toc_3: "Signed time and encrypted DNS"
-toc_3_id: "signed-time-and-encrypted-dns"
+toc_3: "Signed time and name lookups"
+toc_3_id: "signed-time-and-name-lookups"
 toc_4: "Locked root and kernel guards"
 toc_4_id: "locked-root-and-kernel-guards"
 prev_href: "/ai-search/"
@@ -131,12 +131,12 @@ edit_href: "https://github.com/beonux/beonux-wiki/blob/main/content/security.md"
 schema: "page"
 changefreq: "weekly"
 layout: "doc"
-related_1_href: "/changelog/"
-related_1_label: "Release notes"
-related_2_href: "/ai-search/"
-related_2_label: "Local AI and search"
-related_3_href: "/quickstart/"
-related_3_label: "First steps"
+related_1_href: "/ai-search/"
+related_1_label: "Local AI and search"
+related_2_href: "/changelog/"
+related_2_label: "Release notes"
+related_3_href: "/hardware/"
+related_3_label: "Mac and Zen 4"
 ---
 
 ## Zero open network ports
@@ -150,8 +150,6 @@ ss -tulnp
 sudo nft list ruleset
 ```
 
-If you turn on the optional local AI service, it binds only to loopback `127.0.0.1:11434`.
-
 ## Post-quantum SSH client keys
 
 When you connect out with SSH, Beonux prefers `mlkem768x25519-sha256` first. This hybrid key swap pairs ML-KEM-768 with X25519 to guard sessions against future decryption. Older servers still connect using standard X25519.
@@ -162,9 +160,13 @@ Check your active SSH policy with one command:
 ssh -G example.invalid | grep '^kexalgorithms '
 ```
 
-## Signed time and encrypted DNS
+## Signed time and name lookups
 
-Beonux uses `ntpd-rs` with Network Time Security (NTS) to check your clock against signed time servers. It also turns on DNS-over-TLS in `systemd-resolved` and disables LLMNR and mDNS.
+Beonux uses `ntpd-rs` with Network Time Security (NTS) to check your clock against signed time servers. `systemd-resolved` leaves LLMNR and mDNS off.
+
+Your router looks up the addresses of websites. For encrypted lookups (DNS-over-TLS) at Cloudflare, open System Settings, then **Privacy & security**, and turn on **Private lookups**.
+
+While it is on, Beonux may not find devices at home or at work by name. Turn it off to reach the sign-in page of a hotel's Wi-Fi.
 
 ## Locked root and kernel guards
 

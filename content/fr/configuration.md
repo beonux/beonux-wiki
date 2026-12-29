@@ -58,26 +58,26 @@ find_loading: "Chargement de l'index"
 nav_home: "Accueil"
 nav_start: "Installer"
 nav_guides: "Guides"
-nav_concepts: "Cœur"
+nav_concepts: "Fonctionnement"
 nav_ref: "Aide"
 nav_changes: "Versions"
 grp_start: "Démarrer"
 grp_guides: "Bureau et matériel"
-grp_concepts: "Cœur et IA locale"
+grp_concepts: "Le fonctionnement"
 grp_ref: "Aide et code source"
 side_install: "Installer Beonux"
 side_quickstart: "Premiers pas"
 side_config: "Vitesse et réglages"
 side_apps: "Apps et conteneurs"
 side_hardware: "Mac et Zen 4"
-side_arch: "Mises à jour A/B"
+side_arch: "Mises à jour"
 side_ai: "IA locale et recherche"
 side_security: "Sécurité et SSH"
 side_trouble: "Dépannage"
 side_build: "Compiler les sources"
 side_changes: "Notes de version"
-footer_note: "Beonux OS allie vitesse CachyOS, mises à jour A/B sûres, Niri et IA locale."
-copyright: "© 2026 Sebastien Rousseau et contributeurs Beonux. Licence MIT."
+footer_note: "Beonux OS allie vitesse CachyOS, mises à jour A/B sûres, fenêtres défilantes et IA locale."
+copyright: "Code sous licence MIT ou Apache-2.0."
 screenshot_alt: "Écran de démarrage et bureau Beonux OS."
 issues_href: "https://github.com/beonux/beonux-wiki/issues"
 licence_href: "https://github.com/beonux/beonux-wiki/blob/main/LICENSE"
@@ -107,11 +107,11 @@ cur_trouble: ""
 cur_build: ""
 cur_changes: ""
 title: "Vitesse et réglages | Beonux Wiki"
-description: "Paliers CPU, noyau CachyOS BORE, règles disque, swap zram et Wayland."
+description: "Voyez comment Beonux règle le processeur, le noyau, les disques, la mémoire compressée, l’affichage et le son, et dans quels fichiers."
 keywords: "cachyos bore, sysctl, udev, zram, wayland"
 translation_key: "config"
-headline: "Vitesse et réglages"
-lead: "Beonux règle votre noyau, vos disques et votre RAM pour un bureau vif dès le premier jour."
+headline: "Ce que Beonux règle pour vous"
+lead: "Rien ici ne demande votre attention. Si vous aimez savoir ce qui est réglé, et où, cette page le liste. Nous n'avons encore publié aucun test de vitesse."
 crumb: "Vitesse et réglages"
 group_label: "Bureau et matériel"
 toc_1: "Deux paliers CPU clairs"
@@ -131,30 +131,30 @@ edit_href: "https://github.com/beonux/beonux-wiki/blob/main/content/fr/configura
 schema: "page"
 changefreq: "weekly"
 layout: "doc"
-related_1_href: "/fr/installation/"
-related_1_label: "Installer Beonux"
-related_2_href: "/fr/hardware/"
-related_2_label: "Mac et Zen 4"
+related_1_href: "/fr/hardware/"
+related_1_label: "Mac et Zen 4"
+related_2_href: "/fr/installation/"
+related_2_label: "Installer Beonux"
 related_3_href: "/fr/changelog/"
 related_3_label: "Notes de version"
 ---
 
 ## Deux paliers CPU clairs
 
-Beonux compile un seul bureau pour deux familles de puces. Cela réduit le poids des builds et garde votre puce rapide.
+Beonux compile un seul bureau pour deux familles de puces. Chaque version utilise ce que sa famille de puces sait faire.
 
 | Palier | Pour qui | Fonctions clés |
 | --- | --- | --- |
 | `x86-64-v3` | PC Intel et AMD courants. MacBook Air 2019 pas encore testé | AVX2, FMA, BMI2 |
 | `znver4` | AMD Ryzen 7000/8000/9000 | AVX-512, Zen 4 |
 
-Les deux versions tournent sur le noyau CachyOS BORE. Votre souris reste fluide même quand tous les cœurs travaillent fort.
+Les deux versions tournent sur le noyau CachyOS BORE. Son ordonnanceur est conçu pour favoriser votre appli quand tous les cœurs travaillent.
 
 ## Noyau et réseau rapides
 
-Beonux sépare les règles noyau dans deux fichiers clairs sous `/usr/lib/sysctl.d/`. Ils ne se gênent jamais.
+Beonux sépare les règles noyau dans deux fichiers clairs sous `/usr/lib/sysctl.d/`.
 
-Le fichier vitesse active `cake` et `bbr` pour un web fluide. Il monte aussi les limites de fichiers pour les gros dépôts de code. Le fichier sûreté fixe `vm.max_map_count = 2147483642` pour les jeux et l'IA locale.
+Le fichier vitesse active `cake` et `bbr` pour un web fluide. Il monte aussi les limites de fichiers pour les gros dépôts de code. Le fichier sûreté fixe `vm.max_map_count = 2147483642` pour les applis qui ouvrent beaucoup de fichiers, comme l'IA locale.
 
 ## Disques et swap zram
 
@@ -164,7 +164,7 @@ Des règles udev choisissent la bonne file pour chaque disque au boot :
 - Les SSD SATA utilisent `mq-deadline`.
 - Les disques durs utilisent `bfq`.
 
-Beonux active un swap zram `zstd` jusqu'à 16 Go. Il règle Hugepages sur `madvise` pour charger vite vos modèles IA. Les logs restent limités à 100 Mo.
+Beonux active un swap zram `zstd` jusqu'à 16 Go. Il règle Hugepages sur `madvise`. Les logs restent limités à 100 Mo.
 
 ## Wayland et audio net
 

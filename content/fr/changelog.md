@@ -58,26 +58,26 @@ find_loading: "Chargement de l'index"
 nav_home: "Accueil"
 nav_start: "Installer"
 nav_guides: "Guides"
-nav_concepts: "Cœur"
+nav_concepts: "Fonctionnement"
 nav_ref: "Aide"
 nav_changes: "Versions"
 grp_start: "Démarrer"
 grp_guides: "Bureau et matériel"
-grp_concepts: "Cœur et IA locale"
+grp_concepts: "Le fonctionnement"
 grp_ref: "Aide et code source"
 side_install: "Installer Beonux"
 side_quickstart: "Premiers pas"
 side_config: "Vitesse et réglages"
 side_apps: "Apps et conteneurs"
 side_hardware: "Mac et Zen 4"
-side_arch: "Mises à jour A/B"
+side_arch: "Mises à jour"
 side_ai: "IA locale et recherche"
 side_security: "Sécurité et SSH"
 side_trouble: "Dépannage"
 side_build: "Compiler les sources"
 side_changes: "Notes de version"
-footer_note: "Beonux OS allie vitesse CachyOS, mises à jour A/B sûres, Niri et IA locale."
-copyright: "© 2026 Sebastien Rousseau et contributeurs Beonux. Licence MIT."
+footer_note: "Beonux OS allie vitesse CachyOS, mises à jour A/B sûres, fenêtres défilantes et IA locale."
+copyright: "Code sous licence MIT ou Apache-2.0."
 screenshot_alt: "Écran de démarrage et bureau Beonux OS."
 issues_href: "https://github.com/beonux/beonux-wiki/issues"
 licence_href: "https://github.com/beonux/beonux-wiki/blob/main/LICENSE"
@@ -107,15 +107,15 @@ cur_trouble: ""
 cur_build: ""
 cur_changes: " aria-current=\"page\""
 title: "Notes de version | Beonux Wiki"
-description: "Ce qu'apporte Beonux OS 0.0.1 et comment avancent les numéros de version."
+description: "Voyez ce que contiendra la première version, Beonux OS 0.0.1 : le système, l’installateur, le bureau, les applis et la sécurité."
 keywords: "beonux 0.0.1, notes de version, changelog"
 translation_key: "changelog"
 headline: "Notes de version"
-lead: "Découvrez le contenu de Beonux OS 0.0.1 sur nos 16 dépôts."
+lead: "Découvrez ce que contiendra Beonux OS 0.0.1. Il n'est pas encore sorti."
 crumb: "Notes de version"
 group_label: "Aide et code source"
 toc_1: "Nouveautés de la 0.0.1"
-toc_1_id: "nouveautes-de-la-001"
+toc_1_id: "nouveautes-de-la-0-0-1"
 toc_2: "Règle de version"
 toc_2_id: "regle-de-version"
 prev_href: "/fr/building/"
@@ -127,21 +127,21 @@ edit_href: "https://github.com/beonux/beonux-wiki/blob/main/content/fr/changelog
 schema: "page"
 changefreq: "weekly"
 layout: "doc"
-related_1_href: "/fr/security/"
-related_1_label: "Sécurité et SSH"
-related_2_href: "/fr/architecture/"
-related_2_label: "Mises à jour A/B"
-related_3_href: "/fr/building/"
-related_3_label: "Compiler les sources"
+related_1_href: "/fr/architecture/"
+related_1_label: "Mises à jour"
+related_2_href: "/fr/building/"
+related_2_label: "Compiler les sources"
+related_3_href: "/fr/security/"
+related_3_label: "Sécurité et SSH"
 ---
 
 ## Nouveautés de la 0.0.1
 
-Beonux OS 0.0.1 sort ensemble sur les 16 dépôts :
+Beonux OS 0.0.1 n'est pas encore sorti. Voici ce qu'il contiendra :
 
 - **Cœur A/B sûr :** `/usr` en lecture seule EROFS + `dm-verity`, Btrfs `/home` et `@ai_models`, outil Rust `beonux-upgrade`.
-- **ISO Live et installateur :** Session Wayland Live avec noyaux BORE et LTS, support Apple T2 et Zen 4, Calamares Dusk.
-- **Bureau calme :** Niri, Beonux Shell Dusk et Porcelaine, boot splash `b` HiDPI, réglages sysctl, udev et zram.
+- **ISO Live et installateur :** Session Wayland Live avec noyaux BORE et LTS, une entrée de démarrage pour les Mac T2 (pas encore testée), une version Zen 4 et un installateur guidé.
+- **Bureau calme :** Notre propre gestionnaire de fenêtres défilantes, Beonux Shell Dusk et Porcelaine, boot splash `b` HiDPI, réglages sysctl, udev et zram.
 - **Apps et IA locale :** AppImages dans `~/Applications`, Distrobox pour AUR, recherche FTS5, `Maj + Tab` et `Qwen2.5-1.5B`.
 - **Sécurité active :** Zéro port ouvert, pare-feu `nftables`, SSH post-quantique, heure signée NTS et compte root bloqué.
 

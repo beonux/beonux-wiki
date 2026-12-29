@@ -14,10 +14,14 @@ build: search
 	@cp -a assets/marks public/assets/
 	@cp -a assets/_root/. public/
 	@cp CNAME public/CNAME
+	@python3 tools/finish_site.py public
+	@python3 tools/name_tables.py public
+	@python3 tools/french_spaces.py public
 
 check:
 	@python3 scripts/check-diagrams.py
 	@python3 scripts/check-readme.py
+	@python3 scripts/check-name.py
 	@python3 tools/build_search.py --check
 	@python3 -c 'import tomllib; tomllib.load(open("ssg.toml", "rb"))'
 	@test "$$(cat CNAME)" = "wiki.beonux.com"
@@ -40,6 +44,7 @@ test: check
 		test -f public/sitemap.xml && \
 		test -f public/robots.txt && \
 		python3 scripts/check-readability-and-layout.py --public public --baseline docs/QUALITY-BASELINE.md && \
+		python3 scripts/check_touch.py public && \
 		echo "[test] ssg full build and EN/FR readability + browser gate verified (wiki.beonux.com)."; \
 	fi
 	@echo "[test] beonux-wiki tests passed."
@@ -49,11 +54,12 @@ clean:
 
 .PHONY: bench
 bench:
-	@bash scripts/bench.sh
+	@python3 scripts/bench.py
 
 .PHONY: coverage
-coverage:
+coverage: build
 	@python3 scripts/coverage.py
+	@python3 scripts/browser_coverage.py
 
 .PHONY: lean
 lean:

@@ -58,26 +58,26 @@ find_loading: "Loading wiki index"
 nav_home: "Home"
 nav_start: "Install"
 nav_guides: "Guides"
-nav_concepts: "Core"
+nav_concepts: "How it works"
 nav_ref: "Reference"
 nav_changes: "Releases"
 grp_start: "Get started"
 grp_guides: "Desktop and hardware"
-grp_concepts: "Core and local AI"
+grp_concepts: "How it works"
 grp_ref: "Help and source"
 side_install: "Install Beonux"
 side_quickstart: "First steps"
 side_config: "Speed and tuning"
 side_apps: "Apps and containers"
 side_hardware: "Mac and Zen 4"
-side_arch: "Safe A/B updates"
+side_arch: "Updates"
 side_ai: "Local AI and search"
 side_security: "Security and SSH"
 side_trouble: "Fix common issues"
 side_build: "Build from source"
 side_changes: "Release notes"
-footer_note: "Beonux OS pairs fast CachyOS builds with safe A/B updates, Niri, and local AI."
-copyright: "© 2026 Sebastien Rousseau and Beonux Contributors. MIT Licence."
+footer_note: "Beonux OS pairs fast CachyOS builds with safe A/B updates, scrolling windows, and local AI."
+copyright: "Code under MIT or Apache-2.0."
 screenshot_alt: "Beonux OS boot and desktop screen."
 issues_href: "https://github.com/beonux/beonux-wiki/issues"
 licence_href: "https://github.com/beonux/beonux-wiki/blob/main/LICENSE"
@@ -107,11 +107,11 @@ cur_trouble: ""
 cur_build: ""
 cur_changes: ""
 title: "Speed and Tuning | Beonux Wiki"
-description: "How Beonux tunes CPU tiers, the CachyOS BORE kernel, disk rules, zram swap, and Wayland."
+description: "Learn how Beonux sets up the processor, the kernel, disks, compressed memory, graphics and sound, and which files hold each setting."
 keywords: "cachyos bore, sysctl, udev, zram, wayland"
 translation_key: "config"
-headline: "Speed and tuning"
-lead: "Beonux ships pre-tuned for fast frames, low sound lag, and smooth local AI on day one."
+headline: "What Beonux tunes for you"
+lead: "Nothing here needs your attention. If you like to know what is set, and where, this page lists it. We have published no speed test yet."
 crumb: "Speed and tuning"
 group_label: "Desktop and hardware"
 toc_1: "Two focused CPU tiers"
@@ -131,40 +131,40 @@ edit_href: "https://github.com/beonux/beonux-wiki/blob/main/content/configuratio
 schema: "page"
 changefreq: "weekly"
 layout: "doc"
-related_1_href: "/installation/"
-related_1_label: "Install Beonux"
-related_2_href: "/hardware/"
-related_2_label: "Mac and Zen 4"
-related_3_href: "/changelog/"
-related_3_label: "Release notes"
+related_1_href: "/hardware/"
+related_1_label: "Mac and Zen 4"
+related_2_href: "/installation/"
+related_2_label: "Install Beonux"
+related_3_href: "/architecture/"
+related_3_label: "Updates"
 ---
 
 ## Two focused CPU tiers
 
-Beonux builds one desktop for two CPU targets. This keeps builds small while giving your chip full speed.
+Beonux builds one desktop for two CPU targets. Each build uses what its family of chips can do.
 
 | Tier | Best for | Key chip support |
 | --- | --- | --- |
 | `x86-64-v3` | Most Intel and AMD PCs. The MacBook Air 2019 is not tested yet | AVX2, FMA, BMI2 |
 | `znver4` | AMD Ryzen 7000/8000/9000 | AVX-512, Zen 4 tuning |
 
-Both builds run the CachyOS BORE kernel. Your mouse and windows stay smooth even when all CPU cores run heavy jobs.
+Both builds run the CachyOS BORE kernel. Its scheduler is made to favour the app you are using when all cores are busy.
 
 ## Kernel and network speed
 
-Beonux splits kernel rules into two clean files under `/usr/lib/sysctl.d/`. They never clash.
+Beonux splits kernel rules into two clean files under `/usr/lib/sysctl.d/`.
 
-The speed file turns on `cake` queueing and `bbr` for steady web speed. It also raises file watch caps for large code repos and keeps disk writes smooth. The hardening file sets `vm.max_map_count = 2147483642` for games and local AI models.
+The speed file turns on `cake` queueing and `bbr` for steady web speed. It also raises file watch caps for large code repos and keeps disk writes smooth. The hardening file sets `vm.max_map_count = 2147483642` for apps that map many files, such as local AI models.
 
 ## Disk rules and zram swap
 
 Beonux picks the best disk queue for each drive on boot via udev rules:
 
-- NVMe drives use `none` for direct speed.
+- NVMe drives use `none`.
 - SATA and VirtIO SSDs use `mq-deadline`.
-- Hard drives use `bfq` so your desktop stays snappy.
+- Hard drives use `bfq`.
 
-Beonux also turns on `zstd` compressed zram swap up to 16 GB. It sets Hugepages to `madvise` so `llama.cpp` loads fast without hitching your desktop. Log files cap at 100 MB so they never fill your drive.
+Beonux also turns on `zstd` compressed zram swap up to 16 GB. It sets Hugepages to `madvise`. Log files cap at 100 MB so they never fill your drive.
 
 ## Wayland and clean audio
 

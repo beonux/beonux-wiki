@@ -1,32 +1,40 @@
 # Premiers pas
 
-> Ouvrez votre bureau Niri, mémorisez neuf touches clés et passez de Dusk à Porcelaine.
+> Vos dix premières minutes : ouvrez une session, passez d'une fenêtre à l'autre et choisissez un thème clair ou sombre.
 
 ## Votre première session
 
-Au démarrage, Beonux affiche le logo **b** au centre avec une fine barre. Appuyez sur **Échap** pour voir les lignes texte du noyau.
+Au démarrage, vous voyez le logo **b** et une fine barre. Appuyez sur **Échap** pour lire les messages de démarrage.
 
-Lors du premier login, Beonux crée `~/Applications` et copie les réglages de base. Il ne remplace jamais vos propres fichiers. Il ne lance aucun appel réseau au login.
+Lors du premier login, Beonux crée `~/Applications` et copie les réglages de base. Il ne remplace jamais vos propres fichiers. Cette première session se passe de réseau. Ensuite, le bureau va en ligne pour l'heure, les mises à jour et la météo.
 
 ## Raccourcis clés du bureau
 
-Niri place vos fenêtres sur une bande fluide de gauche à droite. Chaque nouvelle app garde sa place sans tasser les autres.
+Vos fenêtres se suivent sur une longue rangée. Ouvrez-en une autre : les premières gardent leur largeur.
 
 | Touches | Action |
 | --- | --- |
-| `Super + Espace` | Ouvrir la recherche et BeonuxAI |
-| `Super + Entrée` | Ouvrir le terminal Kitty |
-| `Super + E` | Ouvrir les fichiers Yazi |
-| `Super + H` / `L` | Aller à gauche ou à droite |
-| `Super + Maj + H` / `L` | Déplacer la fenêtre |
-| `Super + Tab` | Voir tous les espaces |
-| `Super + A` | Ouvrir le Centre de contrôle |
-| `Super + Q` | Fermer la fenêtre active |
-| `Maj + Tab` (Zsh) | Voir des idées de commande sans lancer |
+| `Super + Espace` | Ouvrir une appli |
+| `Super + Entrée` | Ouvrir Kitty, le terminal |
+| `Super + Alt + E` | Ouvrir Fichiers |
+| `Super + Alt + ←` ou `→` | Aller à la fenêtre de gauche ou de droite |
+| `Ctrl + Super + Alt + ←` ou `→` | Déplacer la fenêtre à gauche ou à droite |
+| `Super + Alt + R` | Changer la largeur de la fenêtre |
+| `Super + Alt + F` | Donner toute la largeur à la fenêtre |
+| `Super + Tab` | Voir toutes les fenêtres à la fois |
+| `Super + Alt + V` | Revoir vos copies |
+| `Super + Alt + I` | Lire vos notifications |
+| `Super + Alt + Espace` | Ouvrir le Centre de contrôle |
+| `Super + Maj + 4` | Capturer une partie de l'écran |
+| `Super + Q` | Fermer la fenêtre |
+| `Super + Échap` | Verrouiller l'écran |
+| `Maj + Tab` (Zsh) | Voir des idées de commande sans les lancer |
+
+Super est la touche Windows d'un clavier PC et la touche Commande d'un clavier Mac.
 
 ## Choisir Dusk ou Porcelaine
 
-Faites **Super + A** pour ouvrir le Centre de contrôle. Ouvrez **Réglages**, puis **Apparence**, et choisissez **Dusk** la nuit ou **Porcelaine** le jour. Le fond d'écran et les icônes changent tout de suite.
+Un écran sombre le soir ? Faites **Super + Alt + Espace** pour ouvrir le Centre de contrôle. Ouvrez **Réglages**, puis **Apparence**, et choisissez **Dusk**. **Porcelaine** est le thème clair.
 
 ## Vérifier votre PC
 

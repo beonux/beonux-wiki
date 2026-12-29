@@ -58,26 +58,26 @@ find_loading: "Loading wiki index"
 nav_home: "Home"
 nav_start: "Install"
 nav_guides: "Guides"
-nav_concepts: "Core"
+nav_concepts: "How it works"
 nav_ref: "Reference"
 nav_changes: "Releases"
 grp_start: "Get started"
 grp_guides: "Desktop and hardware"
-grp_concepts: "Core and local AI"
+grp_concepts: "How it works"
 grp_ref: "Help and source"
 side_install: "Install Beonux"
 side_quickstart: "First steps"
 side_config: "Speed and tuning"
 side_apps: "Apps and containers"
 side_hardware: "Mac and Zen 4"
-side_arch: "Safe A/B updates"
+side_arch: "Updates"
 side_ai: "Local AI and search"
 side_security: "Security and SSH"
 side_trouble: "Fix common issues"
 side_build: "Build from source"
 side_changes: "Release notes"
-footer_note: "Beonux OS pairs fast CachyOS builds with safe A/B updates, Niri, and local AI."
-copyright: "© 2026 Sebastien Rousseau and Beonux Contributors. MIT Licence."
+footer_note: "Beonux OS pairs fast CachyOS builds with safe A/B updates, scrolling windows, and local AI."
+copyright: "Code under MIT or Apache-2.0."
 screenshot_alt: "Beonux OS boot and desktop screen."
 issues_href: "https://github.com/beonux/beonux-wiki/issues"
 licence_href: "https://github.com/beonux/beonux-wiki/blob/main/LICENSE"
@@ -107,15 +107,15 @@ cur_trouble: ""
 cur_build: ""
 cur_changes: " aria-current=\"page\""
 title: "Release Notes | Beonux Wiki"
-description: "See what ships in Beonux OS 0.0.1 and how version numbers advance."
+description: "See what the first release, Beonux OS 0.0.1, will hold: the system, the installer, the desktop, the apps and the security settings."
 keywords: "beonux 0.0.1, release notes, changelog"
 translation_key: "changelog"
 headline: "Release notes"
-lead: "See what ships in our first Beonux OS 0.0.1 release across all 16 repos."
+lead: "See what the first release, Beonux OS 0.0.1, will hold. It is not out yet."
 crumb: "Release notes"
 group_label: "Help and source"
 toc_1: "What ships in 0.0.1"
-toc_1_id: "what-ships-in-001"
+toc_1_id: "what-ships-in-0-0-1"
 toc_2: "How we version releases"
 toc_2_id: "how-we-version-releases"
 prev_href: "/building/"
@@ -129,19 +129,19 @@ changefreq: "weekly"
 layout: "doc"
 related_1_href: "/building/"
 related_1_label: "Build from source"
-related_2_href: "/ai-search/"
-related_2_label: "Local AI and search"
-related_3_href: "/architecture/"
-related_3_label: "Safe A/B updates"
+related_2_href: "/architecture/"
+related_2_label: "Updates"
+related_3_href: "/ai-search/"
+related_3_label: "Local AI and search"
 ---
 
 ## What ships in 0.0.1
 
-Beonux OS 0.0.1 launches all 16 repos in lockstep:
+Beonux OS 0.0.1 is not out yet. This is what it will hold:
 
 - **Safe A/B core:** Read-only EROFS + `dm-verity` `/usr`, Btrfs `/home` and `@ai_models`, and the Rust `beonux-upgrade` tool.
-- **Live ISO and installer:** Wayland Live ISO with BORE and LTS kernels, Apple T2 and Zen 4 support, and Dusk Calamares.
-- **Calm desktop:** Niri, Beonux Shell in Dusk and Porcelain, HiDPI `b` Plymouth splash, and pre-tuned sysctl, udev, and zram.
+- **Live ISO and installer:** Wayland Live ISO with BORE and LTS kernels, a start entry for Apple T2 Macs (not tested yet), a Zen 4 build, and a guided installer.
+- **The desktop:** Our own scrolling window manager, Beonux Shell in Dusk and Porcelain, HiDPI `b` Plymouth splash, and our own sysctl, udev and zram settings.
 - **Apps and local AI:** AppImages in `~/Applications`, Distrobox for AUR, FTS5 search, `Shift + Tab` hints, and `Qwen2.5-1.5B`.
 - **Strong defaults:** Zero open ports, default-deny `nftables`, post-quantum SSH keys, NTS time sync, and locked root.
 

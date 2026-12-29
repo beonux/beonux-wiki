@@ -58,26 +58,26 @@ find_loading: "Chargement de l'index"
 nav_home: "Accueil"
 nav_start: "Installer"
 nav_guides: "Guides"
-nav_concepts: "Cœur"
+nav_concepts: "Fonctionnement"
 nav_ref: "Aide"
 nav_changes: "Versions"
 grp_start: "Démarrer"
 grp_guides: "Bureau et matériel"
-grp_concepts: "Cœur et IA locale"
+grp_concepts: "Le fonctionnement"
 grp_ref: "Aide et code source"
 side_install: "Installer Beonux"
 side_quickstart: "Premiers pas"
 side_config: "Vitesse et réglages"
 side_apps: "Apps et conteneurs"
 side_hardware: "Mac et Zen 4"
-side_arch: "Mises à jour A/B"
+side_arch: "Mises à jour"
 side_ai: "IA locale et recherche"
 side_security: "Sécurité et SSH"
 side_trouble: "Dépannage"
 side_build: "Compiler les sources"
 side_changes: "Notes de version"
-footer_note: "Beonux OS allie vitesse CachyOS, mises à jour A/B sûres, Niri et IA locale."
-copyright: "© 2026 Sebastien Rousseau et contributeurs Beonux. Licence MIT."
+footer_note: "Beonux OS allie vitesse CachyOS, mises à jour A/B sûres, fenêtres défilantes et IA locale."
+copyright: "Code sous licence MIT ou Apache-2.0."
 screenshot_alt: "Écran de démarrage et bureau Beonux OS."
 issues_href: "https://github.com/beonux/beonux-wiki/issues"
 licence_href: "https://github.com/beonux/beonux-wiki/blob/main/LICENSE"
@@ -107,19 +107,21 @@ cur_trouble: ""
 cur_build: ""
 cur_changes: ""
 title: "Apps et conteneurs | Beonux Wiki"
-description: "AppImages dans ~/Applications, pacman et AUR dans Distrobox, et couches sysext."
+description: "Installez des applis avec Bazaar, lancez des AppImages, utilisez pacman et l’AUR dans Distrobox, et voyez quelles applis ne s’ouvrent pas."
 keywords: "appimage, distrobox, aur, sysext"
 translation_key: "apps"
 headline: "Apps et conteneurs"
-lead: "Lancez vos apps en AppImage et utilisez AUR dans Distrobox."
+lead: "Prenez la plupart des applis dans la boutique. Pour les autres, un seul fichier, ou un espace Arch à part."
 crumb: "Apps et conteneurs"
 group_label: "Bureau et matériel"
 toc_1: "Apps bureau en AppImage"
 toc_1_id: "apps-bureau-en-appimage"
 toc_2: "Pacman et AUR via Distrobox"
 toc_2_id: "pacman-et-aur-via-distrobox"
-toc_3: "Couches système sysext"
-toc_3_id: "couches-systeme-sysext"
+toc_3: "Les apps qui ont besoin de X11"
+toc_3_id: "les-apps-qui-ont-besoin-de-x11"
+toc_4: "Couches système sysext"
+toc_4_id: "couches-systeme-sysext"
 prev_href: "/fr/configuration/"
 prev_label: "Vitesse et réglages"
 next_href: "/fr/hardware/"
@@ -130,7 +132,7 @@ schema: "page"
 changefreq: "weekly"
 layout: "doc"
 related_1_href: "/fr/architecture/"
-related_1_label: "Mises à jour A/B"
+related_1_label: "Mises à jour"
 related_2_href: "/fr/changelog/"
 related_2_label: "Notes de version"
 related_3_href: "/fr/building/"
@@ -139,7 +141,9 @@ related_3_label: "Compiler les sources"
 
 ## Apps bureau en AppImage
 
-Beonux garde `/usr` en lecture seule. Le format AppImage garde vos apps simples et portables. Chaque fichier sauve ses réglages dans vos dossiers XDG normaux.
+Pour la plupart des apps, ouvrez **Bazaar**, la boutique, et cherchez un nom. Elle les installe depuis Flathub.
+
+Les AppImages sont l'autre solution, car Beonux garde `/usr` en lecture seule. Chaque fichier sauve ses réglages dans vos dossiers XDG normaux.
 
 Beonux inclut `fuse2` et `fuse3`. Posez votre `.AppImage` dans `~/Applications`, rendez-le exécutable et lancez-le :
 
@@ -161,6 +165,10 @@ distrobox-export --app code
 ```
 
 Les mises à jour Beonux ne touchent jamais vos conteneurs ni vos fichiers perso.
+
+## Les apps qui ont besoin de X11
+
+Beonux n'inclut pas X11, un ancien système d'affichage. Steam et les autres apps qui en dépendent ne s'ouvrent pas, quelle que soit la façon de les installer.
 
 ## Couches système sysext
 

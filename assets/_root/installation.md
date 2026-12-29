@@ -4,17 +4,22 @@
 
 ## What you need
 
-Install Beonux on real hardware for best speed and clean GPU drivers. You need at least 3 GB of RAM, 30 GB of disk space, and an 8 GB USB drive. For daily work, use 8 GB of RAM and a 50 GB SSD or NVMe drive.
+Install Beonux on a real computer rather than in a virtual machine. You need 30 GB of disk space and an 8 GB USB stick.
+
+We advise 8 GB of memory, and we test with 4 GB in a virtual machine. NVIDIA's own driver is not included yet, and no NVIDIA card has been tried.
+
+**On a PC with Windows, do this first.** Find your BitLocker recovery key and keep it somewhere other than this PC. Then turn Secure Boot off, because Beonux is not signed for it.
 
 | Part | Minimum | Best choice |
 | --- | --- | --- |
 | CPU | 64-bit `x86-64-v3` (Intel Haswell or newer; Intel Macs are not tested yet) | AMD Ryzen Zen 4 (`znver4`) or newer Intel |
-| RAM | 3 GB | 8 GB or more |
+| Memory | 4 GB (the least we test) | 8 GB or more |
+| Graphics | Intel or AMD | Intel or AMD |
 | Disk | 30 GB | 50 GB+ SSD or NVMe |
 | USB stick | 8 GB USB 3.0 | 16 GB USB 3.0 |
 | Network | Internet for online install | Wired LAN or Wi-Fi |
 
-## Check the ISO hash
+## Check the file you downloaded
 
 Find your CPU tier on [Beonux ISO releases](https://github.com/beonux/beonux-iso/releases) once the release is available. Download the ISO and its .sha256 and .sig files. Confirm the public key fingerprint with the project through an independent channel. From the matching beonux-iso checkout, run the following command.
 
@@ -25,6 +30,8 @@ key=/path/to/trusted-release.pub
 ```
 
 ## Flash a USB stick
+
+On Windows or a Mac, follow the [USB guide on beonux.com](https://beonux.com/live-usb/#usb). The commands below are for Linux.
 
 Identify the USB stick by its size and model. Replace /dev/sdX with the whole USB device. Writing the ISO erases that stick.
 

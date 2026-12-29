@@ -1,12 +1,12 @@
-# Local AI and search
+# Ask and find, on your own PC
 
-> Ask questions offline, search files and apps in one place, and control what the assistant can read.
+> Beonux has an assistant, but it waits for you. You download it yourself, and it reads your files only if you allow it.
 
 ## Turn on the local model
 
-Beonux ships `llama.cpp` wired to `127.0.0.1:11434`. It only listens on your own machine and never talks to the web.
+The assistant is off until you set it up. Its model runs on your own computer, with `llama.cpp`.
 
-To fetch the default **Qwen2.5-1.5B-Instruct** model with a full SHA-256 check and start the local service, run:
+This command downloads the **Qwen2.5-1.5B-Instruct** model, checks it with SHA-256 and starts the service:
 
 ```bash
 beonux-assist setup
@@ -15,9 +15,15 @@ systemctl --user status beonux-ai.service
 
 You can also click **Set Up Local Offline AI** in the Live ISO launcher. Even before you download a model, `beonux-assist` answers core OS questions from its built-in guide.
 
-## Use Super + Space BeonuxAI
+The model runs under your own account, not as a system service. It has no network port, so other computers cannot reach it. It answers through one private file, in a folder only your account can open.
 
-Press **Super + Space** anywhere on your desktop. Type a file name or app name to jump right to it. Start with `?` to ask your local assistant a question without opening a browser.
+Five minutes after your last question, the model leaves the memory. Your next question brings it back.
+
+## Ask with Super + Space
+
+Press **Super + Space** anywhere on your desktop. Type the name of an app to open it. Start with `?` to ask your local assistant a question without opening a browser.
+
+The same `?` finds your files too, once you allow it. Open System Settings, then **Beonux AI**, and turn on **Read your files**. Until then, no file is read.
 
 ## Use Shift + Tab in Zsh
 

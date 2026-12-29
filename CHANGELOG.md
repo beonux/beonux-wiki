@@ -7,3 +7,11 @@ All notable changes to this project will be documented in this file.
 - Initial `v0.0.1` release.
 - Follow standards v0.0.27. Diagrams say what they show, in light and dark, and a check keeps them so.
 - Measure every Python script, also the ones that a test starts, and cover each of their lines with a test. The old check counted three scripts. The tests found faults, now mended: the layout check gives a slow browser time to start and reads the text after a picture in a menu, and the search index keeps a comment in a code block out of the headings.
+- Correct what the image does: Beonux has its own window manager, Files opens with Super + E, the start partition is 1 GB, and `beonux-upgrade` has no `slots` command. Add Bazaar, `beonux-update`, and the apps that need X11.
+- Give every heading a name, so that the lists on a page, the search and the links between pages open the right section. 92 links led nowhere, and the build now stops at one.
+- Rewrite the search descriptions, and name the author in the footer.
+- Darken links on light pages from `#4349C8` to `#363BA2`, for a contrast of at least 7 to 1.
+- Keep French signs such as : and ? on the line of their word. The generator had made their no-break spaces plain.
+- Check the Python code with ruff in CI. Functions that are still too complex are listed in `ruff.toml`, and that list may only get shorter.
+- Open faster on a phone: load small font files, ask for the opening picture early, and keep the page still while it loads. The fonts are the current ones, with the x in one piece.
+- Print every page on A4, in the golden ratio, without menus or buttons, and without a grey ground.

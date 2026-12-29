@@ -58,26 +58,26 @@ find_loading: "Chargement de l'index"
 nav_home: "Accueil"
 nav_start: "Installer"
 nav_guides: "Guides"
-nav_concepts: "Cœur"
+nav_concepts: "Fonctionnement"
 nav_ref: "Aide"
 nav_changes: "Versions"
 grp_start: "Démarrer"
 grp_guides: "Bureau et matériel"
-grp_concepts: "Cœur et IA locale"
+grp_concepts: "Le fonctionnement"
 grp_ref: "Aide et code source"
 side_install: "Installer Beonux"
 side_quickstart: "Premiers pas"
 side_config: "Vitesse et réglages"
 side_apps: "Apps et conteneurs"
 side_hardware: "Mac et Zen 4"
-side_arch: "Mises à jour A/B"
+side_arch: "Mises à jour"
 side_ai: "IA locale et recherche"
 side_security: "Sécurité et SSH"
 side_trouble: "Dépannage"
 side_build: "Compiler les sources"
 side_changes: "Notes de version"
-footer_note: "Beonux OS allie vitesse CachyOS, mises à jour A/B sûres, Niri et IA locale."
-copyright: "© 2026 Sebastien Rousseau et contributeurs Beonux. Licence MIT."
+footer_note: "Beonux OS allie vitesse CachyOS, mises à jour A/B sûres, fenêtres défilantes et IA locale."
+copyright: "Code sous licence MIT ou Apache-2.0."
 screenshot_alt: "Écran de démarrage et bureau Beonux OS."
 issues_href: "https://github.com/beonux/beonux-wiki/issues"
 licence_href: "https://github.com/beonux/beonux-wiki/blob/main/LICENSE"
@@ -107,13 +107,13 @@ cur_trouble: ""
 cur_build: ""
 cur_changes: ""
 title: "Mises à jour A/B | Beonux Wiki"
-description: "EROFS + dm-verity en lecture seule, double slot A/B, Btrfs /home et retour arrière auto."
+description: "Voyez comment Beonux découpe le disque, garde le système en lecture seule, essaie une mise à jour et revient à l’ancienne version."
 keywords: "erofs, dm-verity, a/b, beonux-upgrade, btrfs"
 translation_key: "architecture"
-headline: "Mises à jour A/B"
-lead: "Beonux verrouille le système, met à jour un slot libre et revient en arrière seul."
-crumb: "Mises à jour A/B"
-group_label: "Cœur et IA locale"
+headline: "Mettez à jour. Changez d'avis. Revenez."
+lead: "Beonux garde deux copies du système. La mise à jour va dans celle de rechange, et la version que vous connaissez reste là."
+crumb: "Mises à jour"
+group_label: "Le fonctionnement"
 toc_1: "Découpage du disque"
 toc_1_id: "decoupage-du-disque"
 toc_2: "Lancer une mise à jour"
@@ -135,8 +135,8 @@ related_1_href: "/fr/changelog/"
 related_1_label: "Notes de version"
 related_2_href: "/fr/apps/"
 related_2_label: "Apps et conteneurs"
-related_3_href: "/fr/building/"
-related_3_label: "Compiler les sources"
+related_3_href: "/fr/ai-search/"
+related_3_label: "IA locale et recherche"
 ---
 
 ## Découpage du disque
@@ -145,21 +145,24 @@ Beonux sépare les fichiers système de vos données et de vos gros modèles IA.
 
 | Volume | Format | Point | Contenu |
 | --- | --- | --- | --- |
-| EFI | `vfat` (2 Go) | `/efi` | `systemd-boot` et noyaux UKI |
+| EFI | `vfat` (1 Go) | `/efi` | `systemd-boot` et les fichiers de démarrage signés |
 | Slot A & B | `EROFS` + `dm-verity` | `/usr` | Images OS en lecture seule |
 | `@home` | `Btrfs` (`zstd:1`) | `/home` | Vos fichiers, AppImages, Distrobox |
 | `@var` | `Btrfs` (`zstd:1`) | `/var` | Logs, caches, Podman |
-| `@ai_models` | `Btrfs` (`nodatacow`) | `/var/lib/ai-models` | Gros modèles GGUF |
+| `@ai_models` | `Btrfs` (sans copie sur écriture) | `/var/lib/ai-models` | Gros modèles GGUF |
 
 Comme vos modèles vivent dans `@ai_models`, un retour arrière ne les efface jamais.
 
 ## Lancer une mise à jour
 
-`beonux-upgrade` est un outil Rust léger qui contrôle les hash et remplit le slot libre pendant que vous travaillez.
+Aucune version n'est encore sortie : il n'y a rien à mettre à jour aujourd'hui. Plus tard, ouvrez **Paramètres système**, **Général**, puis **Mises à jour**. Choisissez **Chercher maintenant**, puis **Installer**, et redémarrez pour essayer la nouvelle version.
+
+Dans un terminal, `beonux-update --try-once` fait la même chose.
+
+Pour les spécialistes, il y a `beonux-upgrade`. Il contrôle chaque fichier et remplit la copie libre pendant que vous travaillez.
 
 ```bash
 beonux-upgrade status
-beonux-upgrade slots
 beonux-upgrade check
 sudo beonux-upgrade update
 ```
@@ -168,7 +171,11 @@ Votre session active ne bouge pas avant le prochain redémarrage.
 
 ## Revenir en arrière
 
-Au boot, `beonux-health.service` vérifie les services clés avant de valider le nouveau slot. Après trois échecs, le chargeur repart tout seul sur l'ancien slot sain.
+Après un redémarrage, Beonux vérifie que la nouvelle version marche avant de la garder. Si l'écran reste figé, éteignez puis rallumez le PC.
+
+Une version venue de `beonux-upgrade update` a droit à trois démarrages. S'ils échouent tous, Beonux lance l'ancienne.
+
+Une version venue de `beonux-update --try-once` n'a droit qu'à un démarrage. Au redémarrage suivant, l'ancienne revient. Pour garder la nouvelle, lancez `beonux-update --keep`.
 
 Vous pouvez aussi revenir à la main :
 

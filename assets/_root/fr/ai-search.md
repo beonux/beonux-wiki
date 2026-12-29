@@ -1,12 +1,12 @@
-# IA locale et recherche
+# Demandez et trouvez, sur votre PC
 
-> Posez vos questions hors ligne, cherchez partout vite et gardez la main sur vos fichiers privés.
+> Beonux a un assistant, mais il vous attend. Vous le téléchargez vous-même, et il ne lit vos fichiers que si vous l'autorisez.
 
 ## Activer le modèle local
 
-Beonux inclut `llama.cpp` réglé sur `127.0.0.1:11434`. Le service écoute uniquement votre PC et n'envoie rien sur le web.
+L'assistant est éteint tant que vous ne l'installez pas. Son modèle tourne sur votre ordinateur, avec `llama.cpp`.
 
-Pour télécharger **Qwen2.5-1.5B-Instruct** avec contrôle SHA-256 et lancer le service local, tapez :
+Cette commande télécharge le modèle **Qwen2.5-1.5B-Instruct**, le vérifie avec SHA-256 et lance le service :
 
 ```bash
 beonux-assist setup
@@ -15,9 +15,15 @@ systemctl --user status beonux-ai.service
 
 Cliquez aussi sur **Set Up Local Offline AI** dans le menu de l'ISO Live. Même sans modèle, `beonux-assist` répond déjà aux questions clés sur Beonux.
 
-## Ouvrir BeonuxAI avec Super + Espace
+Le modèle tourne sous votre compte, et non comme un service du système. Il n’a aucun port réseau : les autres ordinateurs ne peuvent pas l’atteindre. Il répond par un seul fichier privé, dans un dossier que seul votre compte peut ouvrir.
 
-Appuyez sur **Super + Espace** sur le bureau. Tapez un nom d'app ou de fichier pour l'ouvrir vite. Commencez par `?` pour poser une question à votre assistant local.
+Cinq minutes après votre dernière question, le modèle quitte la mémoire. La question suivante le fait revenir.
+
+## Demander avec Super + Espace
+
+Appuyez sur **Super + Espace** sur le bureau. Tapez le nom d'une appli pour l'ouvrir. Commencez par `?` pour poser une question à votre assistant local.
+
+Le même `?` trouve aussi vos fichiers, si vous l'autorisez. Ouvrez System Settings, puis **Beonux AI**, et activez **Read your files**. Avant cela, aucun fichier n'est lu.
 
 ## Idées de commande avec Maj + Tab
 

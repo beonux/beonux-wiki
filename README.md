@@ -1,4 +1,4 @@
-<!-- SPDX-License-Identifier: MIT -->
+<!-- SPDX-License-Identifier: MIT OR Apache-2.0 -->
 
 <p align="center">
   <img src="https://cloudcdn.pro/beonux-icons/v1/logos/beonux-icons.svg" alt="Beonux b logo" width="128" />
@@ -7,20 +7,20 @@
 <h1 align="center">beonux-wiki</h1>
 
 <p align="center">
-  Official Beonux OS documentation handbook compiled with <strong>ssg</strong> and the <strong>docs</strong> theme in Dusk &amp; Porcelain, served at <a href="https://wiki.beonux.com">wiki.beonux.com</a>.
+  The handbook of Beonux, in English and French, for <a href="https://wiki.beonux.com/">wiki.beonux.com</a>: try it, install it, look after it and repair it.
 </p>
 
 <p align="center">
   <a href="https://github.com/beonux/beonux-wiki/actions"><img src="https://img.shields.io/github/actions/workflow/status/beonux/beonux-wiki/ci.yml?event=pull_request&amp;style=for-the-badge&amp;logo=github" alt="Build" height="28" /></a>
-  <a href="https://github.com/beonux/beonux-wiki/tree/main"><img src="https://img.shields.io/badge/source-v0.0.1-fc8d62?style=for-the-badge&amp;logo=github" alt="Source v0.0.1" height="28" /></a>
+  <a href="https://github.com/beonux/beonux-wiki/tree/feat/v0.0.1"><img src="https://img.shields.io/badge/source-v0.0.1-fc8d62?style=for-the-badge&amp;logo=github" alt="Source v0.0.1" height="28" /></a>
   <a href="DEVELOPMENT.md"><img src="https://img.shields.io/badge/docs-guide-4349C8?style=for-the-badge&amp;labelColor=555555&amp;logo=readthedocs" alt="Docs" height="28" /></a>
   <a href="https://scorecard.dev/viewer/?uri=github.com/beonux/beonux-wiki"><img src="https://img.shields.io/ossf-scorecard/github.com/beonux/beonux-wiki?style=for-the-badge&amp;label=OpenSSF%20Scorecard&amp;logo=openssf" alt="OpenSSF Scorecard" height="28" /></a>
-  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue.svg?style=for-the-badge" alt="License: MIT" height="28" /></a>
-  <a href="#requirements"><img src="https://img.shields.io/badge/SSG-0d0d18.svg?style=for-the-badge&amp;logo=rust" alt="SSG" height="28" /></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT%20OR%20Apache--2.0-blue.svg?style=for-the-badge" alt="License: MIT OR Apache-2.0" height="28" /></a>
+  <a href="#requirements"><img src="https://img.shields.io/badge/ssg%200.0.77-93450a.svg?style=for-the-badge&amp;logo=rust" alt="ssg 0.0.77" height="28" /></a>
 </p>
 
 <p align="center">
-  <img src="https://cloudcdn.pro/beonux-shell/v1/images/demo-1200-0.0.1.webp" alt="Beonux OS desktop documented in the official Beonux Wiki." width="100%" />
+  <img src="https://cloudcdn.pro/beonux-shell/v1/images/demo-1200-0.0.1.webp" alt="The Beonux desktop: the launcher and the control centre open, then the look changes from dark to light. Recorded before Beonux had its own window manager." width="100%" />
 </p>
 
 ---
@@ -29,49 +29,49 @@
 
 **Getting started**
 
-- [Install](#install)
-- [Requirements](#requirements)
-- [Quick Start](#quick-start)
+- [Install](#install): clone the source
+- [Requirements](#requirements): the tools that build the handbook
+- [Quick Start](#quick-start): test it and open it on your computer
 
 **The beonux-wiki ecosystem**
 
-- [The beonux-wiki ecosystem](#the-beonux-wiki-ecosystem)
+- [The beonux-wiki ecosystem](#the-beonux-wiki-ecosystem): every Beonux repository and what it is for
 
-**Handbook reference**
+**Website reference**
 
-- [Capabilities at a glance](#capabilities-at-a-glance)
-- [Ecosystem comparison](#ecosystem-comparison)
-- [Benchmarks](#benchmarks)
-- [Features](#features)
-- [Configuration](#configuration)
-- [Examples](#examples)
+- [Capabilities at a glance](#capabilities-at-a-glance): what the handbook offers today
+- [Ecosystem comparison](#ecosystem-comparison): which Beonux site answers which question
+- [Benchmarks](#benchmarks): what is checked, and on what
+- [Features](#features): the guides, the search and the copies for assistants
+- [Configuration](#configuration): where to change what
+- [Examples](#examples): change a guide and check it
 
 **Operational**
 
-- [When not to use beonux-wiki](#when-not-to-use-beonux-wiki)
-- [Development](#development)
-- [Security](#security)
-- [Documentation](#documentation)
-- [Stability guarantees](#stability-guarantees)
+- [When not to use beonux-wiki](#when-not-to-use-beonux-wiki): what belongs somewhere else
+- [Development](#development): the commands, one by one
+- [Security](#security): what a page may load, and how to report a problem
+- [Documentation](#documentation): the guides and how the site is built
+- [Stability guarantees](#stability-guarantees): what may still change
 - [License](#license)
 
 ---
 
 ## Install
 
-Clone the repository and build locally with `ssg` (via `mise`) and Python 3.11+:
-
 ```sh
 git clone --branch feat/v0.0.1 https://github.com/beonux/beonux-wiki.git
 cd beonux-wiki
-make build
 ```
 
 ---
 
 ## Requirements
 
-Building the static site requires `ssg` (`0.0.77+` via `mise`) and Python 3.11+ (standard library only, zero npm or Node dependencies).
+- Git and Make
+- Python 3.11 or newer, with its standard library only
+- [`ssg`](https://crates.io/crates/ssg) 0.0.77, the site generator (`cargo install ssg --locked`)
+- Google Chrome or Chromium, for the checks that open every page
 
 ---
 
@@ -79,34 +79,43 @@ Building the static site requires `ssg` (`0.0.77+` via `mise`) and Python 3.11+ 
 
 ```sh
 make test
-python3 -m http.server 4174 --bind 127.0.0.1 --directory public
+python3 -m http.server 8001 --directory public --bind 127.0.0.1
 ```
+
+Open [the local handbook](http://127.0.0.1:8001/). Stop the server with Ctrl + C.
 
 ---
 
 ## The beonux-wiki ecosystem
 
-Start with the [Beonux website](https://beonux.com/) for a desktop tour, or read the [live USB guide](https://github.com/beonux/beonux-iso/blob/main/docs/LIVE-ISO.md) to try it on your hardware.
+Start with the [Beonux website](https://beonux.com/) for a tour of the desktop, or read the [USB guide](https://github.com/beonux/beonux-core/blob/main/docs/LIVE-ISO.md) to try it on your computer.
 
-| Area | Repository | What you’ll find |
-| --- | --- | --- |
-| Discover | [beonux.github.io](https://github.com/beonux/beonux.github.io) | Explore the website and see how the desktop works. |
-| Discover | [beonux-wiki](https://github.com/beonux/beonux-wiki) | Read the handbook, from the first boot to troubleshooting. |
-| Install | [beonux-iso](https://github.com/beonux/beonux-iso) | Build live USB media and try the desktop. |
-| Install | [beonux-core](https://github.com/beonux/beonux-core) | Inspect the CachyOS image, CPU profiles and verified system files. |
-| Install | [beonux-calamares](https://github.com/beonux/beonux-calamares) | Find the configuration and themes for the graphical installer. |
-| Desktop | [beonux-plymouth](https://github.com/beonux/beonux-plymouth) | See the Beonux boot splash. |
-| Desktop | [beonux-shell](https://github.com/beonux/beonux-shell) | Explore the panel, launcher and controls for the niri desktop. |
-| Desktop | [beonux-makiniri](https://github.com/beonux/beonux-makiniri) | Follow the scrolling window manager: a Mac app today, and the start of our own for Beonux. |
-| Desktop | [beonux-icons](https://github.com/beonux/beonux-icons) | Browse the icons for the Dusk and Porcelain themes. |
-| Desktop | [beonux-fonts](https://github.com/beonux/beonux-fonts) | Get Beonux Sans, its terminal cut and the language fonts. |
-| Desktop | [beonux-settings](https://github.com/beonux/beonux-settings) | Find the default shortcuts, terminal settings and session configuration. |
-| Desktop | [beonux-ai](https://github.com/beonux/beonux-ai) | Meet the offline assistant, which is off until you turn it on. |
-| System | [beonux-decisions](https://github.com/beonux/beonux-decisions) | Read the yes-or-no rules for updates and rollback, and their proofs. |
-| Maintenance | [beonux-upgrade](https://github.com/beonux/beonux-upgrade) | Check for an update, try it once and choose which system to keep. |
-| Maintenance | [beonux-recovery](https://github.com/beonux/beonux-recovery) | Inspect the EFI recovery tools for boot slots and Btrfs snapshots. |
-| Project | [beonux-press](https://github.com/beonux/beonux-press) | Find screenshots, artwork and notes for reviewers. |
-| Project | [.github](https://github.com/beonux/.github) | Visit the organization profile and find the community guidelines. |
+| Component | Purpose | Use case |
+| :--- | :--- | :--- |
+| [beonux.github.io](https://github.com/beonux/beonux.github.io) | The website, beonux.com. | Discover |
+| [beonux-wiki](https://github.com/beonux/beonux-wiki) | The handbook, from the first start to troubleshooting. | Discover |
+| [beonux-typography](https://github.com/beonux/beonux-typography) | How Beonux uses type, as a website in English and French. | Discover |
+| [beonux-core](https://github.com/beonux/beonux-core) | The system image, its installer and its image tests. | Install |
+| [beonux-iso](https://github.com/beonux/beonux-iso) | The earlier builder of a live USB key. beonux-core replaces it. | Install |
+| [beonux-calamares](https://github.com/beonux/beonux-calamares) | The earlier graphical installer. beonux-core replaces it. | Install |
+| [beonux-shell](https://github.com/beonux/beonux-shell) | The top bar, dock, launcher, control centre and lock screen. | Desktop |
+| [beonux-makiniri](https://github.com/beonux/beonux-makiniri) | The window manager of Beonux, and a Mac app with the same layout. | Desktop |
+| [beonux-settings](https://github.com/beonux/beonux-settings) | System Settings, and the defaults of the desktop. | Desktop |
+| [beonux-ai](https://github.com/beonux/beonux-ai) | The offline assistant, off until you turn it on. | Desktop |
+| [beonux-fonts](https://github.com/beonux/beonux-fonts) | Beonux Sans, its terminal cut, and fonts for other languages. | Desktop |
+| [beonux-icons](https://github.com/beonux/beonux-icons) | The icons, for light and dark. | Desktop |
+| [beonux-wallpapers](https://github.com/beonux/beonux-wallpapers) | The wallpapers, each for light and dark. | Desktop |
+| [beonux-plymouth](https://github.com/beonux/beonux-plymouth) | The picture while the computer starts. | Desktop |
+| [beonux-common](https://github.com/beonux/beonux-common) | The code that the Beonux apps share. In preparation. | Apps |
+| [beonux-preview](https://github.com/beonux/beonux-preview) | Pictures and PDF files. In preparation. | Apps |
+| [beonux-video](https://github.com/beonux/beonux-video) | Videos. In preparation. | Apps |
+| [beonux-music](https://github.com/beonux/beonux-music) | Music. In preparation. | Apps |
+| [beonux-qr](https://github.com/beonux/beonux-qr) | QR codes, as a Rust library. | System |
+| [beonux-decisions](https://github.com/beonux/beonux-decisions) | The rules for updates and for going back, with their proofs. | System |
+| [beonux-upgrade](https://github.com/beonux/beonux-upgrade) | Updates: look for one, try it, keep it or go back. | Maintenance |
+| [beonux-recovery](https://github.com/beonux/beonux-recovery) | Tools that repair a computer that does not start. | Maintenance |
+| [beonux-press](https://github.com/beonux/beonux-press) | Pictures, artwork and facts for reviewers. | Project |
+| [.github](https://github.com/beonux/.github) | The page of the organisation and the rules of the community. | Project |
 
 ---
 
@@ -114,55 +123,74 @@ Start with the [Beonux website](https://beonux.com/) for a desktop tour, or read
 
 | Area | Capability | Status |
 | :--- | :--- | :--- |
-| Depth & Breadth | 11 handbook guides covering install, Apple T2, Zen 4, A/B, AI, and security | Included |
-| Client-Side Search | BM25 + TF-IDF search index (`search-en.json`) with cited answers (`Ctrl+K`) | Included |
-| AI & Agent Ready | Per-page Markdown copies, `llms.txt`, `llms-full.txt`, and structured JSON-LD | Included |
-| Beonux Design | Dusk (`#0d0d18`) & Porcelain (`#f7f6f2`), plain `b` mark, subtle wallpapers | Included |
+| Guides | Ten guides and a list of changes, in English and French | In the source |
+| Search | Finds a passage and shows the page it comes from | In the source |
+| Copies for assistants | Each guide as plain Markdown, and `llms.txt` | In the source |
+| Look | Light and dark, following the computer | In the source |
+| Publication | wiki.beonux.com | Waits for the signed image |
 
 ---
 
 ## Ecosystem comparison
 
-| Site | Purpose | Theme |
-| :--- | :---: | :---: |
-| `wiki.beonux.com` (`beonux-wiki`) | Deep technical handbook & troubleshooting | `ssg` `docs` theme (Dusk & Porcelain) |
-| `beonux.com` (`beonux.github.io`) | Product launch site, downloads, press kit | `ssg` `saas` theme (Dusk & Porcelain) |
+Three websites, one question each.
 
-See [the comparison](docs/COMPARISON.md).
+| Project | Question | For | Address |
+| :--- | :---: | :---: | :---: |
+| **beonux-wiki** | How do I do it? | People who use it | wiki.beonux.com |
+| beonux.github.io | What is Beonux? | Everyone | beonux.com |
+| beonux-press | What can I print? | Journalists and reviewers | media.beonux.com |
+
+See [`docs/COMPARISON.md`](docs/COMPARISON.md) for more on the two sites.
 
 ---
 
 ## Benchmarks
 
+The table shows what the checks cover. No speed of Beonux itself is claimed here.
+
 | Scenario | Result | Environment |
 | :--- | ---: | :--- |
-| Full static build + search index | < 2 s | `ssg` + Python stdlib `build_search.py` |
+| Pages that pass the layout and reading check | All, or the check fails | `make test` |
+| Controls wide and high enough for a finger | All, or the check fails | Phone and tablet sizes in Chrome |
+| Python lines run by the tests | All, or the check fails | `make coverage` |
 
-See [verification notes](docs/BENCHMARKS.md).
+See [`docs/BENCHMARKS.md`](docs/BENCHMARKS.md) for how to measure it and for earlier results.
 
 ---
 
 ## Features
 
-### CachyOS-Wiki depth tailored to Beonux OS
+### Guides in the order you need them
 
-Covers every workflow users need from bare-metal USB flashing and Apple Intel T2 setup to Btrfs `@ai_models` subvolumes, `beonux-upgrade` A/B rollbacks, AppImage + Distrobox + `systemd-sysext`, offline `Qwen2.5-1.5B` AI setup, and PQC SSH verification.
+Start with the [quick start](content/quickstart.md) and the [installation guide](content/installation.md). Then come [settings and shortcuts](content/configuration.md), [apps](content/apps.md), [hardware](content/hardware.md) and [troubleshooting](content/troubleshooting.md).
 
-### Zero-telemetry browser search and `llms.txt`
+### Search that stays on the page
 
-[tools/build_search.py](tools/build_search.py) generates a compact BM25 search index (`assets/search-en.json`), Markdown mirrors of every guide, related-page recommendations, and `llms.txt` / `llms-full.txt` using Python's standard library alone.
+The search index is a file of the site. It is searched in your browser, so your words are not sent to a search service. Press Ctrl + K, or Command + K on a Mac.
+
+### One text, several forms
+
+[`tools/build_search.py`](tools/build_search.py) makes the search index, the plain copies of the guides and `llms.txt` from the same Markdown. A copy that is out of date stops the check.
 
 ---
 
 ## Configuration
 
-Site settings live in [ssg.toml](ssg.toml), custom domain routing in [CNAME](CNAME) (`wiki.beonux.com`), and Beonux Dusk/Porcelain tokens in [_layouts/styles.css](_layouts/styles.css).
+| Change | File |
+| :--- | :--- |
+| Name, address and languages of the site | [`ssg.toml`](ssg.toml) |
+| Text of a guide | [`content/`](content/index.md), and [`content/fr/`](content/fr/index.md) for French |
+| Look | [`_layouts/styles.css`](_layouts/styles.css) |
+| Address of the handbook | [`CNAME`](CNAME) |
+
+`public/` and `assets/_root/` are made by the build. Do not edit them.
 
 ---
 
 ## Examples
 
-Rebuild the search index after editing any Markdown file under `content/`:
+Change a guide in [`content/`](content/index.md) and its French version. Then bring the search up to date and test:
 
 ```sh
 make search
@@ -173,41 +201,52 @@ make test
 
 ## When not to use beonux-wiki
 
-For marketing pages or journalist press assets, edit [beonux.github.io](https://github.com/beonux/beonux.github.io) or [beonux-press](https://github.com/beonux/beonux-press) instead.
+- To install Beonux: the image and its installer are in [beonux-core](https://github.com/beonux/beonux-core).
+- To change the pages of beonux.com: they are in [beonux.github.io](https://github.com/beonux/beonux.github.io).
+- For pictures and facts to print: see [beonux-press](https://github.com/beonux/beonux-press).
 
 ---
 
 ## Development
 
 ```sh
-make test
+make search     # bring the search index and the copies up to date
+make build      # write the site into public/
+make check      # check the sources, without a browser
+make test       # check, run the tests, build and check every page
+make coverage   # fail when a line of a program is not run by a test
 ```
 
-`make test` verifies README structure, confirms `assets/search-en.json` and `llms.txt` are fresh (`build_search.py --check`), validates `ssg.toml` and `CNAME`, runs [tests/test_wiki.py](tests/test_wiki.py), and compiles the full static site when `ssg` is available.
+Shell scripts and the programs in `scripts/browser/` are not measured by `make coverage`.
 
 ---
 
 ## Security
 
-Strict same-origin Content Security Policy with zero external scripts, trackers, or third-party fonts. Report security issues via [SECURITY.md](SECURITY.md).
+A page may run programs and load styles and fonts from the site itself only. The opening pictures and film come from cloudcdn.pro. There is no tracking script.
+
+Report vulnerabilities according to [`SECURITY.md`](SECURITY.md). Keep the details out of public issues.
 
 ---
 
 ## Documentation
 
-- [Installation guide](content/installation.md)
-- [Immutable A/B & recovery](content/architecture.md)
-- [Offline AI & system search](content/ai-search.md)
-- [Hardware (Apple T2 & Zen 4)](content/hardware.md)
+- [Installation](content/installation.md)
+- [Updates and going back](content/architecture.md)
+- [The assistant and search](content/ai-search.md)
+- [Hardware](content/hardware.md)
+- [Architecture of the site](docs/ARCHITECTURE.md)
+- [Runbook](docs/RUNBOOK.md)
+- [Contributing](CONTRIBUTING.md)
 
 ---
 
 ## Stability guarantees
 
-Handbook URLs (`/installation/`, `/architecture/`, `/ai-search/`, `/hardware/`, `/security/`, `/apps/`, `/troubleshooting/`, `/building/`, `/changelog/`) remain stable across `0.0.x` previews.
+Version 0.0.1 is in preparation. The site is published when the signed Beonux image is ready, and it has no date yet. We mean to keep the addresses of the guides as they are now.
 
 ---
 
 ## License
 
-MIT — see [LICENSE](LICENSE).
+Our own work in this repository is under [MIT or Apache-2.0](LICENSE), at your option. The [Beonux Icons licence](https://github.com/beonux/beonux-icons/blob/main/LICENSE) sets the terms of the artwork. Work by others keeps its own notice.

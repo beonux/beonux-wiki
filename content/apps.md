@@ -58,26 +58,26 @@ find_loading: "Loading wiki index"
 nav_home: "Home"
 nav_start: "Install"
 nav_guides: "Guides"
-nav_concepts: "Core"
+nav_concepts: "How it works"
 nav_ref: "Reference"
 nav_changes: "Releases"
 grp_start: "Get started"
 grp_guides: "Desktop and hardware"
-grp_concepts: "Core and local AI"
+grp_concepts: "How it works"
 grp_ref: "Help and source"
 side_install: "Install Beonux"
 side_quickstart: "First steps"
 side_config: "Speed and tuning"
 side_apps: "Apps and containers"
 side_hardware: "Mac and Zen 4"
-side_arch: "Safe A/B updates"
+side_arch: "Updates"
 side_ai: "Local AI and search"
 side_security: "Security and SSH"
 side_trouble: "Fix common issues"
 side_build: "Build from source"
 side_changes: "Release notes"
-footer_note: "Beonux OS pairs fast CachyOS builds with safe A/B updates, Niri, and local AI."
-copyright: "© 2026 Sebastien Rousseau and Beonux Contributors. MIT Licence."
+footer_note: "Beonux OS pairs fast CachyOS builds with safe A/B updates, scrolling windows, and local AI."
+copyright: "Code under MIT or Apache-2.0."
 screenshot_alt: "Beonux OS boot and desktop screen."
 issues_href: "https://github.com/beonux/beonux-wiki/issues"
 licence_href: "https://github.com/beonux/beonux-wiki/blob/main/LICENSE"
@@ -107,19 +107,21 @@ cur_trouble: ""
 cur_build: ""
 cur_changes: ""
 title: "Apps and Containers | Beonux Wiki"
-description: "Run AppImages in ~/Applications, use pacman and AUR in Distrobox, and add sysext layers."
+description: "Install apps on Beonux from Bazaar, run AppImages, use pacman and the AUR inside Distrobox, and learn which older apps will not open."
 keywords: "appimage, distrobox, aur, sysext"
 translation_key: "apps"
 headline: "Apps and containers"
-lead: "Run AppImages right from your home folder and use AUR in Distrobox."
+lead: "Get most apps from the store. For the others, use one file, or an Arch box of their own."
 crumb: "Apps and containers"
 group_label: "Desktop and hardware"
 toc_1: "Desktop apps with AppImage"
 toc_1_id: "desktop-apps-with-appimage"
 toc_2: "Pacman and AUR in Distrobox"
 toc_2_id: "pacman-and-aur-in-distrobox"
-toc_3: "Add system layers with sysext"
-toc_3_id: "add-system-layers-with-sysext"
+toc_3: "Apps that need X11"
+toc_3_id: "apps-that-need-x11"
+toc_4: "Add system layers with sysext"
+toc_4_id: "add-system-layers-with-sysext"
 prev_href: "/configuration/"
 prev_label: "Speed and tuning"
 next_href: "/hardware/"
@@ -130,16 +132,18 @@ schema: "page"
 changefreq: "weekly"
 layout: "doc"
 related_1_href: "/architecture/"
-related_1_label: "Safe A/B updates"
+related_1_label: "Updates"
 related_2_href: "/changelog/"
 related_2_label: "Release notes"
-related_3_href: "/building/"
-related_3_label: "Build from source"
+related_3_href: "/ai-search/"
+related_3_label: "Local AI and search"
 ---
 
 ## Desktop apps with AppImage
 
-Beonux keeps `/usr` read-only, so desktop apps run best as AppImages. Each AppImage brings its own libs and saves your data in normal XDG folders.
+For most apps, open **Bazaar**, the app store, and search by name. It installs them from Flathub.
+
+AppImages are the other way, since Beonux keeps `/usr` read-only. Each AppImage brings its own libs and saves your data in normal XDG folders.
 
 Both `fuse2` and `fuse3` come pre-installed. Drop any `.AppImage` file into `~/Applications`, mark it runnable, and launch it:
 
@@ -151,7 +155,7 @@ chmod +x ~/Applications/MyApp.AppImage
 
 ## Pacman and AUR in Distrobox
 
-Need full Arch `pacman` or AUR tools? Create an Arch box inside your home folder with Distrobox and Podman. Your host OS stays clean and safe.
+Need full Arch `pacman` or AUR tools? Create an Arch box inside your home folder with Distrobox and Podman. The system around it stays as it was.
 
 ```bash
 distrobox create --name dev --image archlinux:latest
@@ -161,6 +165,10 @@ distrobox-export --app code
 ```
 
 OS updates and rollbacks never touch your Distrobox setups or home files.
+
+## Apps that need X11
+
+Beonux leaves out X11, an older display system. Steam and other apps that need it won't open, whichever way you install them.
 
 ## Add system layers with sysext
 

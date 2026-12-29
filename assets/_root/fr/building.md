@@ -2,22 +2,23 @@
 
 > Tout le code de Beonux est libre sur GitHub. Créez vos propres images disque ou ISO Live chez vous.
 
-## Les 16 dépôts Beonux
+## Les dépôts Beonux
 
-Nous rangeons Beonux en 16 petits dépôts clairs sous `github.com/beonux` pour lire et tester vite.
+Nous rangeons Beonux en petits dépôts clairs sous `github.com/beonux` pour lire et tester vite.
 
 | Dépôt | Rôle |
 | --- | --- |
 | `beonux-core` | Images OS EROFS + `dm-verity` (`mkosi`) |
 | `beonux-iso` | Outil ISO Live (`buildiso.sh`) |
 | `beonux-calamares` | Installateur graphique et thème Dusk |
-| `beonux-settings` | Réglages noyau, Niri et Réglages Système |
+| `beonux-settings` | Réglages noyau, fenêtres et Réglages Système |
 | `beonux-ai` | L'assistant hors ligne, éteint tant que vous ne l'activez pas |
 | `beonux-plymouth` | Écran de démarrage `b` Dusk et Porcelaine |
 | `beonux-upgrade` | Outil Rust de mise à jour A/B et secours |
 | `beonux-recovery` | Outils de secours EFI pour le démarrage et les instantanés |
 | `beonux-decisions` | Règles de mise à jour et de retour arrière, avec preuves |
 | `beonux-shell` | Bureau Beonux Shell |
+| `beonux-makiniri` | Le gestionnaire de fenêtres défilantes |
 | `beonux-icons` | Logo `b` pur et thèmes d'icônes |
 | `beonux-fonts` | Beonux Sans et les polices par langue |
 | `beonux.github.io` | Site principal (`beonux.com`) |

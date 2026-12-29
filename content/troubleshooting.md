@@ -58,26 +58,26 @@ find_loading: "Loading wiki index"
 nav_home: "Home"
 nav_start: "Install"
 nav_guides: "Guides"
-nav_concepts: "Core"
+nav_concepts: "How it works"
 nav_ref: "Reference"
 nav_changes: "Releases"
 grp_start: "Get started"
 grp_guides: "Desktop and hardware"
-grp_concepts: "Core and local AI"
+grp_concepts: "How it works"
 grp_ref: "Help and source"
 side_install: "Install Beonux"
 side_quickstart: "First steps"
 side_config: "Speed and tuning"
 side_apps: "Apps and containers"
 side_hardware: "Mac and Zen 4"
-side_arch: "Safe A/B updates"
+side_arch: "Updates"
 side_ai: "Local AI and search"
 side_security: "Security and SSH"
 side_trouble: "Fix common issues"
 side_build: "Build from source"
 side_changes: "Release notes"
-footer_note: "Beonux OS pairs fast CachyOS builds with safe A/B updates, Niri, and local AI."
-copyright: "© 2026 Sebastien Rousseau and Beonux Contributors. MIT Licence."
+footer_note: "Beonux OS pairs fast CachyOS builds with safe A/B updates, scrolling windows, and local AI."
+copyright: "Code under MIT or Apache-2.0."
 screenshot_alt: "Beonux OS boot and desktop screen."
 issues_href: "https://github.com/beonux/beonux-wiki/issues"
 licence_href: "https://github.com/beonux/beonux-wiki/blob/main/LICENSE"
@@ -107,17 +107,17 @@ cur_trouble: " aria-current=\"page\""
 cur_build: ""
 cur_changes: ""
 title: "Fix Common Issues | Beonux Wiki"
-description: "Read boot logs, roll back an update, fix blank screens, and reset desktop configs cleanly."
+description: "Fix a Beonux computer that will not start: read the boot log, return to the last good version, cure a blank screen or reset the desktop."
 keywords: "troubleshooting, journalctl, rollback, nomodeset, reset config"
 translation_key: "troubleshooting"
-headline: "Fix common issues"
-lead: "Check boot logs, roll back a broken slot, fix display glitches, or reset your desktop files fast."
+headline: "Something wrong? Start here."
+lead: "Read what went wrong, go back to the version that worked, fix a dark screen or reset the desktop."
 crumb: "Fix common issues"
 group_label: "Help and source"
 toc_1: "Read boot error logs"
 toc_1_id: "read-boot-error-logs"
-toc_2: "Boot your last good slot"
-toc_2_id: "boot-your-last-good-slot"
+toc_2: "Start the version that worked"
+toc_2_id: "start-the-version-that-worked"
 toc_3: "Fix a blank screen"
 toc_3_id: "fix-a-blank-screen"
 toc_4: "Reset your desktop settings"
@@ -131,12 +131,12 @@ edit_href: "https://github.com/beonux/beonux-wiki/blob/main/content/troubleshoot
 schema: "page"
 changefreq: "weekly"
 layout: "doc"
-related_1_href: "/hardware/"
-related_1_label: "Mac and Zen 4"
-related_2_href: "/quickstart/"
-related_2_label: "First steps"
-related_3_href: "/architecture/"
-related_3_label: "Safe A/B updates"
+related_1_href: "/quickstart/"
+related_1_label: "First steps"
+related_2_href: "/architecture/"
+related_2_label: "Updates"
+related_3_href: "/hardware/"
+related_3_label: "Mac and Zen 4"
 ---
 
 ## Read boot error logs
@@ -149,18 +149,18 @@ systemctl --failed
 systemctl --user --failed
 ```
 
-## Boot your last good slot
+## Start the version that worked
 
-Hold **Space** at power-on to open the `systemd-boot` menu. Pick your last working Beonux entry or **Beonux Recovery**. Once logged in, pin that slot:
+Hold **Space** as the computer starts. A list opens: choose the previous Beonux entry, or **Beonux Recovery**. Once you have signed in, make that version the one that starts:
 
 ```bash
-beonux-upgrade slots
+beonux-upgrade status
 sudo beonux-upgrade rollback
 ```
 
 ## Fix a blank screen
 
-On the Live USB, pick **Beonux Live (Safe graphics)** if the screen stays dark. On a 2019 MacBook Air, always pick the **Apple Intel T2** entry so Mac drivers load.
+On the Live USB, pick **Beonux Live (Safe Graphics / nomodeset)** if the screen stays dark. On a 2019 MacBook Air, always pick the **Apple T2** entry so Mac drivers load.
 
 Check GPU devices and shell logs with:
 

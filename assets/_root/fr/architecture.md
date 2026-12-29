@@ -1,6 +1,6 @@
-# Mises à jour A/B
+# Mettez à jour. Changez d'avis. Revenez.
 
-> Beonux verrouille le système, met à jour un slot libre et revient en arrière seul.
+> Beonux garde deux copies du système. La mise à jour va dans celle de rechange, et la version que vous connaissez reste là.
 
 ## Découpage du disque
 
@@ -8,21 +8,24 @@ Beonux sépare les fichiers système de vos données et de vos gros modèles IA.
 
 | Volume | Format | Point | Contenu |
 | --- | --- | --- | --- |
-| EFI | `vfat` (2 Go) | `/efi` | `systemd-boot` et noyaux UKI |
+| EFI | `vfat` (1 Go) | `/efi` | `systemd-boot` et les fichiers de démarrage signés |
 | Slot A & B | `EROFS` + `dm-verity` | `/usr` | Images OS en lecture seule |
 | `@home` | `Btrfs` (`zstd:1`) | `/home` | Vos fichiers, AppImages, Distrobox |
 | `@var` | `Btrfs` (`zstd:1`) | `/var` | Logs, caches, Podman |
-| `@ai_models` | `Btrfs` (`nodatacow`) | `/var/lib/ai-models` | Gros modèles GGUF |
+| `@ai_models` | `Btrfs` (sans copie sur écriture) | `/var/lib/ai-models` | Gros modèles GGUF |
 
 Comme vos modèles vivent dans `@ai_models`, un retour arrière ne les efface jamais.
 
 ## Lancer une mise à jour
 
-`beonux-upgrade` est un outil Rust léger qui contrôle les hash et remplit le slot libre pendant que vous travaillez.
+Aucune version n'est encore sortie : il n'y a rien à mettre à jour aujourd'hui. Plus tard, ouvrez **Paramètres système**, **Général**, puis **Mises à jour**. Choisissez **Chercher maintenant**, puis **Installer**, et redémarrez pour essayer la nouvelle version.
+
+Dans un terminal, `beonux-update --try-once` fait la même chose.
+
+Pour les spécialistes, il y a `beonux-upgrade`. Il contrôle chaque fichier et remplit la copie libre pendant que vous travaillez.
 
 ```bash
 beonux-upgrade status
-beonux-upgrade slots
 beonux-upgrade check
 sudo beonux-upgrade update
 ```
@@ -31,7 +34,11 @@ Votre session active ne bouge pas avant le prochain redémarrage.
 
 ## Revenir en arrière
 
-Au boot, `beonux-health.service` vérifie les services clés avant de valider le nouveau slot. Après trois échecs, le chargeur repart tout seul sur l'ancien slot sain.
+Après un redémarrage, Beonux vérifie que la nouvelle version marche avant de la garder. Si l'écran reste figé, éteignez puis rallumez le PC.
+
+Une version venue de `beonux-upgrade update` a droit à trois démarrages. S'ils échouent tous, Beonux lance l'ancienne.
+
+Une version venue de `beonux-update --try-once` n'a droit qu'à un démarrage. Au redémarrage suivant, l'ancienne revient. Pour garder la nouvelle, lancez `beonux-update --keep`.
 
 Vous pouvez aussi revenir à la main :
 

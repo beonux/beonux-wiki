@@ -1,20 +1,25 @@
 # Installer Beonux
 
-> Testez Beonux sur clé USB sans toucher à votre disque, puis installez vite.
+> Essayez Beonux depuis une clé USB, sans toucher à votre disque. Installez-le ensuite s'il vous convient.
 
 ## Ce qu'il vous faut
 
-Installez Beonux sur un vrai PC pour un GPU fluide et un son net. Prévoyez 3 Go de RAM, 30 Go de disque et une clé USB de 8 Go. Pour un usage fluide, visez 8 Go de RAM et un SSD de 50 Go.
+Installez Beonux sur un vrai ordinateur plutôt que dans une machine virtuelle. Prévoyez 30 Go de disque et une clé USB de 8 Go.
+
+Nous conseillons 8 Go de mémoire, et nous testons avec 4 Go dans une machine virtuelle. Le pilote de NVIDIA n'est pas encore inclus, et aucune carte NVIDIA n'a été essayée.
+
+**Sur un PC avec Windows, commencez par ceci.** Trouvez votre clé de récupération BitLocker et gardez-la ailleurs que sur ce PC. Désactivez ensuite Secure Boot, car Beonux n'est pas signé pour lui.
 
 | Matériel | Minimum | Idéal |
 | --- | --- | --- |
 | CPU | 64-bit `x86-64-v3` (Intel ; Mac Intel pas encore testés) | AMD Ryzen Zen 4 (`znver4`) |
-| RAM | 3 Go | 8 Go ou plus |
+| Mémoire | 4 Go (le minimum testé) | 8 Go ou plus |
+| Carte graphique | Intel ou AMD | Intel ou AMD |
 | Disque | 30 Go | SSD / NVMe 50 Go+ |
 | Clé USB | 8 Go USB 3.0 | 16 Go USB 3.0 |
-| Réseau | Web pour l'install en ligne | Câble ou Wi-Fi |
+| Réseau | Connexion Internet pour l'installation en ligne | Câble ou Wi-Fi |
 
-## Vérifier le hash ISO
+## Vérifier le fichier téléchargé
 
 Dès la publication, téléchargez l’ISO de votre processeur et ses fichiers .sha256 et .sig depuis les [versions Beonux](https://github.com/beonux/beonux-iso/releases). Vérifiez l’empreinte de la clé publique auprès du projet par un canal indépendant. Dans le dépôt beonux-iso, lancez cette commande.
 
@@ -24,7 +29,9 @@ key=/path/to/trusted-release.pub
 ./scripts/verify-iso.sh "$iso" --pubkey "$key"
 ```
 
-## Graver la clé USB
+## Écrire la clé USB
+
+Sous Windows ou sur un Mac, suivez le [guide USB sur beonux.com](https://beonux.com/fr/live-usb/#usb). Les commandes ci-dessous sont pour Linux.
 
 Identifiez votre clé USB par sa taille et son modèle. Remplacez /dev/sdX par la clé entière. Son contenu sera effacé.
 

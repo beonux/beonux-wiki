@@ -58,26 +58,26 @@ find_loading: "Loading wiki index"
 nav_home: "Home"
 nav_start: "Install"
 nav_guides: "Guides"
-nav_concepts: "Core"
+nav_concepts: "How it works"
 nav_ref: "Reference"
 nav_changes: "Releases"
 grp_start: "Get started"
 grp_guides: "Desktop and hardware"
-grp_concepts: "Core and local AI"
+grp_concepts: "How it works"
 grp_ref: "Help and source"
 side_install: "Install Beonux"
 side_quickstart: "First steps"
 side_config: "Speed and tuning"
 side_apps: "Apps and containers"
 side_hardware: "Mac and Zen 4"
-side_arch: "Safe A/B updates"
+side_arch: "Updates"
 side_ai: "Local AI and search"
 side_security: "Security and SSH"
 side_trouble: "Fix common issues"
 side_build: "Build from source"
 side_changes: "Release notes"
-footer_note: "Beonux OS pairs fast CachyOS builds with safe A/B updates, Niri, and local AI."
-copyright: "© 2026 Sebastien Rousseau and Beonux Contributors. MIT Licence."
+footer_note: "Beonux OS pairs fast CachyOS builds with safe A/B updates, scrolling windows, and local AI."
+copyright: "Code under MIT or Apache-2.0."
 screenshot_alt: "Beonux OS boot and desktop screen."
 issues_href: "https://github.com/beonux/beonux-wiki/issues"
 licence_href: "https://github.com/beonux/beonux-wiki/blob/main/LICENSE"
@@ -107,23 +107,23 @@ cur_trouble: ""
 cur_build: ""
 cur_changes: ""
 title: "Local AI and Search | Beonux Wiki"
-description: "Use Super + Space BeonuxAI, Shift + Tab Zsh hints, SQLite FTS5 search, and SHA-256 verified local models."
+description: "Open apps with Super + Space, get command hints in the terminal, and turn on an assistant that runs on your own PC."
 keywords: "beonux-assist, beonux-search, sqlite fts5, qwen2.5, shift+tab"
 translation_key: "ai-search"
-headline: "Local AI and search"
-lead: "Ask questions offline, search files and apps in one place, and control what the assistant can read."
+headline: "Ask and find, on your own PC"
+lead: "Beonux has an assistant, but it waits for you. You download it yourself, and it reads your files only if you allow it."
 crumb: "Local AI and search"
-group_label: "Core and local AI"
+group_label: "How it works"
 toc_1: "Turn on the local model"
 toc_1_id: "turn-on-the-local-model"
-toc_2: "Use Super + Space BeonuxAI"
-toc_2_id: "use-super-space-beonuxai"
+toc_2: "Ask with Super + Space"
+toc_2_id: "ask-with-super-space"
 toc_3: "Use Shift + Tab in Zsh"
 toc_3_id: "use-shift-tab-in-zsh"
 toc_4: "Control search and privacy"
 toc_4_id: "control-search-and-privacy"
 prev_href: "/architecture/"
-prev_label: "Safe A/B updates"
+prev_label: "Updates"
 next_href: "/security/"
 next_label: "Security and SSH"
 md_url: "/ai-search.md"
@@ -131,19 +131,19 @@ edit_href: "https://github.com/beonux/beonux-wiki/blob/main/content/ai-search.md
 schema: "page"
 changefreq: "weekly"
 layout: "doc"
-related_1_href: "/quickstart/"
-related_1_label: "First steps"
-related_2_href: "/changelog/"
-related_2_label: "Release notes"
+related_1_href: "/changelog/"
+related_1_label: "Release notes"
+related_2_href: "/quickstart/"
+related_2_label: "First steps"
 related_3_href: "/architecture/"
-related_3_label: "Safe A/B updates"
+related_3_label: "Updates"
 ---
 
 ## Turn on the local model
 
-Beonux ships `llama.cpp` wired to `127.0.0.1:11434`. It only listens on your own machine and never talks to the web.
+The assistant is off until you set it up. Its model runs on your own computer, with `llama.cpp`.
 
-To fetch the default **Qwen2.5-1.5B-Instruct** model with a full SHA-256 check and start the local service, run:
+This command downloads the **Qwen2.5-1.5B-Instruct** model, checks it with SHA-256 and starts the service:
 
 ```bash
 beonux-assist setup
@@ -152,9 +152,15 @@ systemctl --user status beonux-ai.service
 
 You can also click **Set Up Local Offline AI** in the Live ISO launcher. Even before you download a model, `beonux-assist` answers core OS questions from its built-in guide.
 
-## Use Super + Space BeonuxAI
+The model runs under your own account, not as a system service. It has no network port, so other computers cannot reach it. It answers through one private file, in a folder only your account can open.
 
-Press **Super + Space** anywhere on your desktop. Type a file name or app name to jump right to it. Start with `?` to ask your local assistant a question without opening a browser.
+Five minutes after your last question, the model leaves the memory. Your next question brings it back.
+
+## Ask with Super + Space
+
+Press **Super + Space** anywhere on your desktop. Type the name of an app to open it. Start with `?` to ask your local assistant a question without opening a browser.
+
+The same `?` finds your files too, once you allow it. Open System Settings, then **Beonux AI**, and turn on **Read your files**. Until then, no file is read.
 
 ## Use Shift + Tab in Zsh
 

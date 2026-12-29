@@ -58,26 +58,26 @@ find_loading: "Chargement de l'index"
 nav_home: "Accueil"
 nav_start: "Installer"
 nav_guides: "Guides"
-nav_concepts: "Cœur"
+nav_concepts: "Fonctionnement"
 nav_ref: "Aide"
 nav_changes: "Versions"
 grp_start: "Démarrer"
 grp_guides: "Bureau et matériel"
-grp_concepts: "Cœur et IA locale"
+grp_concepts: "Le fonctionnement"
 grp_ref: "Aide et code source"
 side_install: "Installer Beonux"
 side_quickstart: "Premiers pas"
 side_config: "Vitesse et réglages"
 side_apps: "Apps et conteneurs"
 side_hardware: "Mac et Zen 4"
-side_arch: "Mises à jour A/B"
+side_arch: "Mises à jour"
 side_ai: "IA locale et recherche"
 side_security: "Sécurité et SSH"
 side_trouble: "Dépannage"
 side_build: "Compiler les sources"
 side_changes: "Notes de version"
-footer_note: "Beonux OS allie vitesse CachyOS, mises à jour A/B sûres, Niri et IA locale."
-copyright: "© 2026 Sebastien Rousseau et contributeurs Beonux. Licence MIT."
+footer_note: "Beonux OS allie vitesse CachyOS, mises à jour A/B sûres, fenêtres défilantes et IA locale."
+copyright: "Code sous licence MIT ou Apache-2.0."
 screenshot_alt: "Écran de démarrage et bureau Beonux OS."
 issues_href: "https://github.com/beonux/beonux-wiki/issues"
 licence_href: "https://github.com/beonux/beonux-wiki/blob/main/LICENSE"
@@ -107,17 +107,17 @@ cur_trouble: " aria-current=\"page\""
 cur_build: ""
 cur_changes: ""
 title: "Dépannage | Beonux Wiki"
-description: "Lire les logs de démarrage, revenir au slot sain, corriger un écran noir et repartir sur des réglages neufs."
+description: "Réparez un ordinateur Beonux qui ne démarre pas : lisez le journal, revenez à la bonne version, corrigez un écran noir ou le bureau."
 keywords: "depannage, journalctl, rollback, nomodeset"
 translation_key: "troubleshooting"
-headline: "Dépannage"
-lead: "Lisez les logs du boot, revenez au bon slot, réglez un écran noir ou remettez vos configs à neuf."
+headline: "Un souci ? Commencez ici."
+lead: "Lisez ce qui a échoué et revenez à la version qui marchait. Réglez un écran noir ou remettez le bureau à neuf."
 crumb: "Dépannage"
 group_label: "Aide et code source"
 toc_1: "Lire les erreurs du boot"
 toc_1_id: "lire-les-erreurs-du-boot"
-toc_2: "Repartir sur le bon slot"
-toc_2_id: "repartir-sur-le-bon-slot"
+toc_2: "Démarrer la version qui marchait"
+toc_2_id: "demarrer-la-version-qui-marchait"
 toc_3: "Corriger un écran noir"
 toc_3_id: "corriger-un-ecran-noir"
 toc_4: "Remettre le bureau à neuf"
@@ -149,18 +149,18 @@ systemctl --failed
 systemctl --user --failed
 ```
 
-## Repartir sur le bon slot
+## Démarrer la version qui marchait
 
-Tenez **Espace** au démarrage pour ouvrir `systemd-boot`. Choisissez l'entrée Beonux précédente ou **Beonux Recovery**. Puis fixez ce slot :
+Maintenez **Espace** au démarrage. Une liste s'ouvre : choisissez l'entrée Beonux précédente, ou **Beonux Recovery**. Une fois la session ouverte, faites de cette version celle qui démarre :
 
 ```bash
-beonux-upgrade slots
+beonux-upgrade status
 sudo beonux-upgrade rollback
 ```
 
 ## Corriger un écran noir
 
-Sur la clé Live, choisissez **Beonux Live (Safe graphics)** si l'écran reste noir. Sur un MacBook Air 2019, prenez toujours l'entrée **Apple Intel T2**.
+Sur la clé Live, choisissez **Beonux Live (Safe Graphics / nomodeset)** si l'écran reste noir. Sur un MacBook Air 2019, prenez toujours l'entrée **Apple T2**.
 
 Vérifiez le GPU et le shell dans Kitty :
 

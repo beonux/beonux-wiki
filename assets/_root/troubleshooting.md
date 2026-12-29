@@ -1,6 +1,6 @@
-# Fix common issues
+# Something wrong? Start here.
 
-> Check boot logs, roll back a broken slot, fix display glitches, or reset your desktop files fast.
+> Read what went wrong, go back to the version that worked, fix a dark screen or reset the desktop.
 
 ## Read boot error logs
 
@@ -12,18 +12,18 @@ systemctl --failed
 systemctl --user --failed
 ```
 
-## Boot your last good slot
+## Start the version that worked
 
-Hold **Space** at power-on to open the `systemd-boot` menu. Pick your last working Beonux entry or **Beonux Recovery**. Once logged in, pin that slot:
+Hold **Space** as the computer starts. A list opens: choose the previous Beonux entry, or **Beonux Recovery**. Once you have signed in, make that version the one that starts:
 
 ```bash
-beonux-upgrade slots
+beonux-upgrade status
 sudo beonux-upgrade rollback
 ```
 
 ## Fix a blank screen
 
-On the Live USB, pick **Beonux Live (Safe graphics)** if the screen stays dark. On a 2019 MacBook Air, always pick the **Apple Intel T2** entry so Mac drivers load.
+On the Live USB, pick **Beonux Live (Safe Graphics / nomodeset)** if the screen stays dark. On a 2019 MacBook Air, always pick the **Apple T2** entry so Mac drivers load.
 
 Check GPU devices and shell logs with:
 

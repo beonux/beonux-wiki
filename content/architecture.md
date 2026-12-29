@@ -58,26 +58,26 @@ find_loading: "Loading wiki index"
 nav_home: "Home"
 nav_start: "Install"
 nav_guides: "Guides"
-nav_concepts: "Core"
+nav_concepts: "How it works"
 nav_ref: "Reference"
 nav_changes: "Releases"
 grp_start: "Get started"
 grp_guides: "Desktop and hardware"
-grp_concepts: "Core and local AI"
+grp_concepts: "How it works"
 grp_ref: "Help and source"
 side_install: "Install Beonux"
 side_quickstart: "First steps"
 side_config: "Speed and tuning"
 side_apps: "Apps and containers"
 side_hardware: "Mac and Zen 4"
-side_arch: "Safe A/B updates"
+side_arch: "Updates"
 side_ai: "Local AI and search"
 side_security: "Security and SSH"
 side_trouble: "Fix common issues"
 side_build: "Build from source"
 side_changes: "Release notes"
-footer_note: "Beonux OS pairs fast CachyOS builds with safe A/B updates, Niri, and local AI."
-copyright: "© 2026 Sebastien Rousseau and Beonux Contributors. MIT Licence."
+footer_note: "Beonux OS pairs fast CachyOS builds with safe A/B updates, scrolling windows, and local AI."
+copyright: "Code under MIT or Apache-2.0."
 screenshot_alt: "Beonux OS boot and desktop screen."
 issues_href: "https://github.com/beonux/beonux-wiki/issues"
 licence_href: "https://github.com/beonux/beonux-wiki/blob/main/LICENSE"
@@ -106,14 +106,14 @@ cur_security: ""
 cur_trouble: ""
 cur_build: ""
 cur_changes: ""
-title: "Safe A/B Updates | Beonux Wiki"
-description: "How read-only EROFS + dm-verity, dual A/B slots, Btrfs /home, and automatic rollbacks work."
+title: "Updates | Beonux Wiki"
+description: "See how Beonux splits your disk, keeps the system read-only, tries an update beside the old version and goes back when it fails."
 keywords: "erofs, dm-verity, a/b updates, beonux-upgrade, rollback, btrfs"
 translation_key: "architecture"
-headline: "Safe A/B updates"
-lead: "Beonux locks your core OS read-only, installs updates into a spare slot, and rolls back if boot fails."
-crumb: "Safe A/B updates"
-group_label: "Core and local AI"
+headline: "Update. Change your mind. Go back."
+lead: "Beonux keeps two copies of the system. An update goes into the spare one, so the version you know is still there."
+crumb: "Updates"
+group_label: "How it works"
 toc_1: "How the disk splits data"
 toc_1_id: "how-the-disk-splits-data"
 toc_2: "Run an atomic update"
@@ -145,30 +145,37 @@ Beonux keeps system files apart from your personal files and large AI models. Yo
 
 | Volume | Format | Mount | What lives there |
 | --- | --- | --- | --- |
-| EFI | `vfat` (2 GB) | `/efi` | `systemd-boot` and signed UKIs |
+| EFI | `vfat` (1 GB) | `/efi` | `systemd-boot` and the signed startup files |
 | Slot A & B | `EROFS` + `dm-verity` | `/usr` | Read-only OS images |
 | `@home` | `Btrfs` (`zstd:1`) | `/home` | Your files, AppImages, Distrobox |
 | `@var` | `Btrfs` (`zstd:1`) | `/var` | Logs, caches, Podman data |
-| `@ai_models` | `Btrfs` (`nodatacow`) | `/var/lib/ai-models` | Large GGUF model files |
+| `@ai_models` | `Btrfs` (no copy-on-write) | `/var/lib/ai-models` | Large GGUF model files |
 
 Because AI models sit in `@ai_models`, OS rollbacks never delete or re-copy multi-GB weights.
 
 ## Run an atomic update
 
-`beonux-upgrade` is a small Rust tool that checks hashes and updates your spare slot while you keep working.
+No version is out yet, so there is nothing to update to today. Later, open **System Settings**, **General**, then **Updates**. Choose **Look now**, then **Install**, and restart to try the new version.
+
+In a terminal, `beonux-update --try-once` does the same.
+
+For specialists, there is `beonux-upgrade`. It checks each file and fills the spare copy while you work.
 
 ```bash
 beonux-upgrade status
-beonux-upgrade slots
 beonux-upgrade check
 sudo beonux-upgrade update
 ```
 
-Nothing changes on your live slot until you reboot.
+Nothing changes in the version you are using until you restart.
 
 ## Roll back a bad boot
 
-On reboot, `beonux-health.service` checks your core services and read-only `/usr` before blessing the new slot. If a new build fails three times, the boot loader picks your last good slot.
+After a restart, Beonux checks that the new version works before it keeps it. If the screen hangs, turn the PC off and on yourself.
+
+A version from `beonux-upgrade update` gets three starts. If all three fail, Beonux starts the old one.
+
+A version from `beonux-update --try-once` gets one start only. The next restart brings the old version back. To keep the new one, run `beonux-update --keep`.
 
 You can also roll back by hand any time:
 

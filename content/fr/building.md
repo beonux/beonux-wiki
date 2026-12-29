@@ -58,26 +58,26 @@ find_loading: "Chargement de l'index"
 nav_home: "Accueil"
 nav_start: "Installer"
 nav_guides: "Guides"
-nav_concepts: "Cœur"
+nav_concepts: "Fonctionnement"
 nav_ref: "Aide"
 nav_changes: "Versions"
 grp_start: "Démarrer"
 grp_guides: "Bureau et matériel"
-grp_concepts: "Cœur et IA locale"
+grp_concepts: "Le fonctionnement"
 grp_ref: "Aide et code source"
 side_install: "Installer Beonux"
 side_quickstart: "Premiers pas"
 side_config: "Vitesse et réglages"
 side_apps: "Apps et conteneurs"
 side_hardware: "Mac et Zen 4"
-side_arch: "Mises à jour A/B"
+side_arch: "Mises à jour"
 side_ai: "IA locale et recherche"
 side_security: "Sécurité et SSH"
 side_trouble: "Dépannage"
 side_build: "Compiler les sources"
 side_changes: "Notes de version"
-footer_note: "Beonux OS allie vitesse CachyOS, mises à jour A/B sûres, Niri et IA locale."
-copyright: "© 2026 Sebastien Rousseau et contributeurs Beonux. Licence MIT."
+footer_note: "Beonux OS allie vitesse CachyOS, mises à jour A/B sûres, fenêtres défilantes et IA locale."
+copyright: "Code sous licence MIT ou Apache-2.0."
 screenshot_alt: "Écran de démarrage et bureau Beonux OS."
 issues_href: "https://github.com/beonux/beonux-wiki/issues"
 licence_href: "https://github.com/beonux/beonux-wiki/blob/main/LICENSE"
@@ -107,19 +107,19 @@ cur_trouble: ""
 cur_build: " aria-current=\"page\""
 cur_changes: ""
 title: "Compiler les sources | Beonux Wiki"
-description: "Explorer les 16 dépôts Beonux, créer une image mkosi, bâtir l'ISO Live et lancer make test."
+description: "Compilez Beonux depuis les sources : récupérez les dépôts, créez l’image du système et l’ISO Live, puis lancez les tests chez vous."
 keywords: "compiler beonux, mkosi, buildiso.sh, archiso"
 translation_key: "building"
 headline: "Compiler les sources"
 lead: "Tout le code de Beonux est libre sur GitHub. Créez vos propres images disque ou ISO Live chez vous."
 crumb: "Compiler les sources"
 group_label: "Aide et code source"
-toc_1: "Les 16 dépôts Beonux"
-toc_1_id: "les-15-depots-beonux"
+toc_1: "Les dépôts Beonux"
+toc_1_id: "les-depots-beonux"
 toc_2: "Créer l'image disque OS"
-toc_2_id: "creer-limage-disque-os"
+toc_2_id: "creer-l-image-disque-os"
 toc_3: "Créer l'ISO Live"
-toc_3_id: "creer-liso-live"
+toc_3_id: "creer-l-iso-live"
 toc_4: "Lancer les tests"
 toc_4_id: "lancer-les-tests"
 prev_href: "/fr/troubleshooting/"
@@ -134,27 +134,28 @@ layout: "doc"
 related_1_href: "/fr/changelog/"
 related_1_label: "Notes de version"
 related_2_href: "/fr/architecture/"
-related_2_label: "Mises à jour A/B"
-related_3_href: "/fr/apps/"
-related_3_label: "Apps et conteneurs"
+related_2_label: "Mises à jour"
+related_3_href: "/fr/quickstart/"
+related_3_label: "Premiers pas"
 ---
 
-## Les 16 dépôts Beonux
+## Les dépôts Beonux
 
-Nous rangeons Beonux en 16 petits dépôts clairs sous `github.com/beonux` pour lire et tester vite.
+Nous rangeons Beonux en petits dépôts clairs sous `github.com/beonux` pour lire et tester vite.
 
 | Dépôt | Rôle |
 | --- | --- |
 | `beonux-core` | Images OS EROFS + `dm-verity` (`mkosi`) |
 | `beonux-iso` | Outil ISO Live (`buildiso.sh`) |
 | `beonux-calamares` | Installateur graphique et thème Dusk |
-| `beonux-settings` | Réglages noyau, Niri et Réglages Système |
+| `beonux-settings` | Réglages noyau, fenêtres et Réglages Système |
 | `beonux-ai` | L'assistant hors ligne, éteint tant que vous ne l'activez pas |
 | `beonux-plymouth` | Écran de démarrage `b` Dusk et Porcelaine |
 | `beonux-upgrade` | Outil Rust de mise à jour A/B et secours |
 | `beonux-recovery` | Outils de secours EFI pour le démarrage et les instantanés |
 | `beonux-decisions` | Règles de mise à jour et de retour arrière, avec preuves |
 | `beonux-shell` | Bureau Beonux Shell |
+| `beonux-makiniri` | Le gestionnaire de fenêtres défilantes |
 | `beonux-icons` | Logo `b` pur et thèmes d'icônes |
 | `beonux-fonts` | Beonux Sans et les polices par langue |
 | `beonux.github.io` | Site principal (`beonux.com`) |

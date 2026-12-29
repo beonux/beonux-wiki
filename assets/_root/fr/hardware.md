@@ -11,7 +11,7 @@ Personne n'a encore testé Beonux sur ce Mac. Gardez macOS et essayez la clé Li
 3. Redémarrez en tenant **Option (Alt)** puis choisissez **EFI Boot**.
 4. Sélectionnez **Beonux Live (Apple Intel T2)** dans la liste.
 
-Le système installé n'a pas encore le pilote (`apple-bce`) du clavier, du pavé tactile et du son intégrés aux Mac T2 : il faut un clavier et une souris USB. Il n'a pas non plus les fichiers Wi-Fi de ces Mac, car Apple ne permet pas de les partager.
+Les pilotes du clavier, du pavé tactile et du son des Mac T2 sont dans le système. Personne ne les a encore essayés sur un vrai Mac, et le son peut être mauvais. Gardez un clavier et une souris USB. Le Wi-Fi demande des fichiers de votre propre macOS, et aucun outil ne les copie encore.
 
 ## AMD Ryzen Zen 4 et plus récents
 
@@ -23,7 +23,7 @@ L'écran de démarrage charge le logo `@2x` dès `2200×1350`. Le **b** reste ne
 
 ## Wi-Fi avec iwd
 
-Cliquez sur le Wi-Fi dans le Centre de contrôle (**Super + A**). Dans Kitty, utilisez aussi `iwctl` :
+Cliquez sur le Wi-Fi dans le Centre de contrôle (**Super + Alt + Espace**). Dans Kitty, utilisez aussi `iwctl` :
 
 ```bash
 iwctl station wlan0 scan

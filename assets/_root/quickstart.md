@@ -1,32 +1,40 @@
 # First steps
 
-> Sign in to a ready Niri desktop, learn nine quick shortcuts, and pick Dusk or Porcelain.
+> Your first ten minutes: sign in, move between windows and choose a light or dark look.
 
 ## Your first sign-in
 
-At startup, Beonux shows a clean centered **b** mark with a slim bar. Press **Esc** any time to watch the boot text log instead.
+At startup you see the **b** mark and a thin bar. Press **Esc** to read the startup messages instead.
 
-When you sign in the first time, Beonux creates `~/Applications` and copies default configs for Niri, Shell, Kitty, and search. It never touches files you edit later. It also makes zero web calls at login.
+When you sign in the first time, Beonux creates `~/Applications` and copies default configs for windows, shell, Kitty, and search. It never touches files you edit later. This first sign-in needs no network. After that, the desktop goes online for the time, updates and weather.
 
 ## Key desktop shortcuts
 
-Niri lines up your windows in a smooth strip from left to right. New windows open beside old ones, so nothing shrinks.
+Your windows stand side by side in one long row. Open another and the rest keep their width.
 
 | Keys | What it does |
 | --- | --- |
-| `Super + Space` | Open search, app launcher, and BeonuxAI |
-| `Super + Enter` | Open Kitty terminal |
-| `Super + E` | Open Yazi files |
-| `Super + H` / `L` | Move focus left or right |
-| `Super + Shift + H` / `L` | Move the window left or right |
-| `Super + Tab` | Show all open spaces |
-| `Super + A` | Open the Control Centre |
-| `Super + Q` | Close the current window |
-| `Shift + Tab` (in Zsh) | Show command hints without running them |
+| `Super + Space` | Open an app |
+| `Super + Enter` | Open Kitty, the terminal |
+| `Super + Alt + E` | Open Files |
+| `Super + Alt + ←` or `→` | Go to the window on the left or right |
+| `Ctrl + Super + Alt + ←` or `→` | Move the window left or right |
+| `Super + Alt + R` | Change the width of the window |
+| `Super + Alt + F` | Make the window as wide as the screen |
+| `Super + Tab` | See every window at once |
+| `Super + Alt + V` | See what you copied |
+| `Super + Alt + I` | Read your notifications |
+| `Super + Alt + Space` | Open the Control Centre |
+| `Super + Shift + 4` | Take a picture of part of the screen |
+| `Super + Q` | Close the window |
+| `Super + Escape` | Lock the screen |
+| `Shift + Tab` (in Zsh) | See command hints without running them |
+
+Super is the Windows key on a PC keyboard and Command on a Mac keyboard.
 
 ## Switch Dusk and Porcelain
 
-Press **Super + A** to open the Control Centre. Open **Settings**, then **Appearance**, then pick **Dusk** for dark rooms or **Porcelain** for daylight. Both modes swap wall art and icons right away.
+Prefer a dark screen at night? Press **Super + Alt + Space** to open the Control Centre. Open **Settings**, then **Appearance**, and pick **Dusk**. **Porcelain** is the light look.
 
 ## Run a quick health check
 
