@@ -5,6 +5,8 @@ All notable changes to this project will be documented in this file.
 ## [0.0.1] - 2026-12-20
 
 - Initial `v0.0.1` release.
+- Keep the moving picture of the opening whole in every window, from a large display to a small phone. A check measures it.
+- Link to the credits of the photographers in the footer.
 - Follow standards v0.0.28. Diagrams say what they show, in light and dark, and a check keeps them so.
 - Measure every Python script, also the ones that a test starts, and cover each of their lines with a test. The old check counted three scripts. The tests found faults, now mended: the layout check gives a slow browser time to start and reads the text after a picture in a menu, and the search index keeps a comment in a code block out of the headings.
 - Correct what the image does: Beonux has its own window manager, Files opens with Super + E, the start partition is 1 GB, and `beonux-upgrade` has no `slots` command. Add Bazaar, `beonux-update`, and the apps that need X11.
