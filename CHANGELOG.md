@@ -16,3 +16,4 @@ All notable changes to this project will be documented in this file.
 - Open faster on a phone: load small font files, ask for the opening picture early, and keep the page still while it loads. The fonts are the current ones, with the x in one piece.
 - Print every page on A4, in the golden ratio, without menus or buttons, and without a grey ground.
 - Refuse to go live while a picture or film of the site is not online.
+- Name every test after what is true when it passes, and check the names of tests and functions in `make check`.
