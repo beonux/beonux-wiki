@@ -50,6 +50,11 @@ test: check
 	fi
 	@echo "[test] beonux-wiki tests passed."
 
+# Not part of check: the pictures go online with the release.
+.PHONY: live-pictures
+live-pictures: build
+	@python3 tools/live_pictures.py public
+
 clean:
 	@rm -rf public
 
