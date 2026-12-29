@@ -1,6 +1,6 @@
 # Beonux Wiki
 
-> Official Beonux OS handbook: installation on Intel Mac and AMD Zen 4, immutable EROFS + dm-verity A/B architecture, Beonux Shell desktop, AppImage & Distrobox workflows, offline local AI, and security hardening.
+> The Beonux handbook: try it from a USB stick, install it on your PC, learn the shortcuts, add your apps, and repair it when something goes wrong.
 
 Official Beonux OS documentation served at https://wiki.beonux.com. Every link below is a plain Markdown copy of the corresponding handbook page.
 
