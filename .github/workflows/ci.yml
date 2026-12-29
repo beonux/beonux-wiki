@@ -24,6 +24,10 @@ jobs:
           persist-credentials: false
       - name: Install the site generator, which the page checks need
         run: cargo install --locked --version 0.0.77 ssg
+      - name: Compare our shortcuts with the keys of the desktop
+        run: |
+          curl -fsSL --retry 3 -o "$RUNNER_TEMP/config.kdl" https://raw.githubusercontent.com/beonux/beonux-core/feat/v0.0.1/mkosi.extra/usr/share/beonux/niri/config.kdl
+          python3 scripts/check_keys.py "$RUNNER_TEMP/config.kdl"
       - name: Check README, search index freshness, and wiki tests
         run: make test coverage
 
