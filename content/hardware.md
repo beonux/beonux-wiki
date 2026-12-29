@@ -107,17 +107,17 @@ cur_trouble: ""
 cur_build: ""
 cur_changes: ""
 title: "Mac and Zen 4 Hardware | Beonux Wiki"
-description: "Set up Beonux on AMD Zen 4 (Geekom A9), Retina screens and Wi-Fi, and see what to try on a MacBook Air 2019 (T2)."
-keywords: "macbook air 2019 linux, apple t2, amd zen 4, geekom a9, iwd wifi"
+description: "Beonux on AMD Zen 4 and newer, Retina screens and Wi-Fi, and see what to try on a MacBook Air 2019 (T2)."
+keywords: "macbook air 2019 linux, apple t2, amd zen 4, iwd wifi"
 translation_key: "hardware"
 headline: "Mac and Zen 4 hardware"
-lead: "Beonux runs smoothly on Apple Intel T2 laptops and AMD Ryzen Zen 4 desktops right out of the box."
+lead: "Beonux is tested in virtual machines so far. This page says what to expect on a real Mac or PC."
 crumb: "Mac and Zen 4"
 group_label: "Desktop and hardware"
 toc_1: "Apple MacBook Air 2019"
 toc_1_id: "apple-macbook-air-2019"
-toc_2: "AMD Ryzen Zen 4 (Geekom A9)"
-toc_2_id: "amd-ryzen-zen-4-geekom-a9"
+toc_2: "AMD Ryzen Zen 4 and newer"
+toc_2_id: "amd-ryzen-zen-4-and-newer"
 toc_3: "Sharp Retina and 4K screens"
 toc_3_id: "sharp-retina-and-4k-screens"
 toc_4: "Connect Wi-Fi with iwd"
@@ -131,12 +131,12 @@ edit_href: "https://github.com/beonux/beonux-wiki/blob/main/content/hardware.md"
 schema: "page"
 changefreq: "weekly"
 layout: "doc"
-related_1_href: "/configuration/"
-related_1_label: "Speed and tuning"
-related_2_href: "/troubleshooting/"
-related_2_label: "Fix common issues"
-related_3_href: "/installation/"
-related_3_label: "Install Beonux"
+related_1_href: "/troubleshooting/"
+related_1_label: "Fix common issues"
+related_2_href: "/installation/"
+related_2_label: "Install Beonux"
+related_3_href: "/configuration/"
+related_3_label: "Speed and tuning"
 ---
 
 ## Apple MacBook Air 2019
@@ -148,11 +148,11 @@ Nobody has tested Beonux on this Mac yet. Keep macOS, and try the Live USB befor
 3. Restart while holding **Option (Alt)** and pick **EFI Boot**.
 4. Choose **Beonux Live (Apple Intel T2)** from the menu.
 
-Our installer spots Apple T2 Macs on its own. It picks the `x86-64-v3` build and loads `apple-bce` and `hid-apple` for your keyboard and trackpad.
+The installed system does not yet have the driver (`apple-bce`) for the keyboard, trackpad and sound inside a T2 Mac, so you need a USB keyboard and mouse. It has no Wi-Fi files for these Macs either, because Apple does not let others share them.
 
-## AMD Ryzen Zen 4 (Geekom A9)
+## AMD Ryzen Zen 4 and newer
 
-On AMD Ryzen 7000, 8000, and 9000 PCs like the Geekom A9, Beonux spots AVX-512 flags and picks `znver4`. Open `amdgpu` and Mesa Vulkan drivers work right away with no extra setup.
+The `znver4` build is for PCs with an AMD Ryzen 7000, 8000 or 9000 processor. It needs AVX-512, and it has the open `amdgpu` and Mesa Vulkan drivers. No such PC has been tested with Beonux on its own disk yet.
 
 ## Sharp Retina and 4K screens
 

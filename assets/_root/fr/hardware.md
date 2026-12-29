@@ -1,6 +1,6 @@
 # Matériel Mac et Zen 4
 
-> Beonux tourne bien sur les Mac Intel T2 et les PC AMD Ryzen Zen 4 dès le premier boot.
+> Beonux n'est testé que dans des machines virtuelles pour l'instant. Cette page dit à quoi s'attendre sur un vrai Mac ou PC.
 
 ## MacBook Air 2019
 
@@ -11,11 +11,11 @@ Personne n'a encore testé Beonux sur ce Mac. Gardez macOS et essayez la clé Li
 3. Redémarrez en tenant **Option (Alt)** puis choisissez **EFI Boot**.
 4. Sélectionnez **Beonux Live (Apple Intel T2)** dans la liste.
 
-Notre installateur repère seul les Mac T2. Il choisit `x86-64-v3` et charge `apple-bce` et `hid-apple` pour le clavier et le pavé tactile.
+Le système installé n'a pas encore le pilote (`apple-bce`) du clavier, du pavé tactile et du son intégrés aux Mac T2 : il faut un clavier et une souris USB. Il n'a pas non plus les fichiers Wi-Fi de ces Mac, car Apple ne permet pas de les partager.
 
-## AMD Ryzen Zen 4 (Geekom A9)
+## AMD Ryzen Zen 4 et plus récents
 
-Sur un PC AMD Ryzen 7000, 8000 ou 9000 comme le Geekom A9, Beonux détecte AVX-512 et choisit `znver4`. Les pilotes libres `amdgpu` et Vulkan tournent tout de suite.
+La version `znver4` est faite pour les PC à processeur AMD Ryzen 7000, 8000 ou 9000. Elle demande AVX-512 et contient les pilotes libres `amdgpu` et Vulkan. Aucun de ces PC n'a encore été testé avec Beonux sur son propre disque.
 
 ## Écrans Retina et 4K
 

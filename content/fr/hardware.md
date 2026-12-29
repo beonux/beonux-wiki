@@ -107,17 +107,17 @@ cur_trouble: ""
 cur_build: ""
 cur_changes: ""
 title: "Matériel Mac et Zen 4 | Beonux Wiki"
-description: "Guide pour AMD Ryzen Zen 4 (Geekom A9), écrans Retina et Wi-Fi iwd, et essais à faire sur MacBook Air 2019 (T2)."
-keywords: "macbook air 2019 linux, apple t2, amd zen 4, geekom a9, iwd"
+description: "Guide pour AMD Ryzen Zen 4 et plus récents, écrans Retina et Wi-Fi iwd, et essais à faire sur MacBook Air 2019 (T2)."
+keywords: "macbook air 2019 linux, apple t2, amd zen 4, iwd"
 translation_key: "hardware"
 headline: "Matériel Mac et Zen 4"
-lead: "Beonux tourne bien sur les Mac Intel T2 et les PC AMD Ryzen Zen 4 dès le premier boot."
+lead: "Beonux n'est testé que dans des machines virtuelles pour l'instant. Cette page dit à quoi s'attendre sur un vrai Mac ou PC."
 crumb: "Mac et Zen 4"
 group_label: "Bureau et matériel"
 toc_1: "MacBook Air 2019"
 toc_1_id: "macbook-air-2019"
-toc_2: "AMD Ryzen Zen 4 (Geekom A9)"
-toc_2_id: "amd-ryzen-zen-4-geekom-a9"
+toc_2: "AMD Ryzen Zen 4 et plus récents"
+toc_2_id: "amd-ryzen-zen-4-et-plus-recents"
 toc_3: "Écrans Retina et 4K"
 toc_3_id: "ecrans-retina-et-4k"
 toc_4: "Wi-Fi avec iwd"
@@ -135,8 +135,8 @@ related_1_href: "/fr/installation/"
 related_1_label: "Installer Beonux"
 related_2_href: "/fr/troubleshooting/"
 related_2_label: "Dépannage"
-related_3_href: "/fr/configuration/"
-related_3_label: "Vitesse et réglages"
+related_3_href: "/fr/quickstart/"
+related_3_label: "Premiers pas"
 ---
 
 ## MacBook Air 2019
@@ -148,11 +148,11 @@ Personne n'a encore testé Beonux sur ce Mac. Gardez macOS et essayez la clé Li
 3. Redémarrez en tenant **Option (Alt)** puis choisissez **EFI Boot**.
 4. Sélectionnez **Beonux Live (Apple Intel T2)** dans la liste.
 
-Notre installateur repère seul les Mac T2. Il choisit `x86-64-v3` et charge `apple-bce` et `hid-apple` pour le clavier et le pavé tactile.
+Le système installé n'a pas encore le pilote (`apple-bce`) du clavier, du pavé tactile et du son intégrés aux Mac T2 : il faut un clavier et une souris USB. Il n'a pas non plus les fichiers Wi-Fi de ces Mac, car Apple ne permet pas de les partager.
 
-## AMD Ryzen Zen 4 (Geekom A9)
+## AMD Ryzen Zen 4 et plus récents
 
-Sur un PC AMD Ryzen 7000, 8000 ou 9000 comme le Geekom A9, Beonux détecte AVX-512 et choisit `znver4`. Les pilotes libres `amdgpu` et Vulkan tournent tout de suite.
+La version `znver4` est faite pour les PC à processeur AMD Ryzen 7000, 8000 ou 9000. Elle demande AVX-512 et contient les pilotes libres `amdgpu` et Vulkan. Aucun de ces PC n'a encore été testé avec Beonux sur son propre disque.
 
 ## Écrans Retina et 4K
 
