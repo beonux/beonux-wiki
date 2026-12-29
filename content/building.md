@@ -135,8 +135,8 @@ related_1_href: "/changelog/"
 related_1_label: "Release notes"
 related_2_href: "/architecture/"
 related_2_label: "Updates"
-related_3_href: "/quickstart/"
-related_3_label: "First steps"
+related_3_href: "/ai-search/"
+related_3_label: "Local AI and search"
 ---
 
 ## Explore the repos
@@ -148,7 +148,7 @@ We split Beonux into clear, small repos under `github.com/beonux` so anyone can 
 | `beonux-core` | `mkosi` EROFS + `dm-verity` OS images |
 | `beonux-iso` | Live USB ISO builder (`buildiso.sh`) |
 | `beonux-calamares` | Guided desktop installer configs and Dusk theme |
-| `beonux-settings` | Kernel tuning, window defaults, and System Settings |
+| `beonux-settings` | System Settings, one app for every setting |
 | `beonux-ai` | The offline assistant, off until you turn it on |
 | `beonux-plymouth` | Dusk and Porcelain centered `b` boot splash |
 | `beonux-upgrade` | Rust A/B update and recovery tool |
