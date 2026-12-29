@@ -48,6 +48,7 @@ test: check
 		test -f public/robots.txt && \
 		python3 scripts/check-readability-and-layout.py --public public --baseline docs/QUALITY-BASELINE.md && \
 		python3 scripts/check_touch.py public && \
+		python3 scripts/check_fit.py public && \
 		echo "[test] ssg full build and EN/FR readability + browser gate verified (wiki.beonux.com)."; \
 	fi
 	@echo "[test] beonux-wiki tests passed."
