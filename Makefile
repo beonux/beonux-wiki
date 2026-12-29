@@ -17,6 +17,7 @@ build: search
 	@python3 tools/finish_site.py public
 	@python3 tools/name_tables.py public
 	@python3 tools/french_spaces.py public
+	@python3 tools/prepare_publishing.py public
 
 check:
 	@python3 scripts/check-diagrams.py

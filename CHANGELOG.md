@@ -17,3 +17,6 @@ All notable changes to this project will be documented in this file.
 - Print every page on A4, in the golden ratio, without menus or buttons, and without a grey ground.
 - Refuse to go live while a picture or film of the site is not online.
 - Name every test after what is true when it passes, and check the names of tests and functions in `make check`.
+- Get ready to publish wiki.beonux.com on Cloudflare, with a preview for each pull request. An address that does not exist shows a page in its own language.
+- Take out files that the generator adds and that are empty or describe a service that does not exist, and name the security contact.
+- Say in search results what the handbook is for, and no longer that Beonux is for Intel Macs, which nobody has tried yet.
