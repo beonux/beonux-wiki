@@ -13,8 +13,8 @@ ROOT = Path(__file__).resolve().parent.parent
 
 class TestBeonuxWiki(unittest.TestCase):
     """Class `TestBeonuxWiki`."""
-    def test_ssg_toml_and_cname(self) -> None:
-        """Function `test_ssg_toml_and_cname`."""
+    def test_the_site_and_its_domain_file_name_the_wiki_address(self) -> None:
+        """The generator and the domain file agree on wiki.beonux.com."""
         cfg = tomllib.loads((ROOT / "ssg.toml").read_text(encoding="utf-8"))
         self.assertEqual(cfg["base_url"], "https://wiki.beonux.com")
         self.assertEqual((ROOT / "CNAME").read_text(encoding="utf-8").strip(), "wiki.beonux.com")
@@ -40,8 +40,8 @@ class TestBeonuxWiki(unittest.TestCase):
             self.assertTrue((ROOT / "content" / fname).is_file(), f"Missing content/{fname}")
             self.assertTrue((ROOT / "content/fr" / fname).is_file(), f"Missing content/fr/{fname}")
 
-    def test_search_index_and_llms_txt_generated(self) -> None:
-        """Function `test_search_index_and_llms_txt_generated`."""
+    def test_the_search_index_and_the_agent_list_hold_every_page(self) -> None:
+        """Search has all 11 pages in each language, and the list for agents names the guides."""
         for locale in ("en", "fr"):
             idx = json.loads((ROOT / f"assets/search-{locale}.json").read_text(encoding="utf-8"))
             self.assertEqual(len(idx["pages"]), 11)
@@ -51,8 +51,8 @@ class TestBeonuxWiki(unittest.TestCase):
         self.assertIn("installation.md", llms)
         self.assertIn("ai-search.md", llms)
 
-    def test_beonux_design_tokens_and_wallpapers(self) -> None:
-        """Function `test_beonux_design_tokens_and_wallpapers`."""
+    def test_the_styles_use_the_beonux_grounds_and_wallpapers(self) -> None:
+        """Both grounds and both wallpapers are in the styles, and the small mark has no circle."""
         css = (ROOT / "_layouts/styles.css").read_text(encoding="utf-8")
         self.assertIn("--bg: #0d0d18;", css)
         self.assertIn("--bg: #f7f6f2;", css)
