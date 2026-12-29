@@ -15,3 +15,4 @@ All notable changes to this project will be documented in this file.
 - Check the Python code with ruff in CI. Functions that are still too complex are listed in `ruff.toml`, and that list may only get shorter.
 - Open faster on a phone: load small font files, ask for the opening picture early, and keep the page still while it loads. The fonts are the current ones, with the x in one piece.
 - Print every page on A4, in the golden ratio, without menus or buttons, and without a grey ground.
+- Refuse to go live while a picture or film of the site is not online.

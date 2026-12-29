@@ -21,6 +21,9 @@ jobs:
         run: cargo install --locked --version 0.0.77 ssg
       - name: Build and check the site
         run: make build check
+      - name: Stop before going live while a picture is not online
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        run: make live-pictures
       - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf
         with:
           path: public
