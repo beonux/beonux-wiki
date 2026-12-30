@@ -21,7 +21,13 @@ Nous conseillons 8 Go de mémoire, et nous testons avec 4 Go dans une machine vi
 
 ## Vérifier le fichier téléchargé
 
-Dès la publication, téléchargez l’ISO de votre processeur et ses fichiers .sha256 et .sig depuis les [versions Beonux](https://github.com/beonux/beonux-iso/releases). Vérifiez l’empreinte de la clé publique auprès du projet par un canal indépendant. Dans le dépôt beonux-iso, lancez cette commande.
+Voici l’empreinte de [notre clé publique](https://github.com/beonux/beonux-core/blob/540e8de3134329e393188ea73d00f76b8ad82179/mkosi.extra/usr/share/beonux/keys/beonux-release.pub). La page des versions de beonux.com la montre aussi. Arrêtez-vous si les deux diffèrent.
+
+```text
+E6A8 C8FD EBD4 A081 C22C 58F9 6BA7 11AF 81E1 56AE
+```
+
+Dès la publication, téléchargez l’ISO de votre processeur et ses fichiers .sha256 et .sig depuis les [versions Beonux](https://github.com/beonux/beonux-iso/releases). Dans le dépôt beonux-iso, lancez cette commande.
 
 ```bash
 iso=beonux-desktop-0.0.1-x86_64-beonux-v3.iso

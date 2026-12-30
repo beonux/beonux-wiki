@@ -5,6 +5,7 @@ All notable changes to this project will be documented in this file.
 ## [0.0.1] - 2026-12-20
 
 - Initial `v0.0.1` release.
+- Show the fingerprint of our public key beside the steps that check a download.
 - Say that only Audio Player isn’t out yet, now that Video Player plays films in a test image.
 - Stop saying that Beonux goes online only after the first sign-in.
 - Call System Settings by one French name, the one that the system shows.

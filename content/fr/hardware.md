@@ -136,8 +136,8 @@ related_1_href: "/fr/installation/"
 related_1_label: "Installer Beonux"
 related_2_href: "/fr/quickstart/"
 related_2_label: "Premiers pas"
-related_3_href: "/fr/configuration/"
-related_3_label: "Vitesse et réglages"
+related_3_href: "/fr/troubleshooting/"
+related_3_label: "Dépannage"
 ---
 
 ## MacBook Air 2019
