@@ -5,6 +5,7 @@ All notable changes to this project will be documented in this file.
 ## [0.0.1] - 2026-12-20
 
 - Initial `v0.0.1` release.
+- Split the last long functions, so no program needs an exception for complexity any more. Tests hold the length of programs and functions, and the golden ratio of spaces, text sizes and widths.
 - Take out the Lean proofs that were copied from another repository and proved nothing about this one.
 - Check a download and write a USB stick with the files that the release has, and drop the old ISO builder.
 - Show the fingerprint of our public key beside the steps that check a download.
