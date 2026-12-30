@@ -121,8 +121,6 @@ toc_2: "Lancer une mise à jour"
 toc_2_id: "lancer-une-mise-a-jour"
 toc_3: "Revenir en arrière"
 toc_3_id: "revenir-en-arriere"
-toc_4: "Mettre à jour la partition secours"
-toc_4_id: "mettre-a-jour-la-partition-secours"
 prev_href: "/fr/hardware/"
 prev_label: "Mac et Zen 4"
 next_href: "/fr/ai-search/"
@@ -180,12 +178,4 @@ Vous pouvez aussi revenir à la main :
 
 ```bash
 sudo beonux-upgrade rollback
-```
-
-## Mettre à jour la partition secours
-
-Actualisez la partition de secours avec contrôle SHA-256 :
-
-```bash
-sudo beonux-upgrade recovery --manifest SHA256SUMS --recovery-dir /efi/EFI/Linux
 ```

@@ -308,14 +308,6 @@ You can also roll back by hand any time:
 sudo beonux-upgrade rollback
 ```
 
-## Refresh the recovery slot
-
-Update the on-disk recovery image with full SHA-256 checks:
-
-```bash
-sudo beonux-upgrade recovery --manifest SHA256SUMS --recovery-dir /efi/EFI/Linux
-```
-
 # Ask and find, on your own PC
 
 > Beonux has an assistant, but it waits for you. You download it yourself, and it reads your files only if you allow it.

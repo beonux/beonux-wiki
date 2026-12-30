@@ -43,11 +43,3 @@ You can also roll back by hand any time:
 ```bash
 sudo beonux-upgrade rollback
 ```
-
-## Refresh the recovery slot
-
-Update the on-disk recovery image with full SHA-256 checks:
-
-```bash
-sudo beonux-upgrade recovery --manifest SHA256SUMS --recovery-dir /efi/EFI/Linux
-```

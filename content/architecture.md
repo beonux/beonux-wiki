@@ -121,8 +121,6 @@ toc_2: "Run an atomic update"
 toc_2_id: "run-an-atomic-update"
 toc_3: "Roll back a bad boot"
 toc_3_id: "roll-back-a-bad-boot"
-toc_4: "Refresh the recovery slot"
-toc_4_id: "refresh-the-recovery-slot"
 prev_href: "/hardware/"
 prev_label: "Mac and Zen 4"
 next_href: "/ai-search/"
@@ -180,12 +178,4 @@ You can also roll back by hand any time:
 
 ```bash
 sudo beonux-upgrade rollback
-```
-
-## Refresh the recovery slot
-
-Update the on-disk recovery image with full SHA-256 checks:
-
-```bash
-sudo beonux-upgrade recovery --manifest SHA256SUMS --recovery-dir /efi/EFI/Linux
 ```

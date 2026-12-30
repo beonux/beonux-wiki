@@ -43,11 +43,3 @@ Vous pouvez aussi revenir à la main :
 ```bash
 sudo beonux-upgrade rollback
 ```
-
-## Mettre à jour la partition secours
-
-Actualisez la partition de secours avec contrôle SHA-256 :
-
-```bash
-sudo beonux-upgrade recovery --manifest SHA256SUMS --recovery-dir /efi/EFI/Linux
-```
