@@ -144,7 +144,7 @@ related_3_label: "IA locale et recherche"
 
 Au démarrage, vous voyez le logo **b** et une fine barre. Appuyez sur **Échap** pour lire les messages de démarrage.
 
-Lors du premier login, Beonux crée `~/Applications` et copie les réglages de base. Il ne remplace jamais vos propres fichiers. Cette première session se passe de réseau. Ensuite, le bureau va en ligne pour l'heure, les mises à jour et la météo.
+Lors du premier login, Beonux crée `~/Applications` et copie les réglages de base. Il ne remplace jamais vos propres fichiers. Cette première session se passe de réseau. S'il y en a un, Beonux va en ligne pour l'heure, les mises à jour et la météo.
 
 ## Raccourcis clés du bureau
 
