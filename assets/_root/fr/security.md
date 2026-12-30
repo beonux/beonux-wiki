@@ -1,0 +1,36 @@
+# Sécurité et SSH
+
+> Personne n'ouvre de session sur votre ordinateur depuis le réseau. Voici ce que Beonux ferme, et comment le vérifier.
+
+## Zéro port réseau ouvert
+
+Beonux coupe `sshd` et charge un pare-feu `nftables` strict dans `/etc/nftables.conf`. Le pare-feu jette tout trafic entrant inconnu.
+
+Contrôlez vos ports actifs et vos règles quand vous voulez :
+
+```bash
+ss -tulnp
+sudo nft list ruleset
+```
+
+## Clés SSH post-quantiques
+
+Pour vos appels SSH sortants, Beonux préfère `mlkem768x25519-sha256`. Cet échange unit ML-KEM-768 et X25519 pour protéger vos flux dans le temps. Les vieux serveurs gardent un repli classique X25519.
+
+Vérifiez la règle active en une ligne :
+
+```bash
+ssh -G example.invalid | grep '^kexalgorithms '
+```
+
+## Heure signée et noms des sites
+
+Beonux règle l'heure via `ntpd-rs` avec Network Time Security (NTS) contre des serveurs signés. Il coupe aussi LLMNR et mDNS.
+
+Votre box cherche les adresses des sites. Cloudflare peut le faire par une connexion chiffrée (DNS-over-TLS). Ouvrez System Settings, puis **Privacy & security**, et activez **Private lookups**.
+
+Beonux peut alors ne plus trouver par leur nom les appareils de la maison ou du bureau. Coupez-la pour ouvrir la page de connexion du Wi-Fi d'un hôtel.
+
+## Compte root verrouillé
+
+Beonux bloque le compte `root` dès le build. Votre compte perso passe par `sudo` via le groupe `wheel`. Les règles noyau cachent aussi les pointeurs et limitent `dmesg` et eBPF.

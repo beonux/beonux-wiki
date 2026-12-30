@@ -1,0 +1,24 @@
+site_name = "Beonux Wiki"
+site_title = "Beonux Wiki — The Beonux handbook"
+site_description = "The Beonux handbook: try it from a USB stick, install it on your PC, learn the shortcuts, add your apps, and repair it when something goes wrong."
+base_url = "https://wiki.beonux.com"
+language = "en-GB"
+
+content_dir = "content"
+template_dir = "_layouts"
+output_dir = "public"
+
+[i18n]
+default_locale = "en"
+locales = ["en", "fr"]
+url_prefix = "sub_path"
+
+[agents]
+agents_txt = true
+ai_plugin = false
+
+[agents.mcp]
+enabled = false
+
+[edge_headers]
+targets = ["cloudflare"]

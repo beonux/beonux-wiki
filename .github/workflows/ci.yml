@@ -1,0 +1,62 @@
+name: CI
+
+on:
+  push:
+    branches: ["main", "feat/*"]
+  pull_request:
+    branches: ["main"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    name: Check & Test (beonux-wiki)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install the site generator, which the page checks need
+        run: cargo install --locked --version 0.0.77 ssg
+      - name: Compare our shortcuts with the keys of the desktop
+        run: |
+          curl -fsSL --retry 3 -o "$RUNNER_TEMP/config.kdl" https://raw.githubusercontent.com/beonux/beonux-core/feat/v0.0.1/mkosi.extra/usr/share/beonux/niri/config.kdl
+          python3 scripts/check_keys.py "$RUNNER_TEMP/config.kdl"
+      - name: Compare what we say about the system with the source of the image
+        run: |
+          git clone --quiet --depth 1 --branch feat/v0.0.1 https://github.com/beonux/beonux-core.git "$RUNNER_TEMP/core"
+          python3 scripts/check_image.py "$RUNNER_TEMP/core"
+      - name: Check README, search index freshness, and wiki tests
+        run: make test coverage
+
+  python:
+    name: Python lint (ruff)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: python3 -m venv "$RUNNER_TEMP/lint"
+      - run: '"$RUNNER_TEMP/lint/bin/pip" install --quiet --require-hashes --no-deps --only-binary :all: -r .github/ruff.txt'
+      - run: '"$RUNNER_TEMP/lint/bin/ruff" check .'
+
+  bench:
+    name: Benchmark against the version before
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 2
+      - name: Install the site generator
+        run: cargo install --locked --version 0.0.77 ssg
+      - name: Fail when a step is clearly slower than before
+        run: python3 scripts/bench.py since HEAD^

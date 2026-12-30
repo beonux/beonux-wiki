@@ -1,0 +1,37 @@
+# Changelog
+
+All notable changes to this project will be documented in this file.
+
+## [0.0.1] - 2026-12-20
+
+- Initial `v0.0.1` release.
+- Say only what the image has: one volume for your files instead of three, one file of kernel rules, and no network or disk queues. A check now compares files, volumes and programs on the pages with the source of the image.
+- Cut the stylesheet of 1,800 lines into parts of at most 282, joined by the build. The pages get the same file as before.
+- Split the last long functions, so no program needs an exception for complexity any more. Tests hold the length of programs and functions, and the golden ratio of spaces, text sizes and widths.
+- Take out the Lean proofs that were copied from another repository and proved nothing about this one.
+- Check a download and write a USB stick with the files that the release has, and drop the old ISO builder.
+- Show the fingerprint of our public key beside the steps that check a download.
+- Say that only Audio Player isn’t out yet, now that Video Player plays films in a test image.
+- Stop saying that Beonux goes online only after the first sign-in.
+- Call System Settings by one French name, the one that the system shows.
+- Keep the moving picture of the opening whole in every window, from a large display to a small phone. A check measures it.
+- Keep every word whole and every button in reach on a 320-pixel phone, and check it on each page.
+- Give the opening the header, sizes and places of beonux.com, so that nothing jumps between the sites. A check measures it.
+- Compare every shortcut in the handbook with the keys of the desktop, on each build and on GitHub.
+- Link to the credits of the photographers in the footer.
+- Follow standards v0.0.28. Diagrams say what they show, in light and dark, and a check keeps them so.
+- Measure every Python script, also the ones that a test starts, and cover each of their lines with a test. The old check counted three scripts. The tests found faults, now mended: the layout check gives a slow browser time to start and reads the text after a picture in a menu, and the search index keeps a comment in a code block out of the headings.
+- Correct what the image does: Beonux has its own window manager, Files opens with Super + E, the start partition is 1 GB, and `beonux-upgrade` has no `slots` command. Add Bazaar, `beonux-update`, and the apps that need X11.
+- Give every heading a name, so that the lists on a page, the search and the links between pages open the right section. 92 links led nowhere, and the build now stops at one.
+- Rewrite the search descriptions, and name the author in the footer.
+- Darken links on light pages from `#4349C8` to `#363BA2`, for a contrast of at least 7 to 1.
+- Keep French signs such as : and ? on the line of their word. The generator had made their no-break spaces plain.
+- Check the Python code with ruff in CI. Functions that are still too complex are listed in `ruff.toml`, and that list may only get shorter.
+- Open faster on a phone: load small font files, ask for the opening picture early, and keep the page still while it loads. The fonts are the current ones, with the x in one piece.
+- Print every page on A4, in the golden ratio, without menus or buttons, and without a grey ground.
+- Refuse to go live while a picture or film of the site is not online.
+- Name every test after what is true when it passes, and check the names of tests and functions in `make check`.
+- Get ready to publish wiki.beonux.com on Cloudflare, with a preview for each pull request. An address that does not exist shows a page in its own language.
+- Take out files that the generator adds and that are empty or describe a service that does not exist, and name the security contact.
+- Say in search results what the handbook is for, and no longer that Beonux is for Intel Macs, which nobody has tried yet.
+- Send the three remaining security headers that the website standard asks for.

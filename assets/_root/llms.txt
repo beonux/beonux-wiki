@@ -1,0 +1,32 @@
+# Beonux Wiki
+
+> The Beonux handbook: try it from a USB stick, install it on your PC, learn the shortcuts, add your apps, and repair it when something goes wrong.
+
+Official Beonux OS documentation served at https://wiki.beonux.com. Every link below is a plain Markdown copy of the corresponding handbook page.
+
+## Get started
+
+- [Install Beonux](installation.md): Boot Beonux live from a USB stick without changing your disk, then install in minutes.
+- [First steps](quickstart.md): Your first ten minutes: sign in, move between windows and choose a light or dark look.
+
+## Desktop and hardware
+
+- [What Beonux tunes for you](configuration.md): Nothing here needs your attention. If you like to know what is set, and where, this page lists it. We have published no speed test yet.
+- [Apps and containers](apps.md): Get most apps from the store. For the others, use one file, or an Arch box of their own.
+- [Mac and Zen 4 hardware](hardware.md): Beonux is tested in virtual machines so far. This page says what to expect on a real Mac or PC.
+
+## How it works
+
+- [Update. Change your mind. Go back.](architecture.md): Beonux keeps two copies of the system. An update goes into the spare one, so the version you know is still there.
+- [Ask and find, on your own PC](ai-search.md): Beonux has an assistant, but it waits for you. You download it yourself, and it reads your files only if you allow it.
+- [Security and SSH](security.md): Nobody signs in to your computer from the network. Here is what Beonux closes, and how to check it yourself.
+
+## Help and source
+
+- [Something wrong? Start here.](troubleshooting.md): Read what went wrong, go back to the version that worked, fix a dark screen or reset the desktop.
+- [Build from source](building.md): Every part of Beonux lives in open GitHub repos. Build the system image on your own machine.
+- [Release notes](changelog.md): See what the first release, Beonux OS 0.0.1, will hold. It is not out yet.
+
+## Optional
+
+- [llms-full.txt](llms-full.txt): every Beonux Wiki page in reading order, in one file
