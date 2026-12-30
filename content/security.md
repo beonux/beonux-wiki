@@ -136,8 +136,8 @@ related_1_href: "/ai-search/"
 related_1_label: "Local AI and search"
 related_2_href: "/changelog/"
 related_2_label: "Release notes"
-related_3_href: "/hardware/"
-related_3_label: "Mac and Zen 4"
+related_3_href: "/quickstart/"
+related_3_label: "First steps"
 ---
 
 ## Zero open network ports

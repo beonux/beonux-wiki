@@ -108,21 +108,19 @@ cur_trouble: ""
 cur_build: " aria-current=\"page\""
 cur_changes: ""
 title: "Build from Source | Beonux Wiki"
-description: "Build Beonux from source: get the repositories, make the system image and the Live ISO, and run the tests on your own machine."
-keywords: "build beonux, mkosi, buildiso.sh, archiso, open source"
+description: "Build Beonux from source: get the repositories, make the system image, and run the tests on your own machine."
+keywords: "build beonux, mkosi, open source"
 translation_key: "building"
 headline: "Build from source"
-lead: "Every part of Beonux lives in open GitHub repos. Build disk images or Live ISOs on your own machine."
+lead: "Every part of Beonux lives in open GitHub repos. Build the system image on your own machine."
 crumb: "Build from source"
 group_label: "Help and source"
 toc_1: "Explore the repos"
 toc_1_id: "explore-the-repos"
 toc_2: "Build the OS disk image"
 toc_2_id: "build-the-os-disk-image"
-toc_3: "Build the Live ISO"
-toc_3_id: "build-the-live-iso"
-toc_4: "Run automated tests"
-toc_4_id: "run-automated-tests"
+toc_3: "Run automated tests"
+toc_3_id: "run-automated-tests"
 prev_href: "/troubleshooting/"
 prev_label: "Fix common issues"
 next_href: "/changelog/"
@@ -136,8 +134,8 @@ related_1_href: "/changelog/"
 related_1_label: "Release notes"
 related_2_href: "/architecture/"
 related_2_label: "Updates"
-related_3_href: "/ai-search/"
-related_3_label: "Local AI and search"
+related_3_href: "/quickstart/"
+related_3_label: "First steps"
 ---
 
 ## Explore the repos
@@ -147,7 +145,6 @@ We split Beonux into clear, small repos under `github.com/beonux` so anyone can 
 | Repo | What it builds |
 | --- | --- |
 | `beonux-core` | `mkosi` EROFS + `dm-verity` OS images |
-| `beonux-iso` | Live USB ISO builder (`buildiso.sh`) |
 | `beonux-calamares` | Guided desktop installer configs and Dusk theme |
 | `beonux-settings` | System Settings, one app for every setting |
 | `beonux-ai` | The offline assistant, off until you turn it on |
@@ -175,17 +172,6 @@ cd beonux-core
 ./scripts/fetch-beonux-icons.sh
 make test
 sudo mkosi --profile x86-64-v3 build
-```
-
-## Build the Live ISO
-
-Install `archiso`, `mkinitcpio-archiso`, `git`, `squashfs-tools`, and `grub` on an Arch or CachyOS host, then run:
-
-```bash
-git clone --branch feat/v0.0.1 https://github.com/beonux/beonux-iso.git
-cd beonux-iso
-sudo ./buildiso.sh -p desktop -v -w
-./testiso.sh
 ```
 
 ## Run automated tests

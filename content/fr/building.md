@@ -108,21 +108,19 @@ cur_trouble: ""
 cur_build: " aria-current=\"page\""
 cur_changes: ""
 title: "Compiler les sources | Beonux Wiki"
-description: "Compilez Beonux depuis les sources : récupérez les dépôts, créez l’image du système et l’ISO Live, puis lancez les tests chez vous."
-keywords: "compiler beonux, mkosi, buildiso.sh, archiso"
+description: "Compilez Beonux depuis les sources : récupérez les dépôts, créez l’image du système, puis lancez les tests chez vous."
+keywords: "compiler beonux, mkosi"
 translation_key: "building"
 headline: "Compiler les sources"
-lead: "Tout le code de Beonux est libre sur GitHub. Créez vos propres images disque ou ISO Live chez vous."
+lead: "Tout le code de Beonux est libre sur GitHub. Créez l’image du système chez vous."
 crumb: "Compiler les sources"
 group_label: "Aide et code source"
 toc_1: "Les dépôts Beonux"
 toc_1_id: "les-depots-beonux"
 toc_2: "Créer l'image disque OS"
 toc_2_id: "creer-l-image-disque-os"
-toc_3: "Créer l'ISO Live"
-toc_3_id: "creer-l-iso-live"
-toc_4: "Lancer les tests"
-toc_4_id: "lancer-les-tests"
+toc_3: "Lancer les tests"
+toc_3_id: "lancer-les-tests"
 prev_href: "/fr/troubleshooting/"
 prev_label: "Dépannage"
 next_href: "/fr/changelog/"
@@ -147,7 +145,6 @@ Nous rangeons Beonux en petits dépôts clairs sous `github.com/beonux` pour lir
 | Dépôt | Rôle |
 | --- | --- |
 | `beonux-core` | Images OS EROFS + `dm-verity` (`mkosi`) |
-| `beonux-iso` | Outil ISO Live (`buildiso.sh`) |
 | `beonux-calamares` | Installateur graphique et thème Dusk |
 | `beonux-settings` | Paramètres système, une appli pour tous les réglages |
 | `beonux-ai` | L'assistant hors ligne, éteint tant que vous ne l'activez pas |
@@ -175,17 +172,6 @@ cd beonux-core
 ./scripts/fetch-beonux-icons.sh
 make test
 sudo mkosi --profile x86-64-v3 build
-```
-
-## Créer l'ISO Live
-
-Installez `archiso`, `mkinitcpio-archiso`, `git`, `squashfs-tools` et `grub` sur un hôte Arch ou CachyOS, puis lancez :
-
-```bash
-git clone --branch feat/v0.0.1 https://github.com/beonux/beonux-iso.git
-cd beonux-iso
-sudo ./buildiso.sh -p desktop -v -w
-./testiso.sh
 ```
 
 ## Lancer les tests

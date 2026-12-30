@@ -132,8 +132,8 @@ related_1_href: "/fr/architecture/"
 related_1_label: "Mises à jour"
 related_2_href: "/fr/building/"
 related_2_label: "Compiler les sources"
-related_3_href: "/fr/installation/"
-related_3_label: "Installer Beonux"
+related_3_href: "/fr/ai-search/"
+related_3_label: "IA locale et recherche"
 ---
 
 ## Nouveautés de la 0.0.1
