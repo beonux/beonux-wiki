@@ -14,7 +14,7 @@ systemctl --user --failed
 
 ## Démarrer la version qui marchait
 
-Maintenez **Espace** au démarrage. Une liste s'ouvre : choisissez l'entrée Beonux précédente, ou **Beonux Recovery**. Une fois la session ouverte, faites de cette version celle qui démarre :
+Maintenez **Espace** au démarrage. Une liste s'ouvre : choisissez la version précédente de Beonux. Une fois la session ouverte, faites de cette version celle qui démarre :
 
 ```bash
 beonux-upgrade status
@@ -23,9 +23,9 @@ sudo beonux-upgrade rollback
 
 ## Corriger un écran noir
 
-Sur la clé Live, choisissez **Beonux Live (Safe Graphics / nomodeset)** si l'écran reste noir. Sur un MacBook Air 2019, prenez toujours l'entrée **Apple T2**.
+Si l'écran reste noir après une mise à jour, [démarrez la version qui marchait](#demarrer-la-version-qui-marchait). S'il l'était dès le premier démarrage, essayez une autre prise ou un autre câble pour l'écran.
 
-Vérifiez le GPU et le shell dans Kitty :
+Vous pouvez ouvrir un terminal avec **Super + Entrée** ? Cherchez alors la puce graphique, et lisez ce que le bureau a écrit :
 
 ```bash
 ls -la /dev/dri

@@ -27,6 +27,7 @@
 [elsewhere]
 # Projects, not programs in the image.
 names = [
+    "Beonux AI",  # a page of System Settings, in beonux-settings
     "beonux-ai", "beonux-core", "beonux-decisions", "beonux-fonts", "beonux-icons", "beonux-makiniri",
     "beonux-plymouth", "beonux-press", "beonux-recovery", "beonux-settings", "beonux-shell",
     "beonux-wiki",

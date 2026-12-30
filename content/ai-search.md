@@ -136,8 +136,8 @@ related_1_href: "/changelog/"
 related_1_label: "Release notes"
 related_2_href: "/installation/"
 related_2_label: "Install Beonux"
-related_3_href: "/quickstart/"
-related_3_label: "First steps"
+related_3_href: "/architecture/"
+related_3_label: "Updates"
 ---
 
 ## Turn on the local model

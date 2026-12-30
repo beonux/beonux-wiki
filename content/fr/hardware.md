@@ -115,8 +115,8 @@ headline: "Matériel Mac et Zen 4"
 lead: "Beonux n'est testé que dans des machines virtuelles pour l'instant. Cette page dit à quoi s'attendre sur un vrai Mac ou PC."
 crumb: "Mac et Zen 4"
 group_label: "Bureau et matériel"
-toc_1: "MacBook Air 2019"
-toc_1_id: "macbook-air-2019"
+toc_1: "Mac Intel avec une puce T2"
+toc_1_id: "mac-intel-avec-une-puce-t2"
 toc_2: "AMD Ryzen Zen 4 et plus récents"
 toc_2_id: "amd-ryzen-zen-4-et-plus-recents"
 toc_3: "Écrans Retina et 4K"
@@ -136,20 +136,26 @@ related_1_href: "/fr/installation/"
 related_1_label: "Installer Beonux"
 related_2_href: "/fr/quickstart/"
 related_2_label: "Premiers pas"
-related_3_href: "/fr/troubleshooting/"
-related_3_label: "Dépannage"
+related_3_href: "/fr/configuration/"
+related_3_label: "Vitesse et réglages"
 ---
 
-## MacBook Air 2019
+## Mac Intel avec une puce T2
 
-Personne n'a encore testé Beonux sur ce Mac. Gardez macOS et essayez la clé Live avant toute installation. Sur un MacBook Air 2019 (`MacBookAir8,2`), les étapes devraient être :
+Personne n'a encore essayé Beonux sur un de ces Mac. Gardez macOS, et essayez Beonux depuis une clé USB avant toute installation.
 
-1. Ouvrez macOS Recovery (**Cmd + R**) puis **Utilitaire Sécurité au démarrage**.
-2. Choisissez **Aucune sécurité** et activez le boot USB.
-3. Redémarrez en tenant **Option (Alt)** puis choisissez **EFI Boot**.
-4. Sélectionnez **Beonux Live (Apple Intel T2)** dans la liste.
+Beaucoup de Mac de 2018 à 2020 ont la puce T2 d'Apple. À l'origine, elle ne démarre que macOS et Windows. Vous changez cela une seule fois :
 
-Les pilotes du clavier, du pavé tactile et du son des Mac T2 sont dans le système. Personne ne les a encore essayés sur un vrai Mac, et le son peut être mauvais. Gardez un clavier et une souris USB. Le Wi-Fi demande des fichiers de votre propre macOS, et aucun outil ne les copie encore.
+1. Démarrez le Mac en tenant **Cmd + R**, puis entrez votre mot de passe macOS.
+2. Dans la barre des menus, ouvrez **Utilitaires**, puis **Utilitaire Sécurité au démarrage**.
+3. Choisissez **Aucune sécurité**, et autorisez le démarrage depuis un support externe.
+4. Redémarrez, tenez **Option** et choisissez la clé USB.
+
+**Ce que veut dire Aucune sécurité :** votre Mac ne vérifie plus ce qui démarre, macOS compris. Une personne qui a votre Mac en main pourrait y démarrer un autre système.
+
+**Pour revenir en arrière :** ouvrez la même fenêtre, choisissez **Sécurité maximale** et interdisez les supports externes. macOS démarre comme avant, et Beonux ne démarre plus. Apple explique [chaque réglage](https://support.apple.com/fr-fr/102522).
+
+Le Wi-Fi demande des fichiers qui sont à Apple. Un [petit script](https://github.com/beonux/beonux-core/blob/main/docs/MAC.md) les copie de votre macOS vers la clé USB : lancez-le avant d'effacer macOS. Le son peut être mauvais, et Touch ID ne marche pas. Gardez un clavier et une souris USB.
 
 ## AMD Ryzen Zen 4 et plus récents
 

@@ -194,16 +194,22 @@ sudo systemd-sysext refresh
 
 > Beonux is tested in virtual machines so far. This page says what to expect on a real Mac or PC.
 
-## Apple MacBook Air 2019
+## Intel Macs with a T2 chip
 
-Nobody has tested Beonux on this Mac yet. Keep macOS, and try the Live USB before you install anything. For an Intel MacBook Air 2019 (`MacBookAir8,2`), the steps should be:
+Nobody has tried Beonux on one of these Macs yet. Keep macOS, and try Beonux from a USB key before you install anything.
 
-1. Start macOS Recovery (**Cmd + R**) and open **Startup Security Utility**.
-2. Set Secure Boot to **No Security** and allow USB boot.
-3. Restart while holding **Option (Alt)** and pick **EFI Boot**.
-4. Choose **Beonux Live (Apple Intel T2)** from the menu.
+Many Macs from 2018 to 2020 have Apple's T2 chip. As it comes, it starts only macOS and Windows. You change that once:
 
-The drivers for a T2 Mac's own keyboard, trackpad and sound are in the system. Nobody has tried them on a real Mac yet, and the sound may be wrong. Keep a USB keyboard and mouse at hand. Wi-Fi needs files from your own macOS, and there is no tool to copy them yet.
+1. Start the Mac while you hold **Cmd + R**, and enter your macOS password.
+2. In the menu bar, open **Utilities**, then **Startup Security Utility**.
+3. Choose **No Security**, and allow booting from external media.
+4. Restart, hold **Option**, and choose the USB key.
+
+**What No Security means:** your Mac no longer checks what starts, and that includes macOS. Somebody with your Mac in hand could start another system on it.
+
+**To undo it:** open the same window, choose **Full Security** and disallow external media. macOS starts as before, and Beonux no longer does. Apple explains [each setting](https://support.apple.com/en-gb/102522).
+
+Wi-Fi needs files that belong to Apple. A [small script](https://github.com/beonux/beonux-core/blob/main/docs/MAC.md) copies them from your macOS to the USB key, so run it before you erase macOS. The speakers may sound wrong, and Touch ID does not work. Keep a USB keyboard and mouse at hand.
 
 ## AMD Ryzen Zen 4 and newer
 
@@ -376,7 +382,7 @@ systemctl --user --failed
 
 ## Start the version that worked
 
-Hold **Space** as the computer starts. A list opens: choose the previous Beonux entry, or **Beonux Recovery**. Once you have signed in, make that version the one that starts:
+Hold **Space** as the computer starts. A list opens: choose the previous version of Beonux. Once you have signed in, make that version the one that starts:
 
 ```bash
 beonux-upgrade status
@@ -385,9 +391,9 @@ sudo beonux-upgrade rollback
 
 ## Fix a blank screen
 
-On the Live USB, pick **Beonux Live (Safe Graphics / nomodeset)** if the screen stays dark. On a 2019 MacBook Air, always pick the **Apple T2** entry so Mac drivers load.
+If the screen stays dark after an update, [start the version that worked](#start-the-version-that-worked). If it was dark from the first start, try another port or cable for the screen.
 
-Check GPU devices and shell logs with:
+Can you open a terminal with **Super + Enter**? Then look for the graphics chip, and read what the desktop wrote:
 
 ```bash
 ls -la /dev/dri
@@ -455,7 +461,7 @@ Every Beonux repo supports `make test`. It checks syntax, runs unit tests, and s
 Beonux OS 0.0.1 is not out yet. This is what it will hold:
 
 - **Safe A/B core:** Read-only EROFS + `dm-verity` `/usr`, a Btrfs volume for your files, and the Rust `beonux-upgrade` tool.
-- **Live ISO and installer:** Wayland Live ISO with BORE and LTS kernels, a start entry for Apple T2 Macs (not tested yet), a Zen 4 build, and a guided installer.
+- **One image to try and to install:** Start it from a USB key, look around, then install the same system. It has a second build for Zen 4, and the drivers for Macs with a T2 chip (not tested yet).
 - **The desktop:** Our own scrolling window manager, Beonux Shell in Dusk and Porcelain, HiDPI `b` Plymouth splash, and our own sysctl, udev and zram settings.
 - **Apps and local AI:** AppImages in `~/Applications`, Distrobox for AUR, FTS5 search, `Shift + Tab` hints, and `Qwen2.5-1.5B`.
 - **Strong defaults:** Zero open ports, default-deny `nftables`, post-quantum SSH keys, NTS time sync, and locked root.

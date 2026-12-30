@@ -35,6 +35,11 @@ class TestImage(unittest.TestCase):
         for name in ("@ai_models", "beonux-magic", "/usr/lib/none.conf"):
             self.assertIn(f"content/fr/security.md: {name} is not in data/image.toml", found)
 
+    def test_an_entry_that_the_start_menu_does_not_have_is_named(self):
+        """The handbook once sent people with a dark screen to an entry of the old USB image."""
+        found = list(image.page_faults(self.site(page=PAGE + "Choose **Beonux Live (Safe Graphics)**.\n"), LISTED))
+        self.assertEqual(found, ["content/fr/security.md: Beonux Live (Safe Graphics) is not in data/image.toml"])
+
     def test_every_name_on_the_page_about_tuning_is_a_claim(self):
         """It once named a network queue and disk queues that the image does not set."""
         found = list(image.page_faults(self.site(tuning="`zstd` and `cake`"), LISTED))

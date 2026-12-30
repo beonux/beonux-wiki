@@ -14,7 +14,7 @@ systemctl --user --failed
 
 ## Start the version that worked
 
-Hold **Space** as the computer starts. A list opens: choose the previous Beonux entry, or **Beonux Recovery**. Once you have signed in, make that version the one that starts:
+Hold **Space** as the computer starts. A list opens: choose the previous version of Beonux. Once you have signed in, make that version the one that starts:
 
 ```bash
 beonux-upgrade status
@@ -23,9 +23,9 @@ sudo beonux-upgrade rollback
 
 ## Fix a blank screen
 
-On the Live USB, pick **Beonux Live (Safe Graphics / nomodeset)** if the screen stays dark. On a 2019 MacBook Air, always pick the **Apple T2** entry so Mac drivers load.
+If the screen stays dark after an update, [start the version that worked](#start-the-version-that-worked). If it was dark from the first start, try another port or cable for the screen.
 
-Check GPU devices and shell logs with:
+Can you open a terminal with **Super + Enter**? Then look for the graphics chip, and read what the desktop wrote:
 
 ```bash
 ls -la /dev/dri

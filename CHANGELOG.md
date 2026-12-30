@@ -4,6 +4,7 @@ All notable changes to this project will be documented in this file.
 
 ## [0.0.1] - 2026-12-20
 
+- Say plainly what No Security means on a Mac with a T2 chip, and how to undo it. Drop the start menu entries, the second kernel and the live system of the old USB image. A check now compares the names of menu entries too.
 - Initial `v0.0.1` release.
 - Say only what the image has: one volume for your files instead of three, one file of kernel rules, and no network or disk queues. A check now compares files, volumes and programs on the pages with the source of the image.
 - Cut the stylesheet of 1,800 lines into parts of at most 282, joined by the build. The pages get the same file as before.

@@ -136,8 +136,8 @@ related_1_href: "/installation/"
 related_1_label: "Install Beonux"
 related_2_href: "/hardware/"
 related_2_label: "Mac and Zen 4"
-related_3_href: "/changelog/"
-related_3_label: "Release notes"
+related_3_href: "/ai-search/"
+related_3_label: "Local AI and search"
 ---
 
 ## Two focused CPU tiers

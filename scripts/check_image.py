@@ -15,6 +15,8 @@ ROOT = Path(__file__).resolve().parents[1]
 TUNING = "configuration.md"
 CODE = re.compile(r"^```\w*\n(.*?)^```|`([^`\n]+)`", re.DOTALL | re.MULTILINE)
 SYSTEM = re.compile(r"(?<![\w.~/@-])(?:/(?:usr|etc|var|run)/[\w./-]*\w|@[a-z]\w+|beonux-[a-z]+(?:-[a-z]+)*(?![\w.]))")
+# A name in bold that begins with Beonux is a page of the settings or an entry of the start menu.
+MENU = re.compile(r"\*\*(Beonux [^*:]+)\*\*")
 
 
 def named(page, text):
@@ -23,6 +25,7 @@ def named(page, text):
         yield from SYSTEM.findall(block or span)
         if span and page.name == TUNING:
             yield span
+    yield from MENU.findall(text)
 
 
 def page_faults(root, listed):

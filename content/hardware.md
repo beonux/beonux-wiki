@@ -108,15 +108,15 @@ cur_trouble: ""
 cur_build: ""
 cur_changes: ""
 title: "Mac and Zen 4 Hardware | Beonux Wiki"
-description: "See how Beonux handles AMD Ryzen, sharp screens and Wi-Fi, and what to know before you try it on an Intel MacBook Air from 2019."
-keywords: "macbook air 2019 linux, apple t2, amd zen 4, iwd wifi"
+description: "See how Beonux handles AMD Ryzen, sharp screens and Wi-Fi, and what to know before you try it on an Intel Mac with a T2 chip."
+keywords: "intel mac linux, apple t2, amd zen 4, iwd wifi"
 translation_key: "hardware"
 headline: "Mac and Zen 4 hardware"
 lead: "Beonux is tested in virtual machines so far. This page says what to expect on a real Mac or PC."
 crumb: "Mac and Zen 4"
 group_label: "Desktop and hardware"
-toc_1: "Apple MacBook Air 2019"
-toc_1_id: "apple-macbook-air-2019"
+toc_1: "Intel Macs with a T2 chip"
+toc_1_id: "intel-macs-with-a-t2-chip"
 toc_2: "AMD Ryzen Zen 4 and newer"
 toc_2_id: "amd-ryzen-zen-4-and-newer"
 toc_3: "Sharp Retina and 4K screens"
@@ -140,16 +140,22 @@ related_3_href: "/troubleshooting/"
 related_3_label: "Fix common issues"
 ---
 
-## Apple MacBook Air 2019
+## Intel Macs with a T2 chip
 
-Nobody has tested Beonux on this Mac yet. Keep macOS, and try the Live USB before you install anything. For an Intel MacBook Air 2019 (`MacBookAir8,2`), the steps should be:
+Nobody has tried Beonux on one of these Macs yet. Keep macOS, and try Beonux from a USB key before you install anything.
 
-1. Start macOS Recovery (**Cmd + R**) and open **Startup Security Utility**.
-2. Set Secure Boot to **No Security** and allow USB boot.
-3. Restart while holding **Option (Alt)** and pick **EFI Boot**.
-4. Choose **Beonux Live (Apple Intel T2)** from the menu.
+Many Macs from 2018 to 2020 have Apple's T2 chip. As it comes, it starts only macOS and Windows. You change that once:
 
-The drivers for a T2 Mac's own keyboard, trackpad and sound are in the system. Nobody has tried them on a real Mac yet, and the sound may be wrong. Keep a USB keyboard and mouse at hand. Wi-Fi needs files from your own macOS, and there is no tool to copy them yet.
+1. Start the Mac while you hold **Cmd + R**, and enter your macOS password.
+2. In the menu bar, open **Utilities**, then **Startup Security Utility**.
+3. Choose **No Security**, and allow booting from external media.
+4. Restart, hold **Option**, and choose the USB key.
+
+**What No Security means:** your Mac no longer checks what starts, and that includes macOS. Somebody with your Mac in hand could start another system on it.
+
+**To undo it:** open the same window, choose **Full Security** and disallow external media. macOS starts as before, and Beonux no longer does. Apple explains [each setting](https://support.apple.com/en-gb/102522).
+
+Wi-Fi needs files that belong to Apple. A [small script](https://github.com/beonux/beonux-core/blob/main/docs/MAC.md) copies them from your macOS to the USB key, so run it before you erase macOS. The speakers may sound wrong, and Touch ID does not work. Keep a USB keyboard and mouse at hand.
 
 ## AMD Ryzen Zen 4 and newer
 
