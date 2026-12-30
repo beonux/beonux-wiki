@@ -136,10 +136,10 @@ changefreq: "weekly"
 layout: "doc"
 related_1_href: "/fr/hardware/"
 related_1_label: "Mac et Zen 4"
-related_2_href: "/fr/ai-search/"
-related_2_label: "IA locale et recherche"
-related_3_href: "/fr/configuration/"
-related_3_label: "Vitesse et réglages"
+related_2_href: "/fr/configuration/"
+related_2_label: "Vitesse et réglages"
+related_3_href: "/fr/ai-search/"
+related_3_label: "IA locale et recherche"
 ---
 
 ## Ce qu'il vous faut

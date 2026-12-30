@@ -23,17 +23,11 @@ Cinq minutes après votre dernière question, le modèle quitte la mémoire. La 
 
 Appuyez sur **Super + Espace** sur le bureau. Tapez le nom d'une appli pour l'ouvrir. Commencez par `?` pour poser une question à votre assistant local.
 
-Le même `?` trouve aussi vos fichiers, si vous l'autorisez. Ouvrez System Settings, puis **Beonux AI**, et activez **Read your files**. Avant cela, aucun fichier n'est lu.
-
-## Idées de commande avec Maj + Tab
-
-Dans Kitty, tapez le début d'une commande puis faites **Maj + Tab**. Beonux affiche des idées sûres avec une courte note sous votre ligne.
-
-Rien ne tourne tant que vous ne tapez pas **Entrée**. La touche **Tab** garde son rôle normal.
+Le même `?` trouve aussi vos fichiers, si vous l'autorisez. Ouvrez Paramètres système, puis **Beonux AI**, et activez **Lire vos fichiers**. Avant cela, aucun fichier n'est lu.
 
 ## Gérer la recherche et la vie privée
 
-Un seul index SQLite FTS5 (`~/.local/share/beonux/search.db`) sert aux fichiers, au bureau, au terminal et à l'assistant. Vous décidez ce qui reste privé.
+Un seul index SQLite FTS5 (`~/.local/share/beonux/search.db`) sert au lanceur, à Beonux AI et à la commande `beonux-search`. Vous décidez ce qui reste privé.
 
 ```bash
 beonux-search "dm-verity" --reindex

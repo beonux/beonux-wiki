@@ -136,15 +136,15 @@ related_1_href: "/troubleshooting/"
 related_1_label: "Fix common issues"
 related_2_href: "/hardware/"
 related_2_label: "Mac and Zen 4"
-related_3_href: "/changelog/"
-related_3_label: "Release notes"
+related_3_href: "/installation/"
+related_3_label: "Install Beonux"
 ---
 
 ## Your first sign-in
 
 At startup you see the **b** mark and a thin bar. Press **Esc** to read the startup messages instead.
 
-When you sign in the first time, Beonux creates `~/Applications` and copies default configs for windows, shell, Kitty, and search. It never touches files you edit later. This first sign-in needs no network. When there is one, Beonux goes online for the time, updates and weather.
+When you sign in the first time, Beonux creates `~/Applications` and copies the basic settings. It never touches files you edit later. This first sign-in needs no network. When there is one, Beonux goes online for the time, updates and weather.
 
 ## Key desktop shortcuts
 
@@ -166,7 +166,6 @@ Your windows stand side by side in one long row. Open another and the rest keep 
 | `Super + Shift + 4` | Take a picture of part of the screen |
 | `Super + Q` | Close the window |
 | `Super + Escape` | Lock the screen |
-| `Shift + Tab` (in Zsh) | See command hints without running them |
 
 Super is the Windows key on a PC keyboard and Command on a Mac keyboard.
 

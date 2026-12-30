@@ -25,15 +25,9 @@ Press **Super + Space** anywhere on your desktop. Type the name of an app to ope
 
 The same `?` finds your files too, once you allow it. Open System Settings, then **Beonux AI**, and turn on **Read your files**. Until then, no file is read.
 
-## Use Shift + Tab in Zsh
-
-In Kitty, type part of a command and press **Shift + Tab**. Beonux shows safe command ideas with short notes right under your prompt.
-
-Nothing runs until you press **Enter**. Normal **Tab** file completion still works the same way.
-
 ## Control search and privacy
 
-One SQLite FTS5 index at `~/.local/share/beonux/search.db` serves Files, the desktop, Kitty, and your assistant. You choose which folders stay private.
+One SQLite FTS5 index at `~/.local/share/beonux/search.db` serves the launcher, Beonux AI and the command `beonux-search`. You choose which folders stay private.
 
 ```bash
 beonux-search "dm-verity" --reindex

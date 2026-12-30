@@ -134,10 +134,10 @@ changefreq: "weekly"
 layout: "doc"
 related_1_href: "/fr/changelog/"
 related_1_label: "Notes de version"
-related_2_href: "/fr/quickstart/"
-related_2_label: "Premiers pas"
-related_3_href: "/fr/ai-search/"
-related_3_label: "IA locale et recherche"
+related_2_href: "/fr/ai-search/"
+related_2_label: "IA locale et recherche"
+related_3_href: "/fr/quickstart/"
+related_3_label: "Premiers pas"
 ---
 
 ## Zéro port réseau ouvert
@@ -165,9 +165,9 @@ ssh -G example.invalid | grep '^kexalgorithms '
 
 Beonux règle l'heure via `ntpd-rs` avec Network Time Security (NTS) contre des serveurs signés. Il coupe aussi LLMNR et mDNS.
 
-Votre box cherche les adresses des sites. Cloudflare peut le faire par une connexion chiffrée (DNS-over-TLS). Ouvrez System Settings, puis **Privacy & security**, et activez **Private lookups**.
+Votre box cherche les adresses des sites. Cloudflare peut le faire par une connexion chiffrée (DNS-over-TLS). Ouvrez Paramètres système, puis **Confidentialité et sécurité**, et activez **DNS privé**.
 
-Beonux peut alors ne plus trouver par leur nom les appareils de la maison ou du bureau. Coupez-la pour ouvrir la page de connexion du Wi-Fi d'un hôtel.
+Beonux peut alors ne plus trouver par leur nom les appareils de la maison ou du bureau. Désactivez-le pour ouvrir la page de connexion du Wi-Fi d'un hôtel.
 
 ## Compte root verrouillé
 

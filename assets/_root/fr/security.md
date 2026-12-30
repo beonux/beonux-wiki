@@ -27,9 +27,9 @@ ssh -G example.invalid | grep '^kexalgorithms '
 
 Beonux règle l'heure via `ntpd-rs` avec Network Time Security (NTS) contre des serveurs signés. Il coupe aussi LLMNR et mDNS.
 
-Votre box cherche les adresses des sites. Cloudflare peut le faire par une connexion chiffrée (DNS-over-TLS). Ouvrez System Settings, puis **Privacy & security**, et activez **Private lookups**.
+Votre box cherche les adresses des sites. Cloudflare peut le faire par une connexion chiffrée (DNS-over-TLS). Ouvrez Paramètres système, puis **Confidentialité et sécurité**, et activez **DNS privé**.
 
-Beonux peut alors ne plus trouver par leur nom les appareils de la maison ou du bureau. Coupez-la pour ouvrir la page de connexion du Wi-Fi d'un hôtel.
+Beonux peut alors ne plus trouver par leur nom les appareils de la maison ou du bureau. Désactivez-le pour ouvrir la page de connexion du Wi-Fi d'un hôtel.
 
 ## Compte root verrouillé
 

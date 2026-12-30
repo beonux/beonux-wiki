@@ -109,7 +109,7 @@ cur_build: ""
 cur_changes: ""
 title: "Local AI and Search | Beonux Wiki"
 description: "Open apps with Super + Space, get command hints in the terminal, and turn on an assistant that runs on your own PC."
-keywords: "beonux-assist, beonux-search, sqlite fts5, qwen2.5, shift+tab"
+keywords: "beonux-assist, beonux-search, sqlite fts5, qwen2.5"
 translation_key: "ai-search"
 headline: "Ask and find, on your own PC"
 lead: "Beonux has an assistant, but it waits for you. You download it yourself, and it reads your files only if you allow it."
@@ -119,10 +119,8 @@ toc_1: "Turn on the local model"
 toc_1_id: "turn-on-the-local-model"
 toc_2: "Ask with Super + Space"
 toc_2_id: "ask-with-super-space"
-toc_3: "Use Shift + Tab in Zsh"
-toc_3_id: "use-shift-tab-in-zsh"
-toc_4: "Control search and privacy"
-toc_4_id: "control-search-and-privacy"
+toc_3: "Control search and privacy"
+toc_3_id: "control-search-and-privacy"
 prev_href: "/architecture/"
 prev_label: "Updates"
 next_href: "/security/"
@@ -136,8 +134,8 @@ related_1_href: "/installation/"
 related_1_label: "Install Beonux"
 related_2_href: "/changelog/"
 related_2_label: "Release notes"
-related_3_href: "/quickstart/"
-related_3_label: "First steps"
+related_3_href: "/security/"
+related_3_label: "Security and SSH"
 ---
 
 ## Turn on the local model
@@ -163,15 +161,9 @@ Press **Super + Space** anywhere on your desktop. Type the name of an app to ope
 
 The same `?` finds your files too, once you allow it. Open System Settings, then **Beonux AI**, and turn on **Read your files**. Until then, no file is read.
 
-## Use Shift + Tab in Zsh
-
-In Kitty, type part of a command and press **Shift + Tab**. Beonux shows safe command ideas with short notes right under your prompt.
-
-Nothing runs until you press **Enter**. Normal **Tab** file completion still works the same way.
-
 ## Control search and privacy
 
-One SQLite FTS5 index at `~/.local/share/beonux/search.db` serves Files, the desktop, Kitty, and your assistant. You choose which folders stay private.
+One SQLite FTS5 index at `~/.local/share/beonux/search.db` serves the launcher, Beonux AI and the command `beonux-search`. You choose which folders stay private.
 
 ```bash
 beonux-search "dm-verity" --reindex

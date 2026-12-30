@@ -136,8 +136,8 @@ related_1_href: "/fr/troubleshooting/"
 related_1_label: "Dépannage"
 related_2_href: "/fr/hardware/"
 related_2_label: "Mac et Zen 4"
-related_3_href: "/fr/ai-search/"
-related_3_label: "IA locale et recherche"
+related_3_href: "/fr/architecture/"
+related_3_label: "Mises à jour"
 ---
 
 ## Votre première session
@@ -166,7 +166,6 @@ Vos fenêtres se suivent sur une longue rangée. Ouvrez-en une autre : les premi
 | `Super + Maj + 4` | Capturer une partie de l'écran |
 | `Super + Q` | Fermer la fenêtre |
 | `Super + Échap` | Verrouiller l'écran |
-| `Maj + Tab` (Zsh) | Voir des idées de commande sans les lancer |
 
 Super est la touche Windows d'un clavier PC et la touche Commande d'un clavier Mac.
 

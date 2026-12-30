@@ -4,6 +4,7 @@ All notable changes to this project will be documented in this file.
 
 ## [0.0.1] - 2026-12-20
 
+- Name what the file search really serves, use the French names of System Settings in French, and leave out the command hints until they are tried in our own terminal.
 - Show how to add the Beonux key to a PC once, with pictures, in place of the advice to turn Secure Boot off.
 - Load the film of the opening once its window comes into view, not before.
 - Hold the format of the Python code in CI, next to its style. Two programs that were longer than 500 lines are split, and a function whose description only repeats its name no longer passes.

@@ -28,7 +28,6 @@ Vos fenêtres se suivent sur une longue rangée. Ouvrez-en une autre : les premi
 | `Super + Maj + 4` | Capturer une partie de l'écran |
 | `Super + Q` | Fermer la fenêtre |
 | `Super + Échap` | Verrouiller l'écran |
-| `Maj + Tab` (Zsh) | Voir des idées de commande sans les lancer |
 
 Super est la touche Windows d'un clavier PC et la touche Commande d'un clavier Mac.
 

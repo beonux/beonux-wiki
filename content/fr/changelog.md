@@ -132,8 +132,8 @@ related_1_href: "/fr/building/"
 related_1_label: "Compiler les sources"
 related_2_href: "/fr/architecture/"
 related_2_label: "Mises à jour"
-related_3_href: "/fr/installation/"
-related_3_label: "Installer Beonux"
+related_3_href: "/fr/security/"
+related_3_label: "Sécurité et SSH"
 ---
 
 ## Nouveautés de la 0.0.1
@@ -143,7 +143,7 @@ Beonux OS 0.0.1 n'est pas encore sorti. Voici ce qu'il contiendra :
 - **Cœur A/B sûr :** `/usr` en lecture seule EROFS + `dm-verity`, un volume Btrfs pour vos fichiers, outil Rust `beonux-upgrade`.
 - **Une image pour essayer et installer :** Démarrez-la depuis une clé USB, regardez, puis installez le même système. Il existe une version pour Zen 4, et les pilotes des Mac à puce T2 (pas encore testés).
 - **Bureau calme :** Notre propre gestionnaire de fenêtres défilantes, Beonux Shell Dusk et Porcelaine, boot splash `b` HiDPI, réglages sysctl, udev et zram.
-- **Apps et IA locale :** AppImages dans `~/Applications`, Distrobox pour AUR, recherche FTS5, `Maj + Tab` et `Qwen2.5-1.5B`.
+- **Apps et IA locale :** AppImages dans `~/Applications`, Distrobox pour AUR, recherche FTS5 et `Qwen2.5-1.5B`.
 - **Sécurité active :** Zéro port ouvert, pare-feu `nftables`, SSH post-quantique, heure signée NTS et compte root bloqué.
 
 ## Règle de version

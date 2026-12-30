@@ -109,7 +109,7 @@ cur_build: ""
 cur_changes: ""
 title: "IA locale et recherche | Beonux Wiki"
 description: "Trouvez vos applis avec Super + Espace, obtenez des idées de commandes et activez un assistant local qui reste sur votre PC."
-keywords: "beonux-assist, beonux-search, sqlite fts5, qwen2.5, maj tab"
+keywords: "beonux-assist, beonux-search, sqlite fts5, qwen2.5"
 translation_key: "ai-search"
 headline: "Demandez et trouvez, sur votre PC"
 lead: "Beonux a un assistant, mais il vous attend. Vous le téléchargez vous-même, et il ne lit vos fichiers que si vous l'autorisez."
@@ -119,10 +119,8 @@ toc_1: "Activer le modèle local"
 toc_1_id: "activer-le-modele-local"
 toc_2: "Demander avec Super + Espace"
 toc_2_id: "demander-avec-super-espace"
-toc_3: "Idées de commande avec Maj + Tab"
-toc_3_id: "idees-de-commande-avec-maj-tab"
-toc_4: "Gérer la recherche et la vie privée"
-toc_4_id: "gerer-la-recherche-et-la-vie-privee"
+toc_3: "Gérer la recherche et la vie privée"
+toc_3_id: "gerer-la-recherche-et-la-vie-privee"
 prev_href: "/fr/architecture/"
 prev_label: "Mises à jour"
 next_href: "/fr/security/"
@@ -161,17 +159,11 @@ Cinq minutes après votre dernière question, le modèle quitte la mémoire. La 
 
 Appuyez sur **Super + Espace** sur le bureau. Tapez le nom d'une appli pour l'ouvrir. Commencez par `?` pour poser une question à votre assistant local.
 
-Le même `?` trouve aussi vos fichiers, si vous l'autorisez. Ouvrez System Settings, puis **Beonux AI**, et activez **Read your files**. Avant cela, aucun fichier n'est lu.
-
-## Idées de commande avec Maj + Tab
-
-Dans Kitty, tapez le début d'une commande puis faites **Maj + Tab**. Beonux affiche des idées sûres avec une courte note sous votre ligne.
-
-Rien ne tourne tant que vous ne tapez pas **Entrée**. La touche **Tab** garde son rôle normal.
+Le même `?` trouve aussi vos fichiers, si vous l'autorisez. Ouvrez Paramètres système, puis **Beonux AI**, et activez **Lire vos fichiers**. Avant cela, aucun fichier n'est lu.
 
 ## Gérer la recherche et la vie privée
 
-Un seul index SQLite FTS5 (`~/.local/share/beonux/search.db`) sert aux fichiers, au bureau, au terminal et à l'assistant. Vous décidez ce qui reste privé.
+Un seul index SQLite FTS5 (`~/.local/share/beonux/search.db`) sert au lanceur, à Beonux AI et à la commande `beonux-search`. Vous décidez ce qui reste privé.
 
 ```bash
 beonux-search "dm-verity" --reindex
