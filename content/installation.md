@@ -164,7 +164,8 @@ We advise 8 GB of memory, and we test with 4 GB in a virtual machine. NVIDIA's o
 This is the fingerprint of [our public key](https://github.com/beonux/beonux-core/blob/540e8de3134329e393188ea73d00f76b8ad82179/mkosi.extra/usr/share/beonux/keys/beonux-release.pub). The release page of beonux.com shows it too. Stop if the two differ.
 
 ```text
-E6A8 C8FD EBD4 A081 C22C 58F9 6BA7 11AF 81E1 56AE
+E6A8 C8FD EBD4 A081 C22C
+58F9 6BA7 11AF 81E1 56AE
 ```
 
 Find your CPU tier on [Beonux ISO releases](https://github.com/beonux/beonux-iso/releases) once the release is available. Download the ISO and its .sha256 and .sig files. From the matching beonux-iso checkout, run the following command.
