@@ -155,8 +155,7 @@ systemctl --user --failed
 Hold **Space** as the computer starts. A list opens: choose the previous version of Beonux. Once you have signed in, make that version the one that starts:
 
 ```bash
-beonux-upgrade status
-sudo beonux-upgrade rollback
+beonux-update --keep
 ```
 
 ## Fix a blank screen

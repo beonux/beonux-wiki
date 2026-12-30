@@ -17,8 +17,7 @@ systemctl --user --failed
 Maintenez **Espace** au démarrage. Une liste s'ouvre : choisissez la version précédente de Beonux. Une fois la session ouverte, faites de cette version celle qui démarre :
 
 ```bash
-beonux-upgrade status
-sudo beonux-upgrade rollback
+beonux-update --keep
 ```
 
 ## Corriger un écran noir
