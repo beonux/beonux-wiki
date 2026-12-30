@@ -7,6 +7,7 @@ search:
 	@python3 tools/build_search.py
 
 build: search
+	@cat styles/*.css > _layouts/styles.css
 	@ssg build -f ssg.toml
 	@mkdir -p public/images public/assets
 	@cp -a images/. public/images/
