@@ -136,8 +136,8 @@ related_1_href: "/changelog/"
 related_1_label: "Release notes"
 related_2_href: "/quickstart/"
 related_2_label: "First steps"
-related_3_href: "/architecture/"
-related_3_label: "Updates"
+related_3_href: "/installation/"
+related_3_label: "Install Beonux"
 ---
 
 ## Turn on the local model
@@ -151,7 +151,7 @@ beonux-assist setup
 systemctl --user status beonux-ai.service
 ```
 
-You can also click **Set Up Local Offline AI** in the Live ISO launcher. Even before you download a model, `beonux-assist` answers core OS questions from its built-in guide.
+You can also click **Set Up Local Offline AI** in the launcher when you start from the USB stick. Even before you download a model, `beonux-assist` answers core OS questions from its built-in guide.
 
 The model runs under your own account, not as a system service. It has no network port, so other computers cannot reach it. It answers through one private file, in a folder only your account can open.
 

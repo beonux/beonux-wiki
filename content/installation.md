@@ -138,8 +138,8 @@ related_1_href: "/hardware/"
 related_1_label: "Mac and Zen 4"
 related_2_href: "/configuration/"
 related_2_label: "Speed and tuning"
-related_3_href: "/changelog/"
-related_3_label: "Release notes"
+related_3_href: "/ai-search/"
+related_3_label: "Local AI and search"
 ---
 
 ## What you need

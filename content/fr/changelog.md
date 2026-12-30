@@ -132,8 +132,8 @@ related_1_href: "/fr/architecture/"
 related_1_label: "Mises à jour"
 related_2_href: "/fr/building/"
 related_2_label: "Compiler les sources"
-related_3_href: "/fr/ai-search/"
-related_3_label: "IA locale et recherche"
+related_3_href: "/fr/security/"
+related_3_label: "Sécurité et SSH"
 ---
 
 ## Nouveautés de la 0.0.1

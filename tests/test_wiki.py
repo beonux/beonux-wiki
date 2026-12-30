@@ -40,6 +40,17 @@ class TestBeonuxWiki(unittest.TestCase):
             self.assertTrue((ROOT / "content" / fname).is_file(), f"Missing content/{fname}")
             self.assertTrue((ROOT / "content/fr" / fname).is_file(), f"Missing content/fr/{fname}")
 
+    def test_the_steps_name_only_files_that_the_release_has(self) -> None:
+        """No page sends a reader to the old ISO, its scripts or its signature files."""
+        for page in sorted((ROOT / "content").rglob("*.md")):
+            text = page.read_text(encoding="utf-8")
+            for old in (".iso", ".sha256", "verify-iso", "flash-usb", "beonux-iso"):
+                self.assertNotIn(old, text, page)
+        for folder in ("content", "content/fr"):
+            steps = (ROOT / folder / "installation.md").read_text(encoding="utf-8")
+            for name in ("SHA256SUMS.asc", "beonux-release.pub", ".raw.zst"):
+                self.assertIn(name, steps, folder)
+
     def test_the_search_index_and_the_agent_list_hold_every_page(self) -> None:
         """Search has all 11 pages in each language, and the list for agents names the guides."""
         for locale in ("en", "fr"):
