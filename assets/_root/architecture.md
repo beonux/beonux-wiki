@@ -4,17 +4,15 @@
 
 ## How the disk splits data
 
-Beonux keeps system files apart from your personal files and large AI models. Your `/usr` folder stays read-only on EROFS with SHA-256 `dm-verity` checks.
+Beonux keeps system files apart from your own. Your `/usr` folder stays read-only on EROFS with SHA-256 `dm-verity` checks.
 
 | Volume | Format | Mount | What lives there |
 | --- | --- | --- | --- |
 | EFI | `vfat` (1 GB) | `/efi` | `systemd-boot` and the signed startup files |
 | Slot A & B | `EROFS` + `dm-verity` | `/usr` | Read-only OS images |
-| `@home` | `Btrfs` (`zstd:1`) | `/home` | Your files, AppImages, Distrobox |
-| `@var` | `Btrfs` (`zstd:1`) | `/var` | Logs, caches, Podman data |
-| `@ai_models` | `Btrfs` (no copy-on-write) | `/var/lib/ai-models` | Large GGUF model files |
+| Your part | `Btrfs` | `/` | Your files in `/home`, settings in `/etc`, logs and containers in `/var` |
 
-Because AI models sit in `@ai_models`, OS rollbacks never delete or re-copy multi-GB weights.
+An update changes `/usr` and the files that start it, and so does going back. Your part of the disk stays as it is.
 
 ## Run an atomic update
 

@@ -132,25 +132,19 @@ Beonux builds one desktop for two CPU targets. Each build uses what its family o
 
 Both builds run the CachyOS BORE kernel. Its scheduler is made to favour the app you are using when all cores are busy.
 
-## Kernel and network speed
+## Kernel rules
 
-Beonux splits kernel rules into two clean files under `/usr/lib/sysctl.d/`.
+Beonux adds one file of kernel rules, `/usr/lib/sysctl.d/99-beonux-hardening.conf`. It hides kernel addresses, and only an administrator can look into a running app.
 
-The speed file turns on `cake` queueing and `bbr` for steady web speed. It also raises file watch caps for large code repos and keeps disk writes smooth. The hardening file sets `vm.max_map_count = 2147483642` for apps that map many files, such as local AI models.
+It also sets `vm.max_map_count = 2147483642` for apps that map many files, such as local AI models.
 
-## Disk rules and zram swap
+## Memory and swap
 
-Beonux picks the best disk queue for each drive on boot via udev rules:
+When memory runs short, Beonux packs idle data with `zstd` and keeps it in memory (zram). This space is as large as your memory, up to 16 GB. Beonux sets Hugepages to `madvise`, so an app gets them when it asks.
 
-- NVMe drives use `none`.
-- SATA and VirtIO SSDs use `mq-deadline`.
-- Hard drives use `bfq`.
+## Wayland and the terminal
 
-Beonux also turns on `zstd` compressed zram swap up to 16 GB. It sets Hugepages to `madvise`. Log files cap at 100 MB so they never fill your drive.
-
-## Wayland and clean audio
-
-Beonux sets native Wayland flags for Firefox, Qt, SDL, and Electron apps. Audio rules grant PipeWire real-time rights so sound stays crisp under load. Interactive shells load `eza`, `bat`, `rg`, `fd`, and `starship` by default.
+Beonux sets native Wayland flags for Firefox, Qt, SDL and Electron apps. The terminal comes with `eza`, `bat`, `rg`, `fd` and `starship`.
 
 # Apps and containers
 
@@ -235,17 +229,15 @@ iwctl station wlan0 connect "YourNetwork"
 
 ## How the disk splits data
 
-Beonux keeps system files apart from your personal files and large AI models. Your `/usr` folder stays read-only on EROFS with SHA-256 `dm-verity` checks.
+Beonux keeps system files apart from your own. Your `/usr` folder stays read-only on EROFS with SHA-256 `dm-verity` checks.
 
 | Volume | Format | Mount | What lives there |
 | --- | --- | --- | --- |
 | EFI | `vfat` (1 GB) | `/efi` | `systemd-boot` and the signed startup files |
 | Slot A & B | `EROFS` + `dm-verity` | `/usr` | Read-only OS images |
-| `@home` | `Btrfs` (`zstd:1`) | `/home` | Your files, AppImages, Distrobox |
-| `@var` | `Btrfs` (`zstd:1`) | `/var` | Logs, caches, Podman data |
-| `@ai_models` | `Btrfs` (no copy-on-write) | `/var/lib/ai-models` | Large GGUF model files |
+| Your part | `Btrfs` | `/` | Your files in `/home`, settings in `/etc`, logs and containers in `/var` |
 
-Because AI models sit in `@ai_models`, OS rollbacks never delete or re-copy multi-GB weights.
+An update changes `/usr` and the files that start it, and so does going back. Your part of the disk stays as it is.
 
 ## Run an atomic update
 
@@ -329,7 +321,7 @@ beonux-assist policy --allow-read false
 beonux-assist policy --exclude "~/Private"
 ```
 
-By default, `~/.aiignore` hides `.ssh/`, `.gnupg/`, `*.key`, `*.pem`, `*.kdbx`, and `.env` files.
+Search reads no file until you allow it. Even then it leaves out hidden folders, `~/.ssh`, `~/.gnupg`, and files that end in `.key`, `.pem` or `.kdbx`. To leave out more, write their names in a file called `.aiignore` in your home folder.
 
 # Security and SSH
 
@@ -462,7 +454,7 @@ Every Beonux repo supports `make test`. It checks syntax, runs unit tests, and s
 
 Beonux OS 0.0.1 is not out yet. This is what it will hold:
 
-- **Safe A/B core:** Read-only EROFS + `dm-verity` `/usr`, Btrfs `/home` and `@ai_models`, and the Rust `beonux-upgrade` tool.
+- **Safe A/B core:** Read-only EROFS + `dm-verity` `/usr`, a Btrfs volume for your files, and the Rust `beonux-upgrade` tool.
 - **Live ISO and installer:** Wayland Live ISO with BORE and LTS kernels, a start entry for Apple T2 Macs (not tested yet), a Zen 4 build, and a guided installer.
 - **The desktop:** Our own scrolling window manager, Beonux Shell in Dusk and Porcelain, HiDPI `b` Plymouth splash, and our own sysctl, udev and zram settings.
 - **Apps and local AI:** AppImages in `~/Applications`, Distrobox for AUR, FTS5 search, `Shift + Tab` hints, and `Qwen2.5-1.5B`.

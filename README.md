@@ -185,7 +185,7 @@ The search index is a file of the site. It is searched in your browser, so your 
 | :--- | :--- |
 | Name, address and languages of the site | [`ssg.toml`](ssg.toml) |
 | Text of a guide | [`content/`](content/index.md), and [`content/fr/`](content/fr/index.md) for French |
-| Look | [`_layouts/styles.css`](_layouts/styles.css) |
+| Look | [`styles/`](styles) |
 | Address of the handbook | [`CNAME`](CNAME) |
 
 `public/` and `assets/_root/` are made by the build. Do not edit them.

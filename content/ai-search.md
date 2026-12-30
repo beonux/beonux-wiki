@@ -134,10 +134,10 @@ changefreq: "weekly"
 layout: "doc"
 related_1_href: "/changelog/"
 related_1_label: "Release notes"
-related_2_href: "/quickstart/"
-related_2_label: "First steps"
-related_3_href: "/installation/"
-related_3_label: "Install Beonux"
+related_2_href: "/installation/"
+related_2_label: "Install Beonux"
+related_3_href: "/quickstart/"
+related_3_label: "First steps"
 ---
 
 ## Turn on the local model
@@ -180,4 +180,4 @@ beonux-assist policy --allow-read false
 beonux-assist policy --exclude "~/Private"
 ```
 
-By default, `~/.aiignore` hides `.ssh/`, `.gnupg/`, `*.key`, `*.pem`, `*.kdbx`, and `.env` files.
+Search reads no file until you allow it. Even then it leaves out hidden folders, `~/.ssh`, `~/.gnupg`, and files that end in `.key`, `.pem` or `.kdbx`. To leave out more, write their names in a file called `.aiignore` in your home folder.

@@ -128,10 +128,10 @@ edit_href: "https://github.com/beonux/beonux-wiki/blob/main/content/fr/changelog
 schema: "page"
 changefreq: "weekly"
 layout: "doc"
-related_1_href: "/fr/architecture/"
-related_1_label: "Mises à jour"
-related_2_href: "/fr/building/"
-related_2_label: "Compiler les sources"
+related_1_href: "/fr/building/"
+related_1_label: "Compiler les sources"
+related_2_href: "/fr/architecture/"
+related_2_label: "Mises à jour"
 related_3_href: "/fr/security/"
 related_3_label: "Sécurité et SSH"
 ---
@@ -140,7 +140,7 @@ related_3_label: "Sécurité et SSH"
 
 Beonux OS 0.0.1 n'est pas encore sorti. Voici ce qu'il contiendra :
 
-- **Cœur A/B sûr :** `/usr` en lecture seule EROFS + `dm-verity`, Btrfs `/home` et `@ai_models`, outil Rust `beonux-upgrade`.
+- **Cœur A/B sûr :** `/usr` en lecture seule EROFS + `dm-verity`, un volume Btrfs pour vos fichiers, outil Rust `beonux-upgrade`.
 - **ISO Live et installateur :** Session Wayland Live avec noyaux BORE et LTS, une entrée de démarrage pour les Mac T2 (pas encore testée), une version Zen 4 et un installateur guidé.
 - **Bureau calme :** Notre propre gestionnaire de fenêtres défilantes, Beonux Shell Dusk et Porcelaine, boot splash `b` HiDPI, réglages sysctl, udev et zram.
 - **Apps et IA locale :** AppImages dans `~/Applications`, Distrobox pour AUR, recherche FTS5, `Maj + Tab` et `Qwen2.5-1.5B`.

@@ -108,8 +108,8 @@ cur_trouble: ""
 cur_build: ""
 cur_changes: ""
 title: "Vitesse et réglages | Beonux Wiki"
-description: "Voyez comment Beonux règle le processeur, le noyau, les disques, la mémoire compressée, l’affichage et le son, et dans quels fichiers."
-keywords: "cachyos bore, sysctl, udev, zram, wayland"
+description: "Voyez comment Beonux règle le processeur, le noyau, la mémoire compressée et le terminal, et dans quels fichiers."
+keywords: "cachyos bore, sysctl, zram, wayland"
 translation_key: "config"
 headline: "Ce que Beonux règle pour vous"
 lead: "Rien ici ne demande votre attention. Si vous aimez savoir ce qui est réglé, et où, cette page le liste. Nous n'avons encore publié aucun test de vitesse."
@@ -117,12 +117,12 @@ crumb: "Vitesse et réglages"
 group_label: "Bureau et matériel"
 toc_1: "Deux paliers CPU clairs"
 toc_1_id: "deux-paliers-cpu-clairs"
-toc_2: "Noyau et réseau rapides"
-toc_2_id: "noyau-et-reseau-rapides"
-toc_3: "Disques et swap zram"
-toc_3_id: "disques-et-swap-zram"
-toc_4: "Wayland et audio net"
-toc_4_id: "wayland-et-audio-net"
+toc_2: "Règles du noyau"
+toc_2_id: "regles-du-noyau"
+toc_3: "Mémoire et swap"
+toc_3_id: "memoire-et-swap"
+toc_4: "Wayland et terminal"
+toc_4_id: "wayland-et-terminal"
 prev_href: "/fr/quickstart/"
 prev_label: "Premiers pas"
 next_href: "/fr/apps/"
@@ -151,22 +151,16 @@ Beonux compile un seul bureau pour deux familles de puces. Chaque version utilis
 
 Les deux versions tournent sur le noyau CachyOS BORE. Son ordonnanceur est conçu pour favoriser votre appli quand tous les cœurs travaillent.
 
-## Noyau et réseau rapides
+## Règles du noyau
 
-Beonux sépare les règles noyau dans deux fichiers clairs sous `/usr/lib/sysctl.d/`.
+Beonux ajoute un seul fichier de règles, `/usr/lib/sysctl.d/99-beonux-hardening.conf`. Il cache les adresses du noyau, et seul un administrateur peut regarder dans une appli ouverte.
 
-Le fichier vitesse active `cake` et `bbr` pour un web fluide. Il monte aussi les limites de fichiers pour les gros dépôts de code. Le fichier sûreté fixe `vm.max_map_count = 2147483642` pour les applis qui ouvrent beaucoup de fichiers, comme l'IA locale.
+Il fixe aussi `vm.max_map_count = 2147483642` pour les applis qui ouvrent beaucoup de fichiers, comme l'IA locale.
 
-## Disques et swap zram
+## Mémoire et swap
 
-Des règles udev choisissent la bonne file pour chaque disque au boot :
+Quand la mémoire manque, Beonux compresse les données inactives avec `zstd` et les garde en mémoire (zram). Cet espace est aussi grand que votre mémoire, jusqu'à 16 Go. Beonux règle Hugepages sur `madvise` : une appli en reçoit quand elle en demande.
 
-- Les SSD NVMe utilisent `none`.
-- Les SSD SATA utilisent `mq-deadline`.
-- Les disques durs utilisent `bfq`.
+## Wayland et terminal
 
-Beonux active un swap zram `zstd` jusqu'à 16 Go. Il règle Hugepages sur `madvise`. Les logs restent limités à 100 Mo.
-
-## Wayland et audio net
-
-Beonux active Wayland pour Firefox, Qt, SDL et Electron. Les droits audio donnent à PipeWire une priorité temps réel propre. Les shells chargent `eza`, `bat`, `rg`, `fd` et `starship`.
+Beonux active Wayland pour Firefox, Qt, SDL et Electron. Le terminal vient avec `eza`, `bat`, `rg`, `fd` et `starship`.

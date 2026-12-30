@@ -1,0 +1,33 @@
+# What our pages name inside Beonux, and the file of beonux-core that shows it (commit 16ef191, 2026-12-30).
+# scripts/check_image.py compares the pages with this list on every build, and this list with beonux-core on GitHub.
+# When something changes there: correct the pages in both languages first, then its line here.
+
+[image]
+"/etc/nftables.conf" = ["mkosi.extra/etc/nftables.conf", "table "]
+"/usr/lib/sysctl.d/99-beonux-hardening.conf" = ["mkosi.extra/usr/lib/sysctl.d/99-beonux-hardening.conf", "kernel.kptr_restrict = 2"]
+"/usr/libexec/beonux-first-login" = ["mkosi.postinst", "usr/libexec/beonux-first-login"]
+"/usr/share/beonux" = ["mkosi.extra/usr/libexec/beonux-first-login", "/usr/share/beonux/"]
+"/var/lib/extensions" = ["mkosi.extra/usr/lib/tmpfiles.d/10-beonux-home.conf", "d /var/lib/extensions "]
+"bat" = ["mkosi.conf", "\n    bat\n"]
+"beonux-assist" = ["mkosi.postinst", "usr/bin/beonux-assist"]
+"beonux-install" = ["mkosi.extra/usr/libexec/beonux-install-window", "/usr/bin/beonux-install"]
+"beonux-search" = ["mkosi.extra/usr/bin/beonux-search", "allow_file_read"]
+"beonux-update" = ["mkosi.extra/usr/local/bin/beonux-update", "--try-once"]
+"beonux-upgrade" = ["mkosi.postinst", "usr/bin/beonux-upgrade"]
+"eza" = ["mkosi.conf", "\n    eza\n"]
+"fd" = ["mkosi.conf", "\n    fd\n"]
+"madvise" = ["mkosi.conf", "transparent_hugepage=madvise"]
+"rg" = ["mkosi.conf", "\n    ripgrep\n"]
+"starship" = ["mkosi.conf", "\n    starship\n"]
+"vm.max_map_count = 2147483642" = ["mkosi.extra/usr/lib/sysctl.d/99-beonux-hardening.conf", "\nvm.max_map_count = 2147483642\n"]
+"x86-64-v3" = [".github/workflows/build-release.yml", "x86-64-v3"]
+"znver4" = [".github/workflows/build-release.yml", "znver4"]
+"zstd" = ["mkosi.extra/usr/lib/systemd/zram-generator.conf", "zram-size = min(ram, 16384)\ncompression-algorithm = zstd"]
+
+[elsewhere]
+# Projects, not programs in the image.
+names = [
+    "beonux-ai", "beonux-core", "beonux-decisions", "beonux-fonts", "beonux-icons", "beonux-makiniri",
+    "beonux-plymouth", "beonux-press", "beonux-recovery", "beonux-settings", "beonux-shell",
+    "beonux-wiki",
+]
