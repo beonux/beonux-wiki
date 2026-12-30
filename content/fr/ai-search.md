@@ -180,4 +180,4 @@ beonux-assist policy --allow-read false
 beonux-assist policy --exclude "~/Prive"
 ```
 
-Par défaut, `~/.aiignore` cache `.ssh/`, `.gnupg/`, `*.key`, `*.pem`, `*.kdbx` et `.env`.
+La recherche ne lit aucun fichier avant votre accord. Même après, elle laisse de côté les dossiers cachés, `~/.ssh`, `~/.gnupg` et les fichiers en `.key`, `.pem` ou `.kdbx`. Pour en écarter d'autres, notez leurs noms dans un fichier `.aiignore` de votre dossier personnel.

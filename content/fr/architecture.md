@@ -132,27 +132,25 @@ edit_href: "https://github.com/beonux/beonux-wiki/blob/main/content/fr/architect
 schema: "page"
 changefreq: "weekly"
 layout: "doc"
-related_1_href: "/fr/changelog/"
-related_1_label: "Notes de version"
-related_2_href: "/fr/building/"
-related_2_label: "Compiler les sources"
-related_3_href: "/fr/apps/"
-related_3_label: "Apps et conteneurs"
+related_1_href: "/fr/building/"
+related_1_label: "Compiler les sources"
+related_2_href: "/fr/changelog/"
+related_2_label: "Notes de version"
+related_3_href: "/fr/quickstart/"
+related_3_label: "Premiers pas"
 ---
 
 ## Découpage du disque
 
-Beonux sépare les fichiers système de vos données et de vos gros modèles IA. Le dossier `/usr` reste en lecture seule sur EROFS avec contrôle SHA-256 `dm-verity`.
+Beonux sépare les fichiers système des vôtres. Le dossier `/usr` reste en lecture seule sur EROFS avec contrôle SHA-256 `dm-verity`.
 
 | Volume | Format | Point | Contenu |
 | --- | --- | --- | --- |
 | EFI | `vfat` (1 Go) | `/efi` | `systemd-boot` et les fichiers de démarrage signés |
 | Slot A & B | `EROFS` + `dm-verity` | `/usr` | Images OS en lecture seule |
-| `@home` | `Btrfs` (`zstd:1`) | `/home` | Vos fichiers, AppImages, Distrobox |
-| `@var` | `Btrfs` (`zstd:1`) | `/var` | Logs, caches, Podman |
-| `@ai_models` | `Btrfs` (sans copie sur écriture) | `/var/lib/ai-models` | Gros modèles GGUF |
+| Votre partie | `Btrfs` | `/` | Vos fichiers dans `/home`, les réglages dans `/etc`, les journaux et conteneurs dans `/var` |
 
-Comme vos modèles vivent dans `@ai_models`, un retour arrière ne les efface jamais.
+Une mise à jour change `/usr` et les fichiers qui le démarrent, un retour arrière aussi. Votre partie du disque reste telle quelle.
 
 ## Lancer une mise à jour
 

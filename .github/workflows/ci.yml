@@ -28,6 +28,10 @@ jobs:
         run: |
           curl -fsSL --retry 3 -o "$RUNNER_TEMP/config.kdl" https://raw.githubusercontent.com/beonux/beonux-core/feat/v0.0.1/mkosi.extra/usr/share/beonux/niri/config.kdl
           python3 scripts/check_keys.py "$RUNNER_TEMP/config.kdl"
+      - name: Compare what we say about the system with the source of the image
+        run: |
+          git clone --quiet --depth 1 --branch feat/v0.0.1 https://github.com/beonux/beonux-core.git "$RUNNER_TEMP/core"
+          python3 scripts/check_image.py "$RUNNER_TEMP/core"
       - name: Check README, search index freshness, and wiki tests
         run: make test coverage
 

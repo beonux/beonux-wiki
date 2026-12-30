@@ -25,6 +25,7 @@ check:
 	@python3 scripts/check-name.py
 	@python3 scripts/check_names.py
 	@python3 scripts/check_keys.py
+	@python3 scripts/check_image.py
 	@python3 tools/build_search.py --check
 	@python3 -c 'import tomllib; tomllib.load(open("ssg.toml", "rb"))'
 	@test "$$(cat CNAME)" = "wiki.beonux.com"

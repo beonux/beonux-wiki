@@ -13,22 +13,16 @@ Beonux builds one desktop for two CPU targets. Each build uses what its family o
 
 Both builds run the CachyOS BORE kernel. Its scheduler is made to favour the app you are using when all cores are busy.
 
-## Kernel and network speed
+## Kernel rules
 
-Beonux splits kernel rules into two clean files under `/usr/lib/sysctl.d/`.
+Beonux adds one file of kernel rules, `/usr/lib/sysctl.d/99-beonux-hardening.conf`. It hides kernel addresses, and only an administrator can look into a running app.
 
-The speed file turns on `cake` queueing and `bbr` for steady web speed. It also raises file watch caps for large code repos and keeps disk writes smooth. The hardening file sets `vm.max_map_count = 2147483642` for apps that map many files, such as local AI models.
+It also sets `vm.max_map_count = 2147483642` for apps that map many files, such as local AI models.
 
-## Disk rules and zram swap
+## Memory and swap
 
-Beonux picks the best disk queue for each drive on boot via udev rules:
+When memory runs short, Beonux packs idle data with `zstd` and keeps it in memory (zram). This space is as large as your memory, up to 16 GB. Beonux sets Hugepages to `madvise`, so an app gets them when it asks.
 
-- NVMe drives use `none`.
-- SATA and VirtIO SSDs use `mq-deadline`.
-- Hard drives use `bfq`.
+## Wayland and the terminal
 
-Beonux also turns on `zstd` compressed zram swap up to 16 GB. It sets Hugepages to `madvise`. Log files cap at 100 MB so they never fill your drive.
-
-## Wayland and clean audio
-
-Beonux sets native Wayland flags for Firefox, Qt, SDL, and Electron apps. Audio rules grant PipeWire real-time rights so sound stays crisp under load. Interactive shells load `eza`, `bat`, `rg`, `fd`, and `starship` by default.
+Beonux sets native Wayland flags for Firefox, Qt, SDL and Electron apps. The terminal comes with `eza`, `bat`, `rg`, `fd` and `starship`.

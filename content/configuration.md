@@ -108,8 +108,8 @@ cur_trouble: ""
 cur_build: ""
 cur_changes: ""
 title: "Speed and Tuning | Beonux Wiki"
-description: "Learn how Beonux sets up the processor, the kernel, disks, compressed memory, graphics and sound, and which files hold each setting."
-keywords: "cachyos bore, sysctl, udev, zram, wayland"
+description: "Learn how Beonux sets up the processor, the kernel, compressed memory and the terminal, and which files hold each setting."
+keywords: "cachyos bore, sysctl, zram, wayland"
 translation_key: "config"
 headline: "What Beonux tunes for you"
 lead: "Nothing here needs your attention. If you like to know what is set, and where, this page lists it. We have published no speed test yet."
@@ -117,12 +117,12 @@ crumb: "Speed and tuning"
 group_label: "Desktop and hardware"
 toc_1: "Two focused CPU tiers"
 toc_1_id: "two-focused-cpu-tiers"
-toc_2: "Kernel and network speed"
-toc_2_id: "kernel-and-network-speed"
-toc_3: "Disk rules and zram swap"
-toc_3_id: "disk-rules-and-zram-swap"
-toc_4: "Wayland and clean audio"
-toc_4_id: "wayland-and-clean-audio"
+toc_2: "Kernel rules"
+toc_2_id: "kernel-rules"
+toc_3: "Memory and swap"
+toc_3_id: "memory-and-swap"
+toc_4: "Wayland and the terminal"
+toc_4_id: "wayland-and-the-terminal"
 prev_href: "/quickstart/"
 prev_label: "First steps"
 next_href: "/apps/"
@@ -132,12 +132,12 @@ edit_href: "https://github.com/beonux/beonux-wiki/blob/main/content/configuratio
 schema: "page"
 changefreq: "weekly"
 layout: "doc"
-related_1_href: "/hardware/"
-related_1_label: "Mac and Zen 4"
-related_2_href: "/installation/"
-related_2_label: "Install Beonux"
-related_3_href: "/architecture/"
-related_3_label: "Updates"
+related_1_href: "/installation/"
+related_1_label: "Install Beonux"
+related_2_href: "/hardware/"
+related_2_label: "Mac and Zen 4"
+related_3_href: "/changelog/"
+related_3_label: "Release notes"
 ---
 
 ## Two focused CPU tiers
@@ -151,22 +151,16 @@ Beonux builds one desktop for two CPU targets. Each build uses what its family o
 
 Both builds run the CachyOS BORE kernel. Its scheduler is made to favour the app you are using when all cores are busy.
 
-## Kernel and network speed
+## Kernel rules
 
-Beonux splits kernel rules into two clean files under `/usr/lib/sysctl.d/`.
+Beonux adds one file of kernel rules, `/usr/lib/sysctl.d/99-beonux-hardening.conf`. It hides kernel addresses, and only an administrator can look into a running app.
 
-The speed file turns on `cake` queueing and `bbr` for steady web speed. It also raises file watch caps for large code repos and keeps disk writes smooth. The hardening file sets `vm.max_map_count = 2147483642` for apps that map many files, such as local AI models.
+It also sets `vm.max_map_count = 2147483642` for apps that map many files, such as local AI models.
 
-## Disk rules and zram swap
+## Memory and swap
 
-Beonux picks the best disk queue for each drive on boot via udev rules:
+When memory runs short, Beonux packs idle data with `zstd` and keeps it in memory (zram). This space is as large as your memory, up to 16 GB. Beonux sets Hugepages to `madvise`, so an app gets them when it asks.
 
-- NVMe drives use `none`.
-- SATA and VirtIO SSDs use `mq-deadline`.
-- Hard drives use `bfq`.
+## Wayland and the terminal
 
-Beonux also turns on `zstd` compressed zram swap up to 16 GB. It sets Hugepages to `madvise`. Log files cap at 100 MB so they never fill your drive.
-
-## Wayland and clean audio
-
-Beonux sets native Wayland flags for Firefox, Qt, SDL, and Electron apps. Audio rules grant PipeWire real-time rights so sound stays crisp under load. Interactive shells load `eza`, `bat`, `rg`, `fd`, and `starship` by default.
+Beonux sets native Wayland flags for Firefox, Qt, SDL and Electron apps. The terminal comes with `eza`, `bat`, `rg`, `fd` and `starship`.
