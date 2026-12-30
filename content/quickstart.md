@@ -144,7 +144,7 @@ related_3_label: "Release notes"
 
 At startup you see the **b** mark and a thin bar. Press **Esc** to read the startup messages instead.
 
-When you sign in the first time, Beonux creates `~/Applications` and copies default configs for windows, shell, Kitty, and search. It never touches files you edit later. This first sign-in needs no network. After that, the desktop goes online for the time, updates and weather.
+When you sign in the first time, Beonux creates `~/Applications` and copies default configs for windows, shell, Kitty, and search. It never touches files you edit later. This first sign-in needs no network. When there is one, Beonux goes online for the time, updates and weather.
 
 ## Key desktop shortcuts
 
