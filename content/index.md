@@ -116,7 +116,7 @@ lead: "Beonux is a Linux desktop with its windows in one long row. This handbook
 cta_primary: "How to install"
 cta_secondary: "Undo an update"
 row_suffix: ""
-machines_label: "Illustration: a laptop plugged into a larger display on its right, both running Beonux. Each screen has its own row of windows. Option, Command and right arrow go along the laptop’s row to Audio Player. Pressed again, they go on to the display, past a terminal and photos to a web page, which scrolls, beside a holiday film of hot-air balloons."
+machines_label: "Illustration: a laptop plugged into a larger display on its right, both running Beonux. Each screen has its own row of windows. Option, Command and right arrow go along the laptop’s row: a plan for the weekend, System Settings, Audio Player. Pressed again, they go on to the display: a folder of photos, one of them large, and a film of a lake."
 pause_motion: "Pause the moving pictures"
 apps_note: "The apps shown are examples. Audio Player isn’t out yet."
 hero_meta: "Version 0.0.1 is not out yet · For PCs and Intel Macs · In English and French"
