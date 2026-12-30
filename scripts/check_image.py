@@ -5,6 +5,7 @@ marks on the page about speed and tuning, with the file of beonux-core that show
 Without an argument the pages are compared with that list. With the folder of beonux-core, the list
 is compared with the image too, so a setting that goes away there is found here.
 """
+
 import re
 import sys
 import tomllib

@@ -12,7 +12,8 @@ ROOT = Path(__file__).resolve().parent.parent
 
 
 class TestBeonuxWiki(unittest.TestCase):
-    """Class `TestBeonuxWiki`."""
+    """The handbook has its pages, its address and its settings."""
+
     def test_the_site_and_its_domain_file_name_the_wiki_address(self) -> None:
         """The generator and the domain file agree on wiki.beonux.com."""
         cfg = tomllib.loads((ROOT / "ssg.toml").read_text(encoding="utf-8"))
@@ -20,7 +21,7 @@ class TestBeonuxWiki(unittest.TestCase):
         self.assertEqual((ROOT / "CNAME").read_text(encoding="utf-8").strip(), "wiki.beonux.com")
 
     def test_all_eleven_handbook_pages_and_index_exist(self) -> None:
-        """Function `test_all_eleven_handbook_pages_and_index_exist`."""
+        """In both languages."""
         expected = [
             "index.md",
             "404.md",

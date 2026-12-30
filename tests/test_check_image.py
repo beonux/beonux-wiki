@@ -1,4 +1,5 @@
 """Tests for the check that compares the pages with the source of the image."""
+
 import contextlib
 import io
 import runpy
@@ -9,7 +10,10 @@ from unittest import mock
 from support import ROOT, folder, load, write
 
 image = load("check_image")
-LISTED = {"image": {"zstd": ["zram.conf", "algorithm = zstd"], "/etc/rules.conf": ["rules.conf", ""]}, "elsewhere": {"names": ["beonux-wiki"]}}
+LISTED = {
+    "image": {"zstd": ["zram.conf", "algorithm = zstd"], "/etc/rules.conf": ["rules.conf", ""]},
+    "elsewhere": {"names": ["beonux-wiki"]},
+}
 PAGE = "Rules are in `/etc/rules.conf`, and `beonux-wiki` is a project.\n"
 
 

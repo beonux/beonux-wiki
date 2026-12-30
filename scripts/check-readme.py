@@ -1,5 +1,6 @@
 # SPDX-License-Identifier: MIT
 """Validate the primary README without depending on external services."""
+
 import re
 from pathlib import Path
 
@@ -27,10 +28,7 @@ if re.findall(r"^## (.+)$", text, re.M) != EXPECTED:
     raise SystemExit("Check the heading order against README-TEMPLATE.md")
 if re.search(r"{{[A-Z0-9_]+}}", text):
     raise SystemExit("Unfilled template field")
-anchors = {
-    re.sub(r"[^a-z0-9 -]", "", title.lower()).replace(" ", "-")
-    for title in re.findall(r"^#+ (.+)$", text, re.M)
-}
+anchors = {re.sub(r"[^a-z0-9 -]", "", title.lower()).replace(" ", "-") for title in re.findall(r"^#+ (.+)$", text, re.M)}
 for url in re.findall(r'(?:\]\(|href=")([^")]+)', text):
     if url.startswith(("https://", "http://127.0.0.1:")):
         continue
