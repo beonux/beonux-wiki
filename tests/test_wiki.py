@@ -44,7 +44,7 @@ class TestBeonuxWiki(unittest.TestCase):
         """No page sends a reader to the old ISO, its scripts or its signature files."""
         for page in sorted((ROOT / "content").rglob("*.md")):
             text = page.read_text(encoding="utf-8")
-            for old in (".iso", ".sha256", "verify-iso", "flash-usb", "beonux-iso"):
+            for old in (".iso", ".sha256", "verify-iso", "flash-usb", "beonux-iso", "beonux-calamares"):
                 self.assertNotIn(old, text, page)
         for folder in ("content", "content/fr"):
             steps = (ROOT / folder / "installation.md").read_text(encoding="utf-8")

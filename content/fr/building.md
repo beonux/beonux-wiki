@@ -130,10 +130,10 @@ edit_href: "https://github.com/beonux/beonux-wiki/blob/main/content/fr/building.
 schema: "page"
 changefreq: "weekly"
 layout: "doc"
-related_1_href: "/fr/changelog/"
-related_1_label: "Notes de version"
-related_2_href: "/fr/architecture/"
-related_2_label: "Mises à jour"
+related_1_href: "/fr/architecture/"
+related_1_label: "Mises à jour"
+related_2_href: "/fr/changelog/"
+related_2_label: "Notes de version"
 related_3_href: "/fr/quickstart/"
 related_3_label: "Premiers pas"
 ---
@@ -145,7 +145,6 @@ Nous rangeons Beonux en petits dépôts clairs sous `github.com/beonux` pour lir
 | Dépôt | Rôle |
 | --- | --- |
 | `beonux-core` | Images OS EROFS + `dm-verity` (`mkosi`) |
-| `beonux-calamares` | Installateur graphique et thème Dusk |
 | `beonux-settings` | Paramètres système, une appli pour tous les réglages |
 | `beonux-ai` | L'assistant hors ligne, éteint tant que vous ne l'activez pas |
 | `beonux-plymouth` | Écran de démarrage `b` Dusk et Porcelaine |
