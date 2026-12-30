@@ -134,10 +134,10 @@ changefreq: "weekly"
 layout: "doc"
 related_1_href: "/fr/changelog/"
 related_1_label: "Notes de version"
-related_2_href: "/fr/apps/"
-related_2_label: "Apps et conteneurs"
-related_3_href: "/fr/building/"
-related_3_label: "Compiler les sources"
+related_2_href: "/fr/building/"
+related_2_label: "Compiler les sources"
+related_3_href: "/fr/apps/"
+related_3_label: "Apps et conteneurs"
 ---
 
 ## Découpage du disque

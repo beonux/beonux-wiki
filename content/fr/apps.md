@@ -136,8 +136,8 @@ related_1_href: "/fr/architecture/"
 related_1_label: "Mises à jour"
 related_2_href: "/fr/changelog/"
 related_2_label: "Notes de version"
-related_3_href: "/fr/building/"
-related_3_label: "Compiler les sources"
+related_3_href: "/fr/ai-search/"
+related_3_label: "IA locale et recherche"
 ---
 
 ## Apps bureau en AppImage

@@ -136,8 +136,8 @@ related_1_href: "/fr/quickstart/"
 related_1_label: "Premiers pas"
 related_2_href: "/fr/hardware/"
 related_2_label: "Mac et Zen 4"
-related_3_href: "/fr/ai-search/"
-related_3_label: "IA locale et recherche"
+related_3_href: "/fr/changelog/"
+related_3_label: "Notes de version"
 ---
 
 ## Lire les erreurs du boot

@@ -1,6 +1,6 @@
 # Compiler les sources
 
-> Tout le code de Beonux est libre sur GitHub. Créez vos propres images disque ou ISO Live chez vous.
+> Tout le code de Beonux est libre sur GitHub. Créez l’image du système chez vous.
 
 ## Les dépôts Beonux
 
@@ -9,8 +9,6 @@ Nous rangeons Beonux en petits dépôts clairs sous `github.com/beonux` pour lir
 | Dépôt | Rôle |
 | --- | --- |
 | `beonux-core` | Images OS EROFS + `dm-verity` (`mkosi`) |
-| `beonux-iso` | Outil ISO Live (`buildiso.sh`) |
-| `beonux-calamares` | Installateur graphique et thème Dusk |
 | `beonux-settings` | Paramètres système, une appli pour tous les réglages |
 | `beonux-ai` | L'assistant hors ligne, éteint tant que vous ne l'activez pas |
 | `beonux-plymouth` | Écran de démarrage `b` Dusk et Porcelaine |
@@ -37,17 +35,6 @@ cd beonux-core
 ./scripts/fetch-beonux-icons.sh
 make test
 sudo mkosi --profile x86-64-v3 build
-```
-
-## Créer l'ISO Live
-
-Installez `archiso`, `mkinitcpio-archiso`, `git`, `squashfs-tools` et `grub` sur un hôte Arch ou CachyOS, puis lancez :
-
-```bash
-git clone --branch feat/v0.0.1 https://github.com/beonux/beonux-iso.git
-cd beonux-iso
-sudo ./buildiso.sh -p desktop -v -w
-./testiso.sh
 ```
 
 ## Lancer les tests
