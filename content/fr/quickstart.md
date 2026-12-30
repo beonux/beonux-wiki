@@ -157,8 +157,7 @@ Vos fenêtres se suivent sur une longue rangée. Ouvrez-en une autre : les premi
 | `Super + Alt + E` | Ouvrir Fichiers |
 | `Super + Alt + ←` ou `→` | Aller à la fenêtre de gauche ou de droite |
 | `Ctrl + Super + Alt + ←` ou `→` | Déplacer la fenêtre à gauche ou à droite |
-| `Super + Alt + R` | Changer la largeur de la fenêtre |
-| `Super + Alt + F` | Donner toute la largeur à la fenêtre |
+| `Super + Alt + F` | Changer la largeur de la fenêtre : la moitié, agréable à lire, tout l'écran |
 | `Super + Tab` | Voir toutes les fenêtres à la fois |
 | `Super + Alt + V` | Revoir vos copies |
 | `Super + Alt + I` | Lire vos notifications |

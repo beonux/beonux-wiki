@@ -19,8 +19,7 @@ Your windows stand side by side in one long row. Open another and the rest keep 
 | `Super + Alt + E` | Open Files |
 | `Super + Alt + ←` or `→` | Go to the window on the left or right |
 | `Ctrl + Super + Alt + ←` or `→` | Move the window left or right |
-| `Super + Alt + R` | Change the width of the window |
-| `Super + Alt + F` | Make the window as wide as the screen |
+| `Super + Alt + F` | Change the width of the window: half, easy to read, the whole screen |
 | `Super + Tab` | See every window at once |
 | `Super + Alt + V` | See what you copied |
 | `Super + Alt + I` | Read your notifications |
