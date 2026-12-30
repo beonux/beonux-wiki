@@ -136,8 +136,8 @@ related_1_href: "/installation/"
 related_1_label: "Install Beonux"
 related_2_href: "/quickstart/"
 related_2_label: "First steps"
-related_3_href: "/troubleshooting/"
-related_3_label: "Fix common issues"
+related_3_href: "/configuration/"
+related_3_label: "Speed and tuning"
 ---
 
 ## Intel Macs with a T2 chip

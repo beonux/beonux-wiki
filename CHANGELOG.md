@@ -4,6 +4,7 @@ All notable changes to this project will be documented in this file.
 
 ## [0.0.1] - 2026-12-20
 
+- Show how to add the Beonux key to a PC once, with pictures, in place of the advice to turn Secure Boot off.
 - Load the film of the opening once its window comes into view, not before.
 - Hold the format of the Python code in CI, next to its style. Two programs that were longer than 500 lines are split, and a function whose description only repeats its name no longer passes.
 - Say plainly what No Security means on a Mac with a T2 chip, and how to undo it. Drop the start menu entries, the second kernel and the live system of the old USB image. A check now compares the names of menu entries too.

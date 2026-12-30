@@ -136,10 +136,10 @@ changefreq: "weekly"
 layout: "doc"
 related_1_href: "/fr/hardware/"
 related_1_label: "Mac et Zen 4"
-related_2_href: "/fr/configuration/"
-related_2_label: "Vitesse et réglages"
-related_3_href: "/fr/ai-search/"
-related_3_label: "IA locale et recherche"
+related_2_href: "/fr/ai-search/"
+related_2_label: "IA locale et recherche"
+related_3_href: "/fr/configuration/"
+related_3_label: "Vitesse et réglages"
 ---
 
 ## Ce qu'il vous faut
@@ -148,7 +148,7 @@ Installez Beonux sur un vrai ordinateur plutôt que dans une machine virtuelle. 
 
 Nous conseillons 8 Go de mémoire, et nous testons avec 4 Go dans une machine virtuelle. Le pilote de NVIDIA n'est pas encore inclus, et aucune carte NVIDIA n'a été essayée.
 
-**Sur un PC avec Windows, commencez par ceci.** Trouvez votre clé de récupération BitLocker et gardez-la ailleurs que sur ce PC. Désactivez ensuite Secure Boot, car Beonux n'est pas signé pour lui.
+**Sur un PC avec Windows, commencez par ceci.** Trouvez votre clé de récupération BitLocker et gardez-la ailleurs que sur ce PC. [Ajoutez ensuite la clé de Beonux](#ajoutez-la-cle-de-beonux-une-seule-fois), une seule fois.
 
 | Matériel | Minimum | Idéal |
 | --- | --- | --- |
@@ -189,6 +189,41 @@ lsblk -d -o NAME,SIZE,MODEL,TRAN
 image=beonux-v3_0.0.1.raw.zst
 zstd -dc "$image" | sudo dd of=/dev/sdX bs=4M iflag=fullblock conv=fsync status=progress
 ```
+
+## Ajoutez la clé de Beonux, une seule fois
+
+Le démarrage sécurisé (Secure Boot) ne laisse démarrer que ce que votre PC connaît. Il ne connaît pas encore Beonux : vous ajoutez donc notre clé à sa liste. Une seule fois suffit. Le démarrage sécurisé reste activé, et Windows garde ses propres clés.
+
+**Avant de commencer.** Sur un PC avec Windows, retrouvez votre [clé de récupération BitLocker](https://support.microsoft.com/fr-fr/windows/find-your-bitlocker-recovery-key-6b71ad27-0b89-ea08-f143-056f5ab347d6). Gardez-la ailleurs que sur ce PC. Windows peut la demander après ce changement.
+
+1. Branchez la clé USB de Beonux. Démarrez votre PC et ouvrez ses réglages de démarrage.
+2. Ouvrez **Secure Boot**, puis la page de ses clés.
+3. Cherchez la liste nommée **db** ou **Authorized Signatures**. Certains menus ne la montrent qu’après le choix **Custom**.
+
+   ![La liste sur notre ordinateur d’essai. Elle propose d’ajouter une clé, Enroll Signature, ou d’en supprimer une.](https://cloudcdn.pro/beonux/v1/images/home/key-list-0.0.1.webp)
+
+4. Choisissez d’ajouter une clé depuis un fichier. Sur la clé USB, ouvrez le dossier **beonux-key**, puis choisissez **beonux.cer**.
+
+   ![Le dossier beonux-key sur notre ordinateur d’essai. Le fichier beonux.cer est choisi.](https://cloudcdn.pro/beonux/v1/images/home/key-file-0.0.1.webp)
+
+5. Enregistrez le changement et redémarrez. Notre ordinateur d’essai appelle cela **Commit Changes and Exit**.
+
+   ![Beonux après le redémarrage, avec le démarrage sécurisé activé. L’écran montre l’heure et demande le mot de passe.](https://cloudcdn.pro/beonux/v1/images/home/key-start-0.0.1.webp)
+
+
+**Toujours refusé ?** Le menu a peut-être pris un autre fichier sans rien dire. Recommencez et choisissez bien **beonux.cer**.
+
+**Ajoutez, ne remplacez rien.** Les clés déjà présentes font démarrer Windows, et certaines cartes graphiques en ont besoin pour afficher une image.
+
+Votre menu propose seulement de les effacer ou de les remplacer, ou n’a pas cette liste ? Cet ordinateur ne peut pas encore démarrer Beonux 0.0.1. Quittez sans enregistrer : rien n’a changé.
+
+**Pour retirer la clé,** ouvrez la même liste, trouvez la ligne « Beonux Secure Boot » et supprimez-la. Lisez d’abord le nom : certains menus suppriment aussitôt, sans rien demander. Laissez les autres. Beonux ne démarre alors plus sur ce PC.
+
+**Ce que nous avons essayé.** Les images viennent d’un ordinateur virtuel. Nous y avons ajouté la clé, démarré Beonux, puis retiré la clé. Nous ne l’avons pas encore fait sur un vrai PC.
+
+Chaque fabricant nomme ce menu à sa façon : le vôtre sera différent.
+
+**Sur un Mac Intel avec une puce T2,** on ne peut pas ajouter de clé. Voyez [Mac Intel avec une puce T2](/fr/hardware/#mac-intel-avec-une-puce-t2).
 
 ## Lancer la session Live
 

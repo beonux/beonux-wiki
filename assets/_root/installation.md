@@ -8,7 +8,7 @@ Install Beonux on a real computer rather than in a virtual machine. You need 30 
 
 We advise 8 GB of memory, and we test with 4 GB in a virtual machine. NVIDIA's own driver is not included yet, and no NVIDIA card has been tried.
 
-**On a PC with Windows, do this first.** Find your BitLocker recovery key and keep it somewhere other than this PC. Then turn Secure Boot off, because Beonux is not signed for it.
+**On a PC with Windows, do this first.** Find your BitLocker recovery key and keep it somewhere other than this PC. Then [add the Beonux key once](#add-the-beonux-key-once).
 
 | Part | Minimum | Best choice |
 | --- | --- | --- |
@@ -49,6 +49,40 @@ lsblk -d -o NAME,SIZE,MODEL,TRAN
 image=beonux-v3_0.0.1.raw.zst
 zstd -dc "$image" | sudo dd of=/dev/sdX bs=4M iflag=fullblock conv=fsync status=progress
 ```
+
+## Add the Beonux key once
+
+Secure Boot lets your PC start only what it knows. It doesn’t know Beonux yet, so you add our key to its list. You do this once. Secure Boot stays on, and Windows keeps its own keys.
+
+**Before you start.** On a PC with Windows, find your [BitLocker recovery key](https://support.microsoft.com/en-us/windows/find-your-bitlocker-recovery-key-6b71ad27-0b89-ea08-f143-056f5ab347d6). Keep it somewhere other than this PC. Windows can ask for it after this change.
+
+1. Put the Beonux stick in. Start your PC and open its startup settings.
+2. Open **Secure Boot**, then the page with its keys.
+3. Find the list called **db** or **Authorized Signatures**. Some menus show it only after you choose **Custom**.
+
+   ![The list on our test computer. It offers to add a key, Enroll Signature, or to delete one.](https://cloudcdn.pro/beonux/v1/images/home/key-list-0.0.1.webp)
+
+4. Choose to add a key from a file. On the Beonux stick, open the folder **beonux-key** and choose **beonux.cer**.
+
+   ![The folder beonux-key on our test computer. The file beonux.cer is chosen.](https://cloudcdn.pro/beonux/v1/images/home/key-file-0.0.1.webp)
+
+5. Save the change and restart. Our test computer calls this **Commit Changes and Exit**.
+
+   ![Beonux after the restart, with Secure Boot on. It shows the time and asks for the password.](https://cloudcdn.pro/beonux/v1/images/home/key-start-0.0.1.webp)
+
+**Still refused?** The menu may have taken another file without a word. Go back and choose **beonux.cer** once more.
+
+**Add, never replace.** The keys that are already there start Windows, and some graphics cards need them to show a picture.
+
+Does your menu offer only to delete or replace them, or has it no such list? This computer cannot start Beonux 0.0.1 yet. Leave without saving; nothing has changed.
+
+**To take the key out again,** open the same list, find the line “Beonux Secure Boot” and delete it. Read the name first, because some menus delete at once and don’t ask. Leave the others. Beonux then no longer starts on this PC.
+
+**What we tried.** The pictures come from a virtual computer. There we added the key, started Beonux and took the key out again. We haven’t tried it on a real PC yet.
+
+Each maker names this menu in its own way, so yours will look different.
+
+**On an Intel Mac with a T2 chip,** there is no way to add a key. See [Intel Macs with a T2 chip](/hardware/#intel-macs-with-a-t2-chip).
 
 ## Boot the live desktop
 

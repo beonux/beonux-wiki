@@ -136,8 +136,8 @@ related_1_href: "/changelog/"
 related_1_label: "Release notes"
 related_2_href: "/architecture/"
 related_2_label: "Updates"
-related_3_href: "/ai-search/"
-related_3_label: "Local AI and search"
+related_3_href: "/installation/"
+related_3_label: "Install Beonux"
 ---
 
 ## Desktop apps with AppImage
