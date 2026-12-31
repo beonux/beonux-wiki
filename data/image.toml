@@ -12,7 +12,7 @@
 "beonux-assist" = ["mkosi.postinst", "usr/bin/beonux-assist"]
 "beonux-install" = ["mkosi.extra/usr/libexec/beonux-install-window", "/usr/bin/beonux-install"]
 "beonux-search" = ["mkosi.extra/usr/bin/beonux-search", "allow_file_read"]
-"beonux-update" = ["mkosi.extra/usr/local/bin/beonux-update", "--try-once"]
+"beonux-update" = ["scripts/test-vm.py", "beonux-update --try-once"]
 "beonux-upgrade" = ["mkosi.postinst", "usr/bin/beonux-upgrade"]
 "eza" = ["mkosi.conf", "\n    eza\n"]
 "fd" = ["mkosi.conf", "\n    fd\n"]
