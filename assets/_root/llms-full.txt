@@ -506,7 +506,7 @@ We split Beonux into clear, small repos under `github.com/beonux` so anyone can 
 Clone `beonux-core`, pull the shell and icon assets, run the checks, and build with `mkosi`:
 
 ```bash
-git clone --branch feat/v0.0.1 https://github.com/beonux/beonux-core.git
+git clone https://github.com/beonux/beonux-core.git
 cd beonux-core
 ./scripts/fetch-beonux-shell.sh
 ./scripts/fetch-beonux-icons.sh

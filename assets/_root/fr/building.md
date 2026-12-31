@@ -29,7 +29,7 @@ Nous rangeons Beonux en petits dépôts clairs sous `github.com/beonux` pour lir
 Clonez `beonux-core`, chargez le shell et les icônes, lancez les tests puis `mkosi` :
 
 ```bash
-git clone --branch feat/v0.0.1 https://github.com/beonux/beonux-core.git
+git clone https://github.com/beonux/beonux-core.git
 cd beonux-core
 ./scripts/fetch-beonux-shell.sh
 ./scripts/fetch-beonux-icons.sh
