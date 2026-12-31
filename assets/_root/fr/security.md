@@ -25,7 +25,7 @@ ssh -G example.invalid | grep '^kexalgorithms '
 
 ## Heure signée et noms des sites
 
-Beonux règle l'heure avec `ntpd-rs` et Network Time Security (NTS), qui prouve que la réponse vient bien du serveur de temps. Il coupe aussi LLMNR et mDNS.
+Beonux règle l'heure avec `ntpd-rs` et Network Time Security (NTS). NTS prouve que la réponse vient bien du serveur de temps. Il coupe aussi LLMNR et mDNS.
 
 Votre box cherche les adresses des sites. Cloudflare peut le faire par une connexion chiffrée (DNS-over-TLS). Ouvrez Paramètres système, puis **Confidentialité et sécurité**, et activez **DNS privé**.
 
