@@ -136,12 +136,12 @@ edit_href: "https://github.com/beonux/beonux-wiki/blob/main/content/security.md"
 schema: "page"
 changefreq: "weekly"
 layout: "doc"
-related_1_href: "/changelog/"
-related_1_label: "Release notes"
-related_2_href: "/ai-search/"
-related_2_label: "Local AI and search"
-related_3_href: "/quickstart/"
-related_3_label: "First steps"
+related_1_href: "/manuals/settings/"
+related_1_label: "System Settings"
+related_2_href: "/changelog/"
+related_2_label: "Release notes"
+related_3_href: "/ai-search/"
+related_3_label: "Local AI and search"
 ---
 
 ## Zero open network ports

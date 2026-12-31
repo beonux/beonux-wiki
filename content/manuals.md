@@ -136,8 +136,8 @@ related_1_href: "/manuals/video/"
 related_1_label: "Video Player"
 related_2_href: "/manuals/music/"
 related_2_label: "Audio Player"
-related_3_href: "/manuals/shell/"
-related_3_label: "Get around your desktop"
+related_3_href: "/manuals/settings/"
+related_3_label: "System Settings"
 ---
 
 ## Apps
@@ -150,6 +150,7 @@ related_3_label: "Get around your desktop"
 - [Video Player](/manuals/video/). Resume films where you left off, and adjust the playback speed.
 - [Audio Player](/manuals/music/). Put your songs into Music, find any of them in a few letters, and play.
 - [Terminal](/manuals/terminal/). Type commands, see at once which one failed, and run it again.
+- [System Settings](/manuals/settings/). Find a setting by its name, and make Beonux look and work your way.
 - [Beonux AI](/manuals/ai/). Ask a question without the internet. It stays off until you set it up.
 - [Mac app](/manuals/mac/). Put Beonux beside macOS. In preparation.
 
@@ -163,6 +164,7 @@ related_3_label: "Get around your desktop"
 - [Window manager](/manuals/makiniri/). Arrange your windows and move between them.
 - [Beonux Fonts](/manuals/fonts/). Choose a font for reading, titles or code, on Linux, macOS or Windows.
 - [Make your icons yours](/manuals/icons/). Pick a colour, switch between light and dark, and carry them to any Linux system.
+- [Wallpapers](/manuals/wallpapers/). Choose one of six pictures, each for light and dark.
 - [Beonux Plymouth](/manuals/plymouth/). Choose what your computer shows while it starts, in light or dark.
 - [qrc](/manuals/qr/). Turn text or a Wi-Fi password into a QR code for a phone.
 - [See what Beonux is made of](/manuals/inventory/). Find any part, its licence and where it comes from.

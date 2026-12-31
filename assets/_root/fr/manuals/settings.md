@@ -1,0 +1,86 @@
+# Paramètres système
+
+> Trouvez un réglage par son nom et adaptez Beonux à votre façon de faire.
+
+Open **System Settings** from the launcher, or with a click on your name. On the left are the pages. The field above them finds a setting by its name, in English or French. Accents do not matter.
+
+## Pages
+
+| Page | What it is for |
+| :--- | :--- |
+| Wi-Fi, Bluetooth, Network | Join networks, pair devices, add a VPN from a WireGuard file |
+| Battery & power | Charge, sleep, power mode |
+| General | Name of the computer, updates, storage, language |
+| About | Terms, privacy, and everybody whose work is in Beonux |
+| Accessibility, Appearance | Contrast, motion, pointer, light and dark, size of text |
+| Bar, Launcher, Desktop & Dock | What the desktop shows |
+| Displays | Size, sharpness, arrangement |
+| Wallpaper | A picture for day and one for night |
+| Notifications, Sound, Focus, Screen time | What may interrupt you |
+| Lock screen, Privacy & security, Users | Who gets in, and what apps may do |
+| Keyboard, Mouse & touchpad, Printers | Devices |
+| Beonux AI, Apps, Plugins, Windows | Extras |
+
+A page that your computer cannot use yet is not shown. `beonux-system-settings pages` prints those that are.
+
+## If you come from another system
+
+1. Open **System Settings** and type the word that you know in the field above the pages. It also finds words of other systems, such as "trackpad" and "dpi".
+2. Go through this list once. It says where the things are that people set first.
+3. Nothing is taken over from the other system. Choose your settings here again.
+
+| You know | Here |
+| :--- | :--- |
+| Windows: Display, macOS: Displays | Displays |
+| Windows: Personalisation, macOS: Appearance | Appearance, Wallpaper, Desktop & Dock |
+| Windows: Time & language, macOS: Language & Region | General |
+| Windows: Accounts, macOS: Users & Groups | Users |
+| Windows: Windows Update, macOS: Software Update | General |
+| Windows: Default apps, GNOME: Default Apps | General |
+| macOS: Mission Control, GNOME: Multitasking | Windows |
+| GNOME Tweaks, extensions | Appearance, Plugins |
+| KDE: Shortcuts, macOS: Keyboard Shortcuts | Keyboard |
+| Your own `config.kdl` of niri | It stays yours: the app writes into a folder beside it |
+
+## What happens with a change
+
+- What concerns only you counts at once. There is no button to save.
+- What concerns the whole computer asks for the password of an administrator. One such question is open at a time. If you close it, nothing is changed.
+- Two screens side by side share one row of windows. Turn off **One row across both screens** in Displays, and each has its own row.
+- A new place or size of a display asks whether to keep it. Without an answer it goes back after 15 seconds.
+
+## Ask what Beonux is made of
+
+**About**, then **Attributions**, has everything that is on this computer. Type a name, such as "wifi", or ask in a sentence: "which program connects my computer to wifi". If no part has all of your words, you see those with the most telling ones.
+
+With Beonux AI on this computer, its choice comes a few seconds later, in a group of its own. It chooses only from the list, and it can be wrong. Your question does not leave the computer.
+
+## Keyboard
+
+Tab goes to every control. The arrow keys go through the pages and the wallpapers. Space or Return uses what has the frame. A finger works everywhere too.
+
+## From a terminal
+
+`beonux-system-settings wallpaper` opens a page. `beonux-system-settings --help` lists the rest, and `man beonux-system-settings` explains it.
+
+## Where your choices are
+
+| What | Where |
+| :--- | :--- |
+| Windows, keys, displays | `~/.config/niri/beonux/` |
+| Your own rules for the window manager | `~/.config/niri/config.kdl`, which the app does not rewrite |
+| Bar, sound, notifications and the like | with the shell of Beonux |
+
+Copy the folder to keep it. If you delete it, those settings start again from the defaults.
+
+## When something goes wrong
+
+| What you see | What helps |
+| :--- | :--- |
+| "The desktop did not answer." | The shell is not running or just starts. Wait a moment and open the page again |
+| "Nothing was changed." | The question for the password was closed |
+| "This needs an administrator." | Sign in with an account that is an administrator, or ask one |
+| "Answer the question for the password first." | Another question is still open, perhaps behind a window |
+| A page is almost empty | You are on another desktop, or the service for it is not installed |
+
+Anything else: [report it](https://github.com/beonux/beonux-settings/issues).

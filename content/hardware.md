@@ -140,8 +140,8 @@ related_1_href: "/manuals/mac/"
 related_1_label: "Mac app"
 related_2_href: "/installation/"
 related_2_label: "Install Beonux"
-related_3_href: "/manuals/makiniri/"
-related_3_label: "Window manager"
+related_3_href: "/manuals/settings/"
+related_3_label: "System Settings"
 ---
 
 ## Intel Macs with a T2 chip

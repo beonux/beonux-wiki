@@ -152,6 +152,7 @@ Le texte de ces pages est en anglais.
 - [Lecteur vidéo](/fr/manuals/video/). Reprenez un film où vous l’avez laissé et réglez sa vitesse.
 - [Lecteur audio](/fr/manuals/music/). Déposez vos morceaux dans Musique, retrouvez-les en quelques lettres et écoutez.
 - [Terminal](/fr/manuals/terminal/). Tapez vos commandes, voyez tout de suite celle qui a échoué et relancez-la.
+- [Paramètres système](/fr/manuals/settings/). Trouvez un réglage par son nom et adaptez Beonux à votre façon de faire.
 - [Beonux AI](/fr/manuals/ai/). Posez une question sans internet. Il reste éteint tant que vous ne l’installez pas.
 - [App Mac](/fr/manuals/mac/). Placez Beonux à côté de macOS. En préparation.
 
@@ -165,6 +166,7 @@ Le texte de ces pages est en anglais.
 - [Gestionnaire de fenêtres](/fr/manuals/makiniri/). Rangez vos fenêtres et passez de l’une à l’autre.
 - [Polices Beonux](/fr/manuals/fonts/). Choisissez une police pour lire, titrer ou coder, sous Linux, macOS ou Windows.
 - [Des icônes à votre image](/fr/manuals/icons/). Choisissez une couleur, passez du clair au sombre et emportez-les sur n’importe quel Linux.
+- [Fonds d’écran](/fr/manuals/wallpapers/). Choisissez l’une des six images, chacune en clair et en sombre.
 - [Beonux Plymouth](/fr/manuals/plymouth/). Choisissez ce que votre ordinateur affiche au démarrage, en clair ou en sombre.
 - [qrc](/fr/manuals/qr/). Transformez un texte ou un mot de passe Wi-Fi en code QR pour un téléphone.
 - [Découvrez de quoi Beonux est fait](/fr/manuals/inventory/). Trouvez chaque composant, sa licence et son origine.

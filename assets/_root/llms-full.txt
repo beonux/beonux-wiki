@@ -298,6 +298,7 @@ iwctl station wlan0 connect "YourNetwork"
 - [Video Player](/manuals/video/). Resume films where you left off, and adjust the playback speed.
 - [Audio Player](/manuals/music/). Put your songs into Music, find any of them in a few letters, and play.
 - [Terminal](/manuals/terminal/). Type commands, see at once which one failed, and run it again.
+- [System Settings](/manuals/settings/). Find a setting by its name, and make Beonux look and work your way.
 - [Beonux AI](/manuals/ai/). Ask a question without the internet. It stays off until you set it up.
 - [Mac app](/manuals/mac/). Put Beonux beside macOS. In preparation.
 
@@ -311,6 +312,7 @@ iwctl station wlan0 connect "YourNetwork"
 - [Window manager](/manuals/makiniri/). Arrange your windows and move between them.
 - [Beonux Fonts](/manuals/fonts/). Choose a font for reading, titles or code, on Linux, macOS or Windows.
 - [Make your icons yours](/manuals/icons/). Pick a colour, switch between light and dark, and carry them to any Linux system.
+- [Wallpapers](/manuals/wallpapers/). Choose one of six pictures, each for light and dark.
 - [Beonux Plymouth](/manuals/plymouth/). Choose what your computer shows while it starts, in light or dark.
 - [qrc](/manuals/qr/). Turn text or a Wi-Fi password into a QR code for a phone.
 - [See what Beonux is made of](/manuals/inventory/). Find any part, its licence and where it comes from.
@@ -1965,6 +1967,93 @@ It asks for your passphrase or your recovery key if the disk has a lock. Your fi
 
 With a damaged start partition, this program cannot help: install again from the USB key.
 
+# System Settings
+
+> Find a setting by its name, and make Beonux look and work your way.
+
+Open **System Settings** from the launcher, or with a click on your name. On the left are the pages. The field above them finds a setting by its name, in English or French. Accents do not matter.
+
+## Pages
+
+| Page | What it is for |
+| :--- | :--- |
+| Wi-Fi, Bluetooth, Network | Join networks, pair devices, add a VPN from a WireGuard file |
+| Battery & power | Charge, sleep, power mode |
+| General | Name of the computer, updates, storage, language |
+| About | Terms, privacy, and everybody whose work is in Beonux |
+| Accessibility, Appearance | Contrast, motion, pointer, light and dark, size of text |
+| Bar, Launcher, Desktop & Dock | What the desktop shows |
+| Displays | Size, sharpness, arrangement |
+| Wallpaper | A picture for day and one for night |
+| Notifications, Sound, Focus, Screen time | What may interrupt you |
+| Lock screen, Privacy & security, Users | Who gets in, and what apps may do |
+| Keyboard, Mouse & touchpad, Printers | Devices |
+| Beonux AI, Apps, Plugins, Windows | Extras |
+
+A page that your computer cannot use yet is not shown. `beonux-system-settings pages` prints those that are.
+
+## If you come from another system
+
+1. Open **System Settings** and type the word that you know in the field above the pages. It also finds words of other systems, such as "trackpad" and "dpi".
+2. Go through this list once. It says where the things are that people set first.
+3. Nothing is taken over from the other system. Choose your settings here again.
+
+| You know | Here |
+| :--- | :--- |
+| Windows: Display, macOS: Displays | Displays |
+| Windows: Personalisation, macOS: Appearance | Appearance, Wallpaper, Desktop & Dock |
+| Windows: Time & language, macOS: Language & Region | General |
+| Windows: Accounts, macOS: Users & Groups | Users |
+| Windows: Windows Update, macOS: Software Update | General |
+| Windows: Default apps, GNOME: Default Apps | General |
+| macOS: Mission Control, GNOME: Multitasking | Windows |
+| GNOME Tweaks, extensions | Appearance, Plugins |
+| KDE: Shortcuts, macOS: Keyboard Shortcuts | Keyboard |
+| Your own `config.kdl` of niri | It stays yours: the app writes into a folder beside it |
+
+## What happens with a change
+
+- What concerns only you counts at once. There is no button to save.
+- What concerns the whole computer asks for the password of an administrator. One such question is open at a time. If you close it, nothing is changed.
+- Two screens side by side share one row of windows. Turn off **One row across both screens** in Displays, and each has its own row.
+- A new place or size of a display asks whether to keep it. Without an answer it goes back after 15 seconds.
+
+## Ask what Beonux is made of
+
+**About**, then **Attributions**, has everything that is on this computer. Type a name, such as "wifi", or ask in a sentence: "which program connects my computer to wifi". If no part has all of your words, you see those with the most telling ones.
+
+With Beonux AI on this computer, its choice comes a few seconds later, in a group of its own. It chooses only from the list, and it can be wrong. Your question does not leave the computer.
+
+## Keyboard
+
+Tab goes to every control. The arrow keys go through the pages and the wallpapers. Space or Return uses what has the frame. A finger works everywhere too.
+
+## From a terminal
+
+`beonux-system-settings wallpaper` opens a page. `beonux-system-settings --help` lists the rest, and `man beonux-system-settings` explains it.
+
+## Where your choices are
+
+| What | Where |
+| :--- | :--- |
+| Windows, keys, displays | `~/.config/niri/beonux/` |
+| Your own rules for the window manager | `~/.config/niri/config.kdl`, which the app does not rewrite |
+| Bar, sound, notifications and the like | with the shell of Beonux |
+
+Copy the folder to keep it. If you delete it, those settings start again from the defaults.
+
+## When something goes wrong
+
+| What you see | What helps |
+| :--- | :--- |
+| "The desktop did not answer." | The shell is not running or just starts. Wait a moment and open the page again |
+| "Nothing was changed." | The question for the password was closed |
+| "This needs an administrator." | Sign in with an account that is an administrator, or ask one |
+| "Answer the question for the password first." | Another question is still open, perhaps behind a window |
+| A page is almost empty | You are on another desktop, or the service for it is not installed |
+
+Anything else: [report it](https://github.com/beonux/beonux-settings/issues).
+
 # Get around your desktop
 
 > Navigate apps, manage your windows, and master shortcuts.
@@ -2319,3 +2408,73 @@ Video Player sends nothing to the internet and plays no films from there.
 ## Where it keeps things
 
 `~/.local/share/beonux-video` holds two small files: `places`, where you stopped, and `colours`, your choice. Delete the folder to begin again.
+
+# Wallpapers
+
+> Choose one of six pictures, each for light and dark.
+
+There are six pictures: Balloon, Peak, Peacock, Golden light, Boat and Jetty. Each has a dark and a light side.
+
+## Choose one in Beonux
+
+They come with Beonux, so there is nothing to install.
+
+1. Open **System Settings**, then **Wallpaper**.
+2. Under **Beonux pictures**, click the one you like. Both sides are set at once.
+3. To see both sides, open **Appearance**. Under **Light or dark**, choose **Light by day, dark at night**.
+
+## Install them on another Linux
+
+You need Git and Make. The download is about 250 MB, because it also holds the large originals.
+
+```sh
+git clone https://github.com/beonux/beonux-wallpapers.git
+cd beonux-wallpapers
+make install PREFIX="$HOME/.local"
+```
+
+The pictures are now in `~/.local/share/beonux/wallpapers`. Your file manager may hide the folder `.local`: press Ctrl+H to see it. Choose a picture in the settings of your desktop.
+
+For everybody on the computer, run `sudo make install`. The pictures then go to `/usr/share/beonux/wallpapers`. On Arch Linux, `makepkg -si` does the same as a package.
+
+## Find the right file
+
+A file is called after its picture and its side, such as `boat-dark.jpg` and `boat-light.jpg`.
+
+| Picture | Files begin with |
+| :--- | :--- |
+| Balloon | `balloon` |
+| Peak | `peak` |
+| Peacock | `peacock` |
+| Golden light | `gold` |
+| Boat | `boat` |
+| Jetty | `jetty` |
+
+Every file has 6016 by 3384 pixels.
+
+## Remove them
+
+First choose another picture for your desktop. Then go back to the folder `beonux-wallpapers` and run:
+
+```sh
+for picture in jpeg/*.jpg; do rm "$HOME/.local/share/beonux/wallpapers/${picture#jpeg/}"; done
+rm -r "$HOME/.local/share/licenses/beonux-wallpapers"
+```
+
+If you installed them for everybody, put `sudo` before `rm` and `/usr` in place of `$HOME/.local`. Do not delete the whole folder in `/usr`: on Beonux it also holds pictures of the system.
+
+On Arch Linux, `sudo pacman -R beonux-wallpapers` removes the package.
+
+## Use a picture elsewhere
+
+You may copy, change and sell the pictures. You need not ask, and you need not name us. The [credits](https://github.com/beonux/beonux-wallpapers/blob/c6e6816701059fdff64cc41f5b4ea1aaf7abd657/CREDITS.md) name the photographers all the same.
+
+## When something is wrong
+
+| What you see | What helps |
+| :--- | :--- |
+| The picture is cut at the edges | Your screen has another shape. In Beonux, open **Wallpaper** and choose **Show all of it** under **Picture shape** |
+| The desktop does not offer the pictures | Not every desktop looks into that folder. Add the file by hand |
+| Text on the desktop is hard to read | Light Balloon and light Peak have dark areas. Take their dark side, or another picture |
+
+Anything else: [report it](https://github.com/beonux/beonux-wallpapers/issues).
