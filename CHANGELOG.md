@@ -4,6 +4,9 @@ All notable changes to this project will be documented in this file.
 
 ## [0.0.1] - 2026-12-20
 
+- List everything that comes from other people, with a reason for each, and hold the number of packages in `make check`.
+- Check every link in the Markdown files and between the finished pages in `make check`.
+- Show how to check who signed the work, with the public keys in `KEYS.asc`.
 - Name what the file search really serves, use the French names of System Settings in French, and leave out the command hints until they are tried in our own terminal.
 - Show how to add the Beonux key to a PC once, with pictures, in place of the advice to turn Secure Boot off.
 - Load the film of the opening once its window comes into view, not before.

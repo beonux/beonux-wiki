@@ -1,0 +1,22 @@
+# SPDX-FileCopyrightText: 2026 Sebastien Rousseau
+# SPDX-License-Identifier: MIT OR Apache-2.0
+cff-version: 1.2.0
+title: beonux-wiki
+message: If you refer to this work, please cite it with these facts.
+type: software
+authors:
+  - given-names: Sebastien
+    family-names: Rousseau
+    email: sebastienrousseau@users.noreply.github.com
+repository-code: https://github.com/beonux/beonux-wiki
+abstract: >-
+  The handbook of Beonux, in English and French: how to install, use, update and repair it.
+keywords:
+  - documentation
+  - linux
+  - desktop
+  - beonux
+license:
+  - MIT
+  - Apache-2.0
+version: 0.0.1

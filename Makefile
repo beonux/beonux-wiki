@@ -25,6 +25,9 @@ check:
 	@python3 scripts/check-readme.py
 	@python3 scripts/check-name.py
 	@python3 scripts/check_names.py
+	@python3 -I scripts/check_links.py --except content --except assets/_root
+	@python3 -I scripts/check_versions.py
+	@python3 -I scripts/check_dependencies.py
 	@python3 scripts/check_keys.py
 	@python3 scripts/check_image.py
 	@python3 tools/build_search.py --check
@@ -38,6 +41,7 @@ test: check
 	@python3 -m unittest discover -s tests -v
 	@if command -v ssg >/dev/null 2>&1; then \
 		test -f public/index.html && \
+		python3 -I scripts/check_page_links.py public && \
 		test -f public/installation/index.html && \
 		test -f public/architecture/index.html && \
 		test -f public/ai-search/index.html && \
