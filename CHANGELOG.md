@@ -11,6 +11,7 @@ All notable changes to this project will be documented in this file.
 
 ### Changes
 
+- Use the darker accent `#393D8F` and the lighter quiet text `#B6B6CF` of the desktop. Every pair of text and background now reaches 7:1.
 - Correct twenty lines of the handbook, take the newest Terminal manual, and give each page a title and a description that a search shows whole.
 - Run the tests on a Mac in CI too.
 - Measure the complexity of the JavaScript in `make check`, with the limits of the Python code, and split the long functions.
