@@ -48,8 +48,8 @@ fr = ["Lecteur audio", "Déposez vos morceaux dans Musique, retrouvez-les en que
 
 [manuals.terminal]
 branch = "feat/v0.0.1"
-commit = "49f133b1dd81285feef4aee1ab58ff249abfdc64"
-file = "0c271567365d93920a762ad350dad2cc01f2045d"
+commit = "d386ff4ea9e0d2ae5f0e9745e3c9ffb801a01edd"
+file = "1e194df8d6476e2f985216350e9995a3894e05a0"
 en = ["Terminal", "Type commands, see at once which one failed, and run it again."]
 fr = ["Terminal", "Tapez vos commandes, voyez tout de suite celle qui a échoué et relancez-la."]
 
@@ -60,8 +60,8 @@ en = ["Mac app", "Put Beonux beside macOS. In preparation."]
 fr = ["App Mac", "Placez Beonux à côté de macOS. En préparation."]
 
 [manuals.upgrade]
-commit = "3e400999aa96f0366c5d241fa0128210bb9d3878"
-file = "e083f1fc2035c93277a5192b4ad14cda956f8a23"
+commit = "a6aad48658a976f08a60f3c7f4942ff0852b837d"
+file = "0a15296f551ede869576126a7ecc27ea6a2ec6b6"
 en = ["Updates", "Try a new version of Beonux, then keep it or go back."]
 fr = ["Mises à jour", "Essayez une nouvelle version de Beonux, puis gardez-la ou revenez en arrière."]
 
@@ -90,8 +90,8 @@ en = ["Make your icons yours", "Pick a colour, switch between light and dark, an
 fr = ["Des icônes à votre image", "Choisissez une couleur, passez du clair au sombre et emportez-les sur n’importe quel Linux."]
 
 [manuals.plymouth]
-commit = "86b4bf6d47141a1a827551fb2b9af5b47eab1cd7"
-file = "75e2f2e3a6b49864718c33b48290ebc8acf838bd"
+commit = "e512b3dfea8d51ef368950fefb5bdc94092c5ffb"
+file = "f2b880b64636c9a2ce7719d0ff9cfeb5b92283e9"
 en = ["Beonux Plymouth", "Choose what your computer shows while it starts, in light or dark."]
 fr = ["Beonux Plymouth", "Choisissez ce que votre ordinateur affiche au démarrage, en clair ou en sombre."]
 

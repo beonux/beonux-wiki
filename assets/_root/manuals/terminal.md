@@ -22,12 +22,40 @@ On Beonux, Super does the same as Ctrl and Shift together for T, N, W, F, C, V, 
 | :--- | :--- |
 | Ctrl Shift T, N, W | New tab, new window, close the tab |
 | Ctrl Tab, Ctrl Shift Tab | Next tab, the one before |
+| Ctrl Shift O, E | Another shell beside this one, or below it |
+| Ctrl Alt and an arrow | Go to the shell that way |
+| Ctrl Alt Shift and an arrow | Move the border that way |
+| Ctrl Shift M | This shell alone, and all of them again |
 | Ctrl Shift F | Find |
 | Ctrl Shift C, V | Copy, paste |
 | Ctrl Shift R | Run the block again |
 | Ctrl +, Ctrl −, Ctrl 0 | Larger, smaller, usual letters |
 | Shift Page Up, Page Down, End | Back, forward, to the end |
 | Ctrl and a click | Open a link |
+
+## Several shells in one tab
+
+Choose **Shell beside** or **Shell below** in the menu, or press the keys above. The new shell starts in the same folder. The one with the frame gets what you type; a click goes to another.
+
+Pull the line between two to give one of them more room. If there is no room for another one, you hear the bell.
+
+Ctrl Shift W closes the shell in use, and the tab with the last one. The cross in the tab closes all of its shells.
+
+## Notices and progress
+
+A program can tell you something while you look elsewhere, such as an AI agent that waits for you. You see it as a notice of the desktop, and its tab gets a ring. A click on the notice goes to the tab. If you look at the tab already, nothing happens.
+
+A command that ran for 10 seconds or more also tells you its end, if you look elsewhere. The notice names only the first word of the command, because the others may hold a password.
+
+A program that says how far it has come has a line under the name of its tab.
+
+To try it, write this and go to another tab:
+
+```sh
+sleep 12
+sleep 3; printf '\033]9;Hello\007'
+printf '\033]9;4;1;38\007'; sleep 5; printf '\033]9;4;0\007'
+```
 
 ## Closing
 
@@ -42,13 +70,14 @@ letters = 13             # pixels, from 8 to 55
 font = Beonux Sans Mono  # one in which all letters are equally wide
 lines = 10000            # above the screen, for new tabs, 100000 at most
 theme = system           # or light, or dark
+notices = yes            # or no: none on the desktop
 ```
 
 The program never writes this file. A size that you chose with a key holds for that window only.
 
 ## Many windows at once
 
-All windows share one limit for their work. The window that you use comes first. The others show what is new a little later, after about 0.6 seconds at most. Nothing is lost.
+All windows share one limit for their work. The window that you use comes first. The others show what is new a little later, after about a second at most. Nothing is lost.
 
 ## When something does not work
 

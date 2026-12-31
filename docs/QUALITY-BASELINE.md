@@ -62,12 +62,12 @@ Measured **70** built pages (35 EN, 35 FR). Failing pages: **0**.
 | `/manuals/mac/` | EN | 90.0 | 19w | 3 | 6w | 5.0% | y=155..288 | **PASS** | — |
 | `/manuals/makiniri/` | EN | 88.5 | 18w | 4 | 7w | 3.0% | y=155..288 | **PASS** | — |
 | `/manuals/music/` | EN | 84.7 | 17w | 4 | 15w | 0.0% | y=155..288 | **PASS** | — |
-| `/manuals/plymouth/` | EN | 83.4 | 15w | 3 | 12w | 0.0% | y=155..288 | **PASS** | — |
+| `/manuals/plymouth/` | EN | 84.1 | 15w | 3 | 12w | 0.0% | y=155..288 | **PASS** | — |
 | `/manuals/preview/` | EN | 90.7 | 18w | 4 | 10w | 0.0% | y=155..288 | **PASS** | — |
 | `/manuals/qr/` | EN | 94.9 | 18w | 3 | 13w | 5.9% | y=155..288 | **PASS** | — |
 | `/manuals/recovery/` | EN | 91.8 | 18w | 4 | 12w | 6.7% | y=155..288 | **PASS** | — |
 | `/manuals/shell/` | EN | 91.5 | 19w | 4 | 8w | 2.9% | y=155..326 | **PASS** | — |
-| `/manuals/terminal/` | EN | 92.5 | 19w | 4 | 12w | 0.0% | y=155..288 | **PASS** | — |
+| `/manuals/terminal/` | EN | 92.4 | 19w | 4 | 12w | 0.0% | y=155..288 | **PASS** | — |
 | `/manuals/typography/` | EN | 94.6 | 17w | 3 | 13w | 12.5% | y=155..326 | **PASS** | — |
 | `/manuals/upgrade/` | EN | 89.5 | 18w | 3 | 12w | 0.0% | y=155..288 | **PASS** | — |
 | `/manuals/video/` | EN | 88.1 | 18w | 4 | 11w | 4.5% | y=155..288 | **PASS** | — |

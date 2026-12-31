@@ -62,7 +62,13 @@ Choose the theme you had before, by its name:
 sudo plymouth-set-default-theme -R bgrt
 ```
 
-After that you may delete the two folders `beonux` and `beonux-porcelain` in `/usr/share/plymouth/themes`, and `/usr/share/licenses/beonux-plymouth`. Never delete the theme that is in use.
+Now you can take Beonux Plymouth away, in the folder that you cloned:
+
+```sh
+sudo make uninstall
+```
+
+It takes away only the files that `make install` brought. A file of your own in those folders stays. Never do this while one of the two themes is in use.
 
 ## When Something Is Wrong
 
@@ -72,4 +78,4 @@ After that you may delete the two folders `beonux` and `beonux-porcelain` in `/u
 | The old picture | The start files are the old ones. Run the command that chooses a theme again, with `-R`. |
 | The picture is small on a sharp screen | The large pictures are used from 2200 by 1350 points on. |
 
-Report anything else in [the issues](https://github.com/beonux/beonux-plymouth/issues). [SECURITY.md](https://github.com/beonux/beonux-plymouth/blob/86b4bf6d47141a1a827551fb2b9af5b47eab1cd7/SECURITY.md) says how to report a vulnerability.
+Report anything else in [the issues](https://github.com/beonux/beonux-plymouth/issues). [SECURITY.md](https://github.com/beonux/beonux-plymouth/blob/e512b3dfea8d51ef368950fefb5bdc94092c5ffb/SECURITY.md) says how to report a vulnerability.
