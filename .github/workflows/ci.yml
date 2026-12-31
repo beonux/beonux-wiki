@@ -43,6 +43,20 @@ jobs:
       - name: Check README, search index freshness, and wiki tests
         run: make test coverage
 
+  mac:
+    name: Every test on a Mac
+    runs-on: macos-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install the site generator
+        run: cargo install --locked --version 0.0.77 ssg
+      - name: Write the pages of the manuals
+        run: make manuals
+      - run: make test
+
   manuals:
     # Its own job: a manual that changes elsewhere must not keep the tests of our pages from running.
     name: Manuals are the newest ones

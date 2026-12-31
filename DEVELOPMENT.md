@@ -6,7 +6,7 @@ See `AGENTS.md` for repository rules and versioning (`0.0.1` increments).
 
 ## What the checks cover
 
-The checks run on Ubuntu alone. The result is a folder of files that is the same wherever it is made, and Cloudflare serves it. What differs between computers is the browser, so CI looks at each page in Chrome at several widths. No check looks at the pages in Firefox or Safari.
+CI runs every check on Ubuntu, and the tests on a Mac too. The result is a folder of files that is the same wherever it is made, and Cloudflare serves it. What differs between computers is the browser, so CI looks at each page in Chrome at several widths. No check looks at the pages in Firefox or Safari.
 
 `scripts/check_complexity.py` measures the Python code. `scripts/check_js.py` holds the JavaScript to the same limits. It reads the language itself, because Node.js brings no program that does. Code that it cannot read is a fault.
 
