@@ -4,3 +4,4 @@ __pycache__/
 *.pyc
 tools/node_modules/
 .wrangler/
+dist/
