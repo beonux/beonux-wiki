@@ -1,5 +1,5 @@
 {
-  // The top level is the preview Worker; env.production serves wiki.beonux.com.
+  // The top level is the preview Worker; env.production serves docs.beonux.com.
   "$schema": "tools/node_modules/wrangler/config-schema.json",
   "name": "beonux-wiki-preview",
   "compatibility_date": "2026-12-01",
@@ -15,7 +15,7 @@
       "name": "beonux-wiki",
       "workers_dev": false,
       "preview_urls": false,
-      "routes": [{ "pattern": "wiki.beonux.com/*", "zone_name": "beonux.com" }],
+      "routes": [{ "pattern": "docs.beonux.com/*", "zone_name": "beonux.com" }],
       "assets": {
         "directory": "./public",
         "html_handling": "auto-trailing-slash",

@@ -7,7 +7,7 @@
 <h1 align="center">beonux-wiki</h1>
 
 <p align="center">
-  The handbook of Beonux, in English and French, for <a href="https://wiki.beonux.com/">wiki.beonux.com</a>: try it, install it, look after it and repair it.
+  The handbook of Beonux, in English and French, for <a href="https://docs.beonux.com/">docs.beonux.com</a>: try it, install it, look after it and repair it.
 </p>
 
 <p align="center">
@@ -118,6 +118,7 @@ Start with the [Beonux website](https://beonux.com/) for a tour of the desktop, 
 | [beonux-clock](https://github.com/beonux/beonux-clock) | Clock: world times, alarms, a stopwatch and timers. In preparation. | Apps |
 | [beonux-qr](https://github.com/beonux/beonux-qr) | QR codes, as a Rust library. | System |
 | [beonux-passkey](https://github.com/beonux/beonux-passkey) | Passkeys kept on the computer. In preparation. | System |
+| [beonux-inventory](https://github.com/beonux/beonux-inventory) | Search everything that Beonux is made of. | System |
 | [beonux-decisions](https://github.com/beonux/beonux-decisions) | The rules for updates and for going back, with their proofs. | System |
 | [beonux-upgrade](https://github.com/beonux/beonux-upgrade) | Updates: look for one, try it, keep it or go back. | Maintenance |
 | [beonux-recovery](https://github.com/beonux/beonux-recovery) | Tools that repair a computer that does not start. | Maintenance |
@@ -135,7 +136,7 @@ Start with the [Beonux website](https://beonux.com/) for a tour of the desktop, 
 | Search | Finds a passage and shows the page it comes from | In the source |
 | Copies for assistants | Each guide as plain Markdown, and `llms.txt` | In the source |
 | Look | Light and dark, following the computer | In the source |
-| Publication | wiki.beonux.com | Waits for the signed image |
+| Publication | docs.beonux.com | Waits for the signed image |
 
 ---
 
@@ -145,7 +146,7 @@ Three websites, one question each.
 
 | Project | Question | For | Address |
 | :--- | :---: | :---: | :---: |
-| **beonux-wiki** | How do I do it? | People who use it | wiki.beonux.com |
+| **beonux-wiki** | How do I do it? | People who use it | docs.beonux.com |
 | beonux.github.io | What is Beonux? | Everyone | beonux.com |
 | beonux-press | What can I print? | Journalists and reviewers | media.beonux.com |
 

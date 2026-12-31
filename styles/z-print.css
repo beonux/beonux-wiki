@@ -5,7 +5,7 @@
 @page {
   size: A4 portrait;
   margin: 17.6mm 27.5mm 28.6mm;
-  @bottom-left { content: "wiki.beonux.com"; font: 8pt "Beonux Sans", sans-serif; color: #4a4d60; }
+  @bottom-left { content: "docs.beonux.com"; font: 8pt "Beonux Sans", sans-serif; color: #4a4d60; }
   @bottom-right { content: counter(page); font: 8pt "Beonux Sans", sans-serif; color: #4a4d60; }
 }
 @media print {

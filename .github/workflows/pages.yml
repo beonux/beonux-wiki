@@ -1,4 +1,4 @@
-name: Build and publish wiki.beonux.com
+name: Build and publish docs.beonux.com
 
 on:
   pull_request:

@@ -20,7 +20,7 @@ Nous rangeons Beonux en petits dépôts clairs sous `github.com/beonux` pour lir
 | `beonux-icons` | Logo `b` pur et thèmes d'icônes |
 | `beonux-fonts` | Beonux Sans et les polices par langue |
 | `beonux.github.io` | Site principal (`beonux.com`) |
-| `beonux-wiki` | Ce manuel (`wiki.beonux.com`) |
+| `beonux-wiki` | Ce manuel (`docs.beonux.com`) |
 | `beonux-press` | Kit presse et plan de lancement |
 | `.github` | Profil et règles de l'org |
 

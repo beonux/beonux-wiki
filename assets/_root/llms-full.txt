@@ -471,7 +471,7 @@ We split Beonux into clear, small repos under `github.com/beonux` so anyone can 
 | `beonux-icons` | Plain `b` logo and Dusk/Porcelain icons |
 | `beonux-fonts` | Beonux Sans and the language fonts |
 | `beonux.github.io` | Main site (`beonux.com`) |
-| `beonux-wiki` | This handbook (`wiki.beonux.com`) |
+| `beonux-wiki` | This handbook (`docs.beonux.com`) |
 | `beonux-press` | Press kit and launch guide |
 | `.github` | Org profile and standards |
 

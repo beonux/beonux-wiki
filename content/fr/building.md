@@ -8,8 +8,8 @@ base_path: "/"
 home_rel: "fr/"
 en_current: ""
 fr_current: " aria-current=\"true\""
-site_url: "https://wiki.beonux.com/"
-form_origin: "https://wiki.beonux.com"
+site_url: "https://docs.beonux.com/"
+form_origin: "https://docs.beonux.com"
 name: "Beonux Wiki"
 short_name: "Beonux Wiki"
 version_label: "v0.0.1"
@@ -157,7 +157,7 @@ Nous rangeons Beonux en petits dépôts clairs sous `github.com/beonux` pour lir
 | `beonux-icons` | Logo `b` pur et thèmes d'icônes |
 | `beonux-fonts` | Beonux Sans et les polices par langue |
 | `beonux.github.io` | Site principal (`beonux.com`) |
-| `beonux-wiki` | Ce manuel (`wiki.beonux.com`) |
+| `beonux-wiki` | Ce manuel (`docs.beonux.com`) |
 | `beonux-press` | Kit presse et plan de lancement |
 | `.github` | Profil et règles de l'org |
 

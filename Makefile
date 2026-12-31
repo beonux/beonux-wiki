@@ -32,7 +32,7 @@ check:
 	@python3 scripts/check_image.py
 	@python3 tools/build_search.py --check
 	@python3 -c 'import tomllib; tomllib.load(open("ssg.toml", "rb"))'
-	@test "$$(cat CNAME)" = "wiki.beonux.com"
+	@test "$$(cat CNAME)" = "docs.beonux.com"
 	@echo "[check] beonux-wiki source checks passed."
 
 # The tests read the built pages, so the build comes first.
@@ -56,7 +56,7 @@ test: check
 		python3 scripts/check-readability-and-layout.py --public public --baseline docs/QUALITY-BASELINE.md && \
 		python3 scripts/check_touch.py public && \
 		python3 scripts/check_fit.py public && \
-		echo "[test] ssg full build and EN/FR readability + browser gate verified (wiki.beonux.com)."; \
+		echo "[test] ssg full build and EN/FR readability + browser gate verified (docs.beonux.com)."; \
 	fi
 	@echo "[test] beonux-wiki tests passed."
 

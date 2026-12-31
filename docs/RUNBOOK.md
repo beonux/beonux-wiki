@@ -38,7 +38,7 @@ verifies double-run byte identity via `--verify`.
 
 ## Publishing
 
-`.github/workflows/pages.yml` builds the handbook, keeps the tested package and publishes that package. A pull request goes to a preview address that search engines are told to leave out. `main` goes to `wiki.beonux.com`.
+`.github/workflows/pages.yml` builds the handbook, keeps the tested package and publishes that package. A pull request goes to a preview address that search engines are told to leave out. `main` goes to `docs.beonux.com`.
 
 - `tools/prepare_publishing.py` runs last in `make build`. It removes empty generated files and writes the 404 page of each language, `_headers`, `.assetsignore` and `security.txt`.
 - The job needs the environments `preview` and `production`, each with the secret `CLOUDFLARE_API_TOKEN` and the variable `CLOUDFLARE_ACCOUNT_ID`. Without a key, the preview step says so and stops without an error.

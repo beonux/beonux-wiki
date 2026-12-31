@@ -15,10 +15,10 @@ class TestBeonuxWiki(unittest.TestCase):
     """The handbook has its pages, its address and its settings."""
 
     def test_the_site_and_its_domain_file_name_the_wiki_address(self) -> None:
-        """The generator and the domain file agree on wiki.beonux.com."""
+        """The generator and the domain file agree on docs.beonux.com."""
         cfg = tomllib.loads((ROOT / "ssg.toml").read_text(encoding="utf-8"))
-        self.assertEqual(cfg["base_url"], "https://wiki.beonux.com")
-        self.assertEqual((ROOT / "CNAME").read_text(encoding="utf-8").strip(), "wiki.beonux.com")
+        self.assertEqual(cfg["base_url"], "https://docs.beonux.com")
+        self.assertEqual((ROOT / "CNAME").read_text(encoding="utf-8").strip(), "docs.beonux.com")
 
     def test_all_eleven_handbook_pages_and_index_exist(self) -> None:
         """In both languages."""
