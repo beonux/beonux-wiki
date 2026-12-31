@@ -1,0 +1,84 @@
+# The manuals of our own apps and parts. Each one is docs/USER-MANUAL.md of its repository, word for word.
+# To take a newer one: python3 tools/manuals.py take NAME COMMIT. To look for newer ones: python3 tools/manuals.py ask.
+# The order here is the order on the page.
+branch = "night/2026-12-31"
+
+[manuals.calculator]
+commit = "6498d09802d5b7d38eafa0aa7048f2e94054a8aa"
+file = "8a10da6dbc586874a37b02a917cb5024d59c555e"
+en = ["Calculator", "Works out a whole sum as you type it, and does not round on the way."]
+fr = ["Calculatrice", "Calcule une opération entière pendant que vous la tapez, sans arrondir en route."]
+
+[manuals.calendar]
+commit = "b0d4c252ab8c862b79142d8e1f5b13f112fe4d2f"
+file = "c438fd7bc7371e8e0b4ef0a69cd9f6f6411db24b"
+en = ["Calendar", "Keeps your days and events on this computer."]
+fr = ["Calendrier", "Garde vos journées et vos rendez-vous sur cet ordinateur."]
+
+[manuals.clock]
+commit = "369908579ded9166706e2af144834bc4418a2a85"
+file = "746b7f7330f534002723b53c3a6844e480b2735f"
+en = ["Clock", "Shows the time around the world, with alarms, timers and a stopwatch."]
+fr = ["Horloge", "Donne l’heure partout dans le monde, avec alarmes, minuteurs et chronomètre."]
+
+[manuals.preview]
+commit = "f7862ae34010959d840f6c5e0e2cc747ef780832"
+file = "716cdf07541d24c8e4e301613a024411c9033ab6"
+en = ["Preview", "Shows pictures and PDF files."]
+fr = ["Aperçu", "Affiche les images et les fichiers PDF."]
+
+[manuals.video]
+commit = "07178c92251744fa4fb8db5d2be7377cc0259c23"
+file = "4c3a25c9018b35ad876a3618db240d5417124e40"
+en = ["Video Player", "Plays films and clips."]
+fr = ["Lecteur vidéo", "Lit les films et les clips."]
+
+[manuals.music]
+branch = "night/2026-12-31-words"
+commit = "999747b0dbb48ec0a290ee7232b0a2868f46fbe9"
+file = "0247821532a3aeae6adc0924bd5c31a0bf8f90b9"
+en = ["Audio Player", "Plays the music on this computer."]
+fr = ["Lecteur audio", "Lit la musique de cet ordinateur."]
+
+[manuals.terminal]
+branch = "feat/v0.0.1"
+commit = "49f133b1dd81285feef4aee1ab58ff249abfdc64"
+file = "0c271567365d93920a762ad350dad2cc01f2045d"
+en = ["Terminal", "Takes the commands that you type."]
+fr = ["Terminal", "Exécute les commandes que vous tapez."]
+
+[manuals.upgrade]
+commit = "3e400999aa96f0366c5d241fa0128210bb9d3878"
+file = "e083f1fc2035c93277a5192b4ad14cda956f8a23"
+en = ["Updates", "Gets a new version of Beonux, lets you try it, and keeps it or goes back."]
+fr = ["Mises à jour", "Télécharge une nouvelle version de Beonux, vous la laisse essayer, puis la garde ou revient en arrière."]
+
+[manuals.recovery]
+commit = "adb746f755ffed1651f98483693287f38d1f0a7e"
+file = "8db72406e12c8cfad78e7ea2f00a938e4561f5fb"
+en = ["Recovery", "Looks at a Beonux that does not start, and repairs it."]
+fr = ["Récupération", "Examine un Beonux qui ne démarre pas, et le répare."]
+
+[manuals.fonts]
+commit = "4b15359205c70f82a587afc48775ebbb4f102880"
+file = "716bc207d7ca622898c209a81d0b3bd75862f16a"
+en = ["Beonux Fonts", "Beonux Sans, its cut for the terminal, and letters for other languages, symbols and emoji."]
+fr = ["Polices Beonux", "Beonux Sans, sa version pour le terminal, et des caractères pour d’autres langues, les symboles et les emojis."]
+
+[manuals.plymouth]
+commit = "86b4bf6d47141a1a827551fb2b9af5b47eab1cd7"
+file = "75e2f2e3a6b49864718c33b48290ebc8acf838bd"
+en = ["Beonux Plymouth", "The picture your computer shows while it starts."]
+fr = ["Beonux Plymouth", "L’image que votre ordinateur affiche au démarrage."]
+
+[manuals.qr]
+commit = "414b50fff9fc55e773cb5becfda37809c62900a8"
+file = "816a5b304d3bd2318ba542ac83805eef6c1b8c40"
+en = ["qrc", "Writes a text as a QR code, in the terminal."]
+fr = ["qrc", "Écrit un texte sous forme de code QR, dans le terminal."]
+
+[manuals.i18n]
+commit = "bb3aaf002e077caa4346a7d96cfe145a3bcc5d38"
+file = "72f7a15fa937ecbf3f9b39f1bcc374506ced5457"
+en = ["Beonux i18n", "Finds faults in English texts and their French."]
+fr = ["Beonux i18n", "Trouve les fautes dans les textes anglais et leur traduction française."]

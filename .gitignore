@@ -1,5 +1,7 @@
 public/
 _layouts/styles.css
+content/manuals/
+content/fr/manuals/
 __pycache__/
 *.pyc
 tools/node_modules/

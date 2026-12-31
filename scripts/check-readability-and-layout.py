@@ -66,15 +66,17 @@ class PageTextExtractor(HTMLParser):
             self.in_main = True
             self.main_count += 1
         elif self.in_main and tag not in VOID_TAGS:
-            self._open_element(tag, attr.get("class") or "")
+            # A part in another language is read on the page of that language.
+            other = (attr.get("lang") or self.lang)[:2] != self.lang
+            self._open_element(tag, attr.get("class") or "", other)
 
-    def _open_element(self, tag: str, cls: str) -> None:
+    def _open_element(self, tag: str, cls: str, other: bool) -> None:
         """Start a paragraph or heading, or skip an element that holds no prose."""
         classes = cls.split()
         self._hint_layout(cls, classes)
         if tag == "h1":
             self.h1_count += 1
-        if self.skip_depth > 0 or tag in SKIPPED_TAGS or SKIPPED_CLASSES.intersection(classes):
+        if self.skip_depth > 0 or other or tag in SKIPPED_TAGS or SKIPPED_CLASSES.intersection(classes):
             self.skip_depth += 1
         elif tag == "p":
             self.in_p = True

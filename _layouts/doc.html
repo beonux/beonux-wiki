@@ -23,10 +23,15 @@
         {{#if toc_4}}<li><a href="#{{toc_4_id}}">{{toc_4}}</a></li>{{/if}}
         {{#if toc_5}}<li><a href="#{{toc_5_id}}">{{toc_5}}</a></li>{{/if}}
         {{#if toc_6}}<li><a href="#{{toc_6_id}}">{{toc_6}}</a></li>{{/if}}
+        {{#if toc_7}}<li><a href="#{{toc_7_id}}">{{toc_7}}</a></li>{{/if}}
+        {{#if toc_8}}<li><a href="#{{toc_8_id}}">{{toc_8}}</a></li>{{/if}}
+        {{#if toc_9}}<li><a href="#{{toc_9_id}}">{{toc_9}}</a></li>{{/if}}
+        {{#if toc_10}}<li><a href="#{{toc_10_id}}">{{toc_10}}</a></li>{{/if}}
       </ul>
     </details>
 
-    <div class="prose">
+    {{#if note}}<p class="doc-note">{{note}}</p>{{/if}}
+    <div class="prose"{{!prose_lang}}>
       {{!content}}
     </div>
 
@@ -70,6 +75,7 @@
         <li><a href="{{locale_path}}{{slug_config}}/"{{!cur_config}}>{{side_config}}</a></li>
         <li><a href="{{locale_path}}{{slug_apps}}/"{{!cur_apps}}>{{side_apps}}</a></li>
         <li><a href="{{locale_path}}{{slug_hardware}}/"{{!cur_hardware}}>{{side_hardware}}</a></li>
+        <li><a href="{{locale_path}}{{slug_manuals}}/"{{!cur_manuals}}>{{side_manuals}}</a></li>
       </ul>
       <p class="side-h">{{grp_concepts}}</p>
       <ul class="side-list">

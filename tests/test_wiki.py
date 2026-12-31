@@ -53,10 +53,10 @@ class TestBeonuxWiki(unittest.TestCase):
                 self.assertIn(name, steps, folder)
 
     def test_the_search_index_and_the_agent_list_hold_every_page(self) -> None:
-        """Search has all 11 pages in each language, and the list for agents names the guides."""
+        """Search has all 12 pages and every manual in each language, and the list for agents names the guides."""
         for locale in ("en", "fr"):
             idx = json.loads((ROOT / f"assets/search-{locale}.json").read_text(encoding="utf-8"))
-            self.assertEqual(len(idx["pages"]), 11)
+            self.assertEqual(len(idx["pages"]), 12 + len(list((ROOT / "data/manuals").glob("*.md"))))
             self.assertGreater(len(idx["s"]), 30)
         llms = (ROOT / "assets/_root/llms.txt").read_text(encoding="utf-8")
         self.assertIn("Beonux Wiki", llms)

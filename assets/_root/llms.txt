@@ -14,6 +14,7 @@ Official Beonux OS documentation served at https://docs.beonux.com. Every link b
 - [What Beonux tunes for you](configuration.md): Nothing here needs your attention. If you like to know what is set, and where, this page lists it. We have published no speed test yet.
 - [Apps and containers](apps.md): Get most apps from the store. For the others, use one file, or an Arch box of their own.
 - [Mac and Zen 4 hardware](hardware.md): Beonux is tested in virtual machines so far. This page says what to expect on a real Mac or PC.
+- [Manuals](manuals.md): One page for each app and part that we make.
 
 ## How it works
 
@@ -26,6 +27,22 @@ Official Beonux OS documentation served at https://docs.beonux.com. Every link b
 - [Something wrong? Start here.](troubleshooting.md): Read what went wrong, go back to the version that worked, fix a dark screen or reset the desktop.
 - [Build from source](building.md): Every part of Beonux lives in open GitHub repos. Build the system image on your own machine.
 - [Release notes](changelog.md): See what the first release, Beonux OS 0.0.1, will hold. It is not out yet.
+
+## Manuals
+
+- [Calculator](manuals/calculator.md): Works out a whole sum as you type it, and does not round on the way.
+- [Calendar](manuals/calendar.md): Keeps your days and events on this computer.
+- [Clock](manuals/clock.md): Shows the time around the world, with alarms, timers and a stopwatch.
+- [Beonux Fonts](manuals/fonts.md): Beonux Sans, its cut for the terminal, and letters for other languages, symbols and emoji.
+- [Beonux i18n](manuals/i18n.md): Finds faults in English texts and their French.
+- [Audio Player](manuals/music.md): Plays the music on this computer.
+- [Beonux Plymouth](manuals/plymouth.md): The picture your computer shows while it starts.
+- [Preview](manuals/preview.md): Shows pictures and PDF files.
+- [qrc](manuals/qr.md): Writes a text as a QR code, in the terminal.
+- [Recovery](manuals/recovery.md): Looks at a Beonux that does not start, and repairs it.
+- [Terminal](manuals/terminal.md): Takes the commands that you type.
+- [Updates](manuals/upgrade.md): Gets a new version of Beonux, lets you try it, and keeps it or goes back.
+- [Video Player](manuals/video.md): Plays films and clips.
 
 ## Optional
 

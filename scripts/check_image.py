@@ -32,7 +32,8 @@ def named(page, text):
 def page_faults(root, listed):
     """Name what a page says and the list does not hold, and a line of the list that no page needs."""
     seen = set()
-    for page in sorted((root / "content").rglob("*.md")):
+    # The manuals speak for their own repositories, and are checked there.
+    for page in sorted(path for path in (root / "content").rglob("*.md") if path.parent.name != "manuals"):
         for name in named(page, page.read_text()):
             seen.add(name)
             if name not in listed["image"] and name not in listed["elsewhere"]["names"]:

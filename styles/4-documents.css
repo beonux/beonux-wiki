@@ -81,6 +81,7 @@
   letter-spacing: -0.02em;
   text-wrap: balance;
 }
+.doc-note { margin-top: var(--space-s); color: var(--ink-soft); }
 .doc-lead { margin-top: var(--space-s); font-size: var(--step-1); line-height: 1.5; color: var(--ink-soft); text-wrap: pretty; max-width: var(--measure); }
 .doc-actions {
   display: flex;

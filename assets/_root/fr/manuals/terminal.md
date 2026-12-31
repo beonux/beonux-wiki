@@ -1,0 +1,64 @@
+# Terminal
+
+> Exécute les commandes que vous tapez.
+
+A terminal is a window in which you give commands by writing them. Beonux Terminal opens with your usual shell, and reads the files of your shell as always.
+
+## Each command is a block
+
+A command, what it wrote, its result and its time belong together. A command that failed has a red line at its left. It says so with its code: "Failed after 0.02 s (code 3)". One that you ended yourself with Ctrl C says "Stopped".
+
+- **Choose a block** with Ctrl Shift ↑ and ↓. Esc lets go of it.
+- **Its menu** opens with Ctrl Shift Enter: copy the output, copy the command, or run it again.
+- **Mark a part** with the mouse. With a finger, rest on a word and move on.
+
+Blocks work in bash, zsh, fish and Nushell. Other shells work too, only without blocks. A shell that you start by hand inside another one is a single block. It has all that you do in it.
+
+## Keys
+
+On Beonux, Super does the same as Ctrl and Shift together for T, N, W, F, C, V, + and −.
+
+| Keys | What they do |
+| :--- | :--- |
+| Ctrl Shift T, N, W | New tab, new window, close the tab |
+| Ctrl Tab, Ctrl Shift Tab | Next tab, the one before |
+| Ctrl Shift F | Find |
+| Ctrl Shift C, V | Copy, paste |
+| Ctrl Shift R | Run the block again |
+| Ctrl +, Ctrl −, Ctrl 0 | Larger, smaller, usual letters |
+| Shift Page Up, Page Down, End | Back, forward, to the end |
+| Ctrl and a click | Open a link |
+
+## Closing
+
+If a command still runs, the window asks once. Enter and Esc keep the command. Only the button **Close** ends it.
+
+## Settings
+
+Write them into `~/.config/beonux-terminal/settings`. A change counts at once, and what you leave out stays as it is:
+
+```ini
+letters = 13             # pixels, from 8 to 55
+font = Beonux Sans Mono  # one in which all letters are equally wide
+lines = 10000            # above the screen, for new tabs, 100000 at most
+theme = system           # or light, or dark
+```
+
+The program never writes this file. A size that you chose with a key holds for that window only.
+
+## Many windows at once
+
+All windows share one limit for their work. The window that you use comes first. The others show what is new a little later, after about 0.6 seconds at most. Nothing is lost.
+
+## When something does not work
+
+| What you see | What it means |
+| :--- | :--- |
+| This program cannot start | The program behind `-e` is not there, or may not run. Its name stands behind the colon |
+| A command makes no block | Its shell does not mark commands: see above |
+| A setting changes nothing | The line makes no sense to the program. The journal names it: `journalctl --user -b \| grep beonux-terminal` |
+| No pictures | The terminal shows no pictures yet |
+
+Beonux Terminal uses no network. A program can put text on the clipboard, but it cannot read it.
+
+`man beonux-terminal` has the options of the command line.

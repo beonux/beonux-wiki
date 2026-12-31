@@ -1,0 +1,156 @@
+"""The manuals of our own programs stand in the handbook word for word, and an old one is found."""
+
+import contextlib
+import importlib.util
+import io
+import json
+import re
+import runpy
+import sys
+import tempfile
+import tomllib
+import unittest
+import urllib.error
+from pathlib import Path
+from unittest import mock
+
+ROOT = Path(__file__).resolve().parents[1]
+SPEC = importlib.util.spec_from_file_location("manuals", ROOT / "tools/manuals.py")
+tool = importlib.util.module_from_spec(SPEC)
+SPEC.loader.exec_module(tool)
+
+MANUAL = """<!-- SPDX-License-Identifier: MIT -->
+
+# beonux-kettle: user manual
+
+Fill it. See [the rules](../SECURITY.md), [how](HOW.md), [us](https://beonux.com/) and [below](#start-it).
+
+## Start it
+
+```sh
+## no heading
+```
+
+## Use `boil`
+"""
+COMMIT, NEWER = "a" * 40, "b" * 40
+LIST = f"""branch = "night"
+
+[manuals.kettle]
+commit = "{COMMIT}"
+file = "{tool.number(MANUAL.encode())}"
+en = ["Kettle", "Boils water."]
+fr = ["Bouilloire", "Fait bouillir l’eau."]
+"""
+FRAME = '---\nlanguage: "{}"\nlabel_edit: "Edit"\ntitle: "Manuals"\n---\nText.\n'
+
+
+class TestManuals(unittest.TestCase):
+    """Each test works on a small handbook with one manual."""
+
+    def setUp(self) -> None:
+        """Write that handbook."""
+        self.root = Path(self.enterContext(tempfile.TemporaryDirectory()))
+        for name, text in {
+            "data/manuals.toml": LIST,
+            "data/manuals/kettle.md": MANUAL,
+            "content/manuals.md": FRAME.format("en"),
+            "content/fr/manuals.md": FRAME.format("fr"),
+            "content/manuals/old.md": "An app that is gone.",
+        }.items():
+            path = self.root / name
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_text(text, encoding="utf-8")
+        self.said = self.enterContext(contextlib.redirect_stdout(io.StringIO()))
+
+    def answers(self, **given: object) -> None:
+        """Let GitHub answer what a test wants, by the first word of the question."""
+
+        def answer(_name: str, rest: str, *_kind: str) -> bytes:
+            """Look the answer up."""
+            found = given[rest.split("/")[0]]
+            if isinstance(found, int):
+                raise urllib.error.HTTPError("", found, "", None, None)
+            return found if isinstance(found, bytes) else json.dumps(found).encode()
+
+        self.enterContext(mock.patch.object(tool, "fetch", answer))
+
+    def test_a_manual_keeps_its_words_and_gets_a_frame_in_each_language(self) -> None:
+        """Only the licence note and the title go, and a link leads to its own repository."""
+        tool.write(self.root)
+        self.assertFalse((self.root / "content/manuals/old.md").exists())
+        home = f"https://github.com/beonux/beonux-kettle/blob/{COMMIT}"
+        first = (
+            f"\nFill it. See [the rules]({home}/SECURITY.md), [how]({home}/docs/HOW.md), [us](https://beonux.com/) and [below](#start-it)."
+        )
+        for folder, title in (("content", "Kettle: manual"), ("content/fr", "Bouilloire : mode d’emploi")):
+            with self.subTest(folder=folder):
+                _, head, body = (self.root / folder / "manuals/kettle.md").read_text(encoding="utf-8").split("---\n", 2)
+                meta = {key: json.loads(value) for key, _, value in (line.partition(": ") for line in head.splitlines())}
+                self.assertEqual(meta["title"], f"{title} | Beonux Wiki")
+                self.assertEqual([meta["toc_1_id"], meta["toc_2"], meta["toc_2_id"]], ["start-it", "Use boil", "use-boil"])
+                self.assertNotIn("toc_3", meta)
+                self.assertEqual("prose_lang" in meta, folder == "content/fr")
+                self.assertEqual(head.count("label_edit"), 1)
+                self.assertTrue(body.startswith(first), body)
+                self.assertIn("## no heading", body)
+
+    def test_a_copy_that_was_changed_here_stops_the_build(self) -> None:
+        """So does a copy that the list does not name."""
+        (self.root / "data/manuals/kettle.md").write_text("Other words.", encoding="utf-8")
+        (self.root / "data/manuals/pan.md").write_text("A pan.", encoding="utf-8")
+        with self.assertRaisesRegex(SystemExit, r"(?s)pan.md and data/manuals.toml do not go together.*kettle.md was changed here"):
+            tool.write(self.root)
+
+    def test_a_manual_that_is_the_newest_one_passes(self) -> None:
+        """The branch went on, and the file is still the same."""
+        self.answers(compare={"status": "ahead"}, contents={"sha": tool.number(MANUAL.encode())})
+        tool.ask(self.root)
+        self.assertIn("1 manuals are the newest ones", self.said.getvalue())
+
+    def test_an_old_or_lost_manual_is_named(self) -> None:
+        """A newer file, a commit that is on no branch, and a file that is gone are three different faults."""
+        for given, words in (
+            ({"compare": {"status": "ahead"}, "contents": {"sha": "c" * 40}}, "kettle: a newer manual is on night"),
+            ({"compare": {"status": "diverged"}}, "kettle: the commit is not on night any more"),
+            ({"compare": {"status": "identical"}, "contents": 404}, "kettle: GitHub answers 404"),
+        ):
+            with self.subTest(words=words):
+                self.answers(**given)
+                with self.assertRaisesRegex(SystemExit, words):
+                    tool.ask(self.root)
+
+    def test_a_newer_manual_is_taken_with_its_numbers(self) -> None:
+        """Afterwards the build passes with the new words."""
+        self.answers(contents=MANUAL.replace("Fill", "Empty").encode(), commits={"sha": NEWER})
+        tool.take(self.root, "kettle", "bbbbbbb")
+        tool.write(self.root)
+        page = (self.root / "content/manuals/kettle.md").read_text(encoding="utf-8")
+        self.assertIn("\nEmpty it.", page)
+        self.assertIn(NEWER, page)
+        with self.assertRaisesRegex(SystemExit, "pan is not in data/manuals.toml"):
+            tool.take(self.root, "pan", "bbbbbbb")
+
+    def test_a_question_to_github_is_signed_only_in_ci(self) -> None:
+        """Elsewhere GitHub answers too, only less often."""
+        for given, sent in (("made-up", "Bearer made-up"), ("", None)):
+            with self.subTest(sent=sent), mock.patch.dict(tool.os.environ, {"GITHUB_TOKEN": given}):
+                with mock.patch.object(tool.urllib.request, "urlopen", return_value=io.BytesIO(b"{}")) as asked:
+                    self.assertEqual(tool.fetch("kettle", "commits/a"), b"{}")
+                request = asked.call_args.args[0]
+                self.assertEqual(request.full_url, "https://api.github.com/repos/beonux/beonux-kettle/commits/a")
+                self.assertEqual(request.get_header("Authorization"), sent)
+
+    def test_every_manual_stands_in_the_overview_of_both_languages(self) -> None:
+        """A manual that nobody can find is not there, and the overview says what the page says."""
+        with mock.patch.object(sys, "argv", ["manuals.py"]):
+            runpy.run_path(str(ROOT / "tools/manuals.py"), run_name="__main__")
+        listed = tomllib.loads((ROOT / "data/manuals.toml").read_text(encoding="utf-8"))["manuals"]
+        for language, folder in (("en", ""), ("fr", "fr/")):
+            text = (ROOT / f"content/{folder}manuals.md").read_text(encoding="utf-8")
+            shown = re.findall(r"^- \[(.+)\]\(/(?:fr/)?manuals/(\w+)/\)\. (.+)$", text, re.MULTILINE)
+            self.assertEqual({name: [title, lead] for title, name, lead in shown}, {name: listed[name][language] for name in listed})
+
+
+if __name__ == "__main__":
+    unittest.main()

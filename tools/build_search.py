@@ -161,10 +161,15 @@ def markdown_copy(meta: dict, body: str) -> str:
     return f"# {meta['headline']}\n\n> {meta.get('lead', '')}\n\n{md}\n"
 
 
+def address(path: Path) -> str:
+    """The place of a page on the site, without its language."""
+    return f"manuals/{path.stem}" if path.parent.name == "manuals" else path.stem
+
+
 def pages_of(locale: str, default: str) -> list[tuple[Path, dict, str, str]]:
     base = CONTENT if locale == default else CONTENT / locale
     found = []
-    for path in sorted(base.glob("*.md")):
+    for path in [*sorted(base.glob("*.md")), *sorted(base.glob("manuals/*.md"))]:
         meta, head, body = front_matter(path)
         if meta.get("layout") in SKIP_LAYOUTS:
             continue
@@ -178,6 +183,7 @@ def pages_of(locale: str, default: str) -> list[tuple[Path, dict, str, str]]:
                 "config",
                 "apps",
                 "hardware",
+                "manuals",
                 "architecture",
                 "ai-search",
                 "security",
@@ -301,7 +307,7 @@ def build_locale(locale: str, default: str, prefix: str):
     """The pages of one language, and every file that is made from them."""
     pages = pages_of(locale, default)
     idx_pages = [
-        {"u": f"{meta['locale_path']}{path.stem}/", "t": meta["headline"], "g": meta.get("group_label", "")}
+        {"u": f"{meta['locale_path']}{address(path)}/", "t": meta["headline"], "g": meta.get("group_label", "")}
         for path, meta, _head, _body in pages
     ]
     secs, sec_terms, page_vecs = read_sections(pages, locale)
@@ -325,8 +331,10 @@ def build_locale(locale: str, default: str, prefix: str):
     files: dict[Path, str] = {ASSETS / f"search-{locale}.json": json.dumps(index, ensure_ascii=False, separators=(",", ":"))}
     names = [(page["u"], meta.get("crumb", meta["headline"])) for page, (_path, meta, _head, _body) in zip(idx_pages, pages)]
     for (path, meta, head, body), nearest in zip(pages, related_pages(page_vecs)):
-        files[ROOT / prefix / f"{path.stem}.md"] = markdown_copy(meta, body)
-        files[path] = with_related(head, body, [names[j] for j in nearest])
+        files[ROOT / prefix / f"{address(path)}.md"] = markdown_copy(meta, body)
+        # A manual is written again by every build (tools/manuals.py), so nothing is noted in it.
+        if path.parent.name != "manuals":
+            files[path] = with_related(head, body, [names[j] for j in nearest])
     return pages, files
 
 
@@ -347,7 +355,7 @@ def llms(pages, site: dict) -> tuple[str, str]:
         out.append(f"## {g}")
         out.append("")
         for path, meta in items:
-            out.append(f"- [{meta['headline']}]({path.stem}.md): {meta.get('lead', '')}")
+            out.append(f"- [{meta['headline']}]({address(path)}.md): {meta.get('lead', '')}")
         out.append("")
     out += ["## Optional", "", "- [llms-full.txt](llms-full.txt): every Beonux Wiki page in reading order, in one file", ""]
     full = [f"# {site['site_name']}", "", f"> {site['site_description']}", ""]

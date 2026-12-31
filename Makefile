@@ -1,9 +1,12 @@
-.PHONY: search build check test clean
+.PHONY: manuals search build check test clean
 
 export PYTHONDONTWRITEBYTECODE := 1
 export PYTHONPYCACHEPREFIX := /tmp/beonux-wiki-pycache
 
-search:
+manuals:
+	@python3 tools/manuals.py
+
+search: manuals
 	@python3 tools/build_search.py
 
 build: search
@@ -20,7 +23,7 @@ build: search
 	@python3 tools/french_spaces.py public
 	@python3 tools/prepare_publishing.py public
 
-check:
+check: manuals
 	@python3 scripts/check-diagrams.py
 	@python3 scripts/check-readme.py
 	@python3 scripts/check-name.py

@@ -11,6 +11,7 @@ All notable changes to this project will be documented in this file.
 
 ### Changes
 
+- Give the manuals of our own apps and parts a page each, word for word from their repositories. CI says when one is newer there.
 - Show one row of windows through both computers of the opening. The display goes on where the laptop cuts a window, the row moves until the film stands whole, and a new window opens beside it.
 - Stand every page on a plain ground. The picture behind them had no maker whom we know.
 - Search as in Beonux: Ctrl + K, Command + K or the field at the top open the launcher, the best place is chosen, and Enter opens it. Answers still come from these pages, in your browser.
