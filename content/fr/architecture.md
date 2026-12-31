@@ -14,7 +14,7 @@ name: "Beonux Wiki"
 short_name: "Beonux Wiki"
 version_label: "v0.0.1"
 author: "Projet Beonux"
-label_version: "Notes de version Beonux OS 0.0.1"
+label_version: "Notes de version Beonux 0.0.1"
 label_skip: "Aller au contenu"
 label_menu: "Menu"
 label_nav: "Navigation"
@@ -79,7 +79,7 @@ side_security: "Sécurité et SSH"
 side_trouble: "Dépannage"
 side_build: "Compiler les sources"
 side_changes: "Notes de version"
-footer_note: "Beonux OS allie vitesse CachyOS, mises à jour A/B sûres, fenêtres défilantes et IA locale."
+footer_note: "Beonux allie vitesse CachyOS, mises à jour A/B sûres, fenêtres défilantes et IA locale."
 copyright: "Code sous licence MIT ou Apache-2.0."
 screenshot_alt: "Un ordinateur portable et un grand écran côte à côte, tous deux sous Beonux"
 issues_href: "https://github.com/beonux/beonux-wiki/issues"
@@ -134,10 +134,10 @@ edit_href: "https://github.com/beonux/beonux-wiki/blob/main/content/fr/architect
 schema: "page"
 changefreq: "weekly"
 layout: "doc"
-related_1_href: "/fr/changelog/"
-related_1_label: "Notes de version"
-related_2_href: "/fr/manuals/upgrade/"
-related_2_label: "Mises à jour"
+related_1_href: "/fr/manuals/upgrade/"
+related_1_label: "Mises à jour"
+related_2_href: "/fr/changelog/"
+related_2_label: "Notes de version"
 related_3_href: "/fr/building/"
 related_3_label: "Compiler les sources"
 ---
@@ -165,7 +165,7 @@ Pour les spécialistes, il y a `beonux-upgrade`. Il contrôle chaque fichier et 
 ```bash
 beonux-upgrade status
 beonux-upgrade check
-sudo beonux-upgrade update
+sudo beonux-upgrade apply
 ```
 
 Votre session active ne bouge pas avant le prochain redémarrage.
@@ -174,7 +174,7 @@ Votre session active ne bouge pas avant le prochain redémarrage.
 
 Après un redémarrage, Beonux vérifie que la nouvelle version marche avant de la garder. Si l'écran reste figé, éteignez puis rallumez le PC.
 
-Une version venue de `beonux-upgrade update` a droit à trois démarrages. S'ils échouent tous, Beonux lance l'ancienne.
+Une version venue de `beonux-upgrade apply` a droit à trois démarrages. S'ils échouent tous, Beonux lance l'ancienne.
 
 Une version venue de `beonux-update --try-once` n'a droit qu'à un démarrage. Au redémarrage suivant, l'ancienne revient. Pour garder la nouvelle, lancez `beonux-update --keep`.
 

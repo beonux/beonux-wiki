@@ -2,9 +2,9 @@
 
 > Lisez ce qui a échoué et revenez à la version qui marchait. Réglez un écran noir ou remettez le bureau à neuf.
 
-## Lire les erreurs du boot
+## Lire les erreurs du démarrage
 
-Appuyez sur **Échap** pendant le logo de boot pour voir les lignes texte. Une fois connecté, listez les erreurs dans Terminal :
+Appuyez sur **Échap** pendant le logo de démarrage pour voir les lignes texte. Une fois connecté, listez les erreurs dans Terminal :
 
 ```bash
 journalctl -p 3 -xb
@@ -33,7 +33,7 @@ journalctl --user -u dms.service -b
 
 ## Remettre le bureau à neuf
 
-Beonux garde des copies propres dans `/usr/share/beonux`. Déplacez un fichier cassé et relancez le script de premier login :
+Beonux garde des copies propres dans `/usr/share/beonux`. Déplacez un fichier cassé et relancez le script de première connexion :
 
 ```bash
 mv ~/.config/niri/config.kdl ~/.config/niri/config.kdl.bak

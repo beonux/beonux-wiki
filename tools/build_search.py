@@ -347,7 +347,7 @@ def llms(pages, site: dict) -> tuple[str, str]:
         "",
         f"> {site['site_description']}",
         "",
-        "Official Beonux OS documentation served at https://docs.beonux.com. "
+        "Official Beonux documentation served at https://docs.beonux.com. "
         "Every link below is a plain Markdown copy of the corresponding handbook page.",
         "",
     ]

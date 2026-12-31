@@ -14,7 +14,7 @@ name: "Beonux Wiki"
 short_name: "Beonux Wiki"
 version_label: "v0.0.1"
 author: "Beonux Project"
-label_version: "Release notes for Beonux OS 0.0.1"
+label_version: "Release notes for Beonux 0.0.1"
 label_skip: "Skip to main content"
 label_menu: "Menu"
 label_nav: "Main"
@@ -79,7 +79,7 @@ side_security: "Security and SSH"
 side_trouble: "Fix common issues"
 side_build: "Build from source"
 side_changes: "Release notes"
-footer_note: "Beonux OS pairs fast CachyOS builds with safe A/B updates, scrolling windows, and local AI."
+footer_note: "Beonux pairs fast CachyOS builds with safe A/B updates, scrolling windows, and local AI."
 copyright: "Code under MIT or Apache-2.0."
 screenshot_alt: "A laptop and a larger display side by side, both running Beonux"
 issues_href: "https://github.com/beonux/beonux-wiki/issues"
@@ -161,7 +161,7 @@ Your windows stand side by side in one long row. Open another and the rest keep 
 | `Super + Alt + E` | Open Files |
 | `Super + Alt + ←` or `→` | Go to the window on the left or right |
 | `Ctrl + Super + Alt + ←` or `→` | Move the window left or right |
-| `Super + Alt + F` | Change the width of the window: half, easy to read, the whole screen |
+| `Super + Alt + F` | Change the width of the window: a quarter, a half, about two thirds, the whole screen |
 | `Super + Tab` | See every window at once |
 | `Super + Alt + V` | See what you copied |
 | `Super + Alt + I` | Read your notifications |

@@ -25,7 +25,7 @@ For specialists, there is `beonux-upgrade`. It checks each file and fills the sp
 ```bash
 beonux-upgrade status
 beonux-upgrade check
-sudo beonux-upgrade update
+sudo beonux-upgrade apply
 ```
 
 Nothing changes in the version you are using until you restart.
@@ -34,7 +34,7 @@ Nothing changes in the version you are using until you restart.
 
 After a restart, Beonux checks that the new version works before it keeps it. If the screen hangs, turn the PC off and on yourself.
 
-A version from `beonux-upgrade update` gets three starts. If all three fail, Beonux starts the old one.
+A version from `beonux-upgrade apply` gets three starts. If all three fail, Beonux starts the old one.
 
 A version from `beonux-update --try-once` gets one start only. The next restart brings the old version back. To keep the new one, run `beonux-update --keep`.
 

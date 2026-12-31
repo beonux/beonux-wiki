@@ -25,7 +25,7 @@ ssh -G example.invalid | grep '^kexalgorithms '
 
 ## Signed time and name lookups
 
-Beonux uses `ntpd-rs` with Network Time Security (NTS) to check your clock against signed time servers. `systemd-resolved` leaves LLMNR and mDNS off.
+Beonux uses `ntpd-rs` with Network Time Security (NTS) to set your clock. NTS proves that the answer comes from the time server. `systemd-resolved` leaves LLMNR and mDNS off.
 
 Your router looks up the addresses of websites. For encrypted lookups (DNS-over-TLS) at Cloudflare, open System Settings, then **Privacy & security**, and turn on **Private lookups**.
 

@@ -9,7 +9,7 @@ Nous rangeons Beonux en petits dépôts clairs sous `github.com/beonux` pour lir
 | Dépôt | Rôle |
 | --- | --- |
 | `beonux-core` | Images OS EROFS + `dm-verity` (`mkosi`) |
-| `beonux-settings` | Paramètres système, une appli pour tous les réglages |
+| `beonux-settings` | Paramètres système, une app pour tous les réglages |
 | `beonux-ai` | L'assistant hors ligne, éteint tant que vous ne l'activez pas |
 | `beonux-plymouth` | Écran de démarrage `b` Dusk et Porcelaine |
 | `beonux-upgrade` | Outil Rust de mise à jour A/B et secours |
@@ -21,7 +21,7 @@ Nous rangeons Beonux en petits dépôts clairs sous `github.com/beonux` pour lir
 | `beonux-fonts` | Beonux Sans et les polices par langue |
 | `beonux.github.io` | Site principal (`beonux.com`) |
 | `beonux-wiki` | Ce manuel (`docs.beonux.com`) |
-| `beonux-press` | Kit presse et plan de lancement |
+| `beonux-press` | Kit presse |
 | `.github` | Profil et règles de l'org |
 
 ## Créer l'image disque OS
@@ -39,4 +39,4 @@ sudo mkosi --profile x86-64-v3 build
 
 ## Lancer les tests
 
-Chaque dépôt propose `make test`. La cible vérifie la syntaxe, lance les tests et simule une install dans un dossier temporaire.
+La plupart des dépôts proposent `make check`. Cette commande lance leurs vérifications et ne change rien à votre système.

@@ -15,7 +15,7 @@ sudo nft list ruleset
 
 ## Clés SSH post-quantiques
 
-Pour vos appels SSH sortants, Beonux préfère `mlkem768x25519-sha256`. Cet échange unit ML-KEM-768 et X25519 pour protéger vos flux dans le temps. Les vieux serveurs gardent un repli classique X25519.
+Pour vos appels SSH sortants, Beonux préfère `mlkem768x25519-sha256`. Cet échange de clés associe ML-KEM-768 et X25519. Il protège les sessions d'aujourd'hui contre un déchiffrement plus tard. Les vieux serveurs gardent un repli classique X25519.
 
 Vérifiez la règle active en une ligne :
 
@@ -25,7 +25,7 @@ ssh -G example.invalid | grep '^kexalgorithms '
 
 ## Heure signée et noms des sites
 
-Beonux règle l'heure via `ntpd-rs` avec Network Time Security (NTS) contre des serveurs signés. Il coupe aussi LLMNR et mDNS.
+Beonux règle l'heure avec `ntpd-rs` et Network Time Security (NTS), qui prouve que la réponse vient bien du serveur de temps. Il coupe aussi LLMNR et mDNS.
 
 Votre box cherche les adresses des sites. Cloudflare peut le faire par une connexion chiffrée (DNS-over-TLS). Ouvrez Paramètres système, puis **Confidentialité et sécurité**, et activez **DNS privé**.
 

@@ -14,7 +14,7 @@ name: "Beonux Wiki"
 short_name: "Beonux Wiki"
 version_label: "v0.0.1"
 author: "Projet Beonux"
-label_version: "Notes de version Beonux OS 0.0.1"
+label_version: "Notes de version Beonux 0.0.1"
 label_skip: "Aller au contenu"
 label_menu: "Menu"
 label_nav: "Navigation"
@@ -79,7 +79,7 @@ side_security: "Sécurité et SSH"
 side_trouble: "Dépannage"
 side_build: "Compiler les sources"
 side_changes: "Notes de version"
-footer_note: "Beonux OS allie vitesse CachyOS, mises à jour A/B sûres, Niri et IA locale."
+footer_note: "Beonux allie vitesse CachyOS, mises à jour A/B sûres, Niri et IA locale."
 copyright: "Code sous licence MIT ou Apache-2.0."
 screenshot_alt: "Un ordinateur portable et un grand écran côte à côte, tous deux sous Beonux"
 issues_href: "https://github.com/beonux/beonux-wiki/issues"
@@ -156,7 +156,7 @@ Nous conseillons 8 Go de mémoire, et nous testons avec 4 Go dans une machine vi
 
 | Matériel | Minimum | Idéal |
 | --- | --- | --- |
-| CPU | 64-bit `x86-64-v3` (Intel ; Mac Intel pas encore testés) | AMD Ryzen Zen 4 (`znver4`) |
+| CPU | `x86-64-v3`, 64 bits (Intel Haswell ou plus récent ; Mac Intel pas encore testés) | AMD Ryzen Zen 4 (`znver4`) ou Intel plus récent |
 | Mémoire | 4 Go (le minimum testé) | 8 Go ou plus |
 | Carte graphique | Intel ou AMD | Intel ou AMD |
 | Disque | 30 Go | SSD / NVMe 50 Go+ |

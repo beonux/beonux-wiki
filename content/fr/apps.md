@@ -14,7 +14,7 @@ name: "Beonux Wiki"
 short_name: "Beonux Wiki"
 version_label: "v0.0.1"
 author: "Projet Beonux"
-label_version: "Notes de version Beonux OS 0.0.1"
+label_version: "Notes de version Beonux 0.0.1"
 label_skip: "Aller au contenu"
 label_menu: "Menu"
 label_nav: "Navigation"
@@ -79,7 +79,7 @@ side_security: "Sécurité et SSH"
 side_trouble: "Dépannage"
 side_build: "Compiler les sources"
 side_changes: "Notes de version"
-footer_note: "Beonux OS allie vitesse CachyOS, mises à jour A/B sûres, fenêtres défilantes et IA locale."
+footer_note: "Beonux allie vitesse CachyOS, mises à jour A/B sûres, fenêtres défilantes et IA locale."
 copyright: "Code sous licence MIT ou Apache-2.0."
 screenshot_alt: "Un ordinateur portable et un grand écran côte à côte, tous deux sous Beonux"
 issues_href: "https://github.com/beonux/beonux-wiki/issues"
@@ -112,11 +112,11 @@ cur_trouble: ""
 cur_build: ""
 cur_changes: ""
 title: "Apps et conteneurs | Beonux Wiki"
-description: "Installez des applis avec Bazaar, lancez des AppImages, utilisez pacman et l’AUR dans Distrobox, et voyez quelles applis ne s’ouvrent pas."
+description: "Installez des apps avec Bazaar, lancez des AppImages, utilisez pacman et l’AUR dans Distrobox, et voyez quelles apps ne s’ouvrent pas."
 keywords: "appimage, distrobox, aur, sysext"
 translation_key: "apps"
 headline: "Apps et conteneurs"
-lead: "Prenez la plupart des applis dans la boutique. Pour les autres, un seul fichier, ou un espace Arch à part."
+lead: "Prenez la plupart des apps dans la boutique. Pour les autres, un seul fichier, ou un espace Arch à part."
 crumb: "Apps et conteneurs"
 group_label: "Bureau et matériel"
 toc_1: "Apps bureau en AppImage"
@@ -148,7 +148,7 @@ related_3_label: "IA locale et recherche"
 
 Pour la plupart des apps, ouvrez **Bazaar**, la boutique, et cherchez un nom. Elle les installe depuis Flathub.
 
-Les AppImages sont l'autre solution, car Beonux garde `/usr` en lecture seule. Chaque fichier sauve ses réglages dans vos dossiers XDG normaux.
+Les AppImages sont l'autre solution, car Beonux garde `/usr` en lecture seule. Chaque AppImage apporte ses propres bibliothèques et garde vos données dans les dossiers XDG habituels.
 
 Beonux inclut `fuse2` et `fuse3`. Posez votre `.AppImage` dans `~/Applications`, rendez-le exécutable et lancez-le :
 
@@ -163,7 +163,7 @@ chmod +x ~/Applications/MyApp.AppImage
 Besoin de `pacman` ou d'outils AUR ? Créez un conteneur Arch dans votre dossier perso avec Distrobox et Podman. Le système hôte reste intact.
 
 ```bash
-distrobox create --name dev --image archlinux:latest
+distrobox create --name dev --image docker.io/library/archlinux:latest
 distrobox enter dev
 sudo pacman -Syu base-devel git
 distrobox-export --app code
@@ -177,7 +177,7 @@ Beonux n'inclut pas X11, un ancien système d'affichage. Steam et les autres app
 
 ## Couches système sysext
 
-Posez des images d'extension signées dans `/var/lib/extensions/`. Lancez `systemd-sysext` pour les lier sur `/usr` sans casser les slots A/B.
+Posez des images d'extension signées dans `/var/lib/extensions/`. Lancez `systemd-sysext` pour les lier sur `/usr` sans reconstruire le système.
 
 ```bash
 systemd-sysext status

@@ -13,7 +13,7 @@ beonux-assist setup
 systemctl --user status beonux-ai.service
 ```
 
-Cliquez aussi sur **Set Up Local Offline AI** dans le menu, quand vous démarrez depuis la clé USB. Même sans modèle, `beonux-assist` répond déjà aux questions clés sur Beonux.
+Cliquez aussi sur **Configurer Beonux AI** dans le lanceur, quand vous démarrez depuis la clé USB. Même sans modèle, `beonux-assist` répond déjà aux questions clés sur Beonux.
 
 Le modèle tourne sous votre compte, et non comme un service du système. Il n’a aucun port réseau : les autres ordinateurs ne peuvent pas l’atteindre. Il répond par un seul fichier privé, dans un dossier que seul votre compte peut ouvrir.
 
@@ -21,7 +21,7 @@ Cinq minutes après votre dernière question, le modèle quitte la mémoire. La 
 
 ## Demander avec Super + Espace
 
-Appuyez sur **Super + Espace** sur le bureau. Tapez le nom d'une appli pour l'ouvrir. Commencez par `?` pour poser une question à votre assistant local.
+Appuyez sur **Super + Espace** sur le bureau. Tapez le nom d'une app pour l'ouvrir. Commencez par `?` pour poser une question à votre assistant local.
 
 Le même `?` trouve aussi vos fichiers, si vous l'autorisez. Ouvrez Paramètres système, puis **Beonux AI**, et activez **Lire vos fichiers**. Avant cela, aucun fichier n'est lu.
 

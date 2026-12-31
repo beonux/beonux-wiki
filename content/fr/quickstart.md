@@ -14,7 +14,7 @@ name: "Beonux Wiki"
 short_name: "Beonux Wiki"
 version_label: "v0.0.1"
 author: "Projet Beonux"
-label_version: "Notes de version Beonux OS 0.0.1"
+label_version: "Notes de version Beonux 0.0.1"
 label_skip: "Aller au contenu"
 label_menu: "Menu"
 label_nav: "Navigation"
@@ -79,7 +79,7 @@ side_security: "Sécurité et SSH"
 side_trouble: "Dépannage"
 side_build: "Compiler les sources"
 side_changes: "Notes de version"
-footer_note: "Beonux OS allie vitesse CachyOS, mises à jour A/B sûres, fenêtres défilantes et IA locale."
+footer_note: "Beonux allie vitesse CachyOS, mises à jour A/B sûres, fenêtres défilantes et IA locale."
 copyright: "Code sous licence MIT ou Apache-2.0."
 screenshot_alt: "Un ordinateur portable et un grand écran côte à côte, tous deux sous Beonux"
 issues_href: "https://github.com/beonux/beonux-wiki/issues"
@@ -148,7 +148,7 @@ related_3_label: "Modes d’emploi"
 
 Au démarrage, vous voyez le logo **b** et une fine barre. Appuyez sur **Échap** pour lire les messages de démarrage.
 
-Lors du premier login, Beonux crée `~/Applications` et copie les réglages de base. Il ne remplace jamais vos propres fichiers. Cette première session se passe de réseau. S'il y en a un, Beonux va en ligne pour l'heure, les mises à jour et la météo.
+À la première connexion, Beonux crée `~/Applications` et copie les réglages de base. Il ne remplace jamais vos propres fichiers. Cette première session se passe de réseau. S'il y en a un, Beonux va en ligne pour l'heure, les mises à jour et la météo.
 
 ## Raccourcis clés du bureau
 
@@ -156,12 +156,12 @@ Vos fenêtres se suivent sur une longue rangée. Ouvrez-en une autre : les premi
 
 | Touches | Action |
 | --- | --- |
-| `Super + Espace` | Ouvrir une appli |
+| `Super + Espace` | Ouvrir une app |
 | `Super + Entrée` | Ouvrir Terminal |
 | `Super + Alt + E` | Ouvrir Fichiers |
 | `Super + Alt + ←` ou `→` | Aller à la fenêtre de gauche ou de droite |
 | `Ctrl + Super + Alt + ←` ou `→` | Déplacer la fenêtre à gauche ou à droite |
-| `Super + Alt + F` | Changer la largeur de la fenêtre : la moitié, agréable à lire, tout l'écran |
+| `Super + Alt + F` | Changer la largeur de la fenêtre : un quart, la moitié, environ deux tiers, tout l'écran |
 | `Super + Tab` | Voir toutes les fenêtres à la fois |
 | `Super + Alt + V` | Revoir vos copies |
 | `Super + Alt + I` | Lire vos notifications |
@@ -184,7 +184,7 @@ Terminal s’adresse à ceux qui tapent des commandes. Au quotidien, vous n’en
 
 **Changer la taille du texte.** Faites **Ctrl** et **+** ou **−**. **Ctrl + 0** rétablit la taille habituelle.
 
-**Ouvrir d’autres onglets.** **Super + T** ouvre un onglet dans le même dossier, **Super + N** une nouvelle fenêtre. **Super + W** ferme l’onglet. Si une commande est encore en cours, Terminal demande d’abord.
+**Ouvrir plus.** **Super + T** ouvre un onglet dans le même dossier, **Super + N** une nouvelle fenêtre. **Super + W** ferme l’onglet. Si une commande est encore en cours, Terminal demande d’abord.
 
 **À votre goût.** Terminal lit le fichier `~/.config/beonux-terminal/settings`. Une autre taille de lettres ou un autre thème compte aussitôt.
 
@@ -197,7 +197,7 @@ Le thème peut être `system` (celui du bureau), `light` (clair) ou `dark` (somb
 
 ## Choisir Dusk ou Porcelaine
 
-Un écran sombre le soir ? Faites **Super + Alt + Espace** pour ouvrir le Centre de contrôle. Ouvrez **Réglages**, puis **Apparence**, et choisissez **Dusk**. **Porcelaine** est le thème clair.
+Un écran sombre le soir ? Faites **Super + Alt + Espace** pour ouvrir le Centre de contrôle. Ouvrez **Paramètres système**, puis **Apparence**, et choisissez **Dusk**. **Porcelaine** est le thème clair.
 
 ## Vérifier votre PC
 

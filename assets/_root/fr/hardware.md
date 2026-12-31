@@ -21,7 +21,7 @@ Le Wi-Fi demande des fichiers qui sont à Apple. Un [petit script](https://githu
 
 ## AMD Ryzen Zen 4 et plus récents
 
-La version `znver4` est faite pour les PC à processeur AMD Ryzen 7000, 8000 ou 9000. Elle demande AVX-512 et contient les pilotes libres `amdgpu` et Vulkan. Aucun de ces PC n'a encore été testé avec Beonux sur son propre disque.
+La version `znver4` est faite pour les PC à processeur AMD Ryzen 7000, 8000 ou 9000. Elle demande AVX-512 et contient les pilotes libres `amdgpu` et Vulkan de Mesa. Aucun de ces PC n'a encore été testé avec Beonux sur son propre disque.
 
 ## Écrans Retina et 4K
 
@@ -29,7 +29,7 @@ L'écran de démarrage charge le logo `@2x` dès `2200×1350`. Le **b** reste ne
 
 ## Wi-Fi avec iwd
 
-Cliquez sur le Wi-Fi dans le Centre de contrôle (**Super + Alt + Espace**). Dans Terminal, utilisez aussi `iwctl` :
+Cliquez sur la tuile Wi-Fi du Centre de contrôle (**Super + Alt + Espace**) pour rejoindre un réseau. Dans Terminal, utilisez aussi `iwctl` :
 
 ```bash
 iwctl station wlan0 scan

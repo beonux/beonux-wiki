@@ -14,7 +14,7 @@ name: "Beonux Wiki"
 short_name: "Beonux Wiki"
 version_label: "v0.0.1"
 author: "Projet Beonux"
-label_version: "Notes de version Beonux OS 0.0.1"
+label_version: "Notes de version Beonux 0.0.1"
 label_skip: "Aller au contenu"
 label_menu: "Menu"
 label_nav: "Navigation"
@@ -79,7 +79,7 @@ side_security: "Sécurité et SSH"
 side_trouble: "Dépannage"
 side_build: "Compiler les sources"
 side_changes: "Notes de version"
-footer_note: "Beonux OS allie vitesse CachyOS, mises à jour A/B sûres, fenêtres défilantes et IA locale."
+footer_note: "Beonux allie vitesse CachyOS, mises à jour A/B sûres, fenêtres défilantes et IA locale."
 copyright: "Code sous licence MIT ou Apache-2.0."
 screenshot_alt: "Un ordinateur portable et un grand écran côte à côte, tous deux sous Beonux"
 issues_href: "https://github.com/beonux/beonux-wiki/issues"
@@ -153,17 +153,17 @@ Beonux compile un seul bureau pour deux familles de puces. Chaque version utilis
 | `x86-64-v3` | PC Intel et AMD courants. MacBook Air 2019 pas encore testé | AVX2, FMA, BMI2 |
 | `znver4` | AMD Ryzen 7000/8000/9000 | AVX-512, Zen 4 |
 
-Les deux versions tournent sur le noyau CachyOS BORE. Son ordonnanceur est conçu pour favoriser votre appli quand tous les cœurs travaillent.
+Les deux versions tournent sur le noyau CachyOS BORE. Son ordonnanceur est conçu pour favoriser votre app quand tous les cœurs travaillent.
 
 ## Règles du noyau
 
-Beonux ajoute un seul fichier de règles, `/usr/lib/sysctl.d/99-beonux-hardening.conf`. Il cache les adresses du noyau, et seul un administrateur peut regarder dans une appli ouverte.
+Beonux ajoute un seul fichier de règles, `/usr/lib/sysctl.d/99-beonux-hardening.conf`. Il cache les adresses du noyau, et seul un administrateur peut regarder dans une app ouverte.
 
-Il fixe aussi `vm.max_map_count = 2147483642` pour les applis qui ouvrent beaucoup de fichiers, comme l'IA locale.
+Il fixe aussi `vm.max_map_count = 2147483642` pour les apps qui projettent beaucoup de fichiers en mémoire, comme l'IA locale.
 
 ## Mémoire et swap
 
-Quand la mémoire manque, Beonux compresse les données inactives avec `zstd` et les garde en mémoire (zram). Cet espace est aussi grand que votre mémoire, jusqu'à 16 Go. Beonux règle Hugepages sur `madvise` : une appli en reçoit quand elle en demande.
+Quand la mémoire manque, Beonux compresse les données inactives avec `zstd` et les garde en mémoire (zram). Cet espace est aussi grand que votre mémoire, jusqu'à 16 Go. Beonux règle Hugepages sur `madvise` : une app en reçoit quand elle en demande.
 
 ## Wayland et terminal
 

@@ -14,7 +14,7 @@ name: "Beonux Wiki"
 short_name: "Beonux Wiki"
 version_label: "v0.0.1"
 author: "Projet Beonux"
-label_version: "Notes de version Beonux OS 0.0.1"
+label_version: "Notes de version Beonux 0.0.1"
 label_skip: "Aller au contenu"
 label_menu: "Menu"
 label_nav: "Navigation"
@@ -79,7 +79,7 @@ side_security: "Sécurité et SSH"
 side_trouble: "Dépannage"
 side_build: "Compiler les sources"
 side_changes: "Notes de version"
-footer_note: "Beonux OS allie vitesse CachyOS, mises à jour A/B sûres, fenêtres défilantes et IA locale."
+footer_note: "Beonux allie vitesse CachyOS, mises à jour A/B sûres, fenêtres défilantes et IA locale."
 copyright: "Code sous licence MIT ou Apache-2.0."
 screenshot_alt: "Un ordinateur portable et un grand écran côte à côte, tous deux sous Beonux"
 issues_href: "https://github.com/beonux/beonux-wiki/issues"
@@ -112,11 +112,11 @@ cur_trouble: ""
 cur_build: ""
 cur_changes: " aria-current=\"page\""
 title: "Notes de version | Beonux Wiki"
-description: "Voyez ce que contiendra la première version, Beonux OS 0.0.1 : le système, l’installateur, le bureau, les applis et la sécurité."
+description: "Voyez ce que contiendra la première version, Beonux 0.0.1 : le système, l’installateur, le bureau, les apps et la sécurité."
 keywords: "beonux 0.0.1, notes de version, changelog"
 translation_key: "changelog"
 headline: "Notes de version"
-lead: "Découvrez ce que contiendra Beonux OS 0.0.1. Il n'est pas encore sorti."
+lead: "Découvrez ce que contiendra Beonux 0.0.1. Il n'est pas encore sorti."
 crumb: "Notes de version"
 group_label: "Aide et code source"
 toc_1: "Nouveautés de la 0.0.1"
@@ -136,17 +136,17 @@ related_1_href: "/fr/architecture/"
 related_1_label: "Mises à jour"
 related_2_href: "/fr/building/"
 related_2_label: "Compiler les sources"
-related_3_href: "/fr/security/"
-related_3_label: "Sécurité et SSH"
+related_3_href: "/fr/hardware/"
+related_3_label: "Mac et Zen 4"
 ---
 
 ## Nouveautés de la 0.0.1
 
-Beonux OS 0.0.1 n'est pas encore sorti. Voici ce qu'il contiendra :
+Beonux 0.0.1 n'est pas encore sorti. Voici ce qu'il contiendra :
 
 - **Cœur A/B sûr :** `/usr` en lecture seule EROFS + `dm-verity`, un volume Btrfs pour vos fichiers, outil Rust `beonux-upgrade`.
 - **Une image pour essayer et installer :** Démarrez-la depuis une clé USB, regardez, puis installez le même système. Il existe une version pour Zen 4, et les pilotes des Mac à puce T2 (pas encore testés).
-- **Bureau calme :** Notre propre gestionnaire de fenêtres défilantes, Beonux Shell Dusk et Porcelaine, boot splash `b` HiDPI, réglages sysctl, udev et zram.
+- **Bureau calme :** Notre propre gestionnaire de fenêtres défilantes, Beonux Shell Dusk et Porcelaine, logo de démarrage `b` net sur les écrans HiDPI, réglages sysctl, udev et zram.
 - **Apps et IA locale :** AppImages dans `~/Applications`, Distrobox pour AUR, recherche FTS5 et `Qwen2.5-1.5B`.
 - **Sécurité active :** Zéro port ouvert, pare-feu `nftables`, SSH post-quantique, heure signée NTS et compte root bloqué.
 

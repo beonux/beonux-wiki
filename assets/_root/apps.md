@@ -21,7 +21,7 @@ chmod +x ~/Applications/MyApp.AppImage
 Need full Arch `pacman` or AUR tools? Create an Arch box inside your home folder with Distrobox and Podman. The system around it stays as it was.
 
 ```bash
-distrobox create --name dev --image archlinux:latest
+distrobox create --name dev --image docker.io/library/archlinux:latest
 distrobox enter dev
 sudo pacman -Syu base-devel git
 distrobox-export --app code

@@ -14,7 +14,7 @@ name: "Beonux Wiki"
 short_name: "Beonux Wiki"
 version_label: "v0.0.1"
 author: "Beonux Project"
-label_version: "Release notes for Beonux OS 0.0.1"
+label_version: "Release notes for Beonux 0.0.1"
 label_skip: "Skip to main content"
 label_menu: "Menu"
 label_nav: "Main"
@@ -79,7 +79,7 @@ side_security: "Security and SSH"
 side_trouble: "Fix common issues"
 side_build: "Build from source"
 side_changes: "Release notes"
-footer_note: "Beonux OS pairs fast CachyOS builds with safe A/B updates, scrolling windows, and local AI."
+footer_note: "Beonux pairs fast CachyOS builds with safe A/B updates, scrolling windows, and local AI."
 copyright: "Code under MIT or Apache-2.0."
 screenshot_alt: "A laptop and a larger display side by side, both running Beonux"
 issues_href: "https://github.com/beonux/beonux-wiki/issues"
@@ -136,10 +136,10 @@ changefreq: "weekly"
 layout: "doc"
 related_1_href: "/manuals/upgrade/"
 related_1_label: "Updates"
-related_2_href: "/changelog/"
-related_2_label: "Release notes"
-related_3_href: "/building/"
-related_3_label: "Build from source"
+related_2_href: "/building/"
+related_2_label: "Build from source"
+related_3_href: "/changelog/"
+related_3_label: "Release notes"
 ---
 
 ## How the disk splits data
@@ -165,7 +165,7 @@ For specialists, there is `beonux-upgrade`. It checks each file and fills the sp
 ```bash
 beonux-upgrade status
 beonux-upgrade check
-sudo beonux-upgrade update
+sudo beonux-upgrade apply
 ```
 
 Nothing changes in the version you are using until you restart.
@@ -174,7 +174,7 @@ Nothing changes in the version you are using until you restart.
 
 After a restart, Beonux checks that the new version works before it keeps it. If the screen hangs, turn the PC off and on yourself.
 
-A version from `beonux-upgrade update` gets three starts. If all three fail, Beonux starts the old one.
+A version from `beonux-upgrade apply` gets three starts. If all three fail, Beonux starts the old one.
 
 A version from `beonux-update --try-once` gets one start only. The next restart brings the old version back. To keep the new one, run `beonux-update --keep`.
 

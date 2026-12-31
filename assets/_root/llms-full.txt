@@ -122,7 +122,7 @@ Your windows stand side by side in one long row. Open another and the rest keep 
 | `Super + Alt + E` | Open Files |
 | `Super + Alt + ←` or `→` | Go to the window on the left or right |
 | `Ctrl + Super + Alt + ←` or `→` | Move the window left or right |
-| `Super + Alt + F` | Change the width of the window: half, easy to read, the whole screen |
+| `Super + Alt + F` | Change the width of the window: a quarter, a half, about two thirds, the whole screen |
 | `Super + Tab` | See every window at once |
 | `Super + Alt + V` | See what you copied |
 | `Super + Alt + I` | Read your notifications |
@@ -224,7 +224,7 @@ chmod +x ~/Applications/MyApp.AppImage
 Need full Arch `pacman` or AUR tools? Create an Arch box inside your home folder with Distrobox and Podman. The system around it stays as it was.
 
 ```bash
-distrobox create --name dev --image archlinux:latest
+distrobox create --name dev --image docker.io/library/archlinux:latest
 distrobox enter dev
 sudo pacman -Syu base-devel git
 distrobox-export --app code
@@ -345,7 +345,7 @@ For specialists, there is `beonux-upgrade`. It checks each file and fills the sp
 ```bash
 beonux-upgrade status
 beonux-upgrade check
-sudo beonux-upgrade update
+sudo beonux-upgrade apply
 ```
 
 Nothing changes in the version you are using until you restart.
@@ -354,7 +354,7 @@ Nothing changes in the version you are using until you restart.
 
 After a restart, Beonux checks that the new version works before it keeps it. If the screen hangs, turn the PC off and on yourself.
 
-A version from `beonux-upgrade update` gets three starts. If all three fail, Beonux starts the old one.
+A version from `beonux-upgrade apply` gets three starts. If all three fail, Beonux starts the old one.
 
 A version from `beonux-update --try-once` gets one start only. The next restart brings the old version back. To keep the new one, run `beonux-update --keep`.
 
@@ -379,7 +379,7 @@ beonux-assist setup
 systemctl --user status beonux-ai.service
 ```
 
-You can also click **Set Up Local Offline AI** in the launcher when you start from the USB stick. Even before you download a model, `beonux-assist` answers core OS questions from its built-in guide.
+You can also click **Set Up Beonux AI** in the launcher when you start from the USB stick. Even before you download a model, `beonux-assist` answers core OS questions from its built-in guide.
 
 The model runs under your own account, not as a system service. It has no network port, so other computers cannot reach it. It answers through one private file, in a folder only your account can open.
 
@@ -431,7 +431,7 @@ ssh -G example.invalid | grep '^kexalgorithms '
 
 ## Signed time and name lookups
 
-Beonux uses `ntpd-rs` with Network Time Security (NTS) to check your clock against signed time servers. `systemd-resolved` leaves LLMNR and mDNS off.
+Beonux uses `ntpd-rs` with Network Time Security (NTS) to set your clock. NTS proves that the answer comes from the time server. `systemd-resolved` leaves LLMNR and mDNS off.
 
 Your router looks up the addresses of websites. For encrypted lookups (DNS-over-TLS) at Cloudflare, open System Settings, then **Privacy & security**, and turn on **Private lookups**.
 
@@ -496,7 +496,7 @@ We split Beonux into clear, small repos under `github.com/beonux` so anyone can 
 | `beonux-core` | `mkosi` EROFS + `dm-verity` OS images |
 | `beonux-settings` | System Settings, one app for every setting |
 | `beonux-ai` | The offline assistant, off until you turn it on |
-| `beonux-plymouth` | Dusk and Porcelain centered `b` boot splash |
+| `beonux-plymouth` | Dusk and Porcelain centred `b` boot splash |
 | `beonux-upgrade` | Rust A/B update and recovery tool |
 | `beonux-recovery` | EFI recovery tools for boot slots and snapshots |
 | `beonux-decisions` | Rules for updates and rollback, with proofs |
@@ -506,7 +506,7 @@ We split Beonux into clear, small repos under `github.com/beonux` so anyone can 
 | `beonux-fonts` | Beonux Sans and the language fonts |
 | `beonux.github.io` | Main site (`beonux.com`) |
 | `beonux-wiki` | This handbook (`docs.beonux.com`) |
-| `beonux-press` | Press kit and launch guide |
+| `beonux-press` | Press kit |
 | `.github` | Org profile and standards |
 
 ## Build the OS disk image
@@ -524,15 +524,15 @@ sudo mkosi --profile x86-64-v3 build
 
 ## Run automated tests
 
-Every Beonux repo supports `make test`. It checks syntax, runs unit tests, and stages installs into a temp folder without touching your host.
+Most Beonux repos have `make check`. It runs their checks and leaves your system as it is.
 
 # Release notes
 
-> See what the first release, Beonux OS 0.0.1, will hold. It is not out yet.
+> See what the first release, Beonux 0.0.1, will hold. It is not out yet.
 
 ## What ships in 0.0.1
 
-Beonux OS 0.0.1 is not out yet. This is what it will hold:
+Beonux 0.0.1 is not out yet. This is what it will hold:
 
 - **Safe A/B core:** Read-only EROFS + `dm-verity` `/usr`, a Btrfs volume for your files, and the Rust `beonux-upgrade` tool.
 - **One image to try and to install:** Start it from a USB key, look around, then install the same system. It has a second build for Zen 4, and the drivers for Macs with a T2 chip (not tested yet).

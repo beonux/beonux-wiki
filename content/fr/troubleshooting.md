@@ -14,7 +14,7 @@ name: "Beonux Wiki"
 short_name: "Beonux Wiki"
 version_label: "v0.0.1"
 author: "Projet Beonux"
-label_version: "Notes de version Beonux OS 0.0.1"
+label_version: "Notes de version Beonux 0.0.1"
 label_skip: "Aller au contenu"
 label_menu: "Menu"
 label_nav: "Navigation"
@@ -79,7 +79,7 @@ side_security: "Sécurité et SSH"
 side_trouble: "Dépannage"
 side_build: "Compiler les sources"
 side_changes: "Notes de version"
-footer_note: "Beonux OS allie vitesse CachyOS, mises à jour A/B sûres, fenêtres défilantes et IA locale."
+footer_note: "Beonux allie vitesse CachyOS, mises à jour A/B sûres, fenêtres défilantes et IA locale."
 copyright: "Code sous licence MIT ou Apache-2.0."
 screenshot_alt: "Un ordinateur portable et un grand écran côte à côte, tous deux sous Beonux"
 issues_href: "https://github.com/beonux/beonux-wiki/issues"
@@ -119,8 +119,8 @@ headline: "Un souci ? Commencez ici."
 lead: "Lisez ce qui a échoué et revenez à la version qui marchait. Réglez un écran noir ou remettez le bureau à neuf."
 crumb: "Dépannage"
 group_label: "Aide et code source"
-toc_1: "Lire les erreurs du boot"
-toc_1_id: "lire-les-erreurs-du-boot"
+toc_1: "Lire les erreurs du démarrage"
+toc_1_id: "lire-les-erreurs-du-demarrage"
 toc_2: "Démarrer la version qui marchait"
 toc_2_id: "demarrer-la-version-qui-marchait"
 toc_3: "Corriger un écran noir"
@@ -144,9 +144,9 @@ related_3_href: "/fr/architecture/"
 related_3_label: "Mises à jour"
 ---
 
-## Lire les erreurs du boot
+## Lire les erreurs du démarrage
 
-Appuyez sur **Échap** pendant le logo de boot pour voir les lignes texte. Une fois connecté, listez les erreurs dans Terminal :
+Appuyez sur **Échap** pendant le logo de démarrage pour voir les lignes texte. Une fois connecté, listez les erreurs dans Terminal :
 
 ```bash
 journalctl -p 3 -xb
@@ -175,7 +175,7 @@ journalctl --user -u dms.service -b
 
 ## Remettre le bureau à neuf
 
-Beonux garde des copies propres dans `/usr/share/beonux`. Déplacez un fichier cassé et relancez le script de premier login :
+Beonux garde des copies propres dans `/usr/share/beonux`. Déplacez un fichier cassé et relancez le script de première connexion :
 
 ```bash
 mv ~/.config/niri/config.kdl ~/.config/niri/config.kdl.bak

@@ -14,7 +14,7 @@ name: "Beonux Wiki"
 short_name: "Beonux Wiki"
 version_label: "v0.0.1"
 author: "Beonux Project"
-label_version: "Release notes for Beonux OS 0.0.1"
+label_version: "Release notes for Beonux 0.0.1"
 label_skip: "Skip to main content"
 label_menu: "Menu"
 label_nav: "Main"
@@ -79,7 +79,7 @@ side_security: "Security and SSH"
 side_trouble: "Fix common issues"
 side_build: "Build from source"
 side_changes: "Release notes"
-footer_note: "Beonux OS pairs fast CachyOS builds with safe A/B updates, scrolling windows, and local AI."
+footer_note: "Beonux pairs fast CachyOS builds with safe A/B updates, scrolling windows, and local AI."
 copyright: "Code under MIT or Apache-2.0."
 screenshot_alt: "A laptop and a larger display side by side, both running Beonux"
 issues_href: "https://github.com/beonux/beonux-wiki/issues"
@@ -140,8 +140,8 @@ related_1_href: "/ai-search/"
 related_1_label: "Local AI and search"
 related_2_href: "/changelog/"
 related_2_label: "Release notes"
-related_3_href: "/quickstart/"
-related_3_label: "First steps"
+related_3_href: "/manuals/plymouth/"
+related_3_label: "Beonux Plymouth"
 ---
 
 ## Zero open network ports
@@ -167,7 +167,7 @@ ssh -G example.invalid | grep '^kexalgorithms '
 
 ## Signed time and name lookups
 
-Beonux uses `ntpd-rs` with Network Time Security (NTS) to check your clock against signed time servers. `systemd-resolved` leaves LLMNR and mDNS off.
+Beonux uses `ntpd-rs` with Network Time Security (NTS) to set your clock. NTS proves that the answer comes from the time server. `systemd-resolved` leaves LLMNR and mDNS off.
 
 Your router looks up the addresses of websites. For encrypted lookups (DNS-over-TLS) at Cloudflare, open System Settings, then **Privacy & security**, and turn on **Private lookups**.
 

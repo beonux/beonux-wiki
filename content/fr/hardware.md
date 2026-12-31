@@ -14,7 +14,7 @@ name: "Beonux Wiki"
 short_name: "Beonux Wiki"
 version_label: "v0.0.1"
 author: "Projet Beonux"
-label_version: "Notes de version Beonux OS 0.0.1"
+label_version: "Notes de version Beonux 0.0.1"
 label_skip: "Aller au contenu"
 label_menu: "Menu"
 label_nav: "Navigation"
@@ -79,7 +79,7 @@ side_security: "Sécurité et SSH"
 side_trouble: "Dépannage"
 side_build: "Compiler les sources"
 side_changes: "Notes de version"
-footer_note: "Beonux OS allie vitesse CachyOS, mises à jour A/B sûres, Niri et IA locale."
+footer_note: "Beonux allie vitesse CachyOS, mises à jour A/B sûres, Niri et IA locale."
 copyright: "Code sous licence MIT ou Apache-2.0."
 screenshot_alt: "Un ordinateur portable et un grand écran côte à côte, tous deux sous Beonux"
 issues_href: "https://github.com/beonux/beonux-wiki/issues"
@@ -140,8 +140,8 @@ related_1_href: "/fr/installation/"
 related_1_label: "Installer Beonux"
 related_2_href: "/fr/quickstart/"
 related_2_label: "Premiers pas"
-related_3_href: "/fr/manuals/"
-related_3_label: "Modes d’emploi"
+related_3_href: "/fr/changelog/"
+related_3_label: "Notes de version"
 ---
 
 ## Mac Intel avec une puce T2
@@ -163,7 +163,7 @@ Le Wi-Fi demande des fichiers qui sont à Apple. Un [petit script](https://githu
 
 ## AMD Ryzen Zen 4 et plus récents
 
-La version `znver4` est faite pour les PC à processeur AMD Ryzen 7000, 8000 ou 9000. Elle demande AVX-512 et contient les pilotes libres `amdgpu` et Vulkan. Aucun de ces PC n'a encore été testé avec Beonux sur son propre disque.
+La version `znver4` est faite pour les PC à processeur AMD Ryzen 7000, 8000 ou 9000. Elle demande AVX-512 et contient les pilotes libres `amdgpu` et Vulkan de Mesa. Aucun de ces PC n'a encore été testé avec Beonux sur son propre disque.
 
 ## Écrans Retina et 4K
 
@@ -171,7 +171,7 @@ L'écran de démarrage charge le logo `@2x` dès `2200×1350`. Le **b** reste ne
 
 ## Wi-Fi avec iwd
 
-Cliquez sur le Wi-Fi dans le Centre de contrôle (**Super + Alt + Espace**). Dans Terminal, utilisez aussi `iwctl` :
+Cliquez sur la tuile Wi-Fi du Centre de contrôle (**Super + Alt + Espace**) pour rejoindre un réseau. Dans Terminal, utilisez aussi `iwctl` :
 
 ```bash
 iwctl station wlan0 scan

@@ -14,7 +14,7 @@ name: "Beonux Wiki"
 short_name: "Beonux Wiki"
 version_label: "v0.0.1"
 author: "Beonux Project"
-label_version: "Release notes for Beonux OS 0.0.1"
+label_version: "Release notes for Beonux 0.0.1"
 label_skip: "Skip to main content"
 label_menu: "Menu"
 label_nav: "Main"
@@ -79,7 +79,7 @@ side_security: "Security and SSH"
 side_trouble: "Fix common issues"
 side_build: "Build from source"
 side_changes: "Release notes"
-footer_note: "Beonux OS pairs fast CachyOS builds with safe A/B updates, scrolling windows, and local AI."
+footer_note: "Beonux pairs fast CachyOS builds with safe A/B updates, scrolling windows, and local AI."
 copyright: "Code under MIT or Apache-2.0."
 screenshot_alt: "A laptop and a larger display side by side, both running Beonux"
 issues_href: "https://github.com/beonux/beonux-wiki/issues"
@@ -140,8 +140,8 @@ related_1_href: "/changelog/"
 related_1_label: "Release notes"
 related_2_href: "/architecture/"
 related_2_label: "Updates"
-related_3_href: "/building/"
-related_3_label: "Build from source"
+related_3_href: "/ai-search/"
+related_3_label: "Local AI and search"
 ---
 
 ## Desktop apps with AppImage
@@ -163,7 +163,7 @@ chmod +x ~/Applications/MyApp.AppImage
 Need full Arch `pacman` or AUR tools? Create an Arch box inside your home folder with Distrobox and Podman. The system around it stays as it was.
 
 ```bash
-distrobox create --name dev --image archlinux:latest
+distrobox create --name dev --image docker.io/library/archlinux:latest
 distrobox enter dev
 sudo pacman -Syu base-devel git
 distrobox-export --app code

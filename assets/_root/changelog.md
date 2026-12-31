@@ -1,10 +1,10 @@
 # Release notes
 
-> See what the first release, Beonux OS 0.0.1, will hold. It is not out yet.
+> See what the first release, Beonux 0.0.1, will hold. It is not out yet.
 
 ## What ships in 0.0.1
 
-Beonux OS 0.0.1 is not out yet. This is what it will hold:
+Beonux 0.0.1 is not out yet. This is what it will hold:
 
 - **Safe A/B core:** Read-only EROFS + `dm-verity` `/usr`, a Btrfs volume for your files, and the Rust `beonux-upgrade` tool.
 - **One image to try and to install:** Start it from a USB key, look around, then install the same system. It has a second build for Zen 4, and the drivers for Macs with a T2 chip (not tested yet).

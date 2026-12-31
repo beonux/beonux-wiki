@@ -14,7 +14,7 @@ name: "Beonux Wiki"
 short_name: "Beonux Wiki"
 version_label: "v0.0.1"
 author: "Beonux Project"
-label_version: "Release notes for Beonux OS 0.0.1"
+label_version: "Release notes for Beonux 0.0.1"
 label_skip: "Skip to main content"
 label_menu: "Menu"
 label_nav: "Main"
@@ -79,7 +79,7 @@ side_security: "Security and SSH"
 side_trouble: "Fix common issues"
 side_build: "Build from source"
 side_changes: "Release notes"
-footer_note: "Beonux OS pairs fast CachyOS builds with safe A/B updates, scrolling windows, and local AI."
+footer_note: "Beonux pairs fast CachyOS builds with safe A/B updates, scrolling windows, and local AI."
 copyright: "Code under MIT or Apache-2.0."
 screenshot_alt: "A laptop and a larger display side by side, both running Beonux"
 issues_href: "https://github.com/beonux/beonux-wiki/issues"
@@ -138,8 +138,8 @@ related_1_href: "/changelog/"
 related_1_label: "Release notes"
 related_2_href: "/installation/"
 related_2_label: "Install Beonux"
-related_3_href: "/building/"
-related_3_label: "Build from source"
+related_3_href: "/manuals/shell/"
+related_3_label: "Get around your desktop"
 ---
 
 ## Turn on the local model
@@ -153,7 +153,7 @@ beonux-assist setup
 systemctl --user status beonux-ai.service
 ```
 
-You can also click **Set Up Local Offline AI** in the launcher when you start from the USB stick. Even before you download a model, `beonux-assist` answers core OS questions from its built-in guide.
+You can also click **Set Up Beonux AI** in the launcher when you start from the USB stick. Even before you download a model, `beonux-assist` answers core OS questions from its built-in guide.
 
 The model runs under your own account, not as a system service. It has no network port, so other computers cannot reach it. It answers through one private file, in a folder only your account can open.
 

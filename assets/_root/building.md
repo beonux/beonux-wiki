@@ -11,7 +11,7 @@ We split Beonux into clear, small repos under `github.com/beonux` so anyone can 
 | `beonux-core` | `mkosi` EROFS + `dm-verity` OS images |
 | `beonux-settings` | System Settings, one app for every setting |
 | `beonux-ai` | The offline assistant, off until you turn it on |
-| `beonux-plymouth` | Dusk and Porcelain centered `b` boot splash |
+| `beonux-plymouth` | Dusk and Porcelain centred `b` boot splash |
 | `beonux-upgrade` | Rust A/B update and recovery tool |
 | `beonux-recovery` | EFI recovery tools for boot slots and snapshots |
 | `beonux-decisions` | Rules for updates and rollback, with proofs |
@@ -21,7 +21,7 @@ We split Beonux into clear, small repos under `github.com/beonux` so anyone can 
 | `beonux-fonts` | Beonux Sans and the language fonts |
 | `beonux.github.io` | Main site (`beonux.com`) |
 | `beonux-wiki` | This handbook (`docs.beonux.com`) |
-| `beonux-press` | Press kit and launch guide |
+| `beonux-press` | Press kit |
 | `.github` | Org profile and standards |
 
 ## Build the OS disk image
@@ -39,4 +39,4 @@ sudo mkosi --profile x86-64-v3 build
 
 ## Run automated tests
 
-Every Beonux repo supports `make test`. It checks syntax, runs unit tests, and stages installs into a temp folder without touching your host.
+Most Beonux repos have `make check`. It runs their checks and leaves your system as it is.

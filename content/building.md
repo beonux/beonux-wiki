@@ -14,7 +14,7 @@ name: "Beonux Wiki"
 short_name: "Beonux Wiki"
 version_label: "v0.0.1"
 author: "Beonux Project"
-label_version: "Release notes for Beonux OS 0.0.1"
+label_version: "Release notes for Beonux 0.0.1"
 label_skip: "Skip to main content"
 label_menu: "Menu"
 label_nav: "Main"
@@ -79,7 +79,7 @@ side_security: "Security and SSH"
 side_trouble: "Fix common issues"
 side_build: "Build from source"
 side_changes: "Release notes"
-footer_note: "Beonux OS pairs fast CachyOS builds with safe A/B updates, scrolling windows, and local AI."
+footer_note: "Beonux pairs fast CachyOS builds with safe A/B updates, scrolling windows, and local AI."
 copyright: "Code under MIT or Apache-2.0."
 screenshot_alt: "A laptop and a larger display side by side, both running Beonux"
 issues_href: "https://github.com/beonux/beonux-wiki/issues"
@@ -151,7 +151,7 @@ We split Beonux into clear, small repos under `github.com/beonux` so anyone can 
 | `beonux-core` | `mkosi` EROFS + `dm-verity` OS images |
 | `beonux-settings` | System Settings, one app for every setting |
 | `beonux-ai` | The offline assistant, off until you turn it on |
-| `beonux-plymouth` | Dusk and Porcelain centered `b` boot splash |
+| `beonux-plymouth` | Dusk and Porcelain centred `b` boot splash |
 | `beonux-upgrade` | Rust A/B update and recovery tool |
 | `beonux-recovery` | EFI recovery tools for boot slots and snapshots |
 | `beonux-decisions` | Rules for updates and rollback, with proofs |
@@ -161,7 +161,7 @@ We split Beonux into clear, small repos under `github.com/beonux` so anyone can 
 | `beonux-fonts` | Beonux Sans and the language fonts |
 | `beonux.github.io` | Main site (`beonux.com`) |
 | `beonux-wiki` | This handbook (`docs.beonux.com`) |
-| `beonux-press` | Press kit and launch guide |
+| `beonux-press` | Press kit |
 | `.github` | Org profile and standards |
 
 ## Build the OS disk image
@@ -179,4 +179,4 @@ sudo mkosi --profile x86-64-v3 build
 
 ## Run automated tests
 
-Every Beonux repo supports `make test`. It checks syntax, runs unit tests, and stages installs into a temp folder without touching your host.
+Most Beonux repos have `make check`. It runs their checks and leaves your system as it is.

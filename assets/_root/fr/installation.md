@@ -12,7 +12,7 @@ Nous conseillons 8 Go de mémoire, et nous testons avec 4 Go dans une machine vi
 
 | Matériel | Minimum | Idéal |
 | --- | --- | --- |
-| CPU | 64-bit `x86-64-v3` (Intel ; Mac Intel pas encore testés) | AMD Ryzen Zen 4 (`znver4`) |
+| CPU | `x86-64-v3`, 64 bits (Intel Haswell ou plus récent ; Mac Intel pas encore testés) | AMD Ryzen Zen 4 (`znver4`) ou Intel plus récent |
 | Mémoire | 4 Go (le minimum testé) | 8 Go ou plus |
 | Carte graphique | Intel ou AMD | Intel ou AMD |
 | Disque | 30 Go | SSD / NVMe 50 Go+ |

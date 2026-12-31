@@ -25,7 +25,7 @@ Pour les spécialistes, il y a `beonux-upgrade`. Il contrôle chaque fichier et 
 ```bash
 beonux-upgrade status
 beonux-upgrade check
-sudo beonux-upgrade update
+sudo beonux-upgrade apply
 ```
 
 Votre session active ne bouge pas avant le prochain redémarrage.
@@ -34,7 +34,7 @@ Votre session active ne bouge pas avant le prochain redémarrage.
 
 Après un redémarrage, Beonux vérifie que la nouvelle version marche avant de la garder. Si l'écran reste figé, éteignez puis rallumez le PC.
 
-Une version venue de `beonux-upgrade update` a droit à trois démarrages. S'ils échouent tous, Beonux lance l'ancienne.
+Une version venue de `beonux-upgrade apply` a droit à trois démarrages. S'ils échouent tous, Beonux lance l'ancienne.
 
 Une version venue de `beonux-update --try-once` n'a droit qu'à un démarrage. Au redémarrage suivant, l'ancienne revient. Pour garder la nouvelle, lancez `beonux-update --keep`.
 

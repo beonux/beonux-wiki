@@ -14,7 +14,7 @@ name: "Beonux Wiki"
 short_name: "Beonux Wiki"
 version_label: "v0.0.1"
 author: "Projet Beonux"
-label_version: "Notes de version Beonux OS 0.0.1"
+label_version: "Notes de version Beonux 0.0.1"
 label_skip: "Aller au contenu"
 label_menu: "Menu"
 label_nav: "Navigation"
@@ -79,7 +79,7 @@ side_security: "Sécurité et SSH"
 side_trouble: "Dépannage"
 side_build: "Compiler les sources"
 side_changes: "Notes de version"
-footer_note: "Beonux OS allie vitesse CachyOS, mises à jour A/B sûres, fenêtres défilantes et IA locale."
+footer_note: "Beonux allie vitesse CachyOS, mises à jour A/B sûres, fenêtres défilantes et IA locale."
 copyright: "Code sous licence MIT ou Apache-2.0."
 screenshot_alt: "Un ordinateur portable et un grand écran côte à côte, tous deux sous Beonux"
 issues_href: "https://github.com/beonux/beonux-wiki/issues"
@@ -112,7 +112,7 @@ cur_trouble: ""
 cur_build: ""
 cur_changes: ""
 title: "IA locale et recherche | Beonux Wiki"
-description: "Trouvez vos applis avec Super + Espace, obtenez des idées de commandes et activez un assistant local qui reste sur votre PC."
+description: "Trouvez vos apps avec Super + Espace, obtenez des idées de commandes et activez un assistant local qui reste sur votre PC."
 keywords: "beonux-assist, beonux-search, sqlite fts5, qwen2.5"
 translation_key: "ai-search"
 headline: "Demandez et trouvez, sur votre PC"
@@ -136,10 +136,10 @@ changefreq: "weekly"
 layout: "doc"
 related_1_href: "/fr/installation/"
 related_1_label: "Installer Beonux"
-related_2_href: "/fr/changelog/"
-related_2_label: "Notes de version"
-related_3_href: "/fr/quickstart/"
-related_3_label: "Premiers pas"
+related_2_href: "/fr/quickstart/"
+related_2_label: "Premiers pas"
+related_3_href: "/fr/changelog/"
+related_3_label: "Notes de version"
 ---
 
 ## Activer le modèle local
@@ -153,7 +153,7 @@ beonux-assist setup
 systemctl --user status beonux-ai.service
 ```
 
-Cliquez aussi sur **Set Up Local Offline AI** dans le menu, quand vous démarrez depuis la clé USB. Même sans modèle, `beonux-assist` répond déjà aux questions clés sur Beonux.
+Cliquez aussi sur **Configurer Beonux AI** dans le lanceur, quand vous démarrez depuis la clé USB. Même sans modèle, `beonux-assist` répond déjà aux questions clés sur Beonux.
 
 Le modèle tourne sous votre compte, et non comme un service du système. Il n’a aucun port réseau : les autres ordinateurs ne peuvent pas l’atteindre. Il répond par un seul fichier privé, dans un dossier que seul votre compte peut ouvrir.
 
@@ -161,7 +161,7 @@ Cinq minutes après votre dernière question, le modèle quitte la mémoire. La 
 
 ## Demander avec Super + Espace
 
-Appuyez sur **Super + Espace** sur le bureau. Tapez le nom d'une appli pour l'ouvrir. Commencez par `?` pour poser une question à votre assistant local.
+Appuyez sur **Super + Espace** sur le bureau. Tapez le nom d'une app pour l'ouvrir. Commencez par `?` pour poser une question à votre assistant local.
 
 Le même `?` trouve aussi vos fichiers, si vous l'autorisez. Ouvrez Paramètres système, puis **Beonux AI**, et activez **Lire vos fichiers**. Avant cela, aucun fichier n'est lu.
 
