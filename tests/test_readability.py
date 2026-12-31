@@ -219,12 +219,26 @@ class TestReport(unittest.TestCase):
         self.assertTrue(report.is_file())
         self.assertEqual(self.run_main("--no-fail")[0], 0)
 
+    def test_a_kept_report_that_is_out_of_date_fails(self) -> None:
+        """The test used to write the report again itself, so nobody saw an old one. Pixels differ between computers, and do not count."""
+        self.write("", page(f"<p>{EASY}</p>"))
+        report = self.site.parent / "report.md"
+        self.run_main("--baseline", str(report))
+        kept = report.read_text(encoding="utf-8")
+        report.write_text(kept.replace("| n/a |", "| y=1..2 |"), encoding="utf-8")
+        self.assertEqual(self.run_main("--kept", str(report))[0], 0)
+        self.write("", page(f"<p>{EASY} One more.</p>"))
+        status, text = self.run_main("--kept", str(report))
+        self.assertEqual(status, 1)
+        self.assertIn("report.md is out of date for: /. Run: make quality", text)
+        self.assertIn("y=1..2", report.read_text(encoding="utf-8"))
+
     def test_the_kept_report_names_every_page_of_this_website(self) -> None:
         """It said 26 pages while there were 64, because nobody wrote it again."""
         rows = re.findall(r"^\| `(/\S*)`", (ROOT / "docs/QUALITY-BASELINE.md").read_text(encoding="utf-8"), re.MULTILINE)
         pages = [path.relative_to(ROOT / "content").with_suffix("") for path in (ROOT / "content").rglob("*.md")]
         routes = [f"/{page.parent if page.name == 'index' else page}/".replace("/./", "/") for page in pages]
-        again = "after a new page: python3 scripts/check-readability-and-layout.py --baseline docs/QUALITY-BASELINE.md"
+        again = "after a new page: make quality"
         self.assertEqual(sorted(rows), sorted(routes), again)
 
     def test_a_site_that_was_not_built_is_reported(self) -> None:

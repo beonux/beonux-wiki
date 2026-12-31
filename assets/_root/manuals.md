@@ -12,6 +12,7 @@
 - [Video Player](/manuals/video/). Resume films where you left off, and adjust the playback speed.
 - [Audio Player](/manuals/music/). Put your songs into Music, find any of them in a few letters, and play.
 - [Terminal](/manuals/terminal/). Type commands, see at once which one failed, and run it again.
+- [Beonux AI](/manuals/ai/). Ask a question without the internet. It stays off until you set it up.
 - [Mac app](/manuals/mac/). Put Beonux beside macOS. In preparation.
 
 ## Updates and repair

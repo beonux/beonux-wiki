@@ -42,8 +42,9 @@ integration, the checks GitHub runs.
 `content/` holds the English pages, and `content/fr/` the French ones under the
 same names. `data/manuals.toml` names the manual of each app and part, with the
 commit it was read from. `tools/manuals.py` copies them word for word, so a
-manual is corrected in its own repository. CI asks on every push whether a
-newer one exists, and fails when it does.
+manual is corrected in its own repository. There, `<!-- not yet -->` on a line or
+on a heading keeps that part out, until a finished image has shown it. CI asks
+on every push whether a newer one exists, and fails when it does.
 
 `data/keys.toml` and `data/image.toml` list the shortcuts and the files that the
 pages name. `make check` compares the pages with them, and CI compares them with

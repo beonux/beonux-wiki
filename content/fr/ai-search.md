@@ -134,12 +134,12 @@ edit_href: "https://github.com/beonux/beonux-wiki/blob/main/content/fr/ai-search
 schema: "page"
 changefreq: "weekly"
 layout: "doc"
-related_1_href: "/fr/installation/"
-related_1_label: "Installer Beonux"
-related_2_href: "/fr/quickstart/"
-related_2_label: "Premiers pas"
-related_3_href: "/fr/changelog/"
-related_3_label: "Notes de version"
+related_1_href: "/fr/manuals/ai/"
+related_1_label: "Beonux AI"
+related_2_href: "/fr/installation/"
+related_2_label: "Installer Beonux"
+related_3_href: "/fr/quickstart/"
+related_3_label: "Premiers pas"
 ---
 
 ## Activer le modèle local

@@ -152,6 +152,7 @@ Le texte de ces pages est en anglais.
 - [Lecteur vidéo](/fr/manuals/video/). Reprenez un film où vous l’avez laissé et réglez sa vitesse.
 - [Lecteur audio](/fr/manuals/music/). Déposez vos morceaux dans Musique, retrouvez-les en quelques lettres et écoutez.
 - [Terminal](/fr/manuals/terminal/). Tapez vos commandes, voyez tout de suite celle qui a échoué et relancez-la.
+- [Beonux AI](/fr/manuals/ai/). Posez une question sans internet. Il reste éteint tant que vous ne l’installez pas.
 - [App Mac](/fr/manuals/mac/). Placez Beonux à côté de macOS. En préparation.
 
 ## Mises à jour et réparation

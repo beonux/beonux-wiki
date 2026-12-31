@@ -17,8 +17,9 @@ All notable changes to this project will be documented in this file.
 - Measure the complexity of the JavaScript in `make check`, with the limits of the Python code, and split the long functions.
 - Read every command on every page of the documentation in `make check`, not only on four pages, and hold the licence of every file in CI.
 - Keep the texts of the two licences that some manuals have in `LICENSES/`.
-- Twenty-one manuals, among them those of the desktop, the window manager, the icons, the Mac app, the updates and the list of parts. The quality report has to name every page.
-- Give the manuals of our own apps and parts a page each, word for word from their repositories. CI says when one is newer there.
+- Twenty-two manuals, among them those of the desktop, Beonux AI, the window manager, the icons, the Mac app, the updates and the list of parts. The quality report has to name every page.
+- `make test` no longer writes the quality report again. It fails when the report is out of date, and `make quality` writes it.
+- Give the manuals of our own apps and parts a page each, word for word from their repositories. CI says when one is newer there. A line or section with the mark `<!-- not yet -->` stays out until a finished image has shown it.
 - Show one row of ten windows through both computers of the opening. It glides to its end and back without a stop, each new window opens with a small pop, and the computers are larger.
 - Stand every page on a plain ground. The picture behind them had no maker whom we know.
 - Search as in Beonux: Ctrl + K, Command + K or the field at the top open the launcher, the best place is chosen, and Enter opens it. Answers still come from these pages, in your browser.

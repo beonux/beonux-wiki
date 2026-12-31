@@ -136,12 +136,12 @@ edit_href: "https://github.com/beonux/beonux-wiki/blob/main/content/security.md"
 schema: "page"
 changefreq: "weekly"
 layout: "doc"
-related_1_href: "/ai-search/"
-related_1_label: "Local AI and search"
-related_2_href: "/changelog/"
-related_2_label: "Release notes"
-related_3_href: "/manuals/plymouth/"
-related_3_label: "Beonux Plymouth"
+related_1_href: "/changelog/"
+related_1_label: "Release notes"
+related_2_href: "/ai-search/"
+related_2_label: "Local AI and search"
+related_3_href: "/quickstart/"
+related_3_label: "First steps"
 ---
 
 ## Zero open network ports

@@ -1,26 +1,27 @@
 # Beonux Wiki · Readability & Layout Baseline
 
-Measured **70** built pages (35 EN, 35 FR). Failing pages: **0**.
+Measured **72** built pages (36 EN, 36 FR). Failing pages: **0**.
 
 | Route | Lang | Ease (≥60) | Max Sent (<20) | Max Para (≤4) | Open (≤50w) | Passive (≤15%) | Phone H1/Lead Fold | Status | Responsible |
 | :--- | :---: | ---: | ---: | ---: | ---: | ---: | :---: | :---: | :--- |
 | `/404/` | EN | 109.0 | 8w | 2 | 15w | 0.0% | y=203..337 | **PASS** | — |
-| `/ai-search/` | EN | 81.1 | 19w | 3 | 23w | 0.0% | y=155..391 | **PASS** | — |
+| `/ai-search/` | EN | 81.4 | 18w | 3 | 23w | 0.0% | y=155..391 | **PASS** | — |
 | `/apps/` | EN | 82.5 | 14w | 3 | 19w | 0.0% | y=155..321 | **PASS** | — |
 | `/architecture/` | EN | 89.1 | 15w | 3 | 22w | 0.0% | y=155..391 | **PASS** | — |
-| `/building/` | EN | 75.9 | 17w | 2 | 17w | 0.0% | y=155..321 | **PASS** | — |
-| `/changelog/` | EN | 108.3 | 12w | 2 | 17w | 0.0% | y=155..288 | **PASS** | — |
+| `/building/` | EN | 85.8 | 17w | 2 | 17w | 0.0% | y=155..321 | **PASS** | — |
+| `/changelog/` | EN | 108.5 | 12w | 2 | 16w | 0.0% | y=155..288 | **PASS** | — |
 | `/configuration/` | EN | 82.6 | 16w | 3 | 26w | 13.3% | y=155..391 | **PASS** | — |
 | `/fr/404/` | FR | 108.9 | 7w | 2 | 12w | 0.0% | y=203..337 | **PASS** | — |
-| `/fr/ai-search/` | FR | 86.2 | 18w | 3 | 22w | 0.0% | y=155..391 | **PASS** | — |
-| `/fr/apps/` | FR | 89.9 | 19w | 3 | 20w | 0.0% | y=155..321 | **PASS** | — |
+| `/fr/ai-search/` | FR | 85.7 | 16w | 3 | 22w | 0.0% | y=155..391 | **PASS** | — |
+| `/fr/apps/` | FR | 87.0 | 19w | 3 | 20w | 0.0% | y=155..321 | **PASS** | — |
 | `/fr/architecture/` | FR | 83.8 | 17w | 3 | 23w | 0.0% | y=155..391 | **PASS** | — |
-| `/fr/building/` | FR | 93.1 | 16w | 2 | 15w | 0.0% | y=155..321 | **PASS** | — |
-| `/fr/changelog/` | FR | 104.5 | 10w | 2 | 14w | 0.0% | y=155..321 | **PASS** | — |
-| `/fr/configuration/` | FR | 88.4 | 16w | 3 | 28w | 13.3% | y=155..424 | **PASS** | — |
-| `/fr/hardware/` | FR | 89.7 | 16w | 4 | 22w | 8.3% | y=155..353 | **PASS** | — |
+| `/fr/building/` | FR | 95.0 | 13w | 2 | 15w | 0.0% | y=155..321 | **PASS** | — |
+| `/fr/changelog/` | FR | 103.9 | 10w | 2 | 13w | 0.0% | y=155..321 | **PASS** | — |
+| `/fr/configuration/` | FR | 89.5 | 16w | 3 | 28w | 13.3% | y=155..424 | **PASS** | — |
+| `/fr/hardware/` | FR | 89.4 | 16w | 4 | 22w | 8.3% | y=155..353 | **PASS** | — |
 | `/fr/` | FR | 85.7 | 12w | 3 | 22w | 0.0% | y=156..360 | **PASS** | — |
 | `/fr/installation/` | FR | 83.3 | 18w | 4 | 16w | 1.4% | y=155..353 | **PASS** | — |
+| `/fr/manuals/ai/` | FR | 93.5 | 9w | 2 | 14w | 0.0% | y=155..321 | **PASS** | — |
 | `/fr/manuals/calculator/` | FR | 87.5 | 12w | 1 | 12w | 0.0% | y=155..288 | **PASS** | — |
 | `/fr/manuals/calendar/` | FR | 77.3 | 13w | 1 | 13w | 0.0% | y=155..321 | **PASS** | — |
 | `/fr/manuals/clock/` | FR | 88.5 | 10w | 1 | 10w | 0.0% | y=155..288 | **PASS** | — |
@@ -43,12 +44,13 @@ Measured **70** built pages (35 EN, 35 FR). Failing pages: **0**.
 | `/fr/manuals/typography/` | FR | 95.6 | 12w | 1 | 12w | 0.0% | y=155..326 | **PASS** | — |
 | `/fr/manuals/upgrade/` | FR | 79.3 | 12w | 1 | 12w | 0.0% | y=155..321 | **PASS** | — |
 | `/fr/manuals/video/` | FR | 90.1 | 11w | 1 | 11w | 0.0% | y=155..288 | **PASS** | — |
-| `/fr/quickstart/` | FR | 93.7 | 19w | 4 | 19w | 0.0% | y=155..353 | **PASS** | — |
-| `/fr/security/` | FR | 86.8 | 17w | 3 | 19w | 0.0% | y=155..353 | **PASS** | — |
-| `/fr/troubleshooting/` | FR | 83.8 | 16w | 3 | 22w | 0.0% | y=155..391 | **PASS** | — |
+| `/fr/quickstart/` | FR | 93.3 | 19w | 4 | 19w | 0.0% | y=155..353 | **PASS** | — |
+| `/fr/security/` | FR | 87.6 | 17w | 4 | 19w | 0.0% | y=155..353 | **PASS** | — |
+| `/fr/troubleshooting/` | FR | 82.2 | 16w | 3 | 22w | 0.0% | y=155..391 | **PASS** | — |
 | `/hardware/` | EN | 86.1 | 19w | 4 | 20w | 8.3% | y=155..359 | **PASS** | — |
 | `/` | EN | 86.9 | 12w | 3 | 23w | 0.0% | y=156..360 | **PASS** | — |
 | `/installation/` | EN | 87.9 | 19w | 4 | 15w | 1.5% | y=155..321 | **PASS** | — |
+| `/manuals/ai/` | EN | 85.0 | 19w | 4 | 14w | 4.3% | y=155..288 | **PASS** | — |
 | `/manuals/calculator/` | EN | 91.8 | 19w | 4 | 11w | 0.0% | y=155..288 | **PASS** | — |
 | `/manuals/calendar/` | EN | 94.2 | 19w | 4 | 13w | 6.5% | y=155..288 | **PASS** | — |
 | `/manuals/clock/` | EN | 94.8 | 17w | 4 | 11w | 3.9% | y=155..288 | **PASS** | — |
@@ -58,7 +60,7 @@ Measured **70** built pages (35 EN, 35 FR). Failing pages: **0**.
 | `/manuals/i18n/` | EN | 91.9 | 18w | 2 | 11w | 0.0% | y=155..288 | **PASS** | — |
 | `/manuals/icons/` | EN | 88.3 | 15w | 4 | 15w | 3.8% | y=155..321 | **PASS** | — |
 | `/manuals/` | EN | 112.1 | 10w | 1 | 10w | 0.0% | y=155..288 | **PASS** | — |
-| `/manuals/inventory/` | EN | 98.8 | 18w | 3 | 10w | 0.0% | y=155..326 | **PASS** | — |
+| `/manuals/inventory/` | EN | 98.0 | 18w | 4 | 10w | 0.0% | y=155..326 | **PASS** | — |
 | `/manuals/mac/` | EN | 90.0 | 19w | 3 | 6w | 5.0% | y=155..288 | **PASS** | — |
 | `/manuals/makiniri/` | EN | 88.5 | 18w | 4 | 7w | 3.0% | y=155..288 | **PASS** | — |
 | `/manuals/music/` | EN | 84.7 | 17w | 4 | 15w | 0.0% | y=155..288 | **PASS** | — |
@@ -67,10 +69,10 @@ Measured **70** built pages (35 EN, 35 FR). Failing pages: **0**.
 | `/manuals/qr/` | EN | 94.9 | 18w | 3 | 13w | 5.9% | y=155..288 | **PASS** | — |
 | `/manuals/recovery/` | EN | 91.8 | 18w | 4 | 12w | 6.7% | y=155..288 | **PASS** | — |
 | `/manuals/shell/` | EN | 91.5 | 19w | 4 | 8w | 2.9% | y=155..326 | **PASS** | — |
-| `/manuals/terminal/` | EN | 92.4 | 19w | 4 | 12w | 0.0% | y=155..288 | **PASS** | — |
+| `/manuals/terminal/` | EN | 92.7 | 19w | 4 | 12w | 1.8% | y=155..288 | **PASS** | — |
 | `/manuals/typography/` | EN | 94.6 | 17w | 3 | 13w | 12.5% | y=155..326 | **PASS** | — |
 | `/manuals/upgrade/` | EN | 89.5 | 18w | 3 | 12w | 0.0% | y=155..288 | **PASS** | — |
 | `/manuals/video/` | EN | 88.1 | 18w | 4 | 11w | 4.5% | y=155..288 | **PASS** | — |
 | `/quickstart/` | EN | 90.5 | 17w | 4 | 16w | 0.0% | y=155..321 | **PASS** | — |
-| `/security/` | EN | 74.1 | 17w | 3 | 20w | 0.0% | y=155..353 | **PASS** | — |
+| `/security/` | EN | 75.5 | 17w | 3 | 20w | 0.0% | y=155..353 | **PASS** | — |
 | `/troubleshooting/` | EN | 84.9 | 19w | 3 | 19w | 0.0% | y=155..359 | **PASS** | — |

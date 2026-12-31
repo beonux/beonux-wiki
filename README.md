@@ -224,6 +224,7 @@ make build      # write the site into public/
 make check      # check the sources, without a browser
 make test       # check, run the tests, build and check every page
 make coverage   # fail when a line of a program is not run by a test
+make quality    # write the quality report again, after a change of the words
 ```
 
 Shell scripts and the programs in `scripts/browser/` are not measured by `make coverage`.

@@ -141,6 +141,23 @@ class TestManuals(unittest.TestCase):
         with self.assertRaisesRegex(SystemExit, "pan is not in data/manuals.toml"):
             tool.take(self.root, "pan", "bbbbbbb")
 
+    def test_what_is_not_yet_in_beonux_stays_out(self) -> None:
+        """The mark hides its line, or its whole section, with code that looks like a heading. Nothing of it is kept here."""
+        secret = "## Whistle <!-- not yet -->\n\n```sh\n## loud\n```\n\nIt whistles.\n\n"
+        row = "| Whistle <!-- not yet --> | loud |\n"
+        text = MANUAL.replace("## Use", f"{secret}{row}## Use")
+        self.answers(contents=text.encode(), commits=json.dumps({"sha": NEWER}).encode())
+        tool.take(self.root, "kettle", "main")
+        self.assertEqual(
+            (self.root / "data/manuals/kettle.md").read_text(encoding="utf-8"), MANUAL.replace("## Use", f"{row}## Use").replace(row, "")
+        )
+        kettle = tomllib.loads((self.root / "data/manuals.toml").read_text(encoding="utf-8"))["manuals"]["kettle"]
+        self.assertEqual((kettle["file"], kettle["copy"]), (tool.number(text.encode()), tool.number(MANUAL.encode())))
+        tool.write(self.root)
+        self.answers(contents=MANUAL.encode(), commits=json.dumps({"sha": NEWER}).encode())
+        tool.take(self.root, "kettle", "main")
+        self.assertNotIn("copy", (self.root / "data/manuals.toml").read_text(encoding="utf-8"))
+
     def test_a_question_to_github_is_signed_only_in_ci(self) -> None:
         """Elsewhere GitHub answers too, only less often."""
         for given, sent in (("made-up", "Bearer made-up"), ("", None)):

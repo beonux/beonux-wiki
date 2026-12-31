@@ -62,7 +62,7 @@ test: check
 		test -f public/llms.txt && \
 		test -f public/sitemap.xml && \
 		test -f public/robots.txt && \
-		python3 scripts/check-readability-and-layout.py --public public --baseline docs/QUALITY-BASELINE.md && \
+		python3 scripts/check-readability-and-layout.py --public public --kept docs/QUALITY-BASELINE.md && \
 		python3 scripts/check_touch.py public && \
 		python3 scripts/check_fit.py public && \
 		echo "[test] ssg full build and EN/FR readability + browser gate verified (docs.beonux.com)."; \
@@ -73,6 +73,11 @@ test: check
 .PHONY: live-pictures
 live-pictures: build
 	@python3 tools/live_pictures.py public
+
+# Write the report on every page again, after a change of its words.
+.PHONY: quality
+quality: build
+	@python3 scripts/check-readability-and-layout.py --public public --baseline docs/QUALITY-BASELINE.md
 
 clean:
 	@rm -rf public

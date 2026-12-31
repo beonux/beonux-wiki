@@ -4,6 +4,9 @@
 The manual lives in the repository of its program, as docs/USER-MANUAL.md. `data/manuals/` holds a copy, word for
 word, and `data/manuals.toml` says from which commit it comes and which number Git gives the file.
 
+A manual may describe what no finished Beonux has shown yet. Its repository puts `<!-- not yet -->` on such a line, or
+on the heading of such a section. The copy leaves that out until the mark is gone there.
+
     python3 tools/manuals.py                     # write content/manuals and content/fr/manuals, as every build does
     python3 tools/manuals.py ask                 # ask GitHub whether a manual is newer, gone, or on no branch
     python3 tools/manuals.py take NAME COMMIT    # take the manual of that commit
@@ -25,6 +28,7 @@ from posixpath import normpath
 ROOT = Path(__file__).resolve().parents[1]
 PLACE = "docs/USER-MANUAL.md"
 ASK = "https://api.github.com/repos/beonux/beonux-{}/{}"
+LATER = "<!-- not yet -->"
 COMMENT = re.compile(r"\A(?:<!--.*?-->\s*)+", re.DOTALL)
 TITLE = re.compile(r"\A\s*# .+\n+")
 FENCE = re.compile(r"^```.*?^```", re.DOTALL | re.MULTILINE)
@@ -53,6 +57,18 @@ WORDS = {
 def number(content):
     """The number that Git gives to a file with this content."""
     return hashlib.sha1(b"blob %d\0" % len(content) + content, usedforsecurity=False).hexdigest()
+
+
+def shown(text):
+    """The manual without what carries the mark: a line, or a section whose heading has it."""
+    kept, hidden, code = [], False, False
+    for line in text.splitlines(keepends=True):
+        code ^= line.startswith("```")
+        if not code and line.startswith("## "):
+            hidden = LATER in line
+        if not hidden and LATER not in line:
+            kept.append(line)
+    return "".join(kept)
 
 
 def slug(heading):
@@ -120,7 +136,7 @@ def write(root):
     copies = {path.stem for path in (root / "data/manuals").glob("*.md")}
     faults = [f"data/manuals: {name}.md and data/manuals.toml do not go together" for name in sorted(copies ^ set(listed))]
     for name in sorted(copies & set(listed)):
-        if number((root / f"data/manuals/{name}.md").read_bytes()) != listed[name]["file"]:
+        if number((root / f"data/manuals/{name}.md").read_bytes()) != listed[name].get("copy", listed[name]["file"]):
             faults.append(f"data/manuals/{name}.md was changed here. Change it in its own repository, and take it again")
     if faults:
         raise SystemExit("\n".join(faults))
@@ -184,8 +200,10 @@ def take(root, name, commit):
     if not mark:
         raise SystemExit(f"{name} is not in data/manuals.toml. Add it there with its English and French names first")
     after = re.sub(r'^commit = ".*"$', f'commit = "{full}"', after, count=1, flags=re.MULTILINE)
-    after = re.sub(r'^file = ".*"$', f'file = "{number(content)}"', after, count=1, flags=re.MULTILINE)
-    (root / f"data/manuals/{name}.md").write_bytes(content)
+    copy = shown(content.decode()).encode()
+    numbers = f'file = "{number(content)}"\n' + f'copy = "{number(copy)}"\n' * (copy != content)
+    after = re.sub(r'^file = ".*"\n(copy = ".*"\n)?', numbers, after, count=1, flags=re.MULTILINE)
+    (root / f"data/manuals/{name}.md").write_bytes(copy)
     listing.write_text(before + mark + after, encoding="utf-8")
     print(f"[manuals] {name} is the one of {full[:7]} now.")
 

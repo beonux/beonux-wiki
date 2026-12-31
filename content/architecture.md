@@ -138,8 +138,8 @@ related_1_href: "/manuals/upgrade/"
 related_1_label: "Updates"
 related_2_href: "/building/"
 related_2_label: "Build from source"
-related_3_href: "/changelog/"
-related_3_label: "Release notes"
+related_3_href: "/troubleshooting/"
+related_3_label: "Fix common issues"
 ---
 
 ## How the disk splits data

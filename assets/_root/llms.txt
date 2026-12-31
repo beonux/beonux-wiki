@@ -30,6 +30,7 @@ Official Beonux documentation served at https://docs.beonux.com. Every link belo
 
 ## Manuals
 
+- [Beonux AI](manuals/ai.md): Ask a question without the internet. It stays off until you set it up.
 - [Calculator](manuals/calculator.md): Type an entire calculation and see the answer as you go.
 - [Calendar](manuals/calendar.md): Plan your days, set recurring events, and keep it all on this computer.
 - [Clock](manuals/clock.md): Follow the time in other cities, set alarms, and time anything.

@@ -1,5 +1,6 @@
 # The manuals of our own apps and parts. Each one is docs/USER-MANUAL.md of its repository, word for word.
 # To take a newer one: python3 tools/manuals.py take NAME COMMIT. To look for newer ones: python3 tools/manuals.py ask.
+# `file` is the number of the manual there. `copy` is the number of what stands here, when a part of it waits for its image.
 # The order here is the order on the page.
 branch = "night/2026-12-31"
 
@@ -52,6 +53,13 @@ commit = "e39b222168307a47b0c86ecb5cdc519a1adbf8a6"
 file = "2c9c03e567b55b3dcfa8555e43f0a9faaee249c5"
 en = ["Terminal", "Type commands, see at once which one failed, and run it again."]
 fr = ["Terminal", "Tapez vos commandes, voyez tout de suite celle qui a échoué et relancez-la."]
+
+[manuals.ai]
+commit = "bf2d3e6d2569c04893c5ffa5c6c518b5c6ea1eca"
+file = "d8d5b1f568b35a422e3f3aa6d1cc007fd3a9af9e"
+copy = "a3d6a62b24dd893467c97cd01c0ddca3248ec452"
+en = ["Beonux AI", "Ask a question without the internet. It stays off until you set it up."]
+fr = ["Beonux AI", "Posez une question sans internet. Il reste éteint tant que vous ne l’installez pas."]
 
 [manuals.mac]
 commit = "0ff40419c3574e7710719a443a5a69a2488ab718"
