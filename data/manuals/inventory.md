@@ -77,7 +77,7 @@ beonux-inventory --file inventory.json wifi
 
 ## Ask from a program
 
-Start it once without a word. Then write one question on each line, and read one line for each. It ends when you close its input.
+Start it once without a word. Then write one question on each line, and read one line for each. It ends when you close its input. A line with damaged letters gets its answer too, most often `"found":0`.
 
 ```sh
 printf 'wifi\nfonts\n' | beonux-inventory --most 8
@@ -89,6 +89,8 @@ printf 'wifi\nfonts\n' | beonux-inventory --most 8
 | :--- | :--- |
 | `No such file or directory` | This computer has no list, for example because it does not run Beonux. Name one with `--file` |
 | `something is missing behind it` | The option needs a value, such as `--most 3` |
+| `--language takes en or fr` | There is no list in another language yet |
+| `this is not UTF-8 text` | A word of your call has damaged letters. Type it again |
 | Another message with the name of a file | The list is damaged or of another format. It is refused as a whole, so you never get half an answer |
 
 The program ends with 1 in these cases. It ends with 0 when it answered, also when it found nothing.

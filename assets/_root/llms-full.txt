@@ -1355,7 +1355,7 @@ beonux-inventory --file inventory.json wifi
 
 ## Ask from a program
 
-Start it once without a word. Then write one question on each line, and read one line for each. It ends when you close its input.
+Start it once without a word. Then write one question on each line, and read one line for each. It ends when you close its input. A line with damaged letters gets its answer too, most often `"found":0`.
 
 ```sh
 printf 'wifi\nfonts\n' | beonux-inventory --most 8
@@ -1367,6 +1367,8 @@ printf 'wifi\nfonts\n' | beonux-inventory --most 8
 | :--- | :--- |
 | `No such file or directory` | This computer has no list, for example because it does not run Beonux. Name one with `--file` |
 | `something is missing behind it` | The option needs a value, such as `--most 3` |
+| `--language takes en or fr` | There is no list in another language yet |
+| `this is not UTF-8 text` | A word of your call has damaged letters. Type it again |
 | Another message with the name of a file | The list is damaged or of another format. It is refused as a whole, so you never get half an answer |
 
 The program ends with 1 in these cases. It ends with 0 when it answered, also when it found nothing.
@@ -2098,12 +2100,12 @@ Beonux Terminal uses no network. A program can put text on the clipboard, but it
 
 ## Write a page
 
-You need what [the README](https://github.com/beonux/beonux-typography/blob/f52370398367673ec16b8b1feb48cebbe1f373c9/README.md#requirements) names. Then:
+You need what [the README](https://github.com/beonux/beonux-typography/blob/092aa51b69661dd283648067998ca21211420a77/README.md#requirements) names. Then:
 
 1. Open the page in `pages/en`. The first lines, up to `---`, are its title, description, name in the menu, headline and first sentence.
 2. Write below them. A heading begins with `## `.
 3. Make the same change in `pages/fr`. Both need the same headings.
-4. Run `make preview` and look at http://127.0.0.1:8790/.
+4. Run `make preview` and look at `http://127.0.0.1:8790/`.
 5. Run `make check scripts`.
 
 | `make check` says | It means |
@@ -2126,7 +2128,7 @@ They are in `_layouts/styles.css`. Afterwards run `python3 tools/facts.py` and `
 
 ## Change a font
 
-We make the fonts in [beonux-fonts](https://github.com/beonux/beonux-fonts), never here. Copy them from a commit whose checks are green, run `tools/small_fonts.py` as [DEVELOPMENT.md](https://github.com/beonux/beonux-typography/blob/f52370398367673ec16b8b1feb48cebbe1f373c9/DEVELOPMENT.md) shows, and commit both.
+We make the fonts in [beonux-fonts](https://github.com/beonux/beonux-fonts), never here. Copy them from a commit whose checks are green, run `tools/small_fonts.py` as [DEVELOPMENT.md](https://github.com/beonux/beonux-typography/blob/092aa51b69661dd283648067998ca21211420a77/DEVELOPMENT.md) shows, and commit both.
 
 # Updates
 

@@ -102,8 +102,8 @@ en = ["qrc", "Turn text or a Wi-Fi password into a QR code for a phone."]
 fr = ["qrc", "Transformez un texte ou un mot de passe Wi-Fi en code QR pour un téléphone."]
 
 [manuals.inventory]
-commit = "c4c83cc1fa79aa50ad53b5480efa3e751c77680f"
-file = "adbce99877c17ceb8636ede550cdf3f8cc60dc81"
+commit = "37b4d25cc1d49dc9619a1368d53bf53c287367f9"
+file = "de70fd0b9a0d483dd9cd22b6dd605ca1162066dc"
 en = ["See what Beonux is made of", "Find any part, its licence and where it comes from."]
 fr = ["Découvrez de quoi Beonux est fait", "Trouvez chaque composant, sa licence et son origine."]
 
