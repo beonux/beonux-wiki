@@ -120,7 +120,7 @@ lead: "Beonux est un bureau Linux dont les fenêtres forment une longue rangée.
 cta_primary: "Installer Beonux"
 cta_secondary: "Revenir en arrière"
 row_suffix: "-fr"
-machines_label: "Illustration : un portable avec un grand écran à sa droite, tous deux avec Beonux. Une seule rangée de fenêtres traverse les deux : une liste, le lecteur audio et un film qui commence sur le portable et se poursuit au bord du grand écran. Option, Commande et flèche droite déplacent la rangée, et le film se pose en entier sur le grand écran. Les Paramètres système s’ouvrent à côté. Option, Commande et flèche gauche ramènent la rangée."
+machines_label: "Illustration : un portable avec un grand écran à sa droite, tous deux avec Beonux. Une seule rangée de dix fenêtres traverse les deux. Elle commence par une liste, le lecteur audio, un film et un calendrier. Suivent des photos, un programme, une calculatrice, un dossier et les Paramètres système. La rangée glisse jusqu’au bout tant qu’on tient Option, Commande et flèche droite. Chaque nouvelle fenêtre s’ouvre sur le grand écran. Avec la flèche gauche, la rangée revient."
 pause_motion: "Mettre les images animées en pause"
 apps_note: "De vraies fenêtres de Beonux, avec des photos et des morceaux d’exemple."
 hero_meta: "La version 0.0.1 n'est pas encore sortie · Pour PC et Mac Intel · En anglais et en français"
