@@ -163,6 +163,9 @@
 }
 .prose th { color: var(--ink); font-weight: 600; border-bottom-color: var(--line); }
 .prose td { color: var(--ink-soft); }
+/* A link in a cell answers a finger on the whole height of its row. The line of text stays where it is. */
+.prose td:has(> a:only-child) { height: 44px; }
+.prose td > a:only-child { padding-block: 14px; }
 .ssg-table-scroll, [tabindex]:not([tabindex="-1"]) { scroll-margin-top: calc(var(--masthead-h) + var(--space-s)); }
 .prose .tabs > *, .prose .tab-panel > *, .prose .code-wrap > *, .prose .callout > * { margin-top: 0; }
 .prose .callout > * + * { margin-top: var(--space-3xs); }
