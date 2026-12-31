@@ -28,7 +28,8 @@ check: manuals
 	@python3 scripts/check-readme.py
 	@python3 scripts/check-name.py
 	@python3 scripts/check_names.py
-	@python3 -I scripts/check_links.py --except content --except assets/_root
+	@# A copied manual leads to the files of its own repository. `tools/manuals.py ask` looks for them there, in CI.
+	@python3 -I scripts/check_links.py --except content --except assets/_root --except data/manuals
 	@python3 -I scripts/check_form.py --except content --except assets --except faq
 	@python3 -I scripts/check_spelling.py
 	@python3 -I scripts/check_complexity.py

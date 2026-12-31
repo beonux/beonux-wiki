@@ -152,10 +152,20 @@ def news_of(name, manual, branch):
     return "" if there == manual["file"] else f"{name}: a newer manual is on {branch}"
 
 
+def lost_links(root, name, commit):
+    """The files that a manual names and its repository does not have at that commit."""
+    tree = json.loads(fetch(name, f"git/trees/{commit}?recursive=1"))["tree"]
+    links = RELATIVE.findall(FENCE.sub("", (root / f"data/manuals/{name}.md").read_text(encoding="utf-8")))
+    named = {normpath("docs/" + link.partition("#")[0]) for _, link in links}
+    return [f"{name}: the manual links to {path}, which is not there" for path in sorted(named - {entry["path"] for entry in tree})]
+
+
 def ask(root):
-    """Name every manual that is no longer the one of its repository."""
+    """Name every manual that is no longer the one of its repository, and every link in one that leads nowhere."""
     listed = tomllib.loads((root / "data/manuals.toml").read_text(encoding="utf-8"))
-    if news := [line for name, manual in listed["manuals"].items() if (line := news_of(name, manual, listed["branch"]))]:
+    news = [line for name, manual in listed["manuals"].items() if (line := news_of(name, manual, listed["branch"]))]
+    news += [line for name, manual in listed["manuals"].items() for line in lost_links(root, name, manual["commit"])]
+    if news:
         raise SystemExit("\n".join(news))
     print(f"[manuals] {len(listed['manuals'])} manuals are the newest ones.")
 

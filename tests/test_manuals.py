@@ -45,6 +45,9 @@ fr = ["Bouilloire", "Fait bouillir l’eau."]
 FRAME = '---\nlanguage: "{}"\nlabel_edit: "Edit"\ntitle: "Manuals"\n---\nText.\n'
 
 
+TREE = {"tree": [{"path": "SECURITY.md"}, {"path": "docs/HOW.md"}]}
+
+
 class TestManuals(unittest.TestCase):
     """Each test works on a small handbook with one manual."""
 
@@ -104,9 +107,15 @@ class TestManuals(unittest.TestCase):
 
     def test_a_manual_that_is_the_newest_one_passes(self) -> None:
         """The branch went on, and the file is still the same."""
-        self.answers(compare={"status": "ahead"}, contents={"sha": tool.number(MANUAL.encode())})
+        self.answers(compare={"status": "ahead"}, contents={"sha": tool.number(MANUAL.encode())}, git=TREE)
         tool.ask(self.root)
         self.assertIn("1 manuals are the newest ones", self.said.getvalue())
+
+    def test_a_link_in_a_manual_that_leads_nowhere_is_named(self) -> None:
+        """The file is looked for in the repository of the manual, at its commit."""
+        self.answers(compare={"status": "ahead"}, contents={"sha": tool.number(MANUAL.encode())}, git={"tree": TREE["tree"][:1]})
+        with self.assertRaisesRegex(SystemExit, r"^kettle: the manual links to docs/HOW.md, which is not there$"):
+            tool.ask(self.root)
 
     def test_an_old_or_lost_manual_is_named(self) -> None:
         """A newer file, a commit that is on no branch, and a file that is gone are three different faults."""
@@ -116,7 +125,7 @@ class TestManuals(unittest.TestCase):
             ({"compare": {"status": "identical"}, "contents": 404}, "kettle: GitHub answers 404"),
         ):
             with self.subTest(words=words):
-                self.answers(**given)
+                self.answers(git=TREE, **given)
                 with self.assertRaisesRegex(SystemExit, words):
                     tool.ask(self.root)
 
