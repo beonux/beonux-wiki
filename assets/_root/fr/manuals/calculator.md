@@ -1,6 +1,6 @@
 # Calculatrice
 
-> Calcule une opération entière pendant que vous la tapez, sans arrondir en route.
+> Tapez toute l’opération et voyez le résultat au fur et à mesure.
 
 Type a whole sum and read the answer while you type.
 

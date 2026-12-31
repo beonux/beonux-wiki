@@ -1,6 +1,6 @@
 # Updates
 
-> Gets a new version of Beonux, lets you try it, and keeps it or goes back.
+> Try a new version of Beonux, then keep it or go back.
 
 An update puts a new version of Beonux beside the one you use. You try it, and then you keep it or go back. Your files stay as they are.
 

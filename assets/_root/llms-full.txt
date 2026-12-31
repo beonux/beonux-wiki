@@ -290,25 +290,32 @@ iwctl station wlan0 connect "YourNetwork"
 
 ## Apps
 
-- [Calculator](/manuals/calculator/). Works out a whole sum as you type it, and does not round on the way.
-- [Calendar](/manuals/calendar/). Keeps your days and events on this computer.
-- [Clock](/manuals/clock/). Shows the time around the world, with alarms, timers and a stopwatch.
-- [Preview](/manuals/preview/). Shows pictures and PDF files.
-- [Video Player](/manuals/video/). Plays films and clips.
-- [Audio Player](/manuals/music/). Plays the music on this computer.
-- [Terminal](/manuals/terminal/). Takes the commands that you type.
+- [Get around your desktop](/manuals/shell/). Navigate apps, manage your windows, and master shortcuts.
+- [Calculator](/manuals/calculator/). Type an entire calculation and see the answer as you go.
+- [Calendar](/manuals/calendar/). Plan your days, set recurring events, and keep it all on this computer.
+- [Clock](/manuals/clock/). Follow the time in other cities, set alarms, and time anything.
+- [Preview](/manuals/preview/). Open pictures and PDF files, zoom in, and find words.
+- [Video Player](/manuals/video/). Resume films where you left off, and adjust the playback speed.
+- [Audio Player](/manuals/music/). Put your songs into Music, find any of them in a few letters, and play.
+- [Terminal](/manuals/terminal/). Type commands, see at once which one failed, and run it again.
+- [Mac app](/manuals/mac/). Put Beonux beside macOS. In preparation.
 
 ## Updates and repair
 
-- [Updates](/manuals/upgrade/). Gets a new version of Beonux, lets you try it, and keeps it or goes back.
-- [Recovery](/manuals/recovery/). Looks at a Beonux that does not start, and repairs it.
+- [Updates](/manuals/upgrade/). Try a new version of Beonux, then keep it or go back.
+- [Recovery](/manuals/recovery/). See what is wrong when Beonux does not start, and repair it.
 
 ## Parts
 
-- [Beonux Fonts](/manuals/fonts/). Beonux Sans, its cut for the terminal, and letters for other languages, symbols and emoji.
-- [Beonux Plymouth](/manuals/plymouth/). The picture your computer shows while it starts.
-- [qrc](/manuals/qr/). Writes a text as a QR code, in the terminal.
-- [Beonux i18n](/manuals/i18n/). Finds faults in English texts and their French.
+- [Window manager](/manuals/makiniri/). Arrange your windows and move between them.
+- [Beonux Fonts](/manuals/fonts/). Choose a font for reading, titles or code, on Linux, macOS or Windows.
+- [Make your icons yours](/manuals/icons/). Pick a colour, switch between light and dark, and carry them to any Linux system.
+- [Beonux Plymouth](/manuals/plymouth/). Choose what your computer shows while it starts, in light or dark.
+- [qrc](/manuals/qr/). Turn text or a Wi-Fi password into a QR code for a phone.
+- [See what Beonux is made of](/manuals/inventory/). Find any part, its licence and where it comes from.
+- [Beonux i18n](/manuals/i18n/). Check your French texts against the English before your readers do.
+- [Build apps for Beonux](/manuals/common/). Start with the same controls, colours, and security that power our own.
+- [Decide updates safely](/manuals/decisions/). Ask which version is newer, what to keep and when to go back.
 
 # Update. Change your mind. Go back.
 
@@ -538,7 +545,7 @@ Every Beonux repo starts at `0.0.1` and steps up by `0.0.1` (`0.0.999` moves to 
 
 # Calculator
 
-> Works out a whole sum as you type it, and does not round on the way.
+> Type an entire calculation and see the answer as you go.
 
 Type a whole sum and read the answer while you type.
 
@@ -620,7 +627,7 @@ Ctrl and H shows the sums of this window. Press one to use it again. They are go
 
 # Calendar
 
-> Keeps your days and events on this computer.
+> Plan your days, set recurring events, and keep it all on this computer.
 
 Calendar shows what is on your days. Everything stays on this computer. It has no reminders in 0.0.1: the alarms of [Clock](https://github.com/beonux/beonux-clock) ring.
 
@@ -684,7 +691,7 @@ A file may have 32 MB and 50,000 events. An event that repeats is shown at most 
 
 # Clock
 
-> Shows the time around the world, with alarms, timers and a stopwatch.
+> Follow the time in other cities, set alarms, and time anything.
 
 Clock has four pages: World, Alarms, Stopwatch and Timers. Everything stays on your computer.
 
@@ -796,9 +803,241 @@ There is room for 99 alarms, 99 timers and 99 cities. A name has at most 60 lett
 
 `TZ=Asia/Tokyo` lets the program take another zone for that of the computer. `TZDIR` names another folder of time zones, and `XDG_STATE_HOME` another place for the file.
 
+# Build apps for Beonux
+
+> Start with the same controls, colours, and security that power our own.
+
+This manual is for people who build an app. beonux-common is the code that the apps of Beonux share, in Rust. It runs on other Linux desktops too.
+
+| Crate | What it gives you | It needs |
+| :--- | :--- | :--- |
+| `beonux-common` | A lock for the process that reads a file, a way to its window, and lists of numbers and texts | Rust 1.85, and Linux 6.2 for the lock |
+| `beonux-texts` | Your app in English and French | Rust 1.85 |
+| `beonux-look` | Colours, type and controls, in light and dark | Rust 1.92 and GTK 4.16 |
+
+Each one works without the others. The first two need no other package.
+
+## Add it to your app
+
+The crates are not on crates.io yet. Name the repository in the `Cargo.toml` of your app:
+
+```toml
+[dependencies]
+beonux-common = { git = "https://github.com/beonux/beonux-common" }
+```
+
+`beonux-texts` and `beonux-look` stand in the same repository, so the line is the same with their name.
+
+## Read the file of a stranger
+
+A film, a song or a PDF can come from anybody. A damaged one can take over the program that reads it. So let a second process read it, and give that process nothing else.
+
+1. The window opens the file. It does not read it.
+2. It makes a `Handover`, and starts the second process with `hand`.
+3. The second process takes the open files with `received`.
+4. It calls `lock`, before it reads the first byte. From there on it finds no other file, no network and no other program.
+5. It reads the file, and sends what it made to the window.
+
+The example [first_line](https://github.com/beonux/beonux-common/blob/35180a7d2c7613d2fdd73bbd71f4002143507b2d/core/examples/first_line.rs) does all of this. It shows the first line of a file:
+
+```sh
+cargo run --example first_line -- README.md
+```
+
+Three rules keep it safe:
+
+- **Lock first.** If `lock` gives an error, do not read the file. This happens on a Linux before 6.2.
+- **Trust nothing.** What comes from the second process may be anything. Check each number before you use it.
+- **Always listen.** One thread of the second process waits for the orders of the window. They bring the places in the shared memory back.
+
+A large picture or a piece of sound goes the same way as the line of the example. Beonux plays films in 4K like this. The [README](https://github.com/beonux/beonux-common/blob/35180a7d2c7613d2fdd73bbd71f4002143507b2d/README.md#features) says what a locked process may do, and how a picture stays on the graphics card.
+
+## Send numbers and texts
+
+```rust
+use beonux_common::fields::{Reader, Writer};
+
+let mut writer = Writer::default();
+writer.add_number(2);
+writer.add_text("Commentary", 200); // at most 200 bytes, up to a whole letter
+let bytes = writer.bytes();
+
+let mut reader = Reader::new(&bytes);
+assert_eq!(reader.number(), Some(2));
+assert_eq!(reader.text(200), Some("Commentary"));
+assert!(reader.is_over());
+```
+
+The reader gives a number or a text that lies inside the bytes, or nothing. Your app says what a number means.
+
+## Show your app in French
+
+Write the app in English. Put the French texts into a table, one in each line:
+
+```rust
+use beonux_texts::Language;
+
+const FRENCH: &str = "Open = Ouvrir\nPage {} of {} = Page {} sur {}";
+
+let language = Language::new("fr_FR.UTF-8", FRENCH);
+assert_eq!(language.say("Open"), "Ouvrir");
+assert_eq!(language.say("Page 2 of 9"), "Page 2 sur 9");
+assert_eq!(language.say("Close"), "Close"); // not in the table
+```
+
+`Language::chosen` takes the language of the person who is signed in. A text that is not in the table stays English. `{}` stands for something that the computer puts in, such as a number.
+
+## Make a window
+
+```rust,no_run
+use beonux_look::{button, menu, style};
+use gtk::prelude::*;
+
+let app = gtk::Application::new(Some("org.example.Notes"), Default::default());
+app.connect_startup(|_| style::install("")); // here goes the style sheet of your app
+app.connect_activate(|app| {
+    let lines = [menu::Line { symbol: "document-open-symbolic", name: "Open", keys: "Ctrl O", action: "win.open" }];
+    let bar = gtk::Box::new(gtk::Orientation::Horizontal, 8);
+    bar.append(&menu::of("Menu", &lines));
+    bar.append(&button::round("list-add-symbolic", "New note"));
+    let window = gtk::ApplicationWindow::builder().application(app).title("Notes").child(&bar).build();
+    window.add_css_class("beonux");
+    window.present();
+});
+app.run();
+```
+
+The window follows the desktop between light and dark. Each control is at least 44 by 44 points and works with the keys. It tells its name to a screen reader. [Controls](https://github.com/beonux/beonux-common/blob/35180a7d2c7613d2fdd73bbd71f4002143507b2d/docs/CONTROLS.md) says which one to take for what.
+
+The "b" on the menu button is the mark of Beonux. The licence does not cover it. An app that is not a part of Beonux makes a `gtk::MenuButton` with a symbol of its own.
+
+## When something goes wrong
+
+| What you see | Why | What to do |
+| :--- | :--- | :--- |
+| `lock` gives an error | The Linux is older than 6.2, or it was built without Landlock | Do not read the file, and say so to the person |
+| The second process finds no library | It loads one after the lock | Name its folder in `read`, such as `/usr/lib` |
+| The picture stops after a few | Nobody listens to the orders, so no place comes back | Start the thread that calls `hear` |
+| `hear` says "the reading process sent something unknown" | The two processes are not of the same version, or the file broke the second one | Close the file. The window itself is not harmed |
+| The window has the colours of the desktop | The class is missing | `window.add_css_class("beonux")` |
+
+[Coming from another crate](https://github.com/beonux/beonux-common/blob/35180a7d2c7613d2fdd73bbd71f4002143507b2d/docs/COMPARISON.md) says when landlock, seccompiler or glycin is the better choice.
+
+# Decide updates safely
+
+> Ask which version is newer, what to keep and when to go back.
+
+This library answers seven questions with yes, no or an order. Your program finds out the facts and passes them in. The library reads no file and changes nothing.
+
+When you do not know a fact, pass the value that leads to no. Each part below says which one that is.
+
+## Add it to your program
+
+The library is not on crates.io. Name an exact commit:
+
+```toml
+[dependencies]
+beonux-decisions = { git = "https://github.com/beonux/beonux-decisions", rev = "<commit>" }
+```
+
+It needs Rust 1.85 or newer, and nothing else.
+
+## Which version is newer
+
+`version_rank` turns a version into one number. The newer version has the larger number. A finished release has no build number, so pass `u32::MAX` for it.
+
+```rust
+use beonux_decisions::version_rank;
+
+let trial = version_rank(0, 0, 1, 51); // 0.0.1-dev.51
+let release = version_rank(0, 0, 1, u32::MAX); // 0.0.1
+assert!(trial < release);
+```
+
+Your program reads the text of the version. It has to refuse a build number of 4294967295, because that number stands for a release.
+
+## Which system to go back to
+
+A computer keeps two copies of the system. Ask `is_fallback` about each. It says yes to the newest good copy that is older than the running one. Pass `false` for a copy that is still on trial.
+
+```rust
+use beonux_decisions::{is_fallback, version_rank};
+
+let old = version_rank(0, 0, 1, u32::MAX);
+let running = version_rank(0, 0, 2, u32::MAX);
+assert!(is_fallback(running, old, true, running, true));
+```
+
+If both answers are no, there is nothing to go back to.
+
+## Whether to keep a new system
+
+`has_passed_trial` says yes when no service has failed, and the login screen has been there for ten seconds. Pass `false` first if the list of services could not be read.
+
+```rust
+use beonux_decisions::has_passed_trial;
+
+assert!(has_passed_trial(true, 0, true, 10));
+assert!(!has_passed_trial(false, 0, true, 10));
+```
+
+## Whether to offer an update
+
+`may_offer` says yes to a newer version, unless that version has failed on this computer before.
+
+```rust
+use beonux_decisions::{may_offer, version_rank};
+
+let release = |patch| version_rank(0, 0, patch, u32::MAX);
+assert!(!may_offer(release(1), release(2), true, release(2)));
+assert!(may_offer(release(1), release(3), true, release(2)));
+```
+
+## Whether an image is the signed one
+
+Check the signature with a program that was made for it, such as GnuPG. Then give `is_signed_image` the result, the number of images that fit, and both checksums. Each checksum is cut into two halves of 128 bits.
+
+```rust
+use beonux_decisions::is_signed_image;
+
+let (listed, found) = ([7, 9], [7, 8]);
+assert!(!is_signed_image(true, 1, listed[0], listed[1], found[0], found[1]));
+```
+
+## Whether a disk may be erased
+
+`may_erase` says yes to a whole disk that is large enough, can be written and is not in use. If you do not know whether it is in use, pass `true`.
+
+```rust
+use beonux_decisions::may_erase;
+
+let (size, needed) = (64_000_000_000, 32_212_254_720);
+assert!(may_erase(true, false, false, size, needed));
+assert!(!may_erase(true, false, true, size, needed));
+```
+
+Always ask the person as well. A yes only says that nothing speaks against it.
+
+## Whether search may read a file
+
+`may_read` says yes when the permissions are known and reading is on. The file also has to lie in the chosen folder, and no rule may keep it out. Follow every link before you decide where the file lies.
+
+```rust
+use beonux_decisions::may_read;
+
+assert!(may_read(true, true, true, false));
+assert!(!may_read(true, true, true, true));
+```
+
+## How far to trust the answers
+
+The compiled code of all seven is checked against proofs. A proof covers what its text says, and nothing more. If your program passes a wrong fact, the answer is wrong as well. [How far to trust the proofs](https://github.com/beonux/beonux-decisions/blob/1585f06a36b1b5cfa31047670af48fc29c8a022b/docs/ASSURANCE.md) says what is covered.
+
+Every example on this page runs in the tests.
+
 # Beonux Fonts
 
-> Beonux Sans, its cut for the terminal, and letters for other languages, symbols and emoji.
+> Choose a font for reading, titles or code, on Linux, macOS or Windows.
 
 For people who write, design or build a website. On Beonux the fonts are there already, and every app lists them.
 
@@ -891,7 +1130,7 @@ Say in [an issue](https://github.com/beonux/beonux-fonts/issues) which letter, w
 
 # Beonux i18n
 
-> Finds faults in English texts and their French.
+> Check your French texts against the English before your readers do.
 
 `beonux-i18n check` reads files with English texts and their French. It says what is to repair, with the file, the line and the name of the rule:
 
@@ -957,9 +1196,337 @@ beonux-i18n check languages/fr.txt
 - `beonux-i18n compare settings.txt shell.json` shows each English text that has more than one French form in your files. Texts with a context are left out.
 - `beonux-i18n city Europe/London` prints `Londres`. A city without a French name keeps its own.
 
+# Make your icons yours
+
+> Pick a colour, switch between light and dark, and carry them to any Linux system.
+
+In Beonux the icons are already there. They change with light and dark, and folders take the colour that you choose. Open **System Settings > Appearance** for both. You need nothing from this page.
+
+The rest is for another Linux system.
+
+## Install them
+
+```sh
+git clone https://github.com/beonux/beonux-icons
+cd beonux-icons
+make install
+```
+
+This copies the themes into `~/.local/share/icons`, for you alone, and nothing is built. For everybody on the computer: `sudo make install PREFIX=/usr/share/icons`.
+
+## Choose them
+
+In GNOME, one line chooses a theme:
+
+```sh
+gsettings set org.gnome.desktop.interface icon-theme 'beonux'
+```
+
+GNOME Tweaks shows the same list under Appearance. In KDE Plasma it is System Settings > Icons. Other desktops have it in their own settings. An app that is open may show its old icons until you open it again.
+
+| You want | Theme |
+| :--- | :--- |
+| Icons for a light desktop | `beonux` |
+| Icons for a dark desktop | `beonux-dark` |
+| Folders in another colour | `beonux-` and one of `indigo`, `green`, `rose`, `coral`, `gilt`, `slate`, `graphite` |
+| No colour | `beonux-mono` |
+| Everything in one tint | `beonux-tinted` |
+
+Each one has a dark twin, with `-dark` at the end, such as `beonux-rose-dark`. The desktop does not change between the two by itself outside Beonux.
+
+## When you come from another set
+
+| You used | What changes |
+| :--- | :--- |
+| Papirus | An app that we have no icon for keeps the one from Papirus, if Papirus is installed. Leave it there |
+| Adwaita, the set of GNOME | It fills the gaps after Papirus. Leave it there as well |
+| Breeze, the set of KDE | It fills no gaps. Install Papirus beside ours, or some small icons are missing in KDE's own programs |
+| A set with PNG files | Ours are drawings (SVG) and sharp at every size. A program that cannot show SVG shows no icon |
+
+The theme you had is still there. Note its name first, so that you can go back:
+
+```sh
+gsettings get org.gnome.desktop.interface icon-theme
+```
+
+## When something goes wrong
+
+| You see | Do this |
+| :--- | :--- |
+| The old icons are still there | Close the app and open it again. If it is the whole desktop, sign out and in |
+| Your theme is not in the list | Look for the folder `~/.local/share/icons/beonux`. If it is not there, run `make install` again |
+| An app has the icon of another set | We have none for it yet. [Tell us its name](https://github.com/beonux/beonux-icons/issues) |
+| A square or an empty place | The program cannot show SVG files, or no other set fills the gap. Install Papirus |
+
+## Take them away
+
+Choose another theme first. Then, in the same folder:
+
+```sh
+make uninstall
+```
+
+It takes out each file that it put there, by its name. Use the same `PREFIX` as before if you named one. A theme or a picture of somebody else in that folder stays.
+
+## What you may do with them
+
+You may install the themes and pass them on unchanged. They must be part of Beonux, or of software that runs on Beonux. Changed copies need our word first. The [licence](https://github.com/beonux/beonux-icons/blob/da93d50bef255d25c26c1766b2e4f7f9a2d431a2/LICENSE) has the exact terms.
+
+# See what Beonux is made of
+
+> Find any part, its licence and where it comes from.
+
+`beonux-inventory` tells you what a part of Beonux does, which licence it has and which project it comes from. It works without a network. Other programs can ask it too.
+
+## Ask with the words you know
+
+Type what the part does for you. You do not have to know its name.
+
+```sh
+beonux-inventory wifi
+beonux-inventory photo
+```
+
+A slip does no harm: `passwrod` finds what looks after passwords.
+
+Every word has to fit. So one more word gives you fewer answers:
+
+```sh
+beonux-inventory libheif photo
+```
+
+You can also ask for a licence, for an author, or for the address of a project:
+
+```sh
+beonux-inventory AGPL
+beonux-inventory gitlab.gnome.org
+```
+
+## Read the answer
+
+The answer is one line of JSON, so that other programs can read it. These are its fields:
+
+| Field | What it tells you |
+| :--- | :--- |
+| `question` | What you asked |
+| `found` | How many parts fit, also those that are not written out |
+| `parts` | The best ones first, 20 at most |
+
+And these are the fields of a part:
+
+| Field | What it tells you |
+| :--- | :--- |
+| `id` | The name that no other part has |
+| `name`, `version` | What it is called, and which version is in your Beonux |
+| `kind` | An app, a library, a font, a driver and so on |
+| `what` | What it does, in one sentence |
+| `licence` | The licence of its own project |
+| `source` | Where that project lives |
+
+`"found":0` means that no part has all your words. Try one word less.
+
+## Choose the language and the length
+
+The answers come in the language of your computer, English or French. You can ask for the other one:
+
+```sh
+beonux-inventory --language fr imprimante
+```
+
+`--most` says how many parts to write:
+
+```sh
+beonux-inventory --most 3 font
+```
+
+Press Tab in bash, fish or zsh, and the shell offers you these options.
+
+## Look into another list
+
+The list of your Beonux is `/usr/share/beonux/inventory.json`. Name another one with `--file`, such as the list of a newer version:
+
+```sh
+beonux-inventory --file inventory.json wifi
+```
+
+## Ask from a program
+
+Start it once without a word. Then write one question on each line, and read one line for each. It ends when you close its input.
+
+```sh
+printf 'wifi\nfonts\n' | beonux-inventory --most 8
+```
+
+## When something is wrong
+
+| You see | What it means |
+| :--- | :--- |
+| `No such file or directory` | This computer has no list, for example because it does not run Beonux. Name one with `--file` |
+| `something is missing behind it` | The option needs a value, such as `--most 3` |
+| Another message with the name of a file | The list is damaged or of another format. It is refused as a whole, so you never get half an answer |
+
+The program ends with 1 in these cases. It ends with 0 when it answered, also when it found nothing.
+
+`man beonux-inventory` says the same in short.
+
+# Mac app
+
+> Put Beonux beside macOS. In preparation.
+
+One app will put Beonux beside macOS, with everything in macOS still there. **It is not ready: there is nothing to open yet.** Until then a USB key does it; [Beonux on a Mac](https://github.com/beonux/beonux-core/blob/main/docs/MAC.md) shows how.
+
+## Is my Mac one of them?
+
+Click the Apple menu, then **About This Mac**.
+
+| It says | What that means |
+| :--- | :--- |
+| Processor: Intel, and a year from 2018 to 2020 | Beonux can start on it |
+| Chip: Apple M1 or later | Beonux cannot start on it yet |
+| Processor: Intel, and an older year | This app is not for it. A USB key may work |
+
+You need macOS 13 or later. You also need free space: 30 GB for macOS and at least 32 GB for Beonux.
+
+## Before you begin
+
+Copy what you cannot lose to another disk, with Time Machine for example. The app makes no copy, and no program that changes a disk can promise that nothing goes wrong.
+
+## What will happen
+
+1. **Open the app.** It says how much space Beonux takes, and what remains for macOS. You choose nothing.
+2. **Allow it once**, with the password of your Mac. Before this, nothing on the disk has changed.
+3. **Carry on with your work** while it fetches Beonux and checks who signed it. You may close the lid; it goes on afterwards.
+4. **Allow another system.** This one step is Apple's, and only you can do it. The app shows it large. Take a picture with your phone, because the Mac restarts into a screen without the app.
+5. **Beonux starts.**
+
+Step 4 lowers a protection of the Mac: from then on it starts systems that Apple did not sign. The app says so, and how to turn it on again.
+
+## Go back to macOS
+
+Open the app in macOS and choose **Remove Beonux**. macOS gets all of its space back. **What you saved in Beonux is erased**, so copy it first.
+
+## When it stops
+
+| It says | Do this |
+| :--- | :--- |
+| Beonux needs a Mac with an Intel processor | Nothing on the disk was changed. Use another Mac |
+| How many GB to free | Empty the Trash, or move large files away. It goes on by itself |
+| Plug it in | Connect the charger. It goes on by itself |
+| It waits for the internet | Nothing. It goes on when the Mac is online |
+
+macOS is slow to give space back at times. The app asks once more by itself, and says so if the space did not come back.
+
+## What works today
+
+The [README](https://github.com/beonux/beonux-mac/blob/0ff40419c3574e7710719a443a5a69a2488ab718/README.md#capabilities-at-a-glance) says it for each part. If you build software, `make check` tries all of it on a disk that is only a file.
+
+## Help
+
+Ask in the [discussions](https://github.com/orgs/beonux/discussions), or tell us what went wrong in an [issue](https://github.com/beonux/beonux-mac/issues).
+
+# Window manager
+
+> Arrange your windows and move between them.
+
+Makiniri arranges your windows in a row, side by side. A new window opens beside the one you have, and nothing gets smaller.
+
+In Beonux, Makiniri starts when you sign in, and there is nothing to set up. Beonux has a bar, a dock and more keys around it: read [Using the shell](https://github.com/beonux/beonux-shell/blob/main/docs/USER-MANUAL.md) instead. On a Mac, read [Makiniri on the Mac](https://github.com/beonux/beonux-makiniri/blob/2c1cd6c3f9233c9f27491459a3d4e9d2fb46fe30/docs/MAC.md).
+
+This page is for another Linux system. There, Makiniri comes with these few keys and nothing else on the screen. It was not tried on a computer with another system so far, only its tests ran there.
+
+## Start it
+
+Build and install it as the [README](https://github.com/beonux/beonux-makiniri/blob/2c1cd6c3f9233c9f27491459a3d4e9d2fb46fe30/README.md#quick-start) shows. Then sign out, choose the session **Beonux** on the login screen, and sign in. You see an empty desktop: press **Super + Enter** for a terminal. Super is the key with the Windows sign, or Command.
+
+Nothing you had is changed. To go back, leave with **Control + Alt + Delete** and choose your earlier session.
+
+## The keys
+
+| To | Press |
+| :--- | :--- |
+| Open a terminal | Super + Enter |
+| See all windows | Super + Tab |
+| Go to the window on the left, on the right, above or below | Super + Alt + an arrow |
+| Move the window left or right | Super + Alt + Control + ← or → |
+| Change its width | Super + Alt + R |
+| Let it float over the others, or put it back | Super + Alt + Enter |
+| Put it away | Super + M |
+| Close it | Super + Q |
+| Show the desktop | Super + Alt + D |
+| Go to the workspace above or below | Super + Alt + Page Up or Page Down |
+| Leave | Control + Alt + Delete |
+
+On a touchpad or a touch screen, four fingers up show all windows. Four fingers down show the desktop.
+
+With two screens side by side, the row goes on from one to the other. `layout { row-across-screens false; }` gives each screen a row of its own.
+
+## Choose your own keys and programs
+
+Write `~/.config/makiniri/config.kdl`. It takes the place of the keys above. So begin with a copy of [the list that holds without a file](https://github.com/beonux/beonux-makiniri/blob/2c1cd6c3f9233c9f27491459a3d4e9d2fb46fe30/linux/src/default.kdl). A small file looks like this:
+
+```kdl
+spawn-at-startup "waybar"
+
+input {
+    keyboard {
+        xkb { layout "fr"; }
+    }
+}
+
+layout { gaps 13; }
+
+binds {
+    Mod+Return { spawn "foot"; }
+    Mod+Q { close-window; }
+    Mod+Tab { toggle-overview; }
+    Ctrl+Alt+Delete { quit; }
+}
+```
+
+A change counts as soon as you save it. If the file has a mistake, the last good one stays in use. Look at it before you sign in with it:
+
+```sh
+makiniri validate
+```
+
+It names each line that does nothing here, with the reason. [What is read](https://github.com/beonux/beonux-makiniri/blob/2c1cd6c3f9233c9f27491459a3d4e9d2fb46fe30/docs/CONFIG.md) lists every setting.
+
+## When you come from niri
+
+1. Leave your file where it is. Makiniri reads `~/.config/niri/config.kdl` when it finds no file of its own.
+2. Ask what it makes of it: `makiniri validate -c ~/.config/niri/config.kdl`.
+3. Sign in to the session **Beonux**. Your session of niri stays on the login screen, beside it.
+4. To change something for Makiniri alone, copy the file to `~/.config/makiniri/config.kdl`. From then on only that one counts here.
+
+`makiniri msg` takes the place of `niri msg`, with the same requests, and programs made for niri find it by themselves. [What differs from niri](https://github.com/beonux/beonux-makiniri/blob/2c1cd6c3f9233c9f27491459a3d4e9d2fb46fe30/docs/COMPARISON.md) says what you gain and what you lose.
+
+## When you come from another desktop
+
+| You are used to | In Makiniri |
+| :--- | :--- |
+| GNOME or KDE: windows that lie over each other | They stand side by side. Super + Alt + Enter lets one float |
+| GNOME: the overview | Super + Tab |
+| GNOME or KDE: a bar, settings, a list of apps | Makiniri has none of its own. Start the ones you like with `spawn-at-startup`, or use Beonux |
+| Sway or i3: a tree of splits | One row for each workspace, and a window keeps its width when another opens |
+| Hyprland: workspaces with numbers | Workspaces lie above and below each other, and there is always an empty one at the end |
+| Programs made only for X11 | They do not run |
+
+## When something goes wrong
+
+| You see | Do this |
+| :--- | :--- |
+| Super + Enter opens nothing | Install a terminal. Makiniri looks for `$TERMINAL`, then for beonux-terminal, kitty, foot, alacritty, ghostty, konsole, gnome-terminal and xterm |
+| The keys of your file do nothing | Run `makiniri validate` in a terminal and read the line it names |
+| The screen stays black | Press Control + Alt + F3, sign in, and read `journalctl --user -b -u makiniri` |
+| An app cannot open a file or share the screen | Install `xdg-desktop-portal-gtk`, and `xdg-desktop-portal-wlr` for the screen |
+
+## Take it away
+
+In the folder where you built it, `sudo make uninstall-linux` removes the files that the installation put there, and nothing else. Your settings in `~/.config` stay. Delete `~/.config/makiniri` yourself if you no longer want them.
+
 # Audio Player
 
-> Plays the music on this computer.
+> Put your songs into Music, find any of them in a few letters, and play.
 
 ## Your music
 
@@ -1023,7 +1590,7 @@ Audio Player sends nothing to the internet.
 
 # Beonux Plymouth
 
-> The picture your computer shows while it starts.
+> Choose what your computer shows while it starts, in light or dark.
 
 Beonux Plymouth is the picture your computer shows while it starts. On Beonux it is there already. This page is for another Linux.
 
@@ -1099,7 +1666,7 @@ Report anything else in [the issues](https://github.com/beonux/beonux-plymouth/i
 
 # Preview
 
-> Shows pictures and PDF files.
+> Open pictures and PDF files, zoom in, and find words.
 
 Preview shows a picture or a PDF. It never changes the file, and it sends nothing to the internet.
 
@@ -1184,7 +1751,7 @@ Preview keeps nothing. It has no settings and no list of the files that you open
 
 # qrc
 
-> Writes a text as a QR code, in the terminal.
+> Turn text or a Wi-Fi password into a QR code for a phone.
 
 `qrc` writes a text as a QR code. It is a program for the terminal, and it needs no network. For the library see [the page on docs.rs](https://docs.rs/qrc).
 
@@ -1243,7 +1810,7 @@ A shell keeps what you type. To leave no password there, put the text in a file 
 
 # Recovery
 
-> Looks at a Beonux that does not start, and repairs it.
+> See what is wrong when Beonux does not start, and repair it.
 
 For a Beonux that does not start, or not well. Your files stay as they are in every step but the last one, where you are root yourself.
 
@@ -1313,9 +1880,92 @@ It asks for your passphrase or your recovery key if the disk has a lock. Your fi
 
 With a damaged start partition, this program cannot help: install again from the USB key.
 
+# Get around your desktop
+
+> Navigate apps, manage your windows, and master shortcuts.
+
+Beonux needs no manual for a first day. This one is for when you want to know what else there is. All keys below are those of Beonux. **Super** is the key with the Windows sign, or Command on a Mac.
+
+## Find things
+
+Press **Super + Space** and type. The launcher finds apps and settings, and your files when you allow it. Return opens the first result, the arrow keys choose another.
+
+Below the settings is a line such as *Find “heif” in all parts*. It opens the list of everything Beonux is made of.
+
+## Windows
+
+A new window opens beside the one you have, and nothing gets smaller. The small bar in the middle of a window's top edge moves it. Click or tap it to see what else you can do.
+
+| To | Press |
+| :--- | :--- |
+| See all windows | Super + Tab |
+| Go to the window on the left or right | Super + Alt + ← or → |
+| Change its width | Super + Alt + F |
+| Put it into the dock | Super + M |
+| Close it | Super + Q |
+| Fill the screen | Super + Ctrl + F |
+
+## The bar
+
+- The **b** on the left opens the launcher. The numbers beside it are your workspaces: a workspace is a desk of its own for one task.
+- The symbols on the right open the control centre: network, sound, brightness, light and dark. **Super + Alt + Space** does the same.
+- The clock opens the calendar with your next events and alarms, the weather, and a small calculator.
+
+## The Wiser One
+
+Press the small tree in the bar. You see the quote of the day, the time and the month.
+
+Turn on Break timer there, and Beonux tells you when to rest. You work for 25 minutes, then take a break of 5. After the fourth round the break has 15 minutes. The bar shows how many minutes are left.
+
+- Pause stops the count until you press Resume.
+- Break now begins a break at once.
+- During a break, Remind me in 5 min puts it off. End break or Escape closes it.
+
+A break waits while your microphone is on, while others see your screen, and while a window fills it.
+
+## Messages, clipboard and pictures
+
+| To | Press |
+| :--- | :--- |
+| See earlier messages | Super + Alt + I |
+| Paste something you copied before | Super + Alt + V |
+| Take a picture of a part of the screen | Super + Shift + 4 |
+| Take a picture of the whole screen | Super + Shift + 3 |
+
+When you share your screen, the others see no message, nothing from the clipboard and no password window. You still see them.
+
+## When you come from another system
+
+| You are used to | In Beonux |
+| :--- | :--- |
+| Windows: the Start menu | Super + Space, or the **b** at the top left |
+| Windows: Control + C to copy | It works as before. Super + C does the same |
+| Windows: Alt + Tab | Super + Tab shows all windows. Choose one with the arrow keys, a click or a tap |
+| Windows: the buttons to close and minimise | Super + Q closes. Super + M puts the window into the dock. Or use the small bar at the top of the window |
+| macOS: Command + Space, Command + C, Command + Q | The same keys do the same. Command + Q closes the window |
+| macOS: Mission Control | Super + Tab, or the lower left corner of the screen |
+| macOS: the menu bar of an app | The menus are in the window of the app |
+| GNOME or KDE: windows that lie over each other | Windows stand in a row, side by side. Super + Alt + Enter lets one float over the others |
+| GNOME: the shell's extensions | They do not run here. Plugins of Dux Shell do |
+| Dux Shell | Your settings stay: see [coming from another version](https://github.com/beonux/beonux-shell/blob/64758780242d7f6437ee9cb49b3ffc0998a823c2/docs/MIGRATION.md) |
+
+**The first five minutes.** Open two apps from the launcher. Go from one to the other with Super + Alt + ← and →. Press Super + Tab to see both, and Super + Q to close one.
+
+That is all you need to work.
+
+## Lock, sleep and turn off
+
+**Super + Escape** locks the screen. **Super + Shift + Q** shows the choices for sleep, restart and turning off. The screen locks before the computer sleeps, and by itself after a while without a touch.
+
+## Change how it looks and works
+
+Open **System Settings** from the launcher and type what you want to change. Light and dark can follow the sun where you are.
+
+Something does not work? See [when something is wrong](https://github.com/beonux/beonux-shell/blob/64758780242d7f6437ee9cb49b3ffc0998a823c2/docs/RUNBOOK.md).
+
 # Terminal
 
-> Takes the commands that you type.
+> Type commands, see at once which one failed, and run it again.
 
 A terminal is a window in which you give commands by writing them. Beonux Terminal opens with your usual shell, and reads the files of your shell as always.
 
@@ -1380,7 +2030,7 @@ Beonux Terminal uses no network. A program can put text on the clipboard, but it
 
 # Updates
 
-> Gets a new version of Beonux, lets you try it, and keeps it or goes back.
+> Try a new version of Beonux, then keep it or go back.
 
 An update puts a new version of Beonux beside the one you use. You try it, and then you keep it or go back. Your files stay as they are.
 
@@ -1432,7 +2082,7 @@ sudo beonux-upgrade apply --version 0.0.2
 
 # Video Player
 
-> Plays films and clips.
+> Resume films where you left off, and adjust the playback speed.
 
 ## Open a film
 

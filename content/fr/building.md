@@ -138,8 +138,8 @@ related_1_href: "/fr/changelog/"
 related_1_label: "Notes de version"
 related_2_href: "/fr/architecture/"
 related_2_label: "Mises à jour"
-related_3_href: "/fr/ai-search/"
-related_3_label: "IA locale et recherche"
+related_3_href: "/fr/manuals/"
+related_3_label: "Modes d’emploi"
 ---
 
 ## Les dépôts Beonux

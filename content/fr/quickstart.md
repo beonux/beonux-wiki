@@ -140,8 +140,8 @@ related_1_href: "/fr/troubleshooting/"
 related_1_label: "Dépannage"
 related_2_href: "/fr/hardware/"
 related_2_label: "Mac et Zen 4"
-related_3_href: "/fr/installation/"
-related_3_label: "Installer Beonux"
+related_3_href: "/fr/manuals/"
+related_3_label: "Modes d’emploi"
 ---
 
 ## Votre première session

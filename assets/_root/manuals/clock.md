@@ -1,6 +1,6 @@
 # Clock
 
-> Shows the time around the world, with alarms, timers and a stopwatch.
+> Follow the time in other cities, set alarms, and time anything.
 
 Clock has four pages: World, Alarms, Stopwatch and Timers. Everything stays on your computer.
 

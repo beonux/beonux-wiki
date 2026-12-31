@@ -70,7 +70,7 @@ cd beonux-wiki
 ## Requirements
 
 - Git and Make
-- Python 3.11 or newer, with its standard library only
+- Python 3.12 or newer, with its standard library only
 - [`ssg`](https://crates.io/crates/ssg) 0.0.77, the site generator (`cargo install ssg --locked`)
 - Google Chrome or Chromium, for the checks that open every page
 
@@ -260,4 +260,4 @@ Version 0.0.1 is in preparation. The site is published when the signed Beonux im
 
 ## License
 
-Our own work in this repository is under [MIT or Apache-2.0](LICENSE), at your option. The [Beonux Icons licence](https://github.com/beonux/beonux-icons/blob/main/LICENSE) sets the terms of the artwork. Work by others keeps its own notice.
+Our own work in this repository is under [MIT or Apache-2.0](LICENSE), at your option. The [Beonux Icons licence](https://github.com/beonux/beonux-icons/blob/main/LICENSE) sets the terms of the artwork. The manuals of some apps are under GPL-3.0-or-later, like the apps, and say so in their first lines. Work by others keeps its own notice.

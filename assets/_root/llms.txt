@@ -30,19 +30,26 @@ Official Beonux OS documentation served at https://docs.beonux.com. Every link b
 
 ## Manuals
 
-- [Calculator](manuals/calculator.md): Works out a whole sum as you type it, and does not round on the way.
-- [Calendar](manuals/calendar.md): Keeps your days and events on this computer.
-- [Clock](manuals/clock.md): Shows the time around the world, with alarms, timers and a stopwatch.
-- [Beonux Fonts](manuals/fonts.md): Beonux Sans, its cut for the terminal, and letters for other languages, symbols and emoji.
-- [Beonux i18n](manuals/i18n.md): Finds faults in English texts and their French.
-- [Audio Player](manuals/music.md): Plays the music on this computer.
-- [Beonux Plymouth](manuals/plymouth.md): The picture your computer shows while it starts.
-- [Preview](manuals/preview.md): Shows pictures and PDF files.
-- [qrc](manuals/qr.md): Writes a text as a QR code, in the terminal.
-- [Recovery](manuals/recovery.md): Looks at a Beonux that does not start, and repairs it.
-- [Terminal](manuals/terminal.md): Takes the commands that you type.
-- [Updates](manuals/upgrade.md): Gets a new version of Beonux, lets you try it, and keeps it or goes back.
-- [Video Player](manuals/video.md): Plays films and clips.
+- [Calculator](manuals/calculator.md): Type an entire calculation and see the answer as you go.
+- [Calendar](manuals/calendar.md): Plan your days, set recurring events, and keep it all on this computer.
+- [Clock](manuals/clock.md): Follow the time in other cities, set alarms, and time anything.
+- [Build apps for Beonux](manuals/common.md): Start with the same controls, colours, and security that power our own.
+- [Decide updates safely](manuals/decisions.md): Ask which version is newer, what to keep and when to go back.
+- [Beonux Fonts](manuals/fonts.md): Choose a font for reading, titles or code, on Linux, macOS or Windows.
+- [Beonux i18n](manuals/i18n.md): Check your French texts against the English before your readers do.
+- [Make your icons yours](manuals/icons.md): Pick a colour, switch between light and dark, and carry them to any Linux system.
+- [See what Beonux is made of](manuals/inventory.md): Find any part, its licence and where it comes from.
+- [Mac app](manuals/mac.md): Put Beonux beside macOS. In preparation.
+- [Window manager](manuals/makiniri.md): Arrange your windows and move between them.
+- [Audio Player](manuals/music.md): Put your songs into Music, find any of them in a few letters, and play.
+- [Beonux Plymouth](manuals/plymouth.md): Choose what your computer shows while it starts, in light or dark.
+- [Preview](manuals/preview.md): Open pictures and PDF files, zoom in, and find words.
+- [qrc](manuals/qr.md): Turn text or a Wi-Fi password into a QR code for a phone.
+- [Recovery](manuals/recovery.md): See what is wrong when Beonux does not start, and repair it.
+- [Get around your desktop](manuals/shell.md): Navigate apps, manage your windows, and master shortcuts.
+- [Terminal](manuals/terminal.md): Type commands, see at once which one failed, and run it again.
+- [Updates](manuals/upgrade.md): Try a new version of Beonux, then keep it or go back.
+- [Video Player](manuals/video.md): Resume films where you left off, and adjust the playback speed.
 
 ## Optional
 

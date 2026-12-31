@@ -1,6 +1,6 @@
 # qrc
 
-> Écrit un texte sous forme de code QR, dans le terminal.
+> Transformez un texte ou un mot de passe Wi-Fi en code QR pour un téléphone.
 
 `qrc` writes a text as a QR code. It is a program for the terminal, and it needs no network. For the library see [the page on docs.rs](https://docs.rs/qrc).
 

@@ -1,6 +1,6 @@
 # Horloge
 
-> Donne l’heure partout dans le monde, avec alarmes, minuteurs et chronomètre.
+> Suivez l’heure d’autres villes, réglez vos alarmes et chronométrez tout.
 
 Clock has four pages: World, Alarms, Stopwatch and Timers. Everything stays on your computer.
 

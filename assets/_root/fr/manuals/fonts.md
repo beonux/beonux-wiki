@@ -1,6 +1,6 @@
 # Polices Beonux
 
-> Beonux Sans, sa version pour le terminal, et des caractères pour d’autres langues, les symboles et les emojis.
+> Choisissez une police pour lire, titrer ou coder, sous Linux, macOS ou Windows.
 
 For people who write, design or build a website. On Beonux the fonts are there already, and every app lists them.
 

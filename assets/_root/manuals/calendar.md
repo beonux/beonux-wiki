@@ -1,6 +1,6 @@
 # Calendar
 
-> Keeps your days and events on this computer.
+> Plan your days, set recurring events, and keep it all on this computer.
 
 Calendar shows what is on your days. Everything stays on this computer. It has no reminders in 0.0.1: the alarms of [Clock](https://github.com/beonux/beonux-clock) ring.
 

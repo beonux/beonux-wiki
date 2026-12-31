@@ -25,7 +25,7 @@ from posixpath import normpath
 ROOT = Path(__file__).resolve().parents[1]
 PLACE = "docs/USER-MANUAL.md"
 ASK = "https://api.github.com/repos/beonux/beonux-{}/{}"
-COMMENT = re.compile(r"^<!--.*?-->\s*", re.DOTALL)
+COMMENT = re.compile(r"\A(?:<!--.*?-->\s*)+", re.DOTALL)
 TITLE = re.compile(r"\A\s*# .+\n+")
 FENCE = re.compile(r"^```.*?^```", re.DOTALL | re.MULTILINE)
 RELATIVE = re.compile(r"(\]\()(?![a-z]+:|#|/)([^)\s]+)")

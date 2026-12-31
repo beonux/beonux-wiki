@@ -132,34 +132,41 @@ edit_href: "https://github.com/beonux/beonux-wiki/blob/main/content/fr/manuals.m
 schema: "page"
 changefreq: "weekly"
 layout: "doc"
-related_1_href: "/fr/manuals/i18n/"
-related_1_label: "Beonux i18n"
-related_2_href: "/fr/manuals/qr/"
-related_2_label: "qrc"
-related_3_href: "/fr/manuals/video/"
-related_3_label: "Lecteur vidéo"
+related_1_href: "/fr/quickstart/"
+related_1_label: "Premiers pas"
+related_2_href: "/fr/hardware/"
+related_2_label: "Mac et Zen 4"
+related_3_href: "/fr/installation/"
+related_3_label: "Installer Beonux"
 ---
 
 Le texte de ces pages est en anglais.
 
 ## Apps
 
-- [Calculatrice](/fr/manuals/calculator/). Calcule une opération entière pendant que vous la tapez, sans arrondir en route.
-- [Calendrier](/fr/manuals/calendar/). Garde vos journées et vos rendez-vous sur cet ordinateur.
-- [Horloge](/fr/manuals/clock/). Donne l’heure partout dans le monde, avec alarmes, minuteurs et chronomètre.
-- [Aperçu](/fr/manuals/preview/). Affiche les images et les fichiers PDF.
-- [Lecteur vidéo](/fr/manuals/video/). Lit les films et les clips.
-- [Lecteur audio](/fr/manuals/music/). Lit la musique de cet ordinateur.
-- [Terminal](/fr/manuals/terminal/). Exécute les commandes que vous tapez.
+- [Prenez en main votre bureau](/fr/manuals/shell/). Naviguez entre vos apps, organisez vos fenêtres et maîtrisez les raccourcis.
+- [Calculatrice](/fr/manuals/calculator/). Tapez toute l’opération et voyez le résultat au fur et à mesure.
+- [Calendrier](/fr/manuals/calendar/). Planifiez vos journées, répétez ce qui revient et gardez tout sur cet ordinateur.
+- [Horloge](/fr/manuals/clock/). Suivez l’heure d’autres villes, réglez vos alarmes et chronométrez tout.
+- [Aperçu](/fr/manuals/preview/). Ouvrez images et PDF, zoomez et retrouvez un mot.
+- [Lecteur vidéo](/fr/manuals/video/). Reprenez un film où vous l’avez laissé et réglez sa vitesse.
+- [Lecteur audio](/fr/manuals/music/). Déposez vos morceaux dans Musique, retrouvez-les en quelques lettres et écoutez.
+- [Terminal](/fr/manuals/terminal/). Tapez vos commandes, voyez tout de suite celle qui a échoué et relancez-la.
+- [App Mac](/fr/manuals/mac/). Placez Beonux à côté de macOS. En préparation.
 
 ## Mises à jour et réparation
 
-- [Mises à jour](/fr/manuals/upgrade/). Télécharge une nouvelle version de Beonux, vous la laisse essayer, puis la garde ou revient en arrière.
-- [Récupération](/fr/manuals/recovery/). Examine un Beonux qui ne démarre pas, et le répare.
+- [Mises à jour](/fr/manuals/upgrade/). Essayez une nouvelle version de Beonux, puis gardez-la ou revenez en arrière.
+- [Récupération](/fr/manuals/recovery/). Voyez ce qui bloque quand Beonux ne démarre pas, et réparez-le.
 
 ## Composants
 
-- [Polices Beonux](/fr/manuals/fonts/). Beonux Sans, sa version pour le terminal, et des caractères pour d’autres langues, les symboles et les emojis.
-- [Beonux Plymouth](/fr/manuals/plymouth/). L’image que votre ordinateur affiche au démarrage.
-- [qrc](/fr/manuals/qr/). Écrit un texte sous forme de code QR, dans le terminal.
-- [Beonux i18n](/fr/manuals/i18n/). Trouve les fautes dans les textes anglais et leur traduction française.
+- [Gestionnaire de fenêtres](/fr/manuals/makiniri/). Rangez vos fenêtres et passez de l’une à l’autre.
+- [Polices Beonux](/fr/manuals/fonts/). Choisissez une police pour lire, titrer ou coder, sous Linux, macOS ou Windows.
+- [Des icônes à votre image](/fr/manuals/icons/). Choisissez une couleur, passez du clair au sombre et emportez-les sur n’importe quel Linux.
+- [Beonux Plymouth](/fr/manuals/plymouth/). Choisissez ce que votre ordinateur affiche au démarrage, en clair ou en sombre.
+- [qrc](/fr/manuals/qr/). Transformez un texte ou un mot de passe Wi-Fi en code QR pour un téléphone.
+- [Découvrez de quoi Beonux est fait](/fr/manuals/inventory/). Trouvez chaque composant, sa licence et son origine.
+- [Beonux i18n](/fr/manuals/i18n/). Vérifiez vos textes français face à l’anglais, avant vos lecteurs.
+- [Créez des apps pour Beonux](/fr/manuals/common/). Appuyez-vous sur les commandes, les couleurs et la sécurité de nos propres apps.
+- [Décidez des mises à jour sans risque](/fr/manuals/decisions/). Demandez quelle version est plus récente, laquelle garder et quand revenir en arrière.

@@ -1,6 +1,6 @@
 # Video Player
 
-> Plays films and clips.
+> Resume films where you left off, and adjust the playback speed.
 
 ## Open a film
 

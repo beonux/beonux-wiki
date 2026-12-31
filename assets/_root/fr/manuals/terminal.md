@@ -1,6 +1,6 @@
 # Terminal
 
-> Exécute les commandes que vous tapez.
+> Tapez vos commandes, voyez tout de suite celle qui a échoué et relancez-la.
 
 A terminal is a window in which you give commands by writing them. Beonux Terminal opens with your usual shell, and reads the files of your shell as always.
 

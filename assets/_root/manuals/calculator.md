@@ -1,6 +1,6 @@
 # Calculator
 
-> Works out a whole sum as you type it, and does not round on the way.
+> Type an entire calculation and see the answer as you go.
 
 Type a whole sum and read the answer while you type.
 

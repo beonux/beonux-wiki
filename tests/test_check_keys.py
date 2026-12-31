@@ -32,6 +32,10 @@ class TestNamedKeys(unittest.TestCase):
             ("⌥ ⌘ + left or right arrow:", ["Mod+Alt+Left", "Mod+Alt+Right"]),
             ("| `Ctrl + Super + Alt + ←` or `→` |", ["Mod+Alt+Ctrl+Left", "Mod+Alt+Ctrl+Right"]),
             ("<kbd>⌘</kbd> <kbd>[[home.key_shift]]</kbd><kbd>4</kbd>", ["Mod+Shift+4"]),
+            ("| Super + Alt + an arrow |", ["Mod+Alt+Left", "Mod+Alt+Right", "Mod+Alt+Up", "Mod+Alt+Down"]),
+            ("Super + Alt + Control + ← or →", ["Mod+Alt+Ctrl+Left", "Mod+Alt+Ctrl+Right"]),
+            ("Super + Alt + Page Up or Page Down", ["Mod+Alt+Page_Up", "Mod+Alt+Page_Down"]),
+            ("with Super + Alt + ← and →.", ["Mod+Alt+Left", "Mod+Alt+Right"]),
         ):
             self.assertEqual(list(keys.named_keys(text)), expected, text)
 

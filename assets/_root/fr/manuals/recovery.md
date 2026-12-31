@@ -1,6 +1,6 @@
 # Récupération
 
-> Examine un Beonux qui ne démarre pas, et le répare.
+> Voyez ce qui bloque quand Beonux ne démarre pas, et réparez-le.
 
 For a Beonux that does not start, or not well. Your files stay as they are in every step but the last one, where you are root yourself.
 

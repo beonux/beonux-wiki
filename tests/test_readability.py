@@ -2,6 +2,7 @@
 
 import contextlib
 import io
+import re
 import subprocess
 import sys
 import tempfile
@@ -217,6 +218,13 @@ class TestReport(unittest.TestCase):
         self.assertRegex(text, r"\[FAIL\] /bad/ .*\n +-> max-sentence 24w .*\[responsible: content \(en\)\]")
         self.assertTrue(report.is_file())
         self.assertEqual(self.run_main("--no-fail")[0], 0)
+
+    def test_the_kept_report_names_every_page_of_this_website(self) -> None:
+        """It said 26 pages while there were 64, because nobody wrote it again."""
+        rows = re.findall(r"^\| `(/\S*)`", (ROOT / "docs/QUALITY-BASELINE.md").read_text(encoding="utf-8"), re.MULTILINE)
+        pages = [path.relative_to(ROOT / "content").with_suffix("") for path in (ROOT / "content").rglob("*.md")]
+        routes = [f"/{page.parent if page.name == 'index' else page}/".replace("/./", "/") for page in pages]
+        self.assertEqual(sorted(rows), sorted(routes))
 
     def test_a_site_that_was_not_built_is_reported(self) -> None:
         """The program started by itself says that there is no site."""

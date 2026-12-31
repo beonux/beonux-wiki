@@ -1,6 +1,6 @@
 # Recovery
 
-> Looks at a Beonux that does not start, and repairs it.
+> See what is wrong when Beonux does not start, and repair it.
 
 For a Beonux that does not start, or not well. Your files stay as they are in every step but the last one, where you are root yourself.
 

@@ -1,6 +1,6 @@
 # Calendrier
 
-> Garde vos journées et vos rendez-vous sur cet ordinateur.
+> Planifiez vos journées, répétez ce qui revient et gardez tout sur cet ordinateur.
 
 Calendar shows what is on your days. Everything stays on this computer. It has no reminders in 0.0.1: the alarms of [Clock](https://github.com/beonux/beonux-clock) ring.
 

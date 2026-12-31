@@ -1,6 +1,6 @@
 # Preview
 
-> Shows pictures and PDF files.
+> Open pictures and PDF files, zoom in, and find words.
 
 Preview shows a picture or a PDF. It never changes the file, and it sends nothing to the internet.
 

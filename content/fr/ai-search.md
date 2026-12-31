@@ -138,8 +138,8 @@ related_1_href: "/fr/installation/"
 related_1_label: "Installer Beonux"
 related_2_href: "/fr/changelog/"
 related_2_label: "Notes de version"
-related_3_href: "/fr/architecture/"
-related_3_label: "Mises à jour"
+related_3_href: "/fr/quickstart/"
+related_3_label: "Premiers pas"
 ---
 
 ## Activer le modèle local

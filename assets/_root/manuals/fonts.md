@@ -1,6 +1,6 @@
 # Beonux Fonts
 
-> Beonux Sans, its cut for the terminal, and letters for other languages, symbols and emoji.
+> Choose a font for reading, titles or code, on Linux, macOS or Windows.
 
 For people who write, design or build a website. On Beonux the fonts are there already, and every app lists them.
 

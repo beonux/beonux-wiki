@@ -134,30 +134,37 @@ changefreq: "weekly"
 layout: "doc"
 related_1_href: "/manuals/video/"
 related_1_label: "Video Player"
-related_2_href: "/manuals/clock/"
-related_2_label: "Clock"
-related_3_href: "/manuals/fonts/"
-related_3_label: "Beonux Fonts"
+related_2_href: "/manuals/music/"
+related_2_label: "Audio Player"
+related_3_href: "/manuals/shell/"
+related_3_label: "Get around your desktop"
 ---
 
 ## Apps
 
-- [Calculator](/manuals/calculator/). Works out a whole sum as you type it, and does not round on the way.
-- [Calendar](/manuals/calendar/). Keeps your days and events on this computer.
-- [Clock](/manuals/clock/). Shows the time around the world, with alarms, timers and a stopwatch.
-- [Preview](/manuals/preview/). Shows pictures and PDF files.
-- [Video Player](/manuals/video/). Plays films and clips.
-- [Audio Player](/manuals/music/). Plays the music on this computer.
-- [Terminal](/manuals/terminal/). Takes the commands that you type.
+- [Get around your desktop](/manuals/shell/). Navigate apps, manage your windows, and master shortcuts.
+- [Calculator](/manuals/calculator/). Type an entire calculation and see the answer as you go.
+- [Calendar](/manuals/calendar/). Plan your days, set recurring events, and keep it all on this computer.
+- [Clock](/manuals/clock/). Follow the time in other cities, set alarms, and time anything.
+- [Preview](/manuals/preview/). Open pictures and PDF files, zoom in, and find words.
+- [Video Player](/manuals/video/). Resume films where you left off, and adjust the playback speed.
+- [Audio Player](/manuals/music/). Put your songs into Music, find any of them in a few letters, and play.
+- [Terminal](/manuals/terminal/). Type commands, see at once which one failed, and run it again.
+- [Mac app](/manuals/mac/). Put Beonux beside macOS. In preparation.
 
 ## Updates and repair
 
-- [Updates](/manuals/upgrade/). Gets a new version of Beonux, lets you try it, and keeps it or goes back.
-- [Recovery](/manuals/recovery/). Looks at a Beonux that does not start, and repairs it.
+- [Updates](/manuals/upgrade/). Try a new version of Beonux, then keep it or go back.
+- [Recovery](/manuals/recovery/). See what is wrong when Beonux does not start, and repair it.
 
 ## Parts
 
-- [Beonux Fonts](/manuals/fonts/). Beonux Sans, its cut for the terminal, and letters for other languages, symbols and emoji.
-- [Beonux Plymouth](/manuals/plymouth/). The picture your computer shows while it starts.
-- [qrc](/manuals/qr/). Writes a text as a QR code, in the terminal.
-- [Beonux i18n](/manuals/i18n/). Finds faults in English texts and their French.
+- [Window manager](/manuals/makiniri/). Arrange your windows and move between them.
+- [Beonux Fonts](/manuals/fonts/). Choose a font for reading, titles or code, on Linux, macOS or Windows.
+- [Make your icons yours](/manuals/icons/). Pick a colour, switch between light and dark, and carry them to any Linux system.
+- [Beonux Plymouth](/manuals/plymouth/). Choose what your computer shows while it starts, in light or dark.
+- [qrc](/manuals/qr/). Turn text or a Wi-Fi password into a QR code for a phone.
+- [See what Beonux is made of](/manuals/inventory/). Find any part, its licence and where it comes from.
+- [Beonux i18n](/manuals/i18n/). Check your French texts against the English before your readers do.
+- [Build apps for Beonux](/manuals/common/). Start with the same controls, colours, and security that power our own.
+- [Decide updates safely](/manuals/decisions/). Ask which version is newer, what to keep and when to go back.

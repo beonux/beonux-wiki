@@ -1,6 +1,6 @@
 # Beonux Plymouth
 
-> The picture your computer shows while it starts.
+> Choose what your computer shows while it starts, in light or dark.
 
 Beonux Plymouth is the picture your computer shows while it starts. On Beonux it is there already. This page is for another Linux.
 

@@ -140,8 +140,8 @@ related_1_href: "/fr/installation/"
 related_1_label: "Installer Beonux"
 related_2_href: "/fr/quickstart/"
 related_2_label: "Premiers pas"
-related_3_href: "/fr/changelog/"
-related_3_label: "Notes de version"
+related_3_href: "/fr/manuals/"
+related_3_label: "Modes d’emploi"
 ---
 
 ## Mac Intel avec une puce T2

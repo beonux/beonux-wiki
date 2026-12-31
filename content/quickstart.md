@@ -136,12 +136,12 @@ edit_href: "https://github.com/beonux/beonux-wiki/blob/main/content/quickstart.m
 schema: "page"
 changefreq: "weekly"
 layout: "doc"
-related_1_href: "/manuals/terminal/"
-related_1_label: "Terminal"
-related_2_href: "/manuals/plymouth/"
-related_2_label: "Beonux Plymouth"
-related_3_href: "/troubleshooting/"
-related_3_label: "Fix common issues"
+related_1_href: "/manuals/shell/"
+related_1_label: "Get around your desktop"
+related_2_href: "/manuals/terminal/"
+related_2_label: "Terminal"
+related_3_href: "/manuals/makiniri/"
+related_3_label: "Window manager"
 ---
 
 ## Your first sign-in

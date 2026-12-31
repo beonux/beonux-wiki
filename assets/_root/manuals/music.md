@@ -1,6 +1,6 @@
 # Audio Player
 
-> Plays the music on this computer.
+> Put your songs into Music, find any of them in a few letters, and play.
 
 ## Your music
 

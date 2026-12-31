@@ -1,6 +1,6 @@
 # Lecteur audio
 
-> Lit la musique de cet ordinateur.
+> Déposez vos morceaux dans Musique, retrouvez-les en quelques lettres et écoutez.
 
 ## Your music
 

@@ -138,8 +138,8 @@ related_1_href: "/changelog/"
 related_1_label: "Release notes"
 related_2_href: "/architecture/"
 related_2_label: "Updates"
-related_3_href: "/manuals/fonts/"
-related_3_label: "Beonux Fonts"
+related_3_href: "/manuals/"
+related_3_label: "Manuals"
 ---
 
 ## Explore the repos

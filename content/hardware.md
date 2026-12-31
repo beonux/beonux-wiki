@@ -136,12 +136,12 @@ edit_href: "https://github.com/beonux/beonux-wiki/blob/main/content/hardware.md"
 schema: "page"
 changefreq: "weekly"
 layout: "doc"
-related_1_href: "/installation/"
-related_1_label: "Install Beonux"
-related_2_href: "/quickstart/"
-related_2_label: "First steps"
-related_3_href: "/manuals/plymouth/"
-related_3_label: "Beonux Plymouth"
+related_1_href: "/manuals/mac/"
+related_1_label: "Mac app"
+related_2_href: "/installation/"
+related_2_label: "Install Beonux"
+related_3_href: "/manuals/makiniri/"
+related_3_label: "Window manager"
 ---
 
 ## Intel Macs with a T2 chip

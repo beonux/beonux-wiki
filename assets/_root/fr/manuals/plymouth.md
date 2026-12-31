@@ -1,6 +1,6 @@
 # Beonux Plymouth
 
-> L’image que votre ordinateur affiche au démarrage.
+> Choisissez ce que votre ordinateur affiche au démarrage, en clair ou en sombre.
 
 Beonux Plymouth is the picture your computer shows while it starts. On Beonux it is there already. This page is for another Linux.
 

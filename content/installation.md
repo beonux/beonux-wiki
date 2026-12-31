@@ -140,10 +140,10 @@ changefreq: "weekly"
 layout: "doc"
 related_1_href: "/hardware/"
 related_1_label: "Mac and Zen 4"
-related_2_href: "/configuration/"
-related_2_label: "Speed and tuning"
-related_3_href: "/manuals/recovery/"
-related_3_label: "Recovery"
+related_2_href: "/manuals/mac/"
+related_2_label: "Mac app"
+related_3_href: "/configuration/"
+related_3_label: "Speed and tuning"
 ---
 
 ## What you need

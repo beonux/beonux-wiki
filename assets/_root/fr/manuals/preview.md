@@ -1,6 +1,6 @@
 # Aperçu
 
-> Affiche les images et les fichiers PDF.
+> Ouvrez images et PDF, zoomez et retrouvez un mot.
 
 Preview shows a picture or a PDF. It never changes the file, and it sends nothing to the internet.
 

@@ -13,7 +13,17 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 SOURCES = ("content/**/*.md", "i18n/*.toml", "_layouts/index.html")
-HELD = {"⌘": "Mod", "Super": "Mod", "⌥": "Alt", "Alt": "Alt", "Option": "Alt", "Ctrl": "Ctrl", "Shift": "Shift", "Maj": "Shift"}
+HELD = {
+    "⌘": "Mod",
+    "Super": "Mod",
+    "⌥": "Alt",
+    "Alt": "Alt",
+    "Option": "Alt",
+    "Ctrl": "Ctrl",
+    "Control": "Ctrl",
+    "Shift": "Shift",
+    "Maj": "Shift",
+}
 ORDER = ("Mod", "Alt", "Ctrl", "Shift")
 PRESSED = {
     "Space": "Space",
@@ -28,6 +38,9 @@ PRESSED = {
     "flèche gauche ou droite": "Left Right",
     "← or →": "Left Right",
     "← ou →": "Left Right",
+    "← and →": "Left Right",
+    "an arrow": "Left Right Up Down",
+    "Page Up or Page Down": "Page_Up Page_Down",
 }
 NAMES = "|".join(sorted(HELD, key=len, reverse=True))
 CHORD = re.compile(rf"(?:(?:{NAMES})(?: (?:or|ou) Windows)? ?\+? ?)+\+ ({'|'.join(sorted(PRESSED, key=len, reverse=True))}|[\w←→]+)")

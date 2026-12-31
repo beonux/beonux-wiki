@@ -1,6 +1,6 @@
 # Lecteur vidéo
 
-> Lit les films et les clips.
+> Reprenez un film où vous l’avez laissé et réglez sa vitesse.
 
 ## Open a film
 

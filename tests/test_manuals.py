@@ -19,7 +19,8 @@ SPEC = importlib.util.spec_from_file_location("manuals", ROOT / "tools/manuals.p
 tool = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(tool)
 
-MANUAL = """<!-- SPDX-License-Identifier: MIT -->
+MANUAL = """<!-- SPDX-FileCopyrightText: 2026 Somebody -->
+<!-- SPDX-License-Identifier: MIT -->
 
 # beonux-kettle: user manual
 
