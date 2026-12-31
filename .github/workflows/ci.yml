@@ -40,12 +40,22 @@ jobs:
         run: |
           git clone --quiet --depth 1 --branch "$CORE" https://github.com/beonux/beonux-core.git "$RUNNER_TEMP/core"
           python3 scripts/check_image.py "$RUNNER_TEMP/core"
+      - name: Check README, search index freshness, and wiki tests
+        run: make test coverage
+
+  manuals:
+    # Its own job: a manual that changes elsewhere must not keep the tests of our pages from running.
+    name: Manuals are the newest ones
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
       - name: Look for manuals that are newer than ours
         env:
           GITHUB_TOKEN: ${{ github.token }}
         run: python3 tools/manuals.py ask
-      - name: Check README, search index freshness, and wiki tests
-        run: make test coverage
 
   python:
     name: Python lint (ruff)
