@@ -133,6 +133,7 @@ Start with the [Beonux website](https://beonux.com/) for a tour of the desktop, 
 | Area | Capability | Status |
 | :--- | :--- | :--- |
 | Guides | Ten guides and a list of changes, in English and French | In the source |
+| Manuals | One page for each of 24 apps and parts, in English, taken from its own repository | In the source |
 | Search | Finds a passage and shows the page it comes from | In the source |
 | Copies for assistants | Each guide as plain Markdown, and `llms.txt` | In the source |
 | Look | Light and dark, following the computer | In the source |
