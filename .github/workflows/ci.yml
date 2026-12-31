@@ -24,6 +24,8 @@ jobs:
           persist-credentials: false
       - name: Install the site generator, which the page checks need
         run: cargo install --locked --version 0.0.77 ssg
+      - name: Write the pages of the manuals, which name shortcuts too
+        run: make manuals
       - name: Compare our shortcuts with the keys of the desktop
         env:
           # A night of ours goes with the same night of the system; all else with its signed branch.
