@@ -11,6 +11,7 @@ All notable changes to this project will be documented in this file.
 
 ### Changes
 
+- Measure the complexity of the JavaScript in `make check`, with the limits of the Python code, and split the long functions.
 - Read every command on every page of the documentation in `make check`, not only on four pages, and hold the licence of every file in CI.
 - Keep the texts of the two licences that some manuals have in `LICENSES/`.
 - Twenty-one manuals, among them those of the desktop, the window manager, the icons, the Mac app, the updates and the list of parts. The quality report has to name every page.
