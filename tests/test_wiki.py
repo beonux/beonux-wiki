@@ -63,14 +63,12 @@ class TestBeonuxWiki(unittest.TestCase):
         self.assertIn("installation.md", llms)
         self.assertIn("ai-search.md", llms)
 
-    def test_the_styles_use_the_beonux_grounds_and_wallpapers(self) -> None:
-        """Both grounds and both wallpapers are in the styles, and the small mark has no circle."""
+    def test_the_styles_use_the_beonux_grounds_and_no_picture(self) -> None:
+        """Both grounds are in the styles, no picture lies behind them, and the small mark has no circle."""
         css = (ROOT / "_layouts/styles.css").read_text(encoding="utf-8")
         self.assertIn("--bg: #0d0d18;", css)
         self.assertIn("--bg: #f2ece3;", css)
-        self.assertIn("--beonux-wall: url('https://cloudcdn.pro/beonux/v1/images/wallpapers/beonux-fold-dark-1920-0.0.1.webp');", css)
-        self.assertIn("--beonux-wall: url('https://cloudcdn.pro/beonux/v1/images/wallpapers/beonux-fold-light-1920-0.0.1.webp');", css)
-        self.assertIn("body::before", css)
+        self.assertNotIn("/wallpapers/", css, "a picture lies behind the pages")
         favicon = (ROOT / "assets/marks/docs-favicon.svg").read_text(encoding="utf-8")
         self.assertNotIn("<circle", favicon)
 
