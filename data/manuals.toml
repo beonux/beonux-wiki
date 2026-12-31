@@ -41,7 +41,7 @@ fr = ["Lecteur vidéo", "Reprenez un film où vous l’avez laissé et réglez s
 
 [manuals.music]
 branch = "night/2026-12-31-words"
-commit = "999747b0dbb48ec0a290ee7232b0a2868f46fbe9"
+commit = "ced6d396d2a617d49e64ddf5fe47c88ae184c755"
 file = "0247821532a3aeae6adc0924bd5c31a0bf8f90b9"
 en = ["Audio Player", "Put your songs into Music, find any of them in a few letters, and play."]
 fr = ["Lecteur audio", "Déposez vos morceaux dans Musique, retrouvez-les en quelques lettres et écoutez."]
