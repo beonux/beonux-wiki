@@ -4,7 +4,7 @@
 
 ## Lire les erreurs du boot
 
-Appuyez sur **Échap** pendant le logo de boot pour voir les lignes texte. Une fois connecté, listez les erreurs dans Kitty :
+Appuyez sur **Échap** pendant le logo de boot pour voir les lignes texte. Une fois connecté, listez les erreurs dans Terminal :
 
 ```bash
 journalctl -p 3 -xb

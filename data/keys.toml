@@ -21,3 +21,10 @@
 
 # Keys of another system, on the pages that explain it.
 [elsewhere]
+# Keys of Terminal itself. To be seen in the image before this page goes online.
+"Mod+C" = ["content/fr/quickstart.md", "content/quickstart.md"]
+"Mod+F" = ["content/fr/quickstart.md", "content/quickstart.md"]
+"Mod+N" = ["content/fr/quickstart.md", "content/quickstart.md"]
+"Mod+T" = ["content/fr/quickstart.md", "content/quickstart.md"]
+"Mod+V" = ["content/fr/quickstart.md", "content/quickstart.md"]
+"Mod+W" = ["content/fr/quickstart.md", "content/quickstart.md"]

@@ -136,8 +136,8 @@ related_1_href: "/fr/troubleshooting/"
 related_1_label: "Dépannage"
 related_2_href: "/fr/hardware/"
 related_2_label: "Mac et Zen 4"
-related_3_href: "/fr/architecture/"
-related_3_label: "Mises à jour"
+related_3_href: "/fr/installation/"
+related_3_label: "Installer Beonux"
 ---
 
 ## Votre première session
@@ -153,7 +153,7 @@ Vos fenêtres se suivent sur une longue rangée. Ouvrez-en une autre : les premi
 | Touches | Action |
 | --- | --- |
 | `Super + Espace` | Ouvrir une appli |
-| `Super + Entrée` | Ouvrir Kitty, le terminal |
+| `Super + Entrée` | Ouvrir Terminal |
 | `Super + Alt + E` | Ouvrir Fichiers |
 | `Super + Alt + ←` ou `→` | Aller à la fenêtre de gauche ou de droite |
 | `Ctrl + Super + Alt + ←` ou `→` | Déplacer la fenêtre à gauche ou à droite |
@@ -168,13 +168,36 @@ Vos fenêtres se suivent sur une longue rangée. Ouvrez-en une autre : les premi
 
 Super est la touche Windows d'un clavier PC et la touche Commande d'un clavier Mac.
 
+## Utiliser le terminal
+
+Terminal s’adresse à ceux qui tapent des commandes. Au quotidien, vous n’en avez jamais besoin. Ouvrez-le avec **Super + Entrée**.
+
+**Chaque commande forme un bloc.** Une commande et sa réponse restent ensemble. Cliquez sur un bloc ou touchez-le pour le choisir. Copiez alors le résultat, copiez la commande ou relancez-la.
+
+**Copier et coller.** Faites glisser le pointeur sur le texte pour le sélectionner. **Super + C** le copie, **Super + V** le colle. Sur un écran tactile, laissez le doigt sur un mot, puis glissez pour en prendre d’autres.
+
+**Rechercher.** Faites **Super + F** et tapez ce que vous cherchez. La recherche part de la ligne la plus récente et remonte. **Entrée** montre le résultat précédent, **Échap** ferme la recherche.
+
+**Changer la taille du texte.** Faites **Ctrl** et **+** ou **−**. **Ctrl + 0** rétablit la taille habituelle.
+
+**Ouvrir d’autres onglets.** **Super + T** ouvre un onglet dans le même dossier, **Super + N** une nouvelle fenêtre. **Super + W** ferme l’onglet. Si une commande est encore en cours, Terminal demande d’abord.
+
+**À votre goût.** Terminal lit le fichier `~/.config/beonux-terminal/settings`. Une autre taille de lettres ou un autre thème compte aussitôt.
+
+```text
+letters = 13
+theme = system
+```
+
+Le thème peut être `system` (celui du bureau), `light` (clair) ou `dark` (sombre).
+
 ## Choisir Dusk ou Porcelaine
 
 Un écran sombre le soir ? Faites **Super + Alt + Espace** pour ouvrir le Centre de contrôle. Ouvrez **Réglages**, puis **Apparence**, et choisissez **Dusk**. **Porcelaine** est le thème clair.
 
 ## Vérifier votre PC
 
-Ouvrez Kitty (**Super + Entrée**) et lancez ces trois commandes :
+Ouvrez Terminal (**Super + Entrée**) et lancez ces trois commandes :
 
 ```bash
 beonux-upgrade status

@@ -132,10 +132,10 @@ changefreq: "weekly"
 layout: "doc"
 related_1_href: "/troubleshooting/"
 related_1_label: "Fix common issues"
-related_2_href: "/installation/"
-related_2_label: "Install Beonux"
-related_3_href: "/changelog/"
-related_3_label: "Release notes"
+related_2_href: "/changelog/"
+related_2_label: "Release notes"
+related_3_href: "/installation/"
+related_3_label: "Install Beonux"
 ---
 
 ## How the disk splits data

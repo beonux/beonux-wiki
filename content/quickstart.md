@@ -134,10 +134,10 @@ changefreq: "weekly"
 layout: "doc"
 related_1_href: "/troubleshooting/"
 related_1_label: "Fix common issues"
-related_2_href: "/hardware/"
-related_2_label: "Mac and Zen 4"
-related_3_href: "/installation/"
-related_3_label: "Install Beonux"
+related_2_href: "/installation/"
+related_2_label: "Install Beonux"
+related_3_href: "/hardware/"
+related_3_label: "Mac and Zen 4"
 ---
 
 ## Your first sign-in
@@ -153,7 +153,7 @@ Your windows stand side by side in one long row. Open another and the rest keep 
 | Keys | What it does |
 | --- | --- |
 | `Super + Space` | Open an app |
-| `Super + Enter` | Open Kitty, the terminal |
+| `Super + Enter` | Open Terminal |
 | `Super + Alt + E` | Open Files |
 | `Super + Alt + ←` or `→` | Go to the window on the left or right |
 | `Ctrl + Super + Alt + ←` or `→` | Move the window left or right |
@@ -168,13 +168,36 @@ Your windows stand side by side in one long row. Open another and the rest keep 
 
 Super is the Windows key on a PC keyboard and Command on a Mac keyboard.
 
+## Use the terminal
+
+Terminal is for people who type commands. You never need it for everyday things. Press **Super + Enter** to open it.
+
+**Each command is a block.** A command and its answer stay together. Click or tap a block to choose it. Then copy its answer, copy the command, or run it again.
+
+**Copy and paste.** Drag over the text to mark it. Press **Super + C** to copy and **Super + V** to paste. On a touch screen, rest a finger on a word, then move on to take more words.
+
+**Find something.** Press **Super + F** and type what you look for. The search starts at the newest line and goes up. **Enter** shows the match before, and **Escape** closes the search.
+
+**Change the size of the text.** Press **Ctrl** and **+** or **−**. **Ctrl + 0** brings the usual size back.
+
+**Open more.** **Super + T** opens a tab in the same folder, and **Super + N** a new window. **Super + W** closes the tab. If a command still runs, Terminal asks first.
+
+**Make it yours.** Terminal reads the file `~/.config/beonux-terminal/settings`. A new size of letters or a new theme counts at once.
+
+```text
+letters = 13
+theme = system
+```
+
+The theme can be `system`, `light` or `dark`.
+
 ## Switch Dusk and Porcelain
 
 Prefer a dark screen at night? Press **Super + Alt + Space** to open the Control Centre. Open **Settings**, then **Appearance**, and pick **Dusk**. **Porcelain** is the light look.
 
 ## Run a quick health check
 
-Press **Super + Enter** to open Kitty and run three fast checks:
+Press **Super + Enter** to open Terminal and run three fast checks:
 
 ```bash
 beonux-upgrade status

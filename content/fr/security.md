@@ -134,10 +134,10 @@ changefreq: "weekly"
 layout: "doc"
 related_1_href: "/fr/changelog/"
 related_1_label: "Notes de version"
-related_2_href: "/fr/ai-search/"
-related_2_label: "IA locale et recherche"
-related_3_href: "/fr/quickstart/"
-related_3_label: "Premiers pas"
+related_2_href: "/fr/quickstart/"
+related_2_label: "Premiers pas"
+related_3_href: "/fr/ai-search/"
+related_3_label: "IA locale et recherche"
 ---
 
 ## Zéro port réseau ouvert

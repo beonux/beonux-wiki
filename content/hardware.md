@@ -136,8 +136,8 @@ related_1_href: "/installation/"
 related_1_label: "Install Beonux"
 related_2_href: "/quickstart/"
 related_2_label: "First steps"
-related_3_href: "/troubleshooting/"
-related_3_label: "Fix common issues"
+related_3_href: "/configuration/"
+related_3_label: "Speed and tuning"
 ---
 
 ## Intel Macs with a T2 chip
@@ -167,7 +167,7 @@ The startup screen loads `@2x` art on screens at or above `2200×1350`. The **b*
 
 ## Connect Wi-Fi with iwd
 
-Click the Wi-Fi tile in the Control Centre (**Super + Alt + Space**) to join a network. From Kitty, you can also use `iwctl`:
+Click the Wi-Fi tile in the Control Centre (**Super + Alt + Space**) to join a network. From Terminal, you can also use `iwctl`:
 
 ```bash
 iwctl station wlan0 scan

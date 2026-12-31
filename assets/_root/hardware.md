@@ -29,7 +29,7 @@ The startup screen loads `@2x` art on screens at or above `2200×1350`. The **b*
 
 ## Connect Wi-Fi with iwd
 
-Click the Wi-Fi tile in the Control Centre (**Super + Alt + Space**) to join a network. From Kitty, you can also use `iwctl`:
+Click the Wi-Fi tile in the Control Centre (**Super + Alt + Space**) to join a network. From Terminal, you can also use `iwctl`:
 
 ```bash
 iwctl station wlan0 scan

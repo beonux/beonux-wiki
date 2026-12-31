@@ -134,8 +134,8 @@ related_1_href: "/fr/changelog/"
 related_1_label: "Notes de version"
 related_2_href: "/fr/building/"
 related_2_label: "Compiler les sources"
-related_3_href: "/fr/quickstart/"
-related_3_label: "Premiers pas"
+related_3_href: "/fr/troubleshooting/"
+related_3_label: "Dépannage"
 ---
 
 ## Découpage du disque

@@ -142,7 +142,7 @@ related_3_label: "Mac and Zen 4"
 
 ## Read boot error logs
 
-Press **Esc** during the boot splash to watch live startup lines. After you log in, check failed units and boot errors in Kitty:
+Press **Esc** during the boot splash to watch live startup lines. After you log in, check failed units and boot errors in Terminal:
 
 ```bash
 journalctl -p 3 -xb

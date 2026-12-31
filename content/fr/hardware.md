@@ -167,7 +167,7 @@ L'écran de démarrage charge le logo `@2x` dès `2200×1350`. Le **b** reste ne
 
 ## Wi-Fi avec iwd
 
-Cliquez sur le Wi-Fi dans le Centre de contrôle (**Super + Alt + Espace**). Dans Kitty, utilisez aussi `iwctl` :
+Cliquez sur le Wi-Fi dans le Centre de contrôle (**Super + Alt + Espace**). Dans Terminal, utilisez aussi `iwctl` :
 
 ```bash
 iwctl station wlan0 scan
