@@ -110,9 +110,9 @@ Press **Install Beonux** in the welcome window, or open it from the launcher. In
 
 1. **Your password.** The one you chose on the stick. A check of the stick follows and takes a minute or two.
 2. **The disk.** You choose if there are several, or if the only one is on a USB cable. Each shows its number, size and name.
-3. **The keyboard.** Type its short name, such as `us`, `gb`, `fr` or `de`. Then type some letters to try it.
+3. **The keyboard.** Type its short name, such as `us`, `gb`, `fr` or `de`. Then type some letters to try it. If they came out right, press Return. If not, type `no` and choose again.
 4. **A passphrase, twice.** It opens the disk at every start. Use at least 8 characters, without accents, and without `^`, `` ` `` or `~`.
-5. **The last question.** It names the disk again. Nothing is written before you type `ERASE`.
+5. **The last question.** It names the disk again. Type `ERASE`, in capital letters, to begin. Any other answer stops, and nothing has changed.
 6. **The writing.** It takes some minutes, and you cannot stop it. Keep the window open.
 7. **The recovery key.** Write it on paper, then type it back. You have five tries.
 
@@ -122,7 +122,9 @@ When it says “Beonux is installed”, take the stick out and restart.
 
 ### Start from your disk
 
-Type the passphrase of the disk. Then sign in with the password `beonux`, and choose a new one. The one from the stick did not come along.
+Type the passphrase of the disk. The computer checks it for some seconds. If it was wrong, wait until the field is back.
+
+Then sign in with the password `beonux`, and choose a new one. The one from the stick did not come along.
 
 Your files and settings stay on the stick. Only the language and the keyboard come along, and the Wi-Fi files on a Mac.
 

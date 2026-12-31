@@ -106,19 +106,21 @@ Choisissez **Installer Beonux** dans la fenêtre d’accueil, ou ouvrez-le depui
 
 1. **Votre mot de passe.** Celui que vous avez choisi sur la clé. La clé est ensuite vérifiée, en une minute ou deux.
 2. **Le disque.** Vous choisissez s’il y en a plusieurs, ou si le seul est branché en USB. Chacun montre son numéro, sa taille et son nom.
-3. **Le clavier.** Tapez son nom court, comme `us`, `gb`, `fr` ou `de`. Tapez ensuite quelques lettres pour l’essayer.
+3. **Le clavier.** Tapez son nom court, comme `us`, `gb`, `fr` ou `de`. Tapez ensuite quelques lettres pour l’essayer. Si elles sont justes, appuyez sur Entrée. Sinon, tapez `non` et choisissez de nouveau.
 4. **Une phrase secrète, deux fois.** Elle ouvre le disque à chaque démarrage. Prenez au moins 8 caractères, sans accents, et sans `^`, `` ` `` ni `~`.
-5. **La dernière question.** Elle nomme encore le disque. Rien n’est écrit tant que vous n’avez pas tapé `EFFACER`.
+5. **La dernière question.** Elle nomme encore le disque. Tapez `EFFACER`, en majuscules, pour commencer. Toute autre réponse arrête tout, et rien n’a changé.
 6. **L’écriture.** Elle prend quelques minutes et ne peut pas être arrêtée. Gardez la fenêtre ouverte.
 7. **La clé de récupération.** Notez-la sur papier, puis retapez-la. Vous avez cinq essais.
 
-Quand l’installation est terminée, retirez la clé USB et redémarrez.
+Quand l’écran dit « Beonux est installé », retirez la clé USB et redémarrez.
 
 **Fenêtre fermée trop tôt ?** L’écriture continue, mais vous ne verrez pas la clé de récupération. Attendez la fin, puis réinstallez pour en obtenir une nouvelle.
 
 ### Démarrer depuis votre disque
 
-Tapez la phrase secrète du disque. Ouvrez ensuite la session avec le mot de passe `beonux`, et choisissez-en un nouveau. Celui de la clé n’a pas suivi.
+Tapez la phrase secrète du disque. L’ordinateur la vérifie pendant quelques secondes. Si elle est fausse, attendez le retour du champ.
+
+Ouvrez ensuite la session avec le mot de passe `beonux`, et choisissez-en un nouveau. Celui de la clé n’a pas suivi.
 
 Vos fichiers et vos réglages restent sur la clé. Seuls la langue et le clavier suivent, et les fichiers du Wi-Fi sur un Mac.
 
