@@ -48,6 +48,7 @@ Official Beonux OS documentation served at https://docs.beonux.com. Every link b
 - [Recovery](manuals/recovery.md): See what is wrong when Beonux does not start, and repair it.
 - [Get around your desktop](manuals/shell.md): Navigate apps, manage your windows, and master shortcuts.
 - [Terminal](manuals/terminal.md): Type commands, see at once which one failed, and run it again.
+- [Read and write the fonts site](manuals/typography.md): Find a page, change a text and check it before anyone sees it.
 - [Updates](manuals/upgrade.md): Try a new version of Beonux, then keep it or go back.
 - [Video Player](manuals/video.md): Resume films where you left off, and adjust the playback speed.
 

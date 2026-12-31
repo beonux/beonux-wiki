@@ -28,5 +28,6 @@
 - [qrc](/manuals/qr/). Turn text or a Wi-Fi password into a QR code for a phone.
 - [See what Beonux is made of](/manuals/inventory/). Find any part, its licence and where it comes from.
 - [Beonux i18n](/manuals/i18n/). Check your French texts against the English before your readers do.
+- [Read and write the fonts site](/manuals/typography/). Find a page, change a text and check it before anyone sees it.
 - [Build apps for Beonux](/manuals/common/). Start with the same controls, colours, and security that power our own.
 - [Decide updates safely](/manuals/decisions/). Ask which version is newer, what to keep and when to go back.

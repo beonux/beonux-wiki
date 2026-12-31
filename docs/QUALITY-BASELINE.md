@@ -1,6 +1,6 @@
 # Beonux Wiki · Readability & Layout Baseline
 
-Measured **68** built pages (34 EN, 34 FR). Failing pages: **0**.
+Measured **70** built pages (35 EN, 35 FR). Failing pages: **1**.
 
 | Route | Lang | Ease (≥60) | Max Sent (<20) | Max Para (≤4) | Open (≤50w) | Passive (≤15%) | Phone H1/Lead Fold | Status | Responsible |
 | :--- | :---: | ---: | ---: | ---: | ---: | ---: | :---: | :---: | :--- |
@@ -40,6 +40,7 @@ Measured **68** built pages (34 EN, 34 FR). Failing pages: **0**.
 | `/fr/manuals/recovery/` | FR | 94.5 | 11w | 1 | 11w | 0.0% | y=155..288 | **PASS** | — |
 | `/fr/manuals/shell/` | FR | 72.8 | 11w | 1 | 11w | 0.0% | y=155..359 | **PASS** | — |
 | `/fr/manuals/terminal/` | FR | 92.8 | 13w | 1 | 13w | 0.0% | y=155..321 | **PASS** | — |
+| `/fr/manuals/typography/` | FR | 95.6 | 12w | 1 | 12w | 0.0% | y=155..326 | **PASS** | — |
 | `/fr/manuals/upgrade/` | FR | 79.3 | 12w | 1 | 12w | 0.0% | y=155..321 | **PASS** | — |
 | `/fr/manuals/video/` | FR | 90.1 | 11w | 1 | 11w | 0.0% | y=155..288 | **PASS** | — |
 | `/fr/quickstart/` | FR | 93.7 | 19w | 4 | 19w | 0.0% | y=155..353 | **PASS** | — |
@@ -67,8 +68,13 @@ Measured **68** built pages (34 EN, 34 FR). Failing pages: **0**.
 | `/manuals/recovery/` | EN | 91.8 | 18w | 4 | 12w | 6.7% | y=155..288 | **PASS** | — |
 | `/manuals/shell/` | EN | 91.5 | 19w | 4 | 8w | 2.9% | y=155..326 | **PASS** | — |
 | `/manuals/terminal/` | EN | 92.5 | 19w | 4 | 12w | 0.0% | y=155..288 | **PASS** | — |
+| `/manuals/typography/` | EN | 94.6 | 17w | 3 | 13w | 25.0% | y=155..326 | **FAIL** | content (en) |
 | `/manuals/upgrade/` | EN | 89.5 | 18w | 3 | 12w | 0.0% | y=155..288 | **PASS** | — |
 | `/manuals/video/` | EN | 88.1 | 18w | 4 | 11w | 4.5% | y=155..288 | **PASS** | — |
 | `/quickstart/` | EN | 90.5 | 17w | 4 | 16w | 0.0% | y=155..321 | **PASS** | — |
 | `/security/` | EN | 74.1 | 17w | 3 | 20w | 0.0% | y=155..353 | **PASS** | — |
 | `/troubleshooting/` | EN | 84.9 | 19w | 3 | 19w | 0.0% | y=155..359 | **PASS** | — |
+
+## Failing Pages Detail
+
+- **`/manuals/typography/`** (`_layouts/doc.html`): passive-voice 25.0% > 15%

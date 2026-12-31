@@ -136,8 +136,8 @@ related_1_href: "/fr/quickstart/"
 related_1_label: "Premiers pas"
 related_2_href: "/fr/hardware/"
 related_2_label: "Mac et Zen 4"
-related_3_href: "/fr/installation/"
-related_3_label: "Installer Beonux"
+related_3_href: "/fr/building/"
+related_3_label: "Compiler les sources"
 ---
 
 Le texte de ces pages est en anglais.
@@ -168,5 +168,6 @@ Le texte de ces pages est en anglais.
 - [qrc](/fr/manuals/qr/). Transformez un texte ou un mot de passe Wi-Fi en code QR pour un téléphone.
 - [Découvrez de quoi Beonux est fait](/fr/manuals/inventory/). Trouvez chaque composant, sa licence et son origine.
 - [Beonux i18n](/fr/manuals/i18n/). Vérifiez vos textes français face à l’anglais, avant vos lecteurs.
+- [Lire et modifier le site des polices](/fr/manuals/typography/). Trouvez une page, changez un texte et vérifiez-le avant tout le monde.
 - [Créez des apps pour Beonux](/fr/manuals/common/). Appuyez-vous sur les commandes, les couleurs et la sécurité de nos propres apps.
 - [Décidez des mises à jour sans risque](/fr/manuals/decisions/). Demandez quelle version est plus récente, laquelle garder et quand revenir en arrière.

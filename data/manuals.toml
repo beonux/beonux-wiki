@@ -113,6 +113,12 @@ file = "72f7a15fa937ecbf3f9b39f1bcc374506ced5457"
 en = ["Beonux i18n", "Check your French texts against the English before your readers do."]
 fr = ["Beonux i18n", "Vérifiez vos textes français face à l’anglais, avant vos lecteurs."]
 
+[manuals.typography]
+commit = "ae0a2c7dcad796610aaaeb68553bd6a65c30e06f"
+file = "897db1892329dbd948a5a4eecc15aebf464ab639"
+en = ["Read and write the fonts site", "Find a page, change a text and check it before anyone sees it."]
+fr = ["Lire et modifier le site des polices", "Trouvez une page, changez un texte et vérifiez-le avant tout le monde."]
+
 [manuals.common]
 commit = "35180a7d2c7613d2fdd73bbd71f4002143507b2d"
 file = "9c2af9e0c8fe88fa6aee0797c0191bff9b46c55c"

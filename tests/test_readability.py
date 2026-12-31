@@ -224,7 +224,8 @@ class TestReport(unittest.TestCase):
         rows = re.findall(r"^\| `(/\S*)`", (ROOT / "docs/QUALITY-BASELINE.md").read_text(encoding="utf-8"), re.MULTILINE)
         pages = [path.relative_to(ROOT / "content").with_suffix("") for path in (ROOT / "content").rglob("*.md")]
         routes = [f"/{page.parent if page.name == 'index' else page}/".replace("/./", "/") for page in pages]
-        self.assertEqual(sorted(rows), sorted(routes))
+        again = "after a new page: python3 scripts/check-readability-and-layout.py --baseline docs/QUALITY-BASELINE.md"
+        self.assertEqual(sorted(rows), sorted(routes), again)
 
     def test_a_site_that_was_not_built_is_reported(self) -> None:
         """The program started by itself says that there is no site."""
