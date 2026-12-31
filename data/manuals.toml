@@ -114,14 +114,14 @@ en = ["Beonux i18n", "Check your French texts against the English before your re
 fr = ["Beonux i18n", "Vérifiez vos textes français face à l’anglais, avant vos lecteurs."]
 
 [manuals.typography]
-commit = "ae0a2c7dcad796610aaaeb68553bd6a65c30e06f"
-file = "897db1892329dbd948a5a4eecc15aebf464ab639"
+commit = "f52370398367673ec16b8b1feb48cebbe1f373c9"
+file = "03e1ce95925adde88a2bc34934904302db7239db"
 en = ["Read and write the fonts site", "Find a page, change a text and check it before anyone sees it."]
 fr = ["Lire et modifier le site des polices", "Trouvez une page, changez un texte et vérifiez-le avant tout le monde."]
 
 [manuals.common]
-commit = "35180a7d2c7613d2fdd73bbd71f4002143507b2d"
-file = "9c2af9e0c8fe88fa6aee0797c0191bff9b46c55c"
+commit = "d76fbf96dc09c04eda7409958978096e84be9501"
+file = "0711341fd72b2fbd9b3273251677832b0a73cfcc"
 en = ["Build apps for Beonux", "Start with the same controls, colours, and security that power our own."]
 fr = ["Créez des apps pour Beonux", "Appuyez-vous sur les commandes, les couleurs et la sécurité de nos propres apps."]
 

@@ -42,4 +42,4 @@ They are in `_layouts/styles.css`. Afterwards run `python3 tools/facts.py` and `
 
 ## Change a font
 
-The fonts are made in [beonux-fonts](https://github.com/beonux/beonux-fonts), never here. Copy them from a commit whose checks are green, run `tools/small_fonts.py` as [DEVELOPMENT.md](../DEVELOPMENT.md) shows, and commit both.
+We make the fonts in [beonux-fonts](https://github.com/beonux/beonux-fonts), never here. Copy them from a commit whose checks are green, run `tools/small_fonts.py` as [DEVELOPMENT.md](../DEVELOPMENT.md) shows, and commit both.

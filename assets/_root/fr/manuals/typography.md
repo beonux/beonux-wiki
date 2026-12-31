@@ -14,7 +14,7 @@
 
 ## Write a page
 
-You need what [the README](https://github.com/beonux/beonux-typography/blob/ae0a2c7dcad796610aaaeb68553bd6a65c30e06f/README.md#requirements) names. Then:
+You need what [the README](https://github.com/beonux/beonux-typography/blob/f52370398367673ec16b8b1feb48cebbe1f373c9/README.md#requirements) names. Then:
 
 1. Open the page in `pages/en`. The first lines, up to `---`, are its title, description, name in the menu, headline and first sentence.
 2. Write below them. A heading begins with `## `.
@@ -42,4 +42,4 @@ They are in `_layouts/styles.css`. Afterwards run `python3 tools/facts.py` and `
 
 ## Change a font
 
-The fonts are made in [beonux-fonts](https://github.com/beonux/beonux-fonts), never here. Copy them from a commit whose checks are green, run `tools/small_fonts.py` as [DEVELOPMENT.md](https://github.com/beonux/beonux-typography/blob/ae0a2c7dcad796610aaaeb68553bd6a65c30e06f/DEVELOPMENT.md) shows, and commit both.
+We make the fonts in [beonux-fonts](https://github.com/beonux/beonux-fonts), never here. Copy them from a commit whose checks are green, run `tools/small_fonts.py` as [DEVELOPMENT.md](https://github.com/beonux/beonux-typography/blob/f52370398367673ec16b8b1feb48cebbe1f373c9/DEVELOPMENT.md) shows, and commit both.

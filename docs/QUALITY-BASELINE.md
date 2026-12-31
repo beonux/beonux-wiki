@@ -1,6 +1,6 @@
 # Beonux Wiki · Readability & Layout Baseline
 
-Measured **70** built pages (35 EN, 35 FR). Failing pages: **1**.
+Measured **70** built pages (35 EN, 35 FR). Failing pages: **0**.
 
 | Route | Lang | Ease (≥60) | Max Sent (<20) | Max Para (≤4) | Open (≤50w) | Passive (≤15%) | Phone H1/Lead Fold | Status | Responsible |
 | :--- | :---: | ---: | ---: | ---: | ---: | ---: | :---: | :---: | :--- |
@@ -52,7 +52,7 @@ Measured **70** built pages (35 EN, 35 FR). Failing pages: **1**.
 | `/manuals/calculator/` | EN | 91.8 | 19w | 4 | 11w | 0.0% | y=155..288 | **PASS** | — |
 | `/manuals/calendar/` | EN | 94.2 | 19w | 4 | 13w | 6.5% | y=155..288 | **PASS** | — |
 | `/manuals/clock/` | EN | 94.8 | 17w | 4 | 11w | 3.9% | y=155..288 | **PASS** | — |
-| `/manuals/common/` | EN | 90.4 | 18w | 4 | 12w | 3.0% | y=155..321 | **PASS** | — |
+| `/manuals/common/` | EN | 90.9 | 18w | 4 | 12w | 2.7% | y=155..321 | **PASS** | — |
 | `/manuals/decisions/` | EN | 89.7 | 18w | 4 | 13w | 10.8% | y=155..288 | **PASS** | — |
 | `/manuals/fonts/` | EN | 88.2 | 19w | 4 | 13w | 0.0% | y=155..288 | **PASS** | — |
 | `/manuals/i18n/` | EN | 91.9 | 18w | 2 | 11w | 0.0% | y=155..288 | **PASS** | — |
@@ -68,13 +68,9 @@ Measured **70** built pages (35 EN, 35 FR). Failing pages: **1**.
 | `/manuals/recovery/` | EN | 91.8 | 18w | 4 | 12w | 6.7% | y=155..288 | **PASS** | — |
 | `/manuals/shell/` | EN | 91.5 | 19w | 4 | 8w | 2.9% | y=155..326 | **PASS** | — |
 | `/manuals/terminal/` | EN | 92.5 | 19w | 4 | 12w | 0.0% | y=155..288 | **PASS** | — |
-| `/manuals/typography/` | EN | 94.6 | 17w | 3 | 13w | 25.0% | y=155..326 | **FAIL** | content (en) |
+| `/manuals/typography/` | EN | 94.6 | 17w | 3 | 13w | 12.5% | y=155..326 | **PASS** | — |
 | `/manuals/upgrade/` | EN | 89.5 | 18w | 3 | 12w | 0.0% | y=155..288 | **PASS** | — |
 | `/manuals/video/` | EN | 88.1 | 18w | 4 | 11w | 4.5% | y=155..288 | **PASS** | — |
 | `/quickstart/` | EN | 90.5 | 17w | 4 | 16w | 0.0% | y=155..321 | **PASS** | — |
 | `/security/` | EN | 74.1 | 17w | 3 | 20w | 0.0% | y=155..353 | **PASS** | — |
 | `/troubleshooting/` | EN | 84.9 | 19w | 3 | 19w | 0.0% | y=155..359 | **PASS** | — |
-
-## Failing Pages Detail
-
-- **`/manuals/typography/`** (`_layouts/doc.html`): passive-voice 25.0% > 15%

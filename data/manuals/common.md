@@ -2,11 +2,11 @@
 
 # User manual (beonux-common)
 
-This manual is for people who build an app. beonux-common is the code that the apps of Beonux share, in Rust. It runs on other Linux desktops too.
+This manual is for people who build an app. beonux-common is the code that the apps of Beonux share, in Rust. It runs on other Linux desktops too, and the first two crates on a Mac.
 
 | Crate | What it gives you | It needs |
 | :--- | :--- | :--- |
-| `beonux-common` | A lock for the process that reads a file, a way to its window, and lists of numbers and texts | Rust 1.85, and Linux 6.2 for the lock |
+| `beonux-common` | A lock for the process that reads a file, a way to its window, and lists of numbers and texts | Rust 1.85, and Linux 6.2 or a Mac for the lock |
 | `beonux-texts` | Your app in English and French | Rust 1.85 |
 | `beonux-look` | Colours, type and controls, in light and dark | Rust 1.92 and GTK 4.16 |
 
@@ -41,9 +41,11 @@ cargo run --example first_line -- README.md
 
 Three rules keep it safe:
 
-- **Lock first.** If `lock` gives an error, do not read the file. This happens on a Linux before 6.2.
+- **Lock first.** If `lock` gives an error, do not read the file. This happens on a Linux before 6.2, and in a Mac program without the App Sandbox.
 - **Trust nothing.** What comes from the second process may be anything. Check each number before you use it.
 - **Always listen.** One thread of the second process waits for the orders of the window. They bring the places in the shared memory back.
+
+On a Mac the second process is a program of its own inside your app. Sign it with one right, `com.apple.security.app-sandbox`, and with nothing else. The system then closes it in at the start, and `lock` checks that. The window keeps its own signature.
 
 A large picture or a piece of sound goes the same way as the line of the example. Beonux plays films in 4K like this. The [README](../README.md#features) says what a locked process may do, and how a picture stays on the graphics card.
 
@@ -111,6 +113,7 @@ The "b" on the menu button is the mark of Beonux. The licence does not cover it.
 | What you see | Why | What to do |
 | :--- | :--- | :--- |
 | `lock` gives an error | The Linux is older than 6.2, or it was built without Landlock | Do not read the file, and say so to the person |
+| `lock` says "the App Sandbox is missing" | The Mac program has no signature with the App Sandbox | Sign it, as above |
 | The second process finds no library | It loads one after the lock | Name its folder in `read`, such as `/usr/lib` |
 | The picture stops after a few | Nobody listens to the orders, so no place comes back | Start the thread that calls `hear` |
 | `hear` says "the reading process sent something unknown" | The two processes are not of the same version, or the file broke the second one | Close the file. The window itself is not harmed |
