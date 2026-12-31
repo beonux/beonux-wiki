@@ -25,12 +25,18 @@ jobs:
       - name: Install the site generator, which the page checks need
         run: cargo install --locked --version 0.0.77 ssg
       - name: Compare our shortcuts with the keys of the desktop
+        env:
+          # A night of ours goes with the same night of the system; all else with its signed branch.
+          CORE: ${{ startsWith(github.ref_name, 'night/') && github.ref_name || 'feat/v0.0.1' }}
         run: |
-          curl -fsSL --retry 3 -o "$RUNNER_TEMP/config.kdl" https://raw.githubusercontent.com/beonux/beonux-core/feat/v0.0.1/mkosi.extra/usr/share/beonux/niri/config.kdl
+          curl -fsSL --retry 3 -o "$RUNNER_TEMP/config.kdl" "https://raw.githubusercontent.com/beonux/beonux-core/$CORE/mkosi.extra/usr/share/beonux/niri/config.kdl"
           python3 scripts/check_keys.py "$RUNNER_TEMP/config.kdl"
       - name: Compare what we say about the system with the source of the image
+        env:
+          # A night of ours goes with the same night of the system; all else with its signed branch.
+          CORE: ${{ startsWith(github.ref_name, 'night/') && github.ref_name || 'feat/v0.0.1' }}
         run: |
-          git clone --quiet --depth 1 --branch feat/v0.0.1 https://github.com/beonux/beonux-core.git "$RUNNER_TEMP/core"
+          git clone --quiet --depth 1 --branch "$CORE" https://github.com/beonux/beonux-core.git "$RUNNER_TEMP/core"
           python3 scripts/check_image.py "$RUNNER_TEMP/core"
       - name: Check README, search index freshness, and wiki tests
         run: make test coverage
