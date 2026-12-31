@@ -4,7 +4,7 @@
 
 ## Ce qu'il vous faut
 
-Installez Beonux sur un vrai ordinateur plutôt que dans une machine virtuelle. Prévoyez 30 Go de disque et une clé USB de 8 Go.
+Installez Beonux sur un vrai ordinateur plutôt que dans une machine virtuelle. Il doit démarrer en UEFI. Prévoyez 30 Go de disque et une clé USB de 16 Go ou plus.
 
 Nous conseillons 8 Go de mémoire, et nous testons avec 4 Go dans une machine virtuelle. Le pilote de NVIDIA n'est pas encore inclus, et aucune carte NVIDIA n'a été essayée.
 
@@ -16,8 +16,8 @@ Nous conseillons 8 Go de mémoire, et nous testons avec 4 Go dans une machine vi
 | Mémoire | 4 Go (le minimum testé) | 8 Go ou plus |
 | Carte graphique | Intel ou AMD | Intel ou AMD |
 | Disque | 30 Go | SSD / NVMe 50 Go+ |
-| Clé USB | 8 Go USB 3.0 | 16 Go USB 3.0 |
-| Réseau | Connexion Internet pour l'installation en ligne | Câble ou Wi-Fi |
+| Clé USB | 16 Go | 16 Go ou plus, USB 3.0 |
+| Réseau | Aucun pour installer | Câble ou Wi-Fi |
 
 ## Vérifier le fichier téléchargé
 
@@ -86,13 +86,42 @@ Chaque fabricant nomme ce menu à sa façon : le vôtre sera différent.
 
 ## Lancer la session Live
 
-Choisissez la clé dans le menu UEFI. Sur un Mac Intel, maintenez Option au démarrage. Fermez la fenêtre d’installation pour essayer le clavier, l’écran, le son et le réseau. Laissez les disques internes démontés.
+Choisissez la clé dans le menu UEFI. Sur un Mac Intel, maintenez Option au démarrage.
+
+Tapez le mot de passe `beonux`. L’écran en demande ensuite un nouveau, deux fois. Il ne sert que pour la clé.
+
+Essayez le clavier, l’écran, le son et le réseau. Votre disque reste tel quel jusqu’à l’installation. **Ce que vous enregistrez sur la clé n’est pas chiffré.** Elle sert à essayer et à installer, pas à travailler.
+
+Pour savoir si Beonux convient à cet ordinateur, ouvrez un terminal et tapez la ligne ci-dessous. Elle vérifie la clé, nomme le disque et ne change rien.
+
+```bash
+sudo beonux-install --dry-run
+```
 
 ## Lancer l'installateur
 
-Sauvegardez le disque cible. Inspectez le matériel, puis lancez l’installation guidée. Vérifiez le nom du disque avant de confirmer son effacement.
+**Tout le disque est effacé, avec chaque système et chaque fichier, Windows compris.** Faites d’abord une sauvegarde. Branchez votre portable, et gardez du papier et un stylo.
 
-```bash
-beonux-install --detect
-sudo beonux-install
-```
+Choisissez **Installer Beonux** dans la fenêtre d’accueil, ou ouvrez-le depuis le lanceur. Dans un terminal, tapez `sudo beonux-install`. Il vous demande ensuite, étape par étape :
+
+1. **Votre mot de passe.** Celui que vous avez choisi sur la clé. La clé est ensuite vérifiée, en une minute ou deux.
+2. **Le disque.** Vous choisissez s’il y en a plusieurs, ou si le seul est branché en USB. Chacun montre son numéro, sa taille et son nom.
+3. **Le clavier.** Tapez son nom court, comme `us`, `gb`, `fr` ou `de`. Tapez ensuite quelques lettres pour l’essayer.
+4. **Une phrase secrète, deux fois.** Elle ouvre le disque à chaque démarrage. Prenez au moins 8 caractères, sans accents, et sans `^`, `` ` `` ni `~`.
+5. **La dernière question.** Elle nomme encore le disque. Rien n’est écrit tant que vous n’avez pas tapé `EFFACER`.
+6. **L’écriture.** Elle prend quelques minutes et ne peut pas être arrêtée. Gardez la fenêtre ouverte.
+7. **La clé de récupération.** Notez-la sur papier, puis retapez-la. Vous avez cinq essais.
+
+Quand l’installation est terminée, retirez la clé USB et redémarrez.
+
+**Fenêtre fermée trop tôt ?** L’écriture continue, mais vous ne verrez pas la clé de récupération. Attendez la fin, puis réinstallez pour en obtenir une nouvelle.
+
+### Démarrer depuis votre disque
+
+Tapez la phrase secrète du disque. Ouvrez ensuite la session avec le mot de passe `beonux`, et choisissez-en un nouveau. Celui de la clé n’a pas suivi.
+
+Vos fichiers et vos réglages restent sur la clé. Seuls la langue et le clavier suivent, et les fichiers du Wi-Fi sur un Mac.
+
+**Gardez la clé de récupération en lieu sûr.** Elle ouvre le disque si vous oubliez la phrase secrète. Si vous perdez les deux, personne ne peut l’ouvrir.
+
+**Ne copiez pas la clé USB à la main sur un disque.** L’ordinateur ne saurait plus les distinguer. L’installateur donne à chaque disque ses propres numéros.

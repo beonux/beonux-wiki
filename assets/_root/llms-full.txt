@@ -8,7 +8,7 @@
 
 ## What you need
 
-Install Beonux on a real computer rather than in a virtual machine. You need 30 GB of disk space and an 8 GB USB stick.
+Install Beonux on a real computer rather than in a virtual machine. It must start with UEFI. You need 30 GB of disk space and a USB stick of 16 GB or more.
 
 We advise 8 GB of memory, and we test with 4 GB in a virtual machine. NVIDIA's own driver is not included yet, and no NVIDIA card has been tried.
 
@@ -20,8 +20,8 @@ We advise 8 GB of memory, and we test with 4 GB in a virtual machine. NVIDIA's o
 | Memory | 4 GB (the least we test) | 8 GB or more |
 | Graphics | Intel or AMD | Intel or AMD |
 | Disk | 30 GB | 50 GB+ SSD or NVMe |
-| USB stick | 8 GB USB 3.0 | 16 GB USB 3.0 |
-| Network | Internet for online install | Wired LAN or Wi-Fi |
+| USB stick | 16 GB | 16 GB or more, USB 3.0 |
+| Network | None to install | Wired LAN or Wi-Fi |
 
 ## Check the file you downloaded
 
@@ -90,16 +90,45 @@ Each maker names this menu in its own way, so yours will look different.
 
 ## Boot the live desktop
 
-Select the USB stick in the UEFI boot menu. On an Intel Mac, hold Option at startup. Close the installer window to try the keyboard, display, sound and network. Leave internal volumes unmounted.
+Select the USB stick in the UEFI boot menu. On an Intel Mac, hold Option at startup.
+
+Type the password `beonux`. The screen then asks for a new one, twice. It is for the stick only.
+
+Try the keyboard, display, sound and network. Your disk stays as it is until you install. **What you save on the stick is not encrypted.** Use it to try and to install, not to work.
+
+To see whether Beonux fits this computer, open a terminal and type the line below. It checks the stick, names the disk and changes nothing.
+
+```bash
+sudo beonux-install --dry-run
+```
 
 ## Run the installer
 
-Back up the destination disk first. Inspect the hardware, then start the guided installer. Check the drive name before confirming that you want to erase it.
+**This erases the whole disk, with every system and every file on it, Windows too.** Back up first. Plug a laptop in, and keep paper and a pen ready.
 
-```bash
-beonux-install --detect
-sudo beonux-install
-```
+Press **Install Beonux** in the welcome window, or open it from the launcher. In a terminal, type `sudo beonux-install`. It then asks you, step by step:
+
+1. **Your password.** The one you chose on the stick. A check of the stick follows and takes a minute or two.
+2. **The disk.** You choose if there are several, or if the only one is on a USB cable. Each shows its number, size and name.
+3. **The keyboard.** Type its short name, such as `us`, `gb`, `fr` or `de`. Then type some letters to try it.
+4. **A passphrase, twice.** It opens the disk at every start. Use at least 8 characters, without accents, and without `^`, `` ` `` or `~`.
+5. **The last question.** It names the disk again. Nothing is written before you type `ERASE`.
+6. **The writing.** It takes some minutes, and you cannot stop it. Keep the window open.
+7. **The recovery key.** Write it on paper, then type it back. You have five tries.
+
+When it says “Beonux is installed”, take the stick out and restart.
+
+**Closed the window too early?** The writing goes on, but you never see the recovery key. Wait until it is done, then install again to get a new one.
+
+### Start from your disk
+
+Type the passphrase of the disk. Then sign in with the password `beonux`, and choose a new one. The one from the stick did not come along.
+
+Your files and settings stay on the stick. Only the language and the keyboard come along, and the Wi-Fi files on a Mac.
+
+**Keep the recovery key somewhere safe.** It opens the disk if you forget the passphrase. If you lose both, nobody can open it.
+
+**Don’t copy the stick to a disk by hand.** The computer could not tell the two apart. The installer gives each disk its own numbers.
 
 # First steps
 
@@ -914,7 +943,7 @@ A film, a song or a PDF can come from anybody. A damaged one can take over the p
 4. It calls `lock`, before it reads the first byte. From there on it finds no other file, no network and no other program.
 5. It reads the file, and sends what it made to the window.
 
-The example [first_line](https://github.com/beonux/beonux-common/blob/d76fbf96dc09c04eda7409958978096e84be9501/core/examples/first_line.rs) does all of this. It shows the first line of a file:
+The example [first_line](https://github.com/beonux/beonux-common/blob/0a2b31fb3b04f8c0f35138305525e825ca719f86/core/examples/first_line.rs) does all of this. It shows the first line of a file:
 
 ```sh
 cargo run --example first_line -- README.md
@@ -928,7 +957,7 @@ Three rules keep it safe:
 
 On a Mac the second process is a program of its own inside your app. Sign it with one right, `com.apple.security.app-sandbox`, and with nothing else. The system then closes it in at the start, and `lock` checks that. The window keeps its own signature.
 
-A large picture or a piece of sound goes the same way as the line of the example. Beonux plays films in 4K like this. The [README](https://github.com/beonux/beonux-common/blob/d76fbf96dc09c04eda7409958978096e84be9501/README.md#features) says what a locked process may do, and how a picture stays on the graphics card.
+A large picture or a piece of sound goes the same way as the line of the example. Beonux plays films in 4K like this. The [README](https://github.com/beonux/beonux-common/blob/0a2b31fb3b04f8c0f35138305525e825ca719f86/README.md#features) says what a locked process may do, and how a picture stays on the graphics card.
 
 ## Send numbers and texts
 
@@ -968,7 +997,7 @@ assert_eq!(language.say("Close"), "Close"); // not in the table
 ## Make a window
 
 ```rust,no_run
-use beonux_look::{button, menu, style};
+use beonux_look::{button, menu, portal, style};
 use gtk::prelude::*;
 
 let app = gtk::Application::new(Some("org.example.Notes"), Default::default());
@@ -982,10 +1011,10 @@ app.connect_activate(|app| {
     window.add_css_class("beonux");
     window.present();
 });
-app.run();
+portal::run(&app); // as app.run(), and a portal that does not answer keeps no window back
 ```
 
-The window follows the desktop between light and dark. Each control is at least 44 by 44 points and works with the keys. It tells its name to a screen reader. [Controls](https://github.com/beonux/beonux-common/blob/d76fbf96dc09c04eda7409958978096e84be9501/docs/CONTROLS.md) says which one to take for what.
+The window follows the desktop between light and dark. Each control is at least 44 by 44 points and works with the keys. It tells its name to a screen reader. [Controls](https://github.com/beonux/beonux-common/blob/0a2b31fb3b04f8c0f35138305525e825ca719f86/docs/CONTROLS.md) says which one to take for what.
 
 The "b" on the menu button is the mark of Beonux. The licence does not cover it. An app that is not a part of Beonux makes a `gtk::MenuButton` with a symbol of its own.
 
@@ -1000,7 +1029,7 @@ The "b" on the menu button is the mark of Beonux. The licence does not cover it.
 | `hear` says "the reading process sent something unknown" | The two processes are not of the same version, or the file broke the second one | Close the file. The window itself is not harmed |
 | The window has the colours of the desktop | The class is missing | `window.add_css_class("beonux")` |
 
-[Coming from another crate](https://github.com/beonux/beonux-common/blob/d76fbf96dc09c04eda7409958978096e84be9501/docs/COMPARISON.md) says when landlock, seccompiler or glycin is the better choice.
+[Coming from another crate](https://github.com/beonux/beonux-common/blob/0a2b31fb3b04f8c0f35138305525e825ca719f86/docs/COMPARISON.md) says when landlock, seccompiler or glycin is the better choice.
 
 # Decide updates safely
 

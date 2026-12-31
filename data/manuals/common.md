@@ -87,7 +87,7 @@ assert_eq!(language.say("Close"), "Close"); // not in the table
 ## Make a window
 
 ```rust,no_run
-use beonux_look::{button, menu, style};
+use beonux_look::{button, menu, portal, style};
 use gtk::prelude::*;
 
 let app = gtk::Application::new(Some("org.example.Notes"), Default::default());
@@ -101,7 +101,7 @@ app.connect_activate(|app| {
     window.add_css_class("beonux");
     window.present();
 });
-app.run();
+portal::run(&app); // as app.run(), and a portal that does not answer keeps no window back
 ```
 
 The window follows the desktop between light and dark. Each control is at least 44 by 44 points and works with the keys. It tells its name to a screen reader. [Controls](CONTROLS.md) says which one to take for what.

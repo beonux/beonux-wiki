@@ -33,7 +33,7 @@ A film, a song or a PDF can come from anybody. A damaged one can take over the p
 4. It calls `lock`, before it reads the first byte. From there on it finds no other file, no network and no other program.
 5. It reads the file, and sends what it made to the window.
 
-The example [first_line](https://github.com/beonux/beonux-common/blob/d76fbf96dc09c04eda7409958978096e84be9501/core/examples/first_line.rs) does all of this. It shows the first line of a file:
+The example [first_line](https://github.com/beonux/beonux-common/blob/0a2b31fb3b04f8c0f35138305525e825ca719f86/core/examples/first_line.rs) does all of this. It shows the first line of a file:
 
 ```sh
 cargo run --example first_line -- README.md
@@ -47,7 +47,7 @@ Three rules keep it safe:
 
 On a Mac the second process is a program of its own inside your app. Sign it with one right, `com.apple.security.app-sandbox`, and with nothing else. The system then closes it in at the start, and `lock` checks that. The window keeps its own signature.
 
-A large picture or a piece of sound goes the same way as the line of the example. Beonux plays films in 4K like this. The [README](https://github.com/beonux/beonux-common/blob/d76fbf96dc09c04eda7409958978096e84be9501/README.md#features) says what a locked process may do, and how a picture stays on the graphics card.
+A large picture or a piece of sound goes the same way as the line of the example. Beonux plays films in 4K like this. The [README](https://github.com/beonux/beonux-common/blob/0a2b31fb3b04f8c0f35138305525e825ca719f86/README.md#features) says what a locked process may do, and how a picture stays on the graphics card.
 
 ## Send numbers and texts
 
@@ -87,7 +87,7 @@ assert_eq!(language.say("Close"), "Close"); // not in the table
 ## Make a window
 
 ```rust,no_run
-use beonux_look::{button, menu, style};
+use beonux_look::{button, menu, portal, style};
 use gtk::prelude::*;
 
 let app = gtk::Application::new(Some("org.example.Notes"), Default::default());
@@ -101,10 +101,10 @@ app.connect_activate(|app| {
     window.add_css_class("beonux");
     window.present();
 });
-app.run();
+portal::run(&app); // as app.run(), and a portal that does not answer keeps no window back
 ```
 
-The window follows the desktop between light and dark. Each control is at least 44 by 44 points and works with the keys. It tells its name to a screen reader. [Controls](https://github.com/beonux/beonux-common/blob/d76fbf96dc09c04eda7409958978096e84be9501/docs/CONTROLS.md) says which one to take for what.
+The window follows the desktop between light and dark. Each control is at least 44 by 44 points and works with the keys. It tells its name to a screen reader. [Controls](https://github.com/beonux/beonux-common/blob/0a2b31fb3b04f8c0f35138305525e825ca719f86/docs/CONTROLS.md) says which one to take for what.
 
 The "b" on the menu button is the mark of Beonux. The licence does not cover it. An app that is not a part of Beonux makes a `gtk::MenuButton` with a symbol of its own.
 
@@ -119,4 +119,4 @@ The "b" on the menu button is the mark of Beonux. The licence does not cover it.
 | `hear` says "the reading process sent something unknown" | The two processes are not of the same version, or the file broke the second one | Close the file. The window itself is not harmed |
 | The window has the colours of the desktop | The class is missing | `window.add_css_class("beonux")` |
 
-[Coming from another crate](https://github.com/beonux/beonux-common/blob/d76fbf96dc09c04eda7409958978096e84be9501/docs/COMPARISON.md) says when landlock, seccompiler or glycin is the better choice.
+[Coming from another crate](https://github.com/beonux/beonux-common/blob/0a2b31fb3b04f8c0f35138305525e825ca719f86/docs/COMPARISON.md) says when landlock, seccompiler or glycin is the better choice.

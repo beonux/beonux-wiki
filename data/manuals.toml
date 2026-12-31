@@ -141,8 +141,8 @@ en = ["Read and write the fonts site", "Find a page, change a text and check it 
 fr = ["Lire et modifier le site des polices", "Trouvez une page, changez un texte et vérifiez-le avant tout le monde."]
 
 [manuals.common]
-commit = "d76fbf96dc09c04eda7409958978096e84be9501"
-file = "0711341fd72b2fbd9b3273251677832b0a73cfcc"
+commit = "0a2b31fb3b04f8c0f35138305525e825ca719f86"
+file = "60003eaaf3fdb9a7529aec1dc4ac34a9295675b3"
 en = ["Build apps for Beonux", "Start with the same controls, colours, and security that power our own."]
 fr = ["Créez des apps pour Beonux", "Appuyez-vous sur les commandes, les couleurs et la sécurité de nos propres apps."]
 

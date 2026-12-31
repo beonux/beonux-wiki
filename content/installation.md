@@ -113,7 +113,7 @@ cur_build: ""
 cur_changes: ""
 title: "Install Beonux | Beonux Wiki"
 description: "Check your PC, verify the download, write it to a USB stick, and install Beonux step by step. Back up your files before you start."
-keywords: "install beonux, live usb, ventoy, rufus, calamares"
+keywords: "install beonux, live usb, ventoy, rufus"
 translation_key: "install"
 headline: "Install Beonux"
 lead: "Boot Beonux live from a USB stick without changing your disk, then install in minutes."
@@ -138,17 +138,17 @@ edit_href: "https://github.com/beonux/beonux-wiki/blob/main/content/installation
 schema: "page"
 changefreq: "weekly"
 layout: "doc"
-related_1_href: "/hardware/"
-related_1_label: "Mac and Zen 4"
-related_2_href: "/manuals/mac/"
-related_2_label: "Mac app"
-related_3_href: "/configuration/"
-related_3_label: "Speed and tuning"
+related_1_href: "/manuals/mac/"
+related_1_label: "Mac app"
+related_2_href: "/hardware/"
+related_2_label: "Mac and Zen 4"
+related_3_href: "/manuals/recovery/"
+related_3_label: "Recovery"
 ---
 
 ## What you need
 
-Install Beonux on a real computer rather than in a virtual machine. You need 30 GB of disk space and an 8 GB USB stick.
+Install Beonux on a real computer rather than in a virtual machine. It must start with UEFI. You need 30 GB of disk space and a USB stick of 16 GB or more.
 
 We advise 8 GB of memory, and we test with 4 GB in a virtual machine. NVIDIA's own driver is not included yet, and no NVIDIA card has been tried.
 
@@ -160,8 +160,8 @@ We advise 8 GB of memory, and we test with 4 GB in a virtual machine. NVIDIA's o
 | Memory | 4 GB (the least we test) | 8 GB or more |
 | Graphics | Intel or AMD | Intel or AMD |
 | Disk | 30 GB | 50 GB+ SSD or NVMe |
-| USB stick | 8 GB USB 3.0 | 16 GB USB 3.0 |
-| Network | Internet for online install | Wired LAN or Wi-Fi |
+| USB stick | 16 GB | 16 GB or more, USB 3.0 |
+| Network | None to install | Wired LAN or Wi-Fi |
 
 ## Check the file you downloaded
 
@@ -231,13 +231,42 @@ Each maker names this menu in its own way, so yours will look different.
 
 ## Boot the live desktop
 
-Select the USB stick in the UEFI boot menu. On an Intel Mac, hold Option at startup. Close the installer window to try the keyboard, display, sound and network. Leave internal volumes unmounted.
+Select the USB stick in the UEFI boot menu. On an Intel Mac, hold Option at startup.
+
+Type the password `beonux`. The screen then asks for a new one, twice. It is for the stick only.
+
+Try the keyboard, display, sound and network. Your disk stays as it is until you install. **What you save on the stick is not encrypted.** Use it to try and to install, not to work.
+
+To see whether Beonux fits this computer, open a terminal and type the line below. It checks the stick, names the disk and changes nothing.
+
+```bash
+sudo beonux-install --dry-run
+```
 
 ## Run the installer
 
-Back up the destination disk first. Inspect the hardware, then start the guided installer. Check the drive name before confirming that you want to erase it.
+**This erases the whole disk, with every system and every file on it, Windows too.** Back up first. Plug a laptop in, and keep paper and a pen ready.
 
-```bash
-beonux-install --detect
-sudo beonux-install
-```
+Press **Install Beonux** in the welcome window, or open it from the launcher. In a terminal, type `sudo beonux-install`. It then asks you, step by step:
+
+1. **Your password.** The one you chose on the stick. A check of the stick follows and takes a minute or two.
+2. **The disk.** You choose if there are several, or if the only one is on a USB cable. Each shows its number, size and name.
+3. **The keyboard.** Type its short name, such as `us`, `gb`, `fr` or `de`. Then type some letters to try it.
+4. **A passphrase, twice.** It opens the disk at every start. Use at least 8 characters, without accents, and without `^`, `` ` `` or `~`.
+5. **The last question.** It names the disk again. Nothing is written before you type `ERASE`.
+6. **The writing.** It takes some minutes, and you cannot stop it. Keep the window open.
+7. **The recovery key.** Write it on paper, then type it back. You have five tries.
+
+When it says “Beonux is installed”, take the stick out and restart.
+
+**Closed the window too early?** The writing goes on, but you never see the recovery key. Wait until it is done, then install again to get a new one.
+
+### Start from your disk
+
+Type the passphrase of the disk. Then sign in with the password `beonux`, and choose a new one. The one from the stick did not come along.
+
+Your files and settings stay on the stick. Only the language and the keyboard come along, and the Wi-Fi files on a Mac.
+
+**Keep the recovery key somewhere safe.** It opens the disk if you forget the passphrase. If you lose both, nobody can open it.
+
+**Don’t copy the stick to a disk by hand.** The computer could not tell the two apart. The installer gives each disk its own numbers.
