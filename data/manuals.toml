@@ -114,8 +114,8 @@ en = ["Beonux i18n", "Check your French texts against the English before your re
 fr = ["Beonux i18n", "Vérifiez vos textes français face à l’anglais, avant vos lecteurs."]
 
 [manuals.typography]
-commit = "f52370398367673ec16b8b1feb48cebbe1f373c9"
-file = "03e1ce95925adde88a2bc34934904302db7239db"
+commit = "092aa51b69661dd283648067998ca21211420a77"
+file = "5e3965007feb1458478a0703e32a66d9ad1f921c"
 en = ["Read and write the fonts site", "Find a page, change a text and check it before anyone sees it."]
 fr = ["Lire et modifier le site des polices", "Trouvez une page, changez un texte et vérifiez-le avant tout le monde."]
 

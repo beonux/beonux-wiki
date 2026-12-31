@@ -19,7 +19,7 @@ You need what [the README](../README.md#requirements) names. Then:
 1. Open the page in `pages/en`. The first lines, up to `---`, are its title, description, name in the menu, headline and first sentence.
 2. Write below them. A heading begins with `## `.
 3. Make the same change in `pages/fr`. Both need the same headings.
-4. Run `make preview` and look at http://127.0.0.1:8790/.
+4. Run `make preview` and look at `http://127.0.0.1:8790/`.
 5. Run `make check scripts`.
 
 | `make check` says | It means |
