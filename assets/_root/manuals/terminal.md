@@ -41,6 +41,20 @@ Pull the line between two to give one of them more room. If there is no room for
 
 Ctrl Shift W closes the shell in use, and the tab with the last one. The cross in the tab closes all of its shells.
 
+## After a restart
+
+If the computer restarts or the terminal stops, the next start brings your windows back. You get the tabs, the shells side by side, and their folders. What ran in them does not start again. If you closed the windows yourself, the next start is empty.
+
+The text does not come back, because it may hold a password. Nothing of it is written to the disk.
+
+If you want it back, set `keep-text = yes`. Then the last 1,000 lines of each shell lie in `~/.local/state/beonux-terminal`, where only you can read them. They go when you close the last window.
+
+## Pictures
+
+Programs can show pictures between the text, such as `kitten icat photo.png` or `magick photo.png sixel:-`. A picture scrolls with its lines and grows with the letters. In tmux, Sixel works at once. `kitten icat` needs `set -g allow-passthrough on` in the settings of tmux.
+
+The terminal never opens a file because a program names it, so programs send the picture itself. All pictures of a shell together have 64 MB, and the oldest go first. Pictures that move are not shown.
+
 ## Notices and progress
 
 A program can tell you something while you look elsewhere, such as an AI agent that waits for you. You see it as a notice of the desktop, and its tab gets a ring. A click on the notice goes to the tab. If you look at the tab already, nothing happens.
@@ -71,6 +85,7 @@ font = Beonux Sans Mono  # one in which all letters are equally wide
 lines = 10000            # above the screen, for new tabs, 100000 at most
 theme = system           # or light, or dark
 notices = yes            # or no: none on the desktop
+keep-text = no           # or yes: the text comes back after a restart
 ```
 
 The program never writes this file. A size that you chose with a key holds for that window only.
@@ -86,7 +101,7 @@ All windows share one limit for their work. The window that you use comes first.
 | This program cannot start | The program behind `-e` is not there, or may not run. Its name stands behind the colon |
 | A command makes no block | Its shell does not mark commands: see above |
 | A setting changes nothing | The line makes no sense to the program. The journal names it: `journalctl --user -b \| grep beonux-terminal` |
-| No pictures | The terminal shows no pictures yet |
+| No picture | The program asks for a kind of picture that this terminal does not know, such as one that moves |
 
 Beonux Terminal uses no network. A program can put text on the clipboard, but it cannot read it.
 

@@ -151,6 +151,15 @@ class TestManuals(unittest.TestCase):
                 self.assertEqual(request.full_url, "https://api.github.com/repos/beonux/beonux-kettle/commits/a")
                 self.assertEqual(request.get_header("Authorization"), sent)
 
+    def test_a_search_shows_every_title_and_description_whole(self) -> None:
+        """Up to 60 letters for a title, and 110 to 160 for what stands below it."""
+        for page in sorted((ROOT / "content").rglob("*.md")):
+            text = page.read_text(encoding="utf-8")
+            with self.subTest(page=str(page.relative_to(ROOT))):
+                self.assertLessEqual(len(re.search(r'^title: "(.*)"$', text, re.MULTILINE)[1]), 60)
+                if page.name != "404.md":
+                    self.assertIn(len(re.search(r'^description: "(.*)"$', text, re.MULTILINE)[1]), range(110, 161))
+
     def test_every_manual_stands_in_the_overview_of_both_languages(self) -> None:
         """A manual that nobody can find is not there, and the overview says what the page says."""
         with mock.patch.object(sys, "argv", ["manuals.py"]):

@@ -33,7 +33,7 @@ RELATIVE = re.compile(r"(\]\()(?![a-z]+:|#|/)([^)\s]+)")
 WORDS = {
     "en": {
         "title": "{}: manual | Beonux Wiki",
-        "about": "{} How to use it, step by step.",
+        "about": "{} Read the manual in the handbook of Beonux, the free desktop built on Linux.",
         "edit": "See this manual on GitHub",
         "all": "Manuals",
         "lead": "One page for each app and part that we make.",
@@ -41,7 +41,7 @@ WORDS = {
     },
     "fr": {
         "title": "{} : mode d’emploi | Beonux Wiki",
-        "about": "{} Le mode d’emploi, étape par étape.",
+        "about": "{} Mode d’emploi du guide de Beonux, un bureau gratuit bâti sur Linux.",
         "edit": "Voir ce mode d’emploi sur GitHub",
         "all": "Modes d’emploi",
         "lead": "Une page pour chaque app et chaque composant que nous faisons.",
@@ -78,13 +78,18 @@ def frame(root, folder):
     return lines[: next(at for at, line in enumerate(lines) if line.startswith("title: "))]
 
 
+def short(title):
+    """The title without the name of the site, where a search would cut it off after 60 letters."""
+    return title if len(title) <= 60 else title.removesuffix(" | Beonux Wiki")
+
+
 def page(root, language, name, manual, around):
     """One page: the frame, what is its own, and the manual."""
     words, (headline, lead) = WORDS[language], manual[language]
     path = "/" if language == "en" else "/fr/"
     body = body_of(name, manual["commit"], (root / f"data/manuals/{name}.md").read_text(encoding="utf-8"))
     own = {
-        "title": words["title"].format(headline),
+        "title": short(words["title"].format(headline)),
         "description": words["about"].format(lead),
         "translation_key": f"manual-{name}",
         "headline": headline,

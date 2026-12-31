@@ -11,6 +11,7 @@ All notable changes to this project will be documented in this file.
 
 ### Changes
 
+- Correct twenty lines of the handbook, take the newest Terminal manual, and give each page a title and a description that a search shows whole.
 - Run the tests on a Mac in CI too.
 - Measure the complexity of the JavaScript in `make check`, with the limits of the Python code, and split the long functions.
 - Read every command on every page of the documentation in `make check`, not only on four pages, and hold the licence of every file in CI.

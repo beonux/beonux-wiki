@@ -48,8 +48,8 @@ fr = ["Lecteur audio", "Déposez vos morceaux dans Musique, retrouvez-les en que
 
 [manuals.terminal]
 branch = "feat/v0.0.1"
-commit = "d386ff4ea9e0d2ae5f0e9745e3c9ffb801a01edd"
-file = "1e194df8d6476e2f985216350e9995a3894e05a0"
+commit = "e39b222168307a47b0c86ecb5cdc519a1adbf8a6"
+file = "2c9c03e567b55b3dcfa8555e43f0a9faaee249c5"
 en = ["Terminal", "Type commands, see at once which one failed, and run it again."]
 fr = ["Terminal", "Tapez vos commandes, voyez tout de suite celle qui a échoué et relancez-la."]
 
