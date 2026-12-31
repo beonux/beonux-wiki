@@ -175,7 +175,7 @@ Start with the [quick start](content/quickstart.md) and the [installation guide]
 
 ### Search that stays on the page
 
-The search index is a file of the site. It is searched in your browser, so your words are not sent to a search service. Press Ctrl + K, or Command + K on a Mac.
+The search index is a file of the site. It is searched in your browser, so your words are not sent to a search service. Press Ctrl + K, or Command + K on a Mac: it opens like the launcher of Beonux, and Enter goes to the best place.
 
 ### One text, several forms
 

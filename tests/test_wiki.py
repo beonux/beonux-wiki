@@ -67,7 +67,7 @@ class TestBeonuxWiki(unittest.TestCase):
         """Both grounds and both wallpapers are in the styles, and the small mark has no circle."""
         css = (ROOT / "_layouts/styles.css").read_text(encoding="utf-8")
         self.assertIn("--bg: #0d0d18;", css)
-        self.assertIn("--bg: #f7f6f2;", css)
+        self.assertIn("--bg: #f2ece3;", css)
         self.assertIn("--beonux-wall: url('https://cloudcdn.pro/beonux/v1/images/wallpapers/beonux-fold-dark-1920-0.0.1.webp');", css)
         self.assertIn("--beonux-wall: url('https://cloudcdn.pro/beonux/v1/images/wallpapers/beonux-fold-light-1920-0.0.1.webp');", css)
         self.assertIn("body::before", css)
