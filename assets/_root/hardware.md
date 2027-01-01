@@ -4,20 +4,20 @@
 
 ## Intel Macs with a T2 chip
 
-Nobody has tried Beonux on one of these Macs yet. Keep macOS, and try Beonux from a USB key before you install anything.
+Nobody has tried Beonux on one of these Macs yet. Keep macOS, and try Beonux from a USB stick before you install anything.
 
 Many Macs from 2018 to 2020 have Apple's T2 chip. As it comes, it starts only macOS and Windows. You change that once:
 
 1. Start the Mac while you hold **Cmd + R**, and enter your macOS password.
 2. In the menu bar, open **Utilities**, then **Startup Security Utility**.
 3. Choose **No Security**, and allow booting from external media.
-4. Restart, hold **Option**, and choose the USB key.
+4. Restart, hold **Option**, and choose the USB stick.
 
 **What No Security means:** your Mac no longer checks what starts, and that includes macOS. Somebody with your Mac in hand could start another system on it.
 
 **To undo it:** open the same window, choose **Full Security** and disallow external media. macOS starts as before, and Beonux no longer does. Apple explains [each setting](https://support.apple.com/en-gb/102522).
 
-Wi-Fi needs files that belong to Apple. A [small script](https://github.com/beonux/beonux-core/blob/main/docs/MAC.md) copies them from your macOS to the USB key, so run it before you erase macOS. The speakers may sound wrong, and Touch ID does not work. Keep a USB keyboard and mouse at hand.
+Wi-Fi needs files that belong to Apple. A [small script](https://github.com/beonux/beonux-core/blob/main/docs/MAC.md) copies them from your macOS to the USB stick, so run it before you erase macOS. The speakers may sound wrong, and Touch ID does not work. Keep a USB keyboard and mouse at hand.
 
 ## AMD Ryzen Zen 4 and newer
 
