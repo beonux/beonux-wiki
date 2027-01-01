@@ -142,8 +142,8 @@ related_1_href: "/hardware/"
 related_1_label: "PCs and Macs"
 related_2_href: "/manuals/mac/"
 related_2_label: "Mac app"
-related_3_href: "/changelog/"
-related_3_label: "Release notes"
+related_3_href: "/manuals/recovery/"
+related_3_label: "Recovery"
 ---
 
 ## What you need

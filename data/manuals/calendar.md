@@ -6,13 +6,15 @@ Calendar shows what is on your days. Everything stays on this computer. It has n
 
 ## Look around
 
-Ctrl and 1 shows a month, Ctrl and 2 a week. Page Up and Page Down go back and forward, and Ctrl and T comes back to today. The chosen day stands beside the page with everything that is on it. In a narrow window it stands below.
+Calendar opens with today: its hours at the left, and a small month at the right. A line under a number says that something is on that day. Press a day to see it. In a narrow window the day stands below the month, as a list.
 
-A week begins at seven in the morning. Scroll up for the hours before.
+Ctrl and 1 shows a day, Ctrl and 2 a week, and Ctrl and 3 a month. The week and the month have the whole window, and a press on a day in them opens that day. Page Up and Page Down go back and forward, and Ctrl and T comes back to today.
+
+A day begins at seven in the morning. Scroll up for the hours before.
 
 ## Write an event
 
-Press a day twice, press a free half hour in the week, or press Ctrl and N. Write what it is, and press Done.
+Press **New Event**, press a free half hour in a day or a week, press a day of the small month twice, or press Ctrl and N. Write what it is, and press Done.
 
 - **A time** can be typed: `9`, `930`, `9:30`, `21h15` or `9.30 pm`. The two buttons beside it move it by a quarter of an hour.
 - **The end** moves with the beginning, so the event stays as long as it was.
@@ -42,7 +44,7 @@ Ctrl and S saves a copy of all your events as such a file. Other calendars can r
 | Ctrl+N | New event |
 | Ctrl+T | Today |
 | Page Up, Page Down | Back, forward |
-| Ctrl+1, Ctrl+2 | Month, week |
+| Ctrl+1, Ctrl+2, Ctrl+3 | Day, week, month |
 | Ctrl+F | Search |
 | Ctrl+Z | Take the last change back |
 | Ctrl+O | Open a calendar file |

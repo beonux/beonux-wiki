@@ -90,19 +90,26 @@ assert_eq!(language.say("Close"), "Close"); // not in the table
 use beonux_look::{button, menu, portal, style};
 use gtk::prelude::*;
 
-let app = gtk::Application::new(Some("org.example.Notes"), Default::default());
-app.connect_startup(|_| style::install("")); // here goes the style sheet of your app
-app.connect_activate(|app| {
-    let lines = [menu::Line { symbol: "document-open-symbolic", name: "Open", keys: "Ctrl O", action: "win.open" }];
-    let bar = gtk::Box::new(gtk::Orientation::Horizontal, 8);
-    bar.append(&menu::of("Menu", &lines));
-    bar.append(&button::round("list-add-symbolic", "New note"));
-    let window = gtk::ApplicationWindow::builder().application(app).title("Notes").child(&bar).build();
-    window.add_css_class("beonux");
-    window.present();
-});
-portal::run(&app); // as app.run(), and a portal that does not answer keeps no window back
+let make = || {
+    let app = gtk::Application::new(Some("org.example.Notes"), Default::default());
+    app.connect_startup(|_| style::install("")); // here goes the style sheet of your app
+    app.connect_activate(|app| {
+        let lines = [menu::Line { symbol: "document-open-symbolic", name: "Open", keys: "Ctrl O", action: "win.open" }];
+        let bar = gtk::Box::new(gtk::Orientation::Horizontal, 8);
+        bar.append(&menu::of("Menu", &lines));
+        bar.append(&button::round("list-add-symbolic", "New note"));
+        let window = gtk::ApplicationWindow::builder().application(app).title("Notes").child(&bar).build();
+        window.add_css_class("beonux");
+        window.present();
+    });
+    app
+};
+portal::run(make); // as app.run(), and a portal that does not answer keeps no window back
 ```
+
+`portal::run` may start your app once more, without portals. So the code before it can run twice. It may also ask `make` for the app again: when the same app is just ending, the first call is lost. An app that uses this ends with a failure only when it has run itself. Programs that your app starts would go without portals too: call `portal::give_back(&mut command)` before you start one, and give `portal::context()` to GIO for an app that the desktop chooses. An app that allows several copies of itself skips the question when one runs already.
+
+Some desktops lack a symbol that Beonux has. The buttons and the menu then take one that they know. For a `gtk::Image` of your own, write `symbol::known("emblem-web-symbolic")`.
 
 The window follows the desktop between light and dark. Each control is at least 44 by 44 points and works with the keys. It tells its name to a screen reader. [Controls](CONTROLS.md) says which one to take for what.
 

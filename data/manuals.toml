@@ -11,14 +11,14 @@ en = ["Get around your desktop", "Navigate apps, manage your windows, and master
 fr = ["Prenez en main votre bureau", "Naviguez entre vos apps, organisez vos fenêtres et maîtrisez les raccourcis."]
 
 [manuals.calculator]
-commit = "6498d09802d5b7d38eafa0aa7048f2e94054a8aa"
+commit = "93d6636aa3e183e1ef2f8faf7ac4e5c6107966d0"
 file = "8a10da6dbc586874a37b02a917cb5024d59c555e"
 en = ["Calculator", "Type an entire calculation and see the answer as you go."]
 fr = ["Calculatrice", "Tapez toute l’opération et voyez le résultat au fur et à mesure."]
 
 [manuals.calendar]
-commit = "b0d4c252ab8c862b79142d8e1f5b13f112fe4d2f"
-file = "c438fd7bc7371e8e0b4ef0a69cd9f6f6411db24b"
+commit = "a65c7df3c90add1bf614ae66796221cb49556b4c"
+file = "367168739d45b7d63847f161876c4d32cb07ea5f"
 en = ["Calendar", "Plan your days, set recurring events, and keep it all on this computer."]
 fr = ["Calendrier", "Planifiez vos journées, répétez ce qui revient et gardez tout sur cet ordinateur."]
 
@@ -29,7 +29,7 @@ en = ["Clock", "Follow the time in other cities, set alarms, and time anything."
 fr = ["Horloge", "Suivez l’heure d’autres villes, réglez vos alarmes et chronométrez tout."]
 
 [manuals.preview]
-commit = "f7862ae34010959d840f6c5e0e2cc747ef780832"
+commit = "df1c7e2f37455f836bed3884a7aa521d715a4d83"
 file = "716cdf07541d24c8e4e301613a024411c9033ab6"
 en = ["Preview", "Open pictures and PDF files, zoom in, and find words."]
 fr = ["Aperçu", "Ouvrez images et PDF, zoomez et retrouvez un mot."]
@@ -42,15 +42,15 @@ fr = ["Lecteur vidéo", "Reprenez un film où vous l’avez laissé et réglez s
 
 [manuals.music]
 branch = "night/2026-12-31-words"
-commit = "ced6d396d2a617d49e64ddf5fe47c88ae184c755"
+commit = "06f5f95a8c2abfb1ab9432c91454dd7ac2272716"
 file = "0247821532a3aeae6adc0924bd5c31a0bf8f90b9"
 en = ["Audio Player", "Put your songs into Music, find any of them in a few letters, and play."]
 fr = ["Lecteur audio", "Déposez vos morceaux dans Musique, retrouvez-les en quelques lettres et écoutez."]
 
 [manuals.terminal]
 branch = "feat/v0.0.1"
-commit = "e39b222168307a47b0c86ecb5cdc519a1adbf8a6"
-file = "2c9c03e567b55b3dcfa8555e43f0a9faaee249c5"
+commit = "e278e7cb23bd9fd9e88ba57f2f33592070efb2f7"
+file = "07f71c0c33bc9f756a32c3f13b1c71eb02b889ee"
 en = ["Terminal", "Type commands, see at once which one failed, and run it again."]
 fr = ["Terminal", "Tapez vos commandes, voyez tout de suite celle qui a échoué et relancez-la."]
 
@@ -86,8 +86,8 @@ en = ["Updates", "Look for a new version of Beonux, and install it."]
 fr = ["Mises à jour", "Cherchez une nouvelle version de Beonux, et installez-la."]
 
 [manuals.recovery]
-commit = "adb746f755ffed1651f98483693287f38d1f0a7e"
-file = "8db72406e12c8cfad78e7ea2f00a938e4561f5fb"
+commit = "133b1c876e7a22747526dafbfb44c691fa30df82"
+file = "84c5efec2843e7350d4ce997695c59ebc46bc8c4"
 en = ["Recovery", "See what is wrong when Beonux does not start, and repair it."]
 fr = ["Récupération", "Voyez ce qui bloque quand Beonux ne démarre pas, et réparez-le."]
 
@@ -146,8 +146,8 @@ en = ["Read and write the fonts site", "Find a page, change a text and check it 
 fr = ["Lire et modifier le site des polices", "Trouvez une page, changez un texte et vérifiez-le avant tout le monde."]
 
 [manuals.common]
-commit = "0a2b31fb3b04f8c0f35138305525e825ca719f86"
-file = "60003eaaf3fdb9a7529aec1dc4ac34a9295675b3"
+commit = "f89e863d9376e6fe2bc0bfd79f76785749fe564c"
+file = "deca9c098a13a9ca83effbe8de513de256c318f8"
 en = ["Build apps for Beonux", "Start with the same controls, colours, and security that power our own."]
 fr = ["Créez des apps pour Beonux", "Appuyez-vous sur les commandes, les couleurs et la sécurité de nos propres apps."]
 
