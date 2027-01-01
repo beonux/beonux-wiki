@@ -148,7 +148,9 @@ related_3_label: "Window manager"
 
 At startup you see the **b** mark and a thin bar. Press **Esc** to read the startup messages instead.
 
-When you sign in the first time, Beonux creates `~/Applications` and copies the basic settings. It never touches files you edit later. This first sign-in needs no network. When there is one, Beonux goes online for the time, updates and weather.
+When you sign in the first time, Beonux creates `~/Applications` and copies the basic settings. It never touches files you edit later.
+
+This first sign-in needs no network. When there is one, Beonux goes online for the time and updates. The weather is off until you turn it on.
 
 ## Key desktop shortcuts
 

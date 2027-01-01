@@ -46,7 +46,7 @@ Measured **76** built pages (38 EN, 38 FR). Failing pages: **0**.
 | `/fr/manuals/upgrade/` | FR | 79.3 | 12w | 1 | 12w | 0.0% | y=155..321 | **PASS** | none |
 | `/fr/manuals/video/` | FR | 90.1 | 11w | 1 | 11w | 0.0% | y=155..288 | **PASS** | none |
 | `/fr/manuals/wallpapers/` | FR | 98.8 | 11w | 1 | 11w | 0.0% | y=155..288 | **PASS** | none |
-| `/fr/quickstart/` | FR | 93.3 | 19w | 4 | 19w | 0.0% | y=155..353 | **PASS** | none |
+| `/fr/quickstart/` | FR | 93.4 | 19w | 4 | 19w | 0.0% | y=155..353 | **PASS** | none |
 | `/fr/security/` | FR | 87.6 | 17w | 4 | 19w | 0.0% | y=155..353 | **PASS** | none |
 | `/fr/troubleshooting/` | FR | 84.0 | 16w | 3 | 22w | 0.0% | y=155..391 | **PASS** | none |
 | `/hardware/` | EN | 85.5 | 19w | 4 | 20w | 8.0% | y=155..359 | **PASS** | none |
@@ -77,6 +77,6 @@ Measured **76** built pages (38 EN, 38 FR). Failing pages: **0**.
 | `/manuals/upgrade/` | EN | 89.5 | 18w | 3 | 12w | 0.0% | y=155..288 | **PASS** | none |
 | `/manuals/video/` | EN | 88.1 | 18w | 4 | 11w | 4.5% | y=155..288 | **PASS** | none |
 | `/manuals/wallpapers/` | EN | 85.4 | 16w | 3 | 10w | 4.3% | y=155..288 | **PASS** | none |
-| `/quickstart/` | EN | 90.5 | 17w | 4 | 16w | 0.0% | y=155..321 | **PASS** | none |
+| `/quickstart/` | EN | 90.7 | 17w | 4 | 16w | 0.0% | y=155..321 | **PASS** | none |
 | `/security/` | EN | 75.5 | 17w | 3 | 20w | 0.0% | y=155..353 | **PASS** | none |
 | `/troubleshooting/` | EN | 85.2 | 19w | 3 | 19w | 0.0% | y=155..359 | **PASS** | none |

@@ -6,7 +6,9 @@
 
 Au démarrage, vous voyez le logo **b** et une fine barre. Appuyez sur **Échap** pour lire les messages de démarrage.
 
-À la première connexion, Beonux crée `~/Applications` et copie les réglages de base. Il ne remplace jamais vos propres fichiers. Cette première session se passe de réseau. S’il y en a un, Beonux va en ligne pour l’heure, les mises à jour et la météo.
+À la première connexion, Beonux crée `~/Applications` et copie les réglages de base. Il ne remplace jamais vos propres fichiers.
+
+Cette première session se passe de réseau. S’il y en a un, Beonux va en ligne pour l’heure et les mises à jour. La météo reste éteinte tant que vous ne l’activez pas.
 
 ## Raccourcis clés du bureau
 
