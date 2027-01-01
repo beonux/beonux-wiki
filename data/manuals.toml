@@ -29,8 +29,8 @@ en = ["Clock", "Follow the time in other cities, set alarms, and time anything."
 fr = ["Horloge", "Suivez l’heure d’autres villes, réglez vos alarmes et chronométrez tout."]
 
 [manuals.preview]
-commit = "df1c7e2f37455f836bed3884a7aa521d715a4d83"
-file = "716cdf07541d24c8e4e301613a024411c9033ab6"
+commit = "845816e9801063d77d0dd3d3bc2c59b7ce331b58"
+file = "32a5dd5ebe5e2ca063d608086271f652fc9f5012"
 en = ["Preview", "Open pictures and PDF files, zoom in, and find words."]
 fr = ["Aperçu", "Ouvrez images et PDF, zoomez et retrouvez un mot."]
 

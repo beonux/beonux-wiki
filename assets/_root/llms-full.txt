@@ -1884,7 +1884,7 @@ Some PDFs have a password. Preview asks for it, and does not keep it.
 | Another page | The two arrows | The two arrows | Alt+Up, Alt+Down |
 | Turn to the right | The button | The button | Ctrl+R |
 
-The bar says which page you see and how large it is. At 100 % a point of a picture is a point of the screen.
+The bar says which page you see and how large it is. At 100% a point of a picture is a point of the screen.
 
 ## Find words
 
