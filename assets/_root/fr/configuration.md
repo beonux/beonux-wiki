@@ -2,16 +2,11 @@
 
 > Rien ici ne demande votre attention. Si vous aimez savoir ce qui est réglé, et où, cette page le liste. Nous n'avons encore publié aucun test de vitesse.
 
-## Deux paliers CPU clairs
+## Une version pour votre processeur
 
-Beonux compile un seul bureau pour deux familles de puces. Chaque version utilise ce que sa famille de puces sait faire.
+Il n’y a qu’une image de Beonux. Elle est faite pour les processeurs avec les instructions `x86-64-v3` : Intel Core à partir de 2013, et AMD Ryzen. Le MacBook Air 2019 n’est pas encore testé.
 
-| Palier | Pour qui | Fonctions clés |
-| --- | --- | --- |
-| `x86-64-v3` | PC Intel et AMD courants. MacBook Air 2019 pas encore testé | AVX2, FMA, BMI2 |
-| `znver4` | AMD Ryzen 7000/8000/9000 | AVX-512, Zen 4 |
-
-Les deux versions tournent sur le noyau CachyOS BORE. Son ordonnanceur est conçu pour favoriser votre app quand tous les cœurs travaillent.
+Elle tourne sur le noyau CachyOS BORE. Son ordonnanceur est conçu pour favoriser votre app quand tous les cœurs travaillent.
 
 ## Règles du noyau
 

@@ -32,6 +32,18 @@ beonux-assist policy --allow-read true
 beonux-assist policy --exclude "~/Private"
 ```
 
+## Let an agent see your screen
+
+An agent is a program such as Claude Code. Turn agents on in System Settings, on the page Privacy & security, then tell yours to start `beonux-agent`. For Claude Code:
+
+```sh
+claude mcp add --scope user beonux-screen -- beonux-agent
+```
+
+Beonux asks you before the agent sees anything, and a Stop button stays in the bar while it works. It pauses when you press a key or a button of the pointer.
+
+We have tried this with a test program of our own, and not yet with Claude Code.
+
 ## Is it on?
 
 ```sh
@@ -50,7 +62,7 @@ journalctl --user -u beonux-ai.service -b
 
 ## The setup says that the download was damaged or changed
 
-Its SHA-256 is not the expected one. Nothing was kept or started. Run the setup again. If it repeats, report it through the [security policy](https://github.com/beonux/beonux-ai/blob/bf2d3e6d2569c04893c5ffa5c6c518b5c6ea1eca/SECURITY.md).
+Its SHA-256 is not the expected one. Nothing was kept or started. Run the setup again. If it repeats, report it through the [security policy](https://github.com/beonux/beonux-ai/blob/db3a4ec7218f00b008036f63bdb73defbdd28e6f/SECURITY.md).
 
 ## Turn it off and remove everything
 

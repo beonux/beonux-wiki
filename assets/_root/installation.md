@@ -12,7 +12,7 @@ We advise 8 GB of memory, and we test with 4 GB in a virtual machine. NVIDIA's o
 
 | Part | Minimum | Best choice |
 | --- | --- | --- |
-| CPU | 64-bit `x86-64-v3` (Intel Haswell or newer; Intel Macs are not tested yet) | AMD Ryzen Zen 4 (`znver4`) or newer Intel |
+| CPU | 64-bit `x86-64-v3` (Intel Haswell or newer; Intel Macs are not tested yet) | AMD Ryzen or Intel Core |
 | Memory | 4 GB (the least we test) | 8 GB or more |
 | Graphics | Intel or AMD | Intel or AMD |
 | Disk | 30 GB | 50 GB+ SSD or NVMe |
@@ -21,7 +21,7 @@ We advise 8 GB of memory, and we test with 4 GB in a virtual machine. NVIDIA's o
 
 ## Check the file you downloaded
 
-Once the release is out, open the [Beonux releases](https://github.com/beonux/beonux-core/releases). Take four files: the system for your processor, `SHA256SUMS`, `SHA256SUMS.asc` and [our public key](https://github.com/beonux/beonux-core/blob/540e8de3134329e393188ea73d00f76b8ad82179/mkosi.extra/usr/share/beonux/keys/beonux-release.pub). Put them in one folder. On Linux, open a terminal there and type:
+Once the release is out, open the [Beonux releases](https://github.com/beonux/beonux-core/releases). Take four files: the image `beonux-v3_0.0.1.raw.zst`, `SHA256SUMS`, `SHA256SUMS.asc` and our public key, `beonux-release.pub`. Put them in one folder. On Linux, open a terminal there and type:
 
 ```bash
 gpg --import beonux-release.pub
@@ -37,6 +37,8 @@ E6A8 C8FD EBD4 A081 C22C
 ```
 
 GnuPG also warns that it does not know this key yet. That is normal. On Windows or a Mac, follow the [steps on beonux.com](https://beonux.com/release/#verify).
+
+The list has a second signature, meant to hold against quantum computers as well. To check both, see [Check who signed it](https://github.com/beonux/beonux-core/blob/c0bdbacfc6bcfff07c88d47b22ca37d8a77de816/docs/VERIFYING.md).
 
 ## Flash a USB stick
 
@@ -92,7 +94,7 @@ Type the password `beonux`. The screen then asks for a new one, twice. It is for
 
 Try the keyboard, display, sound and network. Your disk stays as it is until you install. **What you save on the stick is not encrypted.** Use it to try and to install, not to work.
 
-To see whether Beonux fits this computer, open a terminal and type the line below. It checks the stick, names the disk and changes nothing.
+To see whether Beonux fits this computer, open a terminal and type the line below. It asks for your password, and for the disk if there are several. It checks the stick, names the disk and changes nothing.
 
 ```bash
 sudo beonux-install --dry-run

@@ -119,8 +119,8 @@ headline: "What Beonux tunes for you"
 lead: "Nothing here needs your attention. If you like to know what is set, and where, this page lists it. We have published no speed test yet."
 crumb: "Speed and tuning"
 group_label: "Desktop and hardware"
-toc_1: "Two focused CPU tiers"
-toc_1_id: "two-focused-cpu-tiers"
+toc_1: "One build for your processor"
+toc_1_id: "one-build-for-your-processor"
 toc_2: "Kernel rules"
 toc_2_id: "kernel-rules"
 toc_3: "Memory and swap"
@@ -138,22 +138,17 @@ changefreq: "weekly"
 layout: "doc"
 related_1_href: "/installation/"
 related_1_label: "Install Beonux"
-related_2_href: "/hardware/"
-related_2_label: "Mac and Zen 4"
-related_3_href: "/changelog/"
-related_3_label: "Release notes"
+related_2_href: "/manuals/mac/"
+related_2_label: "Mac app"
+related_3_href: "/ai-search/"
+related_3_label: "Local AI and search"
 ---
 
-## Two focused CPU tiers
+## One build for your processor
 
-Beonux builds one desktop for two CPU targets. Each build uses what its family of chips can do.
+There is one Beonux image. It suits processors with the `x86-64-v3` instructions: Intel Core from 2013 on, and AMD Ryzen. We have not tried the MacBook Air 2019 yet.
 
-| Tier | Best for | Key chip support |
-| --- | --- | --- |
-| `x86-64-v3` | Most Intel and AMD PCs. The MacBook Air 2019 is not tested yet | AVX2, FMA, BMI2 |
-| `znver4` | AMD Ryzen 7000/8000/9000 | AVX-512, Zen 4 tuning |
-
-Both builds run the CachyOS BORE kernel. Its scheduler is made to favour the app you are using when all cores are busy.
+It runs the CachyOS BORE kernel. Its scheduler is made to favour the app you are using when all cores are busy.
 
 ## Kernel rules
 

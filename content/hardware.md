@@ -140,8 +140,8 @@ related_1_href: "/manuals/mac/"
 related_1_label: "Mac app"
 related_2_href: "/installation/"
 related_2_label: "Install Beonux"
-related_3_href: "/manuals/settings/"
-related_3_label: "System Settings"
+related_3_href: "/quickstart/"
+related_3_label: "First steps"
 ---
 
 ## Intel Macs with a T2 chip
@@ -163,7 +163,7 @@ Wi-Fi needs files that belong to Apple. A [small script](https://github.com/beon
 
 ## AMD Ryzen Zen 4 and newer
 
-The `znver4` build is for PCs with an AMD Ryzen 7000, 8000 or 9000 processor. It needs AVX-512, and it has the open `amdgpu` and Mesa Vulkan drivers. No such PC has been tested with Beonux on its own disk yet.
+The one Beonux image is for PCs with an AMD Ryzen 7000, 8000 or 9000 processor too. It has the open `amdgpu` and Mesa Vulkan drivers. No such PC has been tested with Beonux on its own disk yet.
 
 ## Sharp Retina and 4K screens
 

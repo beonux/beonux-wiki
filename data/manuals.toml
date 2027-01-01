@@ -55,16 +55,15 @@ en = ["Terminal", "Type commands, see at once which one failed, and run it again
 fr = ["Terminal", "Tapez vos commandes, voyez tout de suite celle qui a échoué et relancez-la."]
 
 [manuals.settings]
-commit = "8cf6fe1e4700f1f1f8013518d6269a158433ee92"
-file = "918f691d761c8fb492a20347bbfc192fae399bbb"
-copy = "7a672ace920c5d0af6abaa21714755977c5c0fdb"
+commit = "5ca41a2626d5906838e23a246250947e90d1f6b1"
+file = "5daa82200b86dca2df5edadb17d08bd104c795b4"
+copy = "3d70a5cb480518605977c1f1538d3701ac42deb2"
 en = ["System Settings", "Find a setting by its name, and make Beonux look and work your way."]
 fr = ["Paramètres système", "Trouvez un réglage par son nom et adaptez Beonux à votre façon de faire."]
 
 [manuals.ai]
-commit = "bf2d3e6d2569c04893c5ffa5c6c518b5c6ea1eca"
-file = "d8d5b1f568b35a422e3f3aa6d1cc007fd3a9af9e"
-copy = "a3d6a62b24dd893467c97cd01c0ddca3248ec452"
+commit = "db3a4ec7218f00b008036f63bdb73defbdd28e6f"
+file = "daf9eb0a2e178bd7dc2c0f20efad624d5b887e42"
 en = ["Beonux AI", "Ask a question without the internet. It stays off until you set it up."]
 fr = ["Beonux AI", "Posez une question sans internet. Il reste éteint tant que vous ne l’installez pas."]
 

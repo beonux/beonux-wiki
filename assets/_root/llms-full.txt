@@ -16,7 +16,7 @@ We advise 8 GB of memory, and we test with 4 GB in a virtual machine. NVIDIA's o
 
 | Part | Minimum | Best choice |
 | --- | --- | --- |
-| CPU | 64-bit `x86-64-v3` (Intel Haswell or newer; Intel Macs are not tested yet) | AMD Ryzen Zen 4 (`znver4`) or newer Intel |
+| CPU | 64-bit `x86-64-v3` (Intel Haswell or newer; Intel Macs are not tested yet) | AMD Ryzen or Intel Core |
 | Memory | 4 GB (the least we test) | 8 GB or more |
 | Graphics | Intel or AMD | Intel or AMD |
 | Disk | 30 GB | 50 GB+ SSD or NVMe |
@@ -25,7 +25,7 @@ We advise 8 GB of memory, and we test with 4 GB in a virtual machine. NVIDIA's o
 
 ## Check the file you downloaded
 
-Once the release is out, open the [Beonux releases](https://github.com/beonux/beonux-core/releases). Take four files: the system for your processor, `SHA256SUMS`, `SHA256SUMS.asc` and [our public key](https://github.com/beonux/beonux-core/blob/540e8de3134329e393188ea73d00f76b8ad82179/mkosi.extra/usr/share/beonux/keys/beonux-release.pub). Put them in one folder. On Linux, open a terminal there and type:
+Once the release is out, open the [Beonux releases](https://github.com/beonux/beonux-core/releases). Take four files: the image `beonux-v3_0.0.1.raw.zst`, `SHA256SUMS`, `SHA256SUMS.asc` and our public key, `beonux-release.pub`. Put them in one folder. On Linux, open a terminal there and type:
 
 ```bash
 gpg --import beonux-release.pub
@@ -41,6 +41,8 @@ E6A8 C8FD EBD4 A081 C22C
 ```
 
 GnuPG also warns that it does not know this key yet. That is normal. On Windows or a Mac, follow the [steps on beonux.com](https://beonux.com/release/#verify).
+
+The list has a second signature, meant to hold against quantum computers as well. To check both, see [Check who signed it](https://github.com/beonux/beonux-core/blob/c0bdbacfc6bcfff07c88d47b22ca37d8a77de816/docs/VERIFYING.md).
 
 ## Flash a USB stick
 
@@ -96,7 +98,7 @@ Type the password `beonux`. The screen then asks for a new one, twice. It is for
 
 Try the keyboard, display, sound and network. Your disk stays as it is until you install. **What you save on the stick is not encrypted.** Use it to try and to install, not to work.
 
-To see whether Beonux fits this computer, open a terminal and type the line below. It checks the stick, names the disk and changes nothing.
+To see whether Beonux fits this computer, open a terminal and type the line below. It asks for your password, and for the disk if there are several. It checks the stick, names the disk and changes nothing.
 
 ```bash
 sudo beonux-install --dry-run
@@ -207,16 +209,11 @@ A clean system shows your active boot slot, zero open ports, and `mlkem768x25519
 
 > Nothing here needs your attention. If you like to know what is set, and where, this page lists it. We have published no speed test yet.
 
-## Two focused CPU tiers
+## One build for your processor
 
-Beonux builds one desktop for two CPU targets. Each build uses what its family of chips can do.
+There is one Beonux image. It suits processors with the `x86-64-v3` instructions: Intel Core from 2013 on, and AMD Ryzen. We have not tried the MacBook Air 2019 yet.
 
-| Tier | Best for | Key chip support |
-| --- | --- | --- |
-| `x86-64-v3` | Most Intel and AMD PCs. The MacBook Air 2019 is not tested yet | AVX2, FMA, BMI2 |
-| `znver4` | AMD Ryzen 7000/8000/9000 | AVX-512, Zen 4 tuning |
-
-Both builds run the CachyOS BORE kernel. Its scheduler is made to favour the app you are using when all cores are busy.
+It runs the CachyOS BORE kernel. Its scheduler is made to favour the app you are using when all cores are busy.
 
 ## Kernel rules
 
@@ -299,7 +296,7 @@ Wi-Fi needs files that belong to Apple. A [small script](https://github.com/beon
 
 ## AMD Ryzen Zen 4 and newer
 
-The `znver4` build is for PCs with an AMD Ryzen 7000, 8000 or 9000 processor. It needs AVX-512, and it has the open `amdgpu` and Mesa Vulkan drivers. No such PC has been tested with Beonux on its own disk yet.
+The one Beonux image is for PCs with an AMD Ryzen 7000, 8000 or 9000 processor too. It has the open `amdgpu` and Mesa Vulkan drivers. No such PC has been tested with Beonux on its own disk yet.
 
 ## Sharp Retina and 4K screens
 
@@ -569,7 +566,7 @@ Most Beonux repos have `make check`. It runs their checks and leaves your system
 Beonux 0.0.1 is not out yet. This is what it will hold:
 
 - **Safe A/B core:** Read-only EROFS + `dm-verity` `/usr`, a Btrfs volume for your files, and the Rust `beonux-upgrade` tool.
-- **One image to try and to install:** Start it from a USB key, look around, then install the same system. It has a second build for Zen 4, and the drivers for Macs with a T2 chip (not tested yet).
+- **One image to try and to install:** Start it from a USB key, look around, then install the same system. It has the drivers for Macs with a T2 chip (not tested yet).
 - **The desktop:** Our own scrolling window manager, Beonux Shell in Dusk and Porcelain, HiDPI `b` Plymouth splash, and our own sysctl, udev and zram settings.
 - **Apps and local AI:** AppImages in `~/Applications`, Distrobox for AUR, FTS5 search, and `Qwen2.5-1.5B`.
 - **Strong defaults:** Zero open ports, default-deny `nftables`, post-quantum SSH keys, NTS time sync, and locked root.
@@ -612,6 +609,18 @@ beonux-assist policy --allow-read true
 beonux-assist policy --exclude "~/Private"
 ```
 
+## Let an agent see your screen
+
+An agent is a program such as Claude Code. Turn agents on in System Settings, on the page Privacy & security, then tell yours to start `beonux-agent`. For Claude Code:
+
+```sh
+claude mcp add --scope user beonux-screen -- beonux-agent
+```
+
+Beonux asks you before the agent sees anything, and a Stop button stays in the bar while it works. It pauses when you press a key or a button of the pointer.
+
+We have tried this with a test program of our own, and not yet with Claude Code.
+
 ## Is it on?
 
 ```sh
@@ -630,7 +639,7 @@ journalctl --user -u beonux-ai.service -b
 
 ## The setup says that the download was damaged or changed
 
-Its SHA-256 is not the expected one. Nothing was kept or started. Run the setup again. If it repeats, report it through the [security policy](https://github.com/beonux/beonux-ai/blob/bf2d3e6d2569c04893c5ffa5c6c518b5c6ea1eca/SECURITY.md).
+Its SHA-256 is not the expected one. Nothing was kept or started. Run the setup again. If it repeats, report it through the [security policy](https://github.com/beonux/beonux-ai/blob/db3a4ec7218f00b008036f63bdb73defbdd28e6f/SECURITY.md).
 
 ## Turn it off and remove everything
 
@@ -2018,6 +2027,7 @@ Open **System Settings** from the launcher, or with a click on your name. On the
 | Wallpaper | A picture for day and one for night |
 | Notifications, Sound, Focus, Screen time | What may interrupt you |
 | Lock screen, Privacy & security, Users | Who gets in, and what apps may do |
+| Tools for agents | What the tools of an agent may do, and what they did |
 | Keyboard, Mouse & touchpad, Printers | Devices |
 | Beonux AI, Apps, Plugins, Windows | Extras |
 
@@ -2049,6 +2059,24 @@ A page that your computer cannot use yet is not shown. `beonux-system-settings p
 - Two screens side by side share one row of windows. Turn off **One row across both screens** in Displays, and each has its own row.
 - A new place or size of a display asks whether to keep it. Without an answer it goes back after 15 seconds.
 
+## Tools for agents
+
+An AI agent can use the tools of other programs. Beonux locks each program in, and asks you before a tool is used.
+
+The page has two lists for each program. The first one says which folders it may see or change, and whether it may use the internet. Each of its tools has a choice: **Ask me**, **Allow** or **Refuse**. A new choice counts for the next use, also while the agent works.
+
+To add a program, press **Add** and write it as in a terminal, such as `npx my-notes`. Say which folders it may see or change, and whether it may use the internet.
+
+It is started once, locked in, and you see its tools before any agent may use them. You also see what its program opens besides your folders, such as the environment of a Python project.
+
+An arrow says that a path leads to another place. Then give it a name. The page shows the command that your agent starts it with.
+
+A program that has changed since you looked at it may not start, and the page says so. Press **Look again** to see what is new. The program starts again only after **Let them**. Your answers for tools that are the same stay.
+
+The second list says what the tools did. If somebody has changed that list, the page tells you.
+
+**Stop all** ends every tool at once. An agent can start one again; to keep it off, choose **Refuse**. An agent that can run commands by itself can go around this protection.
+
 ## Ask what Beonux is made of
 
 **About**, then **Attributions**, has everything that is on this computer. Type a name, such as "wifi", or ask in a sentence: "which program connects my computer to wifi". If no part has all of your words, you see those with the most telling ones.
@@ -2061,7 +2089,7 @@ Tab goes to every control. The arrow keys go through the pages and the wallpaper
 
 ## From a terminal
 
-`beonux-system-settings wallpaper` opens a page. `beonux-system-settings --help` lists the rest, and `man beonux-system-settings` explains it.
+`beonux-system-settings wallpaper` opens a page. `beonux-system-settings --help` lists the rest.
 
 ## Where your choices are
 
@@ -2081,6 +2109,8 @@ Copy the folder to keep it. If you delete it, those settings start again from th
 | "Nothing was changed." | The question for the password was closed |
 | "This needs an administrator." | Sign in with an account that is an administrator, or ask one |
 | "Answer the question for the password first." | Another question is still open, perhaps behind a window |
+| "The protection for tools is not on this computer." | The program that locks tools in comes with Beonux. Another Linux does not have it |
+| "This tool has changed meanwhile." | Its program offers another tool of that name now. Look at the page again, and choose again |
 | A page is almost empty | You are on another desktop, or the service for it is not installed |
 
 Anything else: [report it](https://github.com/beonux/beonux-settings/issues).

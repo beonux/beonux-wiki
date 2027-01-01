@@ -119,8 +119,8 @@ headline: "Ce que Beonux règle pour vous"
 lead: "Rien ici ne demande votre attention. Si vous aimez savoir ce qui est réglé, et où, cette page le liste. Nous n'avons encore publié aucun test de vitesse."
 crumb: "Vitesse et réglages"
 group_label: "Bureau et matériel"
-toc_1: "Deux paliers CPU clairs"
-toc_1_id: "deux-paliers-cpu-clairs"
+toc_1: "Une version pour votre processeur"
+toc_1_id: "une-version-pour-votre-processeur"
 toc_2: "Règles du noyau"
 toc_2_id: "regles-du-noyau"
 toc_3: "Mémoire et swap"
@@ -138,22 +138,17 @@ changefreq: "weekly"
 layout: "doc"
 related_1_href: "/fr/installation/"
 related_1_label: "Installer Beonux"
-related_2_href: "/fr/hardware/"
-related_2_label: "Mac et Zen 4"
+related_2_href: "/fr/ai-search/"
+related_2_label: "IA locale et recherche"
 related_3_href: "/fr/changelog/"
 related_3_label: "Notes de version"
 ---
 
-## Deux paliers CPU clairs
+## Une version pour votre processeur
 
-Beonux compile un seul bureau pour deux familles de puces. Chaque version utilise ce que sa famille de puces sait faire.
+Il n’y a qu’une image de Beonux. Elle est faite pour les processeurs avec les instructions `x86-64-v3` : Intel Core à partir de 2013, et AMD Ryzen. Le MacBook Air 2019 n’est pas encore testé.
 
-| Palier | Pour qui | Fonctions clés |
-| --- | --- | --- |
-| `x86-64-v3` | PC Intel et AMD courants. MacBook Air 2019 pas encore testé | AVX2, FMA, BMI2 |
-| `znver4` | AMD Ryzen 7000/8000/9000 | AVX-512, Zen 4 |
-
-Les deux versions tournent sur le noyau CachyOS BORE. Son ordonnanceur est conçu pour favoriser votre app quand tous les cœurs travaillent.
+Elle tourne sur le noyau CachyOS BORE. Son ordonnanceur est conçu pour favoriser votre app quand tous les cœurs travaillent.
 
 ## Règles du noyau
 

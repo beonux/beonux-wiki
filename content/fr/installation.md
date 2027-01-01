@@ -156,7 +156,7 @@ Nous conseillons 8 Go de mémoire, et nous testons avec 4 Go dans une machine vi
 
 | Matériel | Minimum | Idéal |
 | --- | --- | --- |
-| CPU | `x86-64-v3`, 64 bits (Intel Haswell ou plus récent ; Mac Intel pas encore testés) | AMD Ryzen Zen 4 (`znver4`) ou Intel plus récent |
+| CPU | `x86-64-v3`, 64 bits (Intel Haswell ou plus récent ; Mac Intel pas encore testés) | AMD Ryzen ou Intel Core |
 | Mémoire | 4 Go (le minimum testé) | 8 Go ou plus |
 | Carte graphique | Intel ou AMD | Intel ou AMD |
 | Disque | 30 Go | SSD / NVMe 50 Go+ |
@@ -165,7 +165,7 @@ Nous conseillons 8 Go de mémoire, et nous testons avec 4 Go dans une machine vi
 
 ## Vérifier le fichier téléchargé
 
-Dès la publication, ouvrez les [versions de Beonux](https://github.com/beonux/beonux-core/releases). Prenez quatre fichiers : le système de votre processeur, `SHA256SUMS`, `SHA256SUMS.asc` et [notre clé publique](https://github.com/beonux/beonux-core/blob/540e8de3134329e393188ea73d00f76b8ad82179/mkosi.extra/usr/share/beonux/keys/beonux-release.pub). Mettez-les dans un même dossier. Sur Linux, ouvrez-y un terminal et tapez :
+Dès la publication, ouvrez les [versions de Beonux](https://github.com/beonux/beonux-core/releases). Prenez quatre fichiers : l’image `beonux-v3_0.0.1.raw.zst`, `SHA256SUMS`, `SHA256SUMS.asc` et notre clé publique, `beonux-release.pub`. Mettez-les dans un même dossier. Sur Linux, ouvrez-y un terminal et tapez :
 
 ```bash
 gpg --import beonux-release.pub
@@ -181,6 +181,8 @@ E6A8 C8FD EBD4 A081 C22C
 ```
 
 GnuPG prévient aussi qu’il ne connaît pas encore cette clé. C’est normal. Sous Windows ou sur un Mac, suivez les [étapes sur beonux.com](https://beonux.com/fr/release/#verify).
+
+La liste porte une seconde signature, conçue pour résister aussi aux ordinateurs quantiques. Pour vérifier les deux, voyez [qui a signé](https://github.com/beonux/beonux-core/blob/c0bdbacfc6bcfff07c88d47b22ca37d8a77de816/docs/VERIFYING.md) (en anglais).
 
 ## Écrire la clé USB
 
@@ -237,7 +239,7 @@ Tapez le mot de passe `beonux`. L’écran en demande ensuite un nouveau, deux f
 
 Essayez le clavier, l’écran, le son et le réseau. Votre disque reste tel quel jusqu’à l’installation. **Ce que vous enregistrez sur la clé n’est pas chiffré.** Elle sert à essayer et à installer, pas à travailler.
 
-Pour savoir si Beonux convient à cet ordinateur, ouvrez un terminal et tapez la ligne ci-dessous. Elle vérifie la clé, nomme le disque et ne change rien.
+Pour savoir si Beonux convient à cet ordinateur, ouvrez un terminal et tapez la ligne ci-dessous. Elle demande votre mot de passe, et le disque s’il y en a plusieurs. Elle vérifie la clé, nomme le disque et ne change rien.
 
 ```bash
 sudo beonux-install --dry-run

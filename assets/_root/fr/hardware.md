@@ -21,7 +21,7 @@ Le Wi-Fi demande des fichiers qui sont à Apple. Un [petit script](https://githu
 
 ## AMD Ryzen Zen 4 et plus récents
 
-La version `znver4` est faite pour les PC à processeur AMD Ryzen 7000, 8000 ou 9000. Elle demande AVX-512 et contient les pilotes libres `amdgpu` et Vulkan de Mesa. Aucun de ces PC n'a encore été testé avec Beonux sur son propre disque.
+L’unique image de Beonux est aussi faite pour les PC à processeur AMD Ryzen 7000, 8000 ou 9000. Elle contient les pilotes libres `amdgpu` et Vulkan de Mesa. Aucun de ces PC n'a encore été testé avec Beonux sur son propre disque.
 
 ## Écrans Retina et 4K
 

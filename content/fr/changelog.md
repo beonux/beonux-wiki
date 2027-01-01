@@ -132,12 +132,12 @@ edit_href: "https://github.com/beonux/beonux-wiki/blob/main/content/fr/changelog
 schema: "page"
 changefreq: "weekly"
 layout: "doc"
-related_1_href: "/fr/architecture/"
-related_1_label: "Mises à jour"
-related_2_href: "/fr/building/"
-related_2_label: "Compiler les sources"
-related_3_href: "/fr/hardware/"
-related_3_label: "Mac et Zen 4"
+related_1_href: "/fr/hardware/"
+related_1_label: "Mac et Zen 4"
+related_2_href: "/fr/architecture/"
+related_2_label: "Mises à jour"
+related_3_href: "/fr/building/"
+related_3_label: "Compiler les sources"
 ---
 
 ## Nouveautés de la 0.0.1
@@ -145,7 +145,7 @@ related_3_label: "Mac et Zen 4"
 Beonux 0.0.1 n'est pas encore sorti. Voici ce qu'il contiendra :
 
 - **Cœur A/B sûr :** `/usr` en lecture seule EROFS + `dm-verity`, un volume Btrfs pour vos fichiers, outil Rust `beonux-upgrade`.
-- **Une image pour essayer et installer :** Démarrez-la depuis une clé USB, regardez, puis installez le même système. Il existe une version pour Zen 4, et les pilotes des Mac à puce T2 (pas encore testés).
+- **Une image pour essayer et installer :** Démarrez-la depuis une clé USB, regardez, puis installez le même système. Elle contient les pilotes des Mac à puce T2 (pas encore testés).
 - **Bureau calme :** Notre propre gestionnaire de fenêtres défilantes, Beonux Shell Dusk et Porcelaine, logo de démarrage `b` net sur les écrans HiDPI, réglages sysctl, udev et zram.
 - **Apps et IA locale :** AppImages dans `~/Applications`, Distrobox pour AUR, recherche FTS5 et `Qwen2.5-1.5B`.
 - **Sécurité active :** Zéro port ouvert, pare-feu `nftables`, SSH post-quantique, heure signée NTS et compte root bloqué.

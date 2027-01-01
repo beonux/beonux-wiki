@@ -2,16 +2,11 @@
 
 > Nothing here needs your attention. If you like to know what is set, and where, this page lists it. We have published no speed test yet.
 
-## Two focused CPU tiers
+## One build for your processor
 
-Beonux builds one desktop for two CPU targets. Each build uses what its family of chips can do.
+There is one Beonux image. It suits processors with the `x86-64-v3` instructions: Intel Core from 2013 on, and AMD Ryzen. We have not tried the MacBook Air 2019 yet.
 
-| Tier | Best for | Key chip support |
-| --- | --- | --- |
-| `x86-64-v3` | Most Intel and AMD PCs. The MacBook Air 2019 is not tested yet | AVX2, FMA, BMI2 |
-| `znver4` | AMD Ryzen 7000/8000/9000 | AVX-512, Zen 4 tuning |
-
-Both builds run the CachyOS BORE kernel. Its scheduler is made to favour the app you are using when all cores are busy.
+It runs the CachyOS BORE kernel. Its scheduler is made to favour the app you are using when all cores are busy.
 
 ## Kernel rules
 

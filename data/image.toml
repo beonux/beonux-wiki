@@ -21,7 +21,6 @@
 "starship" = ["mkosi.conf", "\n    starship\n"]
 "vm.max_map_count = 2147483642" = ["mkosi.extra/usr/lib/sysctl.d/99-beonux-hardening.conf", "\nvm.max_map_count = 2147483642\n"]
 "x86-64-v3" = [".github/workflows/build-release.yml", "x86-64-v3"]
-"znver4" = [".github/workflows/build-release.yml", "znver4"]
 "zstd" = ["mkosi.extra/usr/lib/systemd/zram-generator.conf", "zram-size = min(ram, 16384)\ncompression-algorithm = zstd"]
 
 [elsewhere]
