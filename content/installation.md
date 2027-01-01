@@ -138,12 +138,12 @@ edit_href: "https://github.com/beonux/beonux-wiki/blob/main/content/installation
 schema: "page"
 changefreq: "weekly"
 layout: "doc"
-related_1_href: "/hardware/"
-related_1_label: "Mac and Zen 4"
-related_2_href: "/manuals/mac/"
-related_2_label: "Mac app"
-related_3_href: "/manuals/recovery/"
-related_3_label: "Recovery"
+related_1_href: "/changelog/"
+related_1_label: "Release notes"
+related_2_href: "/hardware/"
+related_2_label: "Mac and Zen 4"
+related_3_href: "/manuals/mac/"
+related_3_label: "Mac app"
 ---
 
 ## What you need

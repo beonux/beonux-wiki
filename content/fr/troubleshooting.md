@@ -138,10 +138,10 @@ changefreq: "weekly"
 layout: "doc"
 related_1_href: "/fr/quickstart/"
 related_1_label: "Premiers pas"
-related_2_href: "/fr/installation/"
-related_2_label: "Installer Beonux"
-related_3_href: "/fr/hardware/"
-related_3_label: "Mac et Zen 4"
+related_2_href: "/fr/changelog/"
+related_2_label: "Notes de version"
+related_3_href: "/fr/installation/"
+related_3_label: "Installer Beonux"
 ---
 
 ## Lire les erreurs du démarrage

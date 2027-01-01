@@ -1,17 +1,28 @@
 # Notes de version
 
-> Découvrez ce que contiendra Beonux 0.0.1. Il n’est pas encore sorti.
+> Découvrez ce que Beonux 0.0.1 apportera, et ce qu’il ne sait pas encore faire. Il n’est pas encore sorti.
 
-## Nouveautés de la 0.0.1
+## Ce qu’apporte la 0.0.1
 
-Beonux 0.0.1 n’est pas encore sorti. Voici ce qu’il contiendra :
+Beonux 0.0.1 n’est pas encore sorti. Voici ce qu’il apportera :
 
-- **Cœur A/B sûr :** `/usr` en lecture seule EROFS + `dm-verity`, un volume Btrfs pour vos fichiers, outil Rust `beonux-upgrade`.
-- **Une image pour essayer et installer :** Démarrez-la depuis une clé USB, regardez, puis installez le même système. Elle contient les pilotes des Mac à puce T2 (pas encore testés).
-- **Bureau calme :** Notre propre gestionnaire de fenêtres défilantes, Beonux Shell Dusk et Porcelaine, logo de démarrage `b` net sur les écrans HiDPI, réglages sysctl, udev et zram.
-- **Apps et IA locale :** AppImages dans `~/Applications`, Distrobox pour AUR, recherche FTS5 et `Qwen2.5-1.5B`.
-- **Sécurité active :** Zéro port ouvert, pare-feu `nftables`, SSH post-quantique, heure signée NTS et compte root bloqué.
+- **Vos fenêtres sur une rangée.** Ouvrez-en une autre : celles que vous avez gardent leur taille.
+- **Un retour possible.** Une mise à jour s’installe à côté de la version que vous connaissez. Elle ne vous plaît pas ? Revenez en arrière.
+- **Un seul fichier pour essayer et installer.** Démarrez-le depuis une clé USB et regardez. Installez ensuite le même système.
+- **Des apps pour commencer.** Ouvrez images et PDF, regardez vos films, écoutez votre musique. Trouvez-en d’autres dans Bazaar, la boutique.
+- **Une aide qui reste chez vous.** Beonux AI répond sur votre propre ordinateur. Il reste éteint tant que vous ne l’activez pas.
+- **Vos fichiers, protégés.** L’installation chiffre le disque, et aucun compte n’est nécessaire.
 
-## Règle de version
+## Ce qu’elle ne sait pas encore faire
 
-Chaque dépôt Beonux part de `0.0.1` et monte de `0.0.1` (`0.0.999` passe à `0.1.0`). Chaque PR `feat/v<next>` passe tous les tests avant fusion.
+- **Être votre seul ordinateur.** C’est notre première version : gardez un second ordinateur.
+- **Utiliser une carte NVIDIA.** Les cartes NVIDIA ne sont pas encore prises en charge.
+- **Démarrer sur un Mac avec une puce M.** La prise en charge des Mac avec une puce M1 ou M2 arrive.
+- **Partager votre écran pendant un appel.** Gardez votre autre ordinateur pour cela.
+- **Lancer Steam.** Pour un PC de jeu, choisissez un autre système.
+
+Un doute sur votre ordinateur ? [Voyez lesquels conviennent](/fr/hardware/).
+
+## Le sens des numéros
+
+La première version est la 0.0.1, et chaque nouvelle ajoute un au dernier numéro. La 0.0.2 suit donc la 0.0.1. Toutes nos pièces comptent de la même façon.

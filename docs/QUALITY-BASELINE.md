@@ -9,14 +9,14 @@ Measured **76** built pages (38 EN, 38 FR). Failing pages: **0**.
 | `/apps/` | EN | 82.5 | 14w | 3 | 19w | 0.0% | y=155..321 | **PASS** | none |
 | `/architecture/` | EN | 89.1 | 15w | 3 | 22w | 0.0% | y=155..391 | **PASS** | none |
 | `/building/` | EN | 85.8 | 17w | 2 | 17w | 0.0% | y=155..321 | **PASS** | none |
-| `/changelog/` | EN | 108.5 | 12w | 2 | 16w | 0.0% | y=155..288 | **PASS** | none |
+| `/changelog/` | EN | 116.7 | 17w | 3 | 22w | 0.0% | y=155..321 | **PASS** | none |
 | `/configuration/` | EN | 83.3 | 16w | 3 | 26w | 12.5% | y=155..391 | **PASS** | none |
 | `/fr/404/` | FR | 108.9 | 7w | 2 | 12w | 0.0% | y=203..337 | **PASS** | none |
 | `/fr/ai-search/` | FR | 85.7 | 16w | 3 | 22w | 0.0% | y=155..391 | **PASS** | none |
 | `/fr/apps/` | FR | 87.0 | 19w | 3 | 20w | 0.0% | y=155..321 | **PASS** | none |
 | `/fr/architecture/` | FR | 83.8 | 17w | 3 | 23w | 0.0% | y=155..391 | **PASS** | none |
 | `/fr/building/` | FR | 95.0 | 13w | 2 | 15w | 0.0% | y=155..321 | **PASS** | none |
-| `/fr/changelog/` | FR | 103.9 | 10w | 2 | 13w | 0.0% | y=155..321 | **PASS** | none |
+| `/fr/changelog/` | FR | 111.2 | 16w | 3 | 21w | 0.0% | y=155..321 | **PASS** | none |
 | `/fr/configuration/` | FR | 91.1 | 18w | 3 | 28w | 12.5% | y=155..424 | **PASS** | none |
 | `/fr/hardware/` | FR | 89.3 | 18w | 4 | 22w | 8.0% | y=155..353 | **PASS** | none |
 | `/fr/` | FR | 88.7 | 12w | 3 | 22w | 0.0% | y=156..360 | **PASS** | none |

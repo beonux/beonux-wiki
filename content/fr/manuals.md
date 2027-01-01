@@ -132,12 +132,12 @@ edit_href: "https://github.com/beonux/beonux-wiki/blob/main/content/fr/manuals.m
 schema: "page"
 changefreq: "weekly"
 layout: "doc"
-related_1_href: "/fr/quickstart/"
-related_1_label: "Premiers pas"
-related_2_href: "/fr/installation/"
-related_2_label: "Installer Beonux"
-related_3_href: "/fr/building/"
-related_3_label: "Compiler les sources"
+related_1_href: "/fr/changelog/"
+related_1_label: "Notes de version"
+related_2_href: "/fr/quickstart/"
+related_2_label: "Premiers pas"
+related_3_href: "/fr/installation/"
+related_3_label: "Installer Beonux"
 ---
 
 Le texte de ces pages est en anglais.

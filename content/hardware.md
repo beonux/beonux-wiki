@@ -140,8 +140,8 @@ related_1_href: "/installation/"
 related_1_label: "Install Beonux"
 related_2_href: "/manuals/mac/"
 related_2_label: "Mac app"
-related_3_href: "/quickstart/"
-related_3_label: "First steps"
+related_3_href: "/changelog/"
+related_3_label: "Release notes"
 ---
 
 ## Intel Macs with a T2 chip

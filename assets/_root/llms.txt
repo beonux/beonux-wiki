@@ -26,7 +26,7 @@ Official Beonux documentation served at https://docs.beonux.com. Every link belo
 
 - [Something wrong? Start here.](troubleshooting.md): Read what went wrong, go back to the version that worked, fix a dark screen or reset the desktop.
 - [Build from source](building.md): Every part of Beonux lives in open GitHub repos. Build the system image on your own machine.
-- [Release notes](changelog.md): See what the first release, Beonux 0.0.1, will hold. It is not out yet.
+- [Release notes](changelog.md): See what the first release, Beonux 0.0.1, will bring, and what it cannot do yet. It is not out yet.
 
 ## Manuals
 

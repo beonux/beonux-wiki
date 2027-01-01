@@ -134,12 +134,12 @@ edit_href: "https://github.com/beonux/beonux-wiki/blob/main/content/building.md"
 schema: "page"
 changefreq: "weekly"
 layout: "doc"
-related_1_href: "/changelog/"
-related_1_label: "Release notes"
-related_2_href: "/architecture/"
-related_2_label: "Updates"
-related_3_href: "/manuals/"
-related_3_label: "Manuals"
+related_1_href: "/architecture/"
+related_1_label: "Updates"
+related_2_href: "/manuals/"
+related_2_label: "Manuals"
+related_3_href: "/manuals/typography/"
+related_3_label: "Read and write the fonts site"
 ---
 
 ## Explore the repos

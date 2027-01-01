@@ -136,10 +136,10 @@ changefreq: "weekly"
 layout: "doc"
 related_1_href: "/fr/manuals/upgrade/"
 related_1_label: "Mises à jour"
-related_2_href: "/fr/changelog/"
-related_2_label: "Notes de version"
-related_3_href: "/fr/building/"
-related_3_label: "Compiler les sources"
+related_2_href: "/fr/building/"
+related_2_label: "Compiler les sources"
+related_3_href: "/fr/changelog/"
+related_3_label: "Notes de version"
 ---
 
 ## Découpage du disque

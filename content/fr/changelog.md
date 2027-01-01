@@ -112,17 +112,19 @@ cur_trouble: ""
 cur_build: ""
 cur_changes: " aria-current=\"page\""
 title: "Notes de version | Beonux Wiki"
-description: "Voyez ce que contiendra la première version, Beonux 0.0.1 : le système, l’installateur, le bureau, les apps et la sécurité."
+description: "Ce qu’apportera la première version, Beonux 0.0.1, et ce qu’elle ne sait pas encore faire. Une rangée de fenêtres, et un retour après chaque mise à jour."
 keywords: "beonux 0.0.1, notes de version, changelog"
 translation_key: "changelog"
 headline: "Notes de version"
-lead: "Découvrez ce que contiendra Beonux 0.0.1. Il n’est pas encore sorti."
+lead: "Découvrez ce que Beonux 0.0.1 apportera, et ce qu’il ne sait pas encore faire. Il n’est pas encore sorti."
 crumb: "Notes de version"
 group_label: "Aide et code source"
-toc_1: "Nouveautés de la 0.0.1"
-toc_1_id: "nouveautes-de-la-0-0-1"
-toc_2: "Règle de version"
-toc_2_id: "regle-de-version"
+toc_1: "Ce qu’apporte la 0.0.1"
+toc_1_id: "ce-qu-apporte-la-0-0-1"
+toc_2: "Ce qu’elle ne sait pas encore faire"
+toc_2_id: "ce-qu-elle-ne-sait-pas-encore-faire"
+toc_3: "Le sens des numéros"
+toc_3_id: "le-sens-des-numeros"
 prev_href: "/fr/building/"
 prev_label: "Compiler les sources"
 next_href: ""
@@ -132,24 +134,35 @@ edit_href: "https://github.com/beonux/beonux-wiki/blob/main/content/fr/changelog
 schema: "page"
 changefreq: "weekly"
 layout: "doc"
-related_1_href: "/fr/hardware/"
-related_1_label: "Mac et Zen 4"
-related_2_href: "/fr/building/"
-related_2_label: "Compiler les sources"
-related_3_href: "/fr/architecture/"
-related_3_label: "Mises à jour"
+related_1_href: "/fr/installation/"
+related_1_label: "Installer Beonux"
+related_2_href: "/fr/troubleshooting/"
+related_2_label: "Dépannage"
+related_3_href: "/fr/hardware/"
+related_3_label: "Mac et Zen 4"
 ---
 
-## Nouveautés de la 0.0.1
+## Ce qu’apporte la 0.0.1
 
-Beonux 0.0.1 n’est pas encore sorti. Voici ce qu’il contiendra :
+Beonux 0.0.1 n’est pas encore sorti. Voici ce qu’il apportera :
 
-- **Cœur A/B sûr :** `/usr` en lecture seule EROFS + `dm-verity`, un volume Btrfs pour vos fichiers, outil Rust `beonux-upgrade`.
-- **Une image pour essayer et installer :** Démarrez-la depuis une clé USB, regardez, puis installez le même système. Elle contient les pilotes des Mac à puce T2 (pas encore testés).
-- **Bureau calme :** Notre propre gestionnaire de fenêtres défilantes, Beonux Shell Dusk et Porcelaine, logo de démarrage `b` net sur les écrans HiDPI, réglages sysctl, udev et zram.
-- **Apps et IA locale :** AppImages dans `~/Applications`, Distrobox pour AUR, recherche FTS5 et `Qwen2.5-1.5B`.
-- **Sécurité active :** Zéro port ouvert, pare-feu `nftables`, SSH post-quantique, heure signée NTS et compte root bloqué.
+- **Vos fenêtres sur une rangée.** Ouvrez-en une autre : celles que vous avez gardent leur taille.
+- **Un retour possible.** Une mise à jour s’installe à côté de la version que vous connaissez. Elle ne vous plaît pas ? Revenez en arrière.
+- **Un seul fichier pour essayer et installer.** Démarrez-le depuis une clé USB et regardez. Installez ensuite le même système.
+- **Des apps pour commencer.** Ouvrez images et PDF, regardez vos films, écoutez votre musique. Trouvez-en d’autres dans Bazaar, la boutique.
+- **Une aide qui reste chez vous.** Beonux AI répond sur votre propre ordinateur. Il reste éteint tant que vous ne l’activez pas.
+- **Vos fichiers, protégés.** L’installation chiffre le disque, et aucun compte n’est nécessaire.
 
-## Règle de version
+## Ce qu’elle ne sait pas encore faire
 
-Chaque dépôt Beonux part de `0.0.1` et monte de `0.0.1` (`0.0.999` passe à `0.1.0`). Chaque PR `feat/v<next>` passe tous les tests avant fusion.
+- **Être votre seul ordinateur.** C’est notre première version : gardez un second ordinateur.
+- **Utiliser une carte NVIDIA.** Les cartes NVIDIA ne sont pas encore prises en charge.
+- **Démarrer sur un Mac avec une puce M.** La prise en charge des Mac avec une puce M1 ou M2 arrive.
+- **Partager votre écran pendant un appel.** Gardez votre autre ordinateur pour cela.
+- **Lancer Steam.** Pour un PC de jeu, choisissez un autre système.
+
+Un doute sur votre ordinateur ? [Voyez lesquels conviennent](/fr/hardware/).
+
+## Le sens des numéros
+
+La première version est la 0.0.1, et chaque nouvelle ajoute un au dernier numéro. La 0.0.2 suit donc la 0.0.1. Toutes nos pièces comptent de la même façon.

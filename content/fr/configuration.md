@@ -140,8 +140,8 @@ related_1_href: "/fr/installation/"
 related_1_label: "Installer Beonux"
 related_2_href: "/fr/ai-search/"
 related_2_label: "IA locale et recherche"
-related_3_href: "/fr/changelog/"
-related_3_label: "Notes de version"
+related_3_href: "/fr/hardware/"
+related_3_label: "Mac et Zen 4"
 ---
 
 ## Une version pour votre processeur

@@ -1,17 +1,28 @@
 # Release notes
 
-> See what the first release, Beonux 0.0.1, will hold. It is not out yet.
+> See what the first release, Beonux 0.0.1, will bring, and what it cannot do yet. It is not out yet.
 
-## What ships in 0.0.1
+## What comes in 0.0.1
 
-Beonux 0.0.1 is not out yet. This is what it will hold:
+Beonux 0.0.1 is not out yet. This is what it will bring:
 
-- **Safe A/B core:** Read-only EROFS + `dm-verity` `/usr`, a Btrfs volume for your files, and the Rust `beonux-upgrade` tool.
-- **One image to try and to install:** Start it from a USB stick, look around, then install the same system. It has the drivers for Macs with a T2 chip (not tested yet).
-- **The desktop:** Our own scrolling window manager, Beonux Shell in Dusk and Porcelain, HiDPI `b` Plymouth splash, and our own sysctl, udev and zram settings.
-- **Apps and local AI:** AppImages in `~/Applications`, Distrobox for AUR, FTS5 search, and `Qwen2.5-1.5B`.
-- **Strong defaults:** Zero open ports, default-deny `nftables`, post-quantum SSH keys, NTS time sync, and locked root.
+- **Windows in one row.** Open another one, and those you have keep their size.
+- **A way back.** An update sits beside the version you know. If you don’t like it, go back.
+- **One file to try and to install.** Start it from a USB stick and look around. Then install the same system.
+- **Apps to begin with.** Look at pictures and PDF files, watch films and play your music. Find more in Bazaar, the app store.
+- **Help that stays with you.** Beonux AI answers on your own computer. It is off until you turn it on.
+- **Your files, locked.** The installer encrypts the disk, and you need no account.
 
-## How we version releases
+## What it cannot do yet
 
-Every Beonux repo starts at `0.0.1` and steps up by `0.0.1` (`0.0.999` moves to `0.1.0`). Each change goes through a `feat/v<next>` pull request with green checks before merge.
+- **Be your only computer.** This is our first release, so please keep a second one.
+- **Use an NVIDIA card.** NVIDIA cards are not supported yet.
+- **Start on a Mac with an M chip.** Support for Macs with an M1 or M2 chip is coming.
+- **Share your screen in a call.** Keep your other computer for that.
+- **Run Steam.** For a gaming PC, choose another system.
+
+Not sure about your computer? [See which ones work](/hardware/).
+
+## What the numbers mean
+
+The first version is 0.0.1, and each new one adds one to the last number. So 0.0.2 follows 0.0.1. Every part we make counts the same way.

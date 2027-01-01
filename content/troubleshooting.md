@@ -136,12 +136,12 @@ edit_href: "https://github.com/beonux/beonux-wiki/blob/main/content/troubleshoot
 schema: "page"
 changefreq: "weekly"
 layout: "doc"
-related_1_href: "/quickstart/"
-related_1_label: "First steps"
-related_2_href: "/architecture/"
-related_2_label: "Updates"
-related_3_href: "/installation/"
-related_3_label: "Install Beonux"
+related_1_href: "/changelog/"
+related_1_label: "Release notes"
+related_2_href: "/quickstart/"
+related_2_label: "First steps"
+related_3_href: "/architecture/"
+related_3_label: "Updates"
 ---
 
 ## Read boot error logs
