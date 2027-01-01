@@ -24,7 +24,7 @@ When it rings, Escape stops it. Almost any other key gives you 9 minutes more. S
 
 - **The window may be closed.** The alarm still rings, as long as you are signed in.
 - **After a restart** alarms ring once you have signed in.
-- **A sleeping computer is not woken.** An alarm that is more than 15 minutes late does not ring. Clock says that it was missed.
+- **A sleeping computer is not woken.** The page says so below your alarms. An alarm that is more than 15 minutes late does not ring. Clock says that it was missed.
 - **When clocks are changed,** an alarm in the hour that comes twice rings the first time. One in the hour that is left out rings as much later as the clocks go forward.
 
 ## Timers
