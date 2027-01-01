@@ -8,18 +8,18 @@ Calendar shows what is on your days. Everything stays on this computer. It has n
 
 Calendar opens with today: its hours at the left, and a small month at the right. A line under a number says that something is on that day. Press a day to see it. In a narrow window the day stands below the month, as a list.
 
-Ctrl and 1 shows a day, Ctrl and 2 a week, and Ctrl and 3 a month. The week and the month have the whole window, and a press on a day in them opens that day. Page Up and Page Down go back and forward, and Ctrl and T comes back to today.
+Ctrl and 1 shows a day, Ctrl and 2 a week, and Ctrl and 3 a month. The week and the month have the whole window. Press a day in them to open it. Page Up and Page Down go back and forward, and Ctrl and T comes back to today.
 
 A day begins at seven in the morning. Scroll up for the hours before.
 
 ## Write an event
 
-Press **New Event**, press a free half hour in a day or a week, press a day of the small month twice, or press Ctrl and N. Write what it is, and press Done.
+Press **New Event**, or Ctrl and N. You can also press a free half hour in a day or a week. In the small month, press a day twice. Write what it is, and press Done.
 
 - **A time** can be typed: `9`, `930`, `9:30`, `21h15` or `9.30 pm`. The two buttons beside it move it by a quarter of an hour.
 - **The end** moves with the beginning, so the event stays as long as it was.
 - **All day** is for whole days, such as a trip.
-- **Repeat** is for each day, week, second week or year, or for each month on the date or on the weekday. It can have a last day.
+- **Repeat** is for each day, week, second week or year. Each month goes by the date or by the weekday. It can have a last day.
 
 ## Change or delete one
 

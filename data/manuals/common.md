@@ -107,7 +107,11 @@ let make = || {
 portal::run(make); // as app.run(), and a portal that does not answer keeps no window back
 ```
 
-`portal::run` may start your app once more, without portals. So the code before it can run twice. It may also ask `make` for the app again: when the same app is just ending, the first call is lost. An app that uses this ends with a failure only when it has run itself. Programs that your app starts would go without portals too: call `portal::give_back(&mut command)` before you start one, and give `portal::context()` to GIO for an app that the desktop chooses. An app that allows several copies of itself skips the question when one runs already.
+`portal::run` may start your app once more, without portals, so the code before it can run twice. It may also ask `make` for the app again. When the same app is just ending, the first call is lost.
+
+Let your app end with a failure only after its `startup`. An earlier failure counts as a lost call.
+
+Programs that your app starts would go without portals too. Call `portal::give_back(&mut command)` before you start one. Give `portal::context()` to GIO for an app that the desktop chooses. An app that allows several copies of itself skips the question when one runs already.
 
 Some desktops lack a symbol that Beonux has. The buttons and the menu then take one that they know. For a `gtk::Image` of your own, write `symbol::known("emblem-web-symbolic")`.
 

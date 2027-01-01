@@ -100,10 +100,9 @@ All windows share one limit for their work. The window that you use comes first.
 | :--- | :--- |
 | This program cannot start | The program behind `-e` is not there, or may not run. Its name stands behind the colon |
 | A command makes no block | Its shell does not mark commands: see above |
-| A very long output is no block | Its first lines have left the history, and a part is never copied as the whole. Set `lines` higher |
 | A setting changes nothing | The line makes no sense to the program. The journal names it: `journalctl --user -b \| grep beonux-terminal` |
 | No picture | The program asks for a kind of picture that this terminal does not know, such as one that moves |
 
 Beonux Terminal uses no network. A program can put text on the clipboard, but it cannot read it.
 
-`beonux-terminal --help` has the options of the command line. On another desktop than Beonux, let `beonux-terminal --prepare-graphics` run once after the sign-in: it gets the graphics chip ready, shows nothing, and ends. The very first window then needs 13 MB and not 53.
+`man beonux-terminal` has the options of the command line.

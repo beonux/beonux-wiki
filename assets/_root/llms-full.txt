@@ -747,18 +747,18 @@ Calendar shows what is on your days. Everything stays on this computer. It has n
 
 Calendar opens with today: its hours at the left, and a small month at the right. A line under a number says that something is on that day. Press a day to see it. In a narrow window the day stands below the month, as a list.
 
-Ctrl and 1 shows a day, Ctrl and 2 a week, and Ctrl and 3 a month. The week and the month have the whole window, and a press on a day in them opens that day. Page Up and Page Down go back and forward, and Ctrl and T comes back to today.
+Ctrl and 1 shows a day, Ctrl and 2 a week, and Ctrl and 3 a month. The week and the month have the whole window. Press a day in them to open it. Page Up and Page Down go back and forward, and Ctrl and T comes back to today.
 
 A day begins at seven in the morning. Scroll up for the hours before.
 
 ## Write an event
 
-Press **New Event**, press a free half hour in a day or a week, press a day of the small month twice, or press Ctrl and N. Write what it is, and press Done.
+Press **New Event**, or Ctrl and N. You can also press a free half hour in a day or a week. In the small month, press a day twice. Write what it is, and press Done.
 
 - **A time** can be typed: `9`, `930`, `9:30`, `21h15` or `9.30 pm`. The two buttons beside it move it by a quarter of an hour.
 - **The end** moves with the beginning, so the event stays as long as it was.
 - **All day** is for whole days, such as a trip.
-- **Repeat** is for each day, week, second week or year, or for each month on the date or on the weekday. It can have a last day.
+- **Repeat** is for each day, week, second week or year. Each month goes by the date or by the weekday. It can have a last day.
 
 ## Change or delete one
 
@@ -952,7 +952,7 @@ A film, a song or a PDF can come from anybody. A damaged one can take over the p
 4. It calls `lock`, before it reads the first byte. From there on it finds no other file, no network and no other program.
 5. It reads the file, and sends what it made to the window.
 
-The example [first_line](https://github.com/beonux/beonux-common/blob/f89e863d9376e6fe2bc0bfd79f76785749fe564c/core/examples/first_line.rs) does all of this. It shows the first line of a file:
+The example [first_line](https://github.com/beonux/beonux-common/blob/4917c7eb0915712e65321a58d932157e9029affe/core/examples/first_line.rs) does all of this. It shows the first line of a file:
 
 ```sh
 cargo run --example first_line -- README.md
@@ -966,7 +966,7 @@ Three rules keep it safe:
 
 On a Mac the second process is a program of its own inside your app. Sign it with one right, `com.apple.security.app-sandbox`, and with nothing else. The system then closes it in at the start, and `lock` checks that. The window keeps its own signature.
 
-A large picture or a piece of sound goes the same way as the line of the example. Beonux plays films in 4K like this. The [README](https://github.com/beonux/beonux-common/blob/f89e863d9376e6fe2bc0bfd79f76785749fe564c/README.md#features) says what a locked process may do, and how a picture stays on the graphics card.
+A large picture or a piece of sound goes the same way as the line of the example. Beonux plays films in 4K like this. The [README](https://github.com/beonux/beonux-common/blob/4917c7eb0915712e65321a58d932157e9029affe/README.md#features) says what a locked process may do, and how a picture stays on the graphics card.
 
 ## Send numbers and texts
 
@@ -1026,11 +1026,15 @@ let make = || {
 portal::run(make); // as app.run(), and a portal that does not answer keeps no window back
 ```
 
-`portal::run` may start your app once more, without portals. So the code before it can run twice. It may also ask `make` for the app again: when the same app is just ending, the first call is lost. An app that uses this ends with a failure only when it has run itself. Programs that your app starts would go without portals too: call `portal::give_back(&mut command)` before you start one, and give `portal::context()` to GIO for an app that the desktop chooses. An app that allows several copies of itself skips the question when one runs already.
+`portal::run` may start your app once more, without portals, so the code before it can run twice. It may also ask `make` for the app again. When the same app is just ending, the first call is lost.
+
+Let your app end with a failure only after its `startup`. An earlier failure counts as a lost call.
+
+Programs that your app starts would go without portals too. Call `portal::give_back(&mut command)` before you start one. Give `portal::context()` to GIO for an app that the desktop chooses. An app that allows several copies of itself skips the question when one runs already.
 
 Some desktops lack a symbol that Beonux has. The buttons and the menu then take one that they know. For a `gtk::Image` of your own, write `symbol::known("emblem-web-symbolic")`.
 
-The window follows the desktop between light and dark. Each control is at least 44 by 44 points and works with the keys. It tells its name to a screen reader. [Controls](https://github.com/beonux/beonux-common/blob/f89e863d9376e6fe2bc0bfd79f76785749fe564c/docs/CONTROLS.md) says which one to take for what.
+The window follows the desktop between light and dark. Each control is at least 44 by 44 points and works with the keys. It tells its name to a screen reader. [Controls](https://github.com/beonux/beonux-common/blob/4917c7eb0915712e65321a58d932157e9029affe/docs/CONTROLS.md) says which one to take for what.
 
 The "b" on the menu button is the mark of Beonux. The licence does not cover it. An app that is not a part of Beonux makes a `gtk::MenuButton` with a symbol of its own.
 
@@ -1045,7 +1049,7 @@ The "b" on the menu button is the mark of Beonux. The licence does not cover it.
 | `hear` says "the reading process sent something unknown" | The two processes are not of the same version, or the file broke the second one | Close the file. The window itself is not harmed |
 | The window has the colours of the desktop | The class is missing | `window.add_css_class("beonux")` |
 
-[Coming from another crate](https://github.com/beonux/beonux-common/blob/f89e863d9376e6fe2bc0bfd79f76785749fe564c/docs/COMPARISON.md) says when landlock, seccompiler or glycin is the better choice.
+[Coming from another crate](https://github.com/beonux/beonux-common/blob/4917c7eb0915712e65321a58d932157e9029affe/docs/COMPARISON.md) says when landlock, seccompiler or glycin is the better choice.
 
 # Decide updates safely
 
@@ -2046,7 +2050,9 @@ The first shows what is on the disk, the second what would happen, the third doe
 sudo beonux-recovery chroot --device /dev/nvme0n1p3
 ```
 
-It asks for your passphrase or your recovery key if the disk has a lock. Type the key in small letters and with its dashes. Your files are then in `/mnt/beonux-target`. The shell is that of the installed system, with the programs of the running one. Type `exit` to leave, and everything is closed again.
+It asks for your passphrase or your recovery key if the disk has a lock. Type the key in small letters and with its dashes. Your files are then in `/mnt/beonux-target`.
+
+The shell is that of the installed system, with the programs of the running one. Type `exit` to leave, and everything is closed again.
 
 ## Check the disk
 
@@ -2371,13 +2377,12 @@ All windows share one limit for their work. The window that you use comes first.
 | :--- | :--- |
 | This program cannot start | The program behind `-e` is not there, or may not run. Its name stands behind the colon |
 | A command makes no block | Its shell does not mark commands: see above |
-| A very long output is no block | Its first lines have left the history, and a part is never copied as the whole. Set `lines` higher |
 | A setting changes nothing | The line makes no sense to the program. The journal names it: `journalctl --user -b \| grep beonux-terminal` |
 | No picture | The program asks for a kind of picture that this terminal does not know, such as one that moves |
 
 Beonux Terminal uses no network. A program can put text on the clipboard, but it cannot read it.
 
-`beonux-terminal --help` has the options of the command line. On another desktop than Beonux, let `beonux-terminal --prepare-graphics` run once after the sign-in: it gets the graphics chip ready, shows nothing, and ends. The very first window then needs 13 MB and not 53.
+`man beonux-terminal` has the options of the command line.
 
 # Read and write the fonts site
 

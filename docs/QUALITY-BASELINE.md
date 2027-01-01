@@ -1,6 +1,6 @@
 # Beonux Wiki · Readability & Layout Baseline
 
-Measured **78** built pages (39 EN, 39 FR). Failing pages: **4**.
+Measured **78** built pages (39 EN, 39 FR). Failing pages: **0**.
 
 | Route | Lang | Ease (≥60) | Max Sent (<20) | Max Para (≤4) | Open (≤50w) | Passive (≤15%) | Phone H1/Lead Fold | Status | Responsible |
 | :--- | :---: | ---: | ---: | ---: | ---: | ---: | :---: | :---: | :--- |
@@ -55,9 +55,9 @@ Measured **78** built pages (39 EN, 39 FR). Failing pages: **4**.
 | `/installation/` | EN | 88.8 | 19w | 4 | 15w | 1.8% | y=155..321 | **PASS** | none |
 | `/manuals/ai/` | EN | 86.2 | 19w | 4 | 14w | 3.4% | y=155..288 | **PASS** | none |
 | `/manuals/calculator/` | EN | 91.8 | 19w | 4 | 11w | 0.0% | y=155..288 | **PASS** | none |
-| `/manuals/calendar/` | EN | 94.9 | 27w | 4 | 13w | 5.9% | y=155..288 | **FAIL** | content (en) |
+| `/manuals/calendar/` | EN | 95.5 | 19w | 4 | 13w | 5.4% | y=155..288 | **PASS** | none |
 | `/manuals/clock/` | EN | 94.8 | 17w | 4 | 11w | 3.9% | y=155..288 | **PASS** | none |
-| `/manuals/common/` | EN | 90.7 | 26w | 6 | 12w | 2.2% | y=155..321 | **FAIL** | content (en) |
+| `/manuals/common/` | EN | 91.1 | 18w | 4 | 12w | 2.0% | y=155..321 | **PASS** | none |
 | `/manuals/decisions/` | EN | 89.6 | 18w | 4 | 9w | 10.8% | y=155..288 | **PASS** | none |
 | `/manuals/fonts/` | EN | 88.2 | 19w | 4 | 13w | 0.0% | y=155..288 | **PASS** | none |
 | `/manuals/i18n/` | EN | 91.9 | 18w | 2 | 11w | 0.0% | y=155..288 | **PASS** | none |
@@ -71,10 +71,10 @@ Measured **78** built pages (39 EN, 39 FR). Failing pages: **4**.
 | `/manuals/plymouth/` | EN | 84.1 | 15w | 3 | 12w | 0.0% | y=155..288 | **PASS** | none |
 | `/manuals/preview/` | EN | 90.7 | 18w | 4 | 10w | 0.0% | y=155..288 | **PASS** | none |
 | `/manuals/qr/` | EN | 94.9 | 18w | 3 | 13w | 5.9% | y=155..288 | **PASS** | none |
-| `/manuals/recovery/` | EN | 92.5 | 18w | 5 | 12w | 6.2% | y=155..288 | **FAIL** | content (en) |
+| `/manuals/recovery/` | EN | 92.5 | 18w | 3 | 12w | 6.2% | y=155..288 | **PASS** | none |
 | `/manuals/settings/` | EN | 88.7 | 19w | 4 | 14w | 6.0% | y=155..288 | **PASS** | none |
 | `/manuals/shell/` | EN | 91.5 | 19w | 4 | 8w | 2.9% | y=155..326 | **PASS** | none |
-| `/manuals/terminal/` | EN | 92.3 | 21w | 4 | 12w | 1.7% | y=155..288 | **FAIL** | content (en) |
+| `/manuals/terminal/` | EN | 92.7 | 19w | 4 | 12w | 1.8% | y=155..288 | **PASS** | none |
 | `/manuals/typography/` | EN | 94.6 | 17w | 3 | 13w | 12.5% | y=155..326 | **PASS** | none |
 | `/manuals/upgrade/` | EN | 87.6 | 18w | 3 | 10w | 0.0% | y=155..288 | **PASS** | none |
 | `/manuals/video/` | EN | 88.1 | 18w | 4 | 11w | 4.5% | y=155..288 | **PASS** | none |
@@ -82,15 +82,3 @@ Measured **78** built pages (39 EN, 39 FR). Failing pages: **4**.
 | `/quickstart/` | EN | 90.7 | 17w | 4 | 16w | 0.0% | y=155..321 | **PASS** | none |
 | `/security/` | EN | 75.5 | 17w | 3 | 20w | 0.0% | y=155..353 | **PASS** | none |
 | `/troubleshooting/` | EN | 84.1 | 15w | 3 | 12w | 0.0% | y=155..326 | **PASS** | none |
-
-## Failing Pages Detail
-
-- **`/manuals/calendar/`** (`_layouts/doc.html`): max-sentence 27w >= 20w (2 long)
-  - Long sentence (20w): _The week and the month have the whole window, and a press on a day in them opens that day._
-  - Long sentence (27w): _Press New Event, press a free half hour in a day or a week, press a day of the small month twice, or press Ctrl and N._
-- **`/manuals/common/`** (`_layouts/doc.html`): max-sentence 26w >= 20w (2 long); paragraph 6 sents > 4
-  - Long sentence (20w): _It may also ask for the app again: when the same app is just ending, the first call is lost._
-  - Long sentence (26w): _Programs that your app starts would go without portals too: call before you start one, and give to GIO for an app that the desktop chooses._
-- **`/manuals/recovery/`** (`_layouts/doc.html`): paragraph 5 sents > 4
-- **`/manuals/terminal/`** (`_layouts/doc.html`): max-sentence 21w >= 20w (1 long)
-  - Long sentence (21w): _On another desktop than Beonux, let run once after the sign-in: it gets the graphics chip ready, shows nothing, and ends._
