@@ -11,6 +11,7 @@ All notable changes to this project will be documented in this file.
 
 ### Changes
 
+- Refuse a release whose tag is on a commit that is not on `main`.
 - Use the darker accent `#393D8F` and the lighter quiet text `#B6B6CF` of the desktop. Every pair of text and background now reaches 7:1.
 - Correct twenty lines of the handbook, take the newest Terminal manual, and give each page a title and a description that a search shows whole.
 - Run the tests on a Mac in CI too.
@@ -34,14 +35,12 @@ All notable changes to this project will be documented in this file.
 - Load the film of the opening once its window comes into view, not before.
 - Hold the format of the Python code in CI, next to its style. Two programs that were longer than 500 lines are split, and a function whose description only repeats its name no longer passes.
 - Say plainly what No Security means on a Mac with a T2 chip, and how to undo it. Drop the start menu entries, the second kernel and the live system of the old USB image. A check now compares the names of menu entries too.
-- Initial `v0.0.1` release.
 - Say only what the image has: one volume for your files instead of three, one file of kernel rules, and no network or disk queues. A check now compares files, volumes and programs on the pages with the source of the image.
 - Cut the stylesheet of 1,800 lines into parts of at most 282, joined by the build. The pages get the same file as before.
 - Split the last long functions, so no program needs an exception for complexity any more. Tests hold the length of programs and functions, and the golden ratio of spaces, text sizes and widths.
 - Take out the Lean proofs that were copied from another repository and proved nothing about this one.
 - Check a download and write a USB stick with the files that the release has, and drop the old ISO builder.
 - Show the fingerprint of our public key beside the steps that check a download.
-- Say that only Audio Player isn’t out yet, now that Video Player plays films in a test image.
 - Stop saying that Beonux goes online only after the first sign-in.
 - Call System Settings by one French name, the one that the system shows.
 - Keep the moving picture of the opening whole in every window, from a large display to a small phone. A check measures it.

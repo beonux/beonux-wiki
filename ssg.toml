@@ -1,5 +1,5 @@
 site_name = "Beonux Wiki"
-site_title = "Beonux Wiki — The Beonux handbook"
+site_title = "Beonux Wiki: The Beonux handbook"
 site_description = "The Beonux handbook: try it from a USB stick, install it on your PC, learn the shortcuts, add your apps, and repair it when something goes wrong."
 base_url = "https://docs.beonux.com"
 language = "en-GB"
