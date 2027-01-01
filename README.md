@@ -243,7 +243,7 @@ Report vulnerabilities according to [`SECURITY.md`](SECURITY.md). Keep the detai
 ## Documentation
 
 - [Installation](content/installation.md)
-- [Updates and going back](content/architecture.md)
+- [Updates](content/architecture.md)
 - [The assistant and search](content/ai-search.md)
 - [Hardware](content/hardware.md)
 - [Architecture of the site](docs/ARCHITECTURE.md)

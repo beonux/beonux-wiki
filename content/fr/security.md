@@ -140,8 +140,8 @@ related_1_href: "/fr/quickstart/"
 related_1_label: "Premiers pas"
 related_2_href: "/fr/ai-search/"
 related_2_label: "IA locale et recherche"
-related_3_href: "/fr/installation/"
-related_3_label: "Installer Beonux"
+related_3_href: "/fr/changelog/"
+related_3_label: "Notes de version"
 ---
 
 ## Zéro port réseau ouvert

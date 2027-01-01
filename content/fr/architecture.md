@@ -174,4 +174,4 @@ Votre session active ne bouge pas avant le prochain redémarrage.
 
 Si une nouvelle version ne démarre pas, l’ordinateur lance la précédente. Nous l’avons testé dans des machines virtuelles.
 
-Si l’écran reste figé, éteignez puis rallumez le PC. Le manuel [Mises à jour](/fr/manuals/upgrade/) explique chaque commande.
+Si l’écran reste figé, éteignez le PC, puis rallumez-le. Le manuel [Mises à jour](/fr/manuals/upgrade/) explique chaque commande.

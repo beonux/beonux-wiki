@@ -116,7 +116,7 @@ description: "The Beonux handbook: try it from a USB stick, install it on your P
 keywords: "beonux wiki, beonux os, cachyos, scrolling windows, appimage, distrobox, local ai"
 eyebrow: "Beonux 0.0.1 Handbook"
 headline: "Find your way around Beonux."
-lead: "Beonux is a Linux desktop with its windows in one long row. This handbook helps you try it, install it and repair it."
+lead: "Beonux is a free Linux desktop, used in place of Windows or macOS. This handbook helps you try it, install it and repair it."
 cta_primary: "How to install"
 cta_secondary: "First steps"
 row_suffix: ""

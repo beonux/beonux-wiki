@@ -116,7 +116,7 @@ description: "Le manuel de Beonux : essayez-le depuis une clé USB, installez-le
 keywords: "beonux wiki, beonux os, cachyos, fenêtres défilantes, appimage, distrobox, ia locale"
 eyebrow: "Manuel Beonux 0.0.1"
 headline: "Vos repères dans Beonux."
-lead: "Beonux est un bureau Linux dont les fenêtres forment une longue rangée. Ce manuel vous aide à l’essayer, l’installer et le réparer."
+lead: "Beonux est un bureau Linux gratuit, à la place de Windows ou de macOS. Ce manuel vous aide à l’essayer, l’installer et le réparer."
 cta_primary: "Installer Beonux"
 cta_secondary: "Premiers pas"
 row_suffix: "-fr"
