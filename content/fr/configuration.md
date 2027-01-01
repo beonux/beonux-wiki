@@ -27,7 +27,7 @@ label_docs: "Manuel"
 label_docs_nav: "Sections du manuel Beonux"
 label_footer_nav: "Manuel"
 label_project: "Projet"
-label_crumbs: "Fil d'Ariane"
+label_crumbs: "Fil d’Ariane"
 label_pager: "Page suivante et précédente"
 label_prev: "Précédent"
 label_next: "Suivant"
@@ -56,7 +56,7 @@ find_no_answer: "Pas de réponse directe. Voir les guides proches."
 find_count: "{n} sections trouvées"
 find_hint: "Entrée pour ouvrir, Échap pour fermer"
 find_close: "Fermer"
-find_loading: "Chargement de l'index"
+find_loading: "Chargement de l’index"
 nav_home: "Accueil"
 nav_start: "Installer"
 nav_guides: "Guides"
@@ -116,7 +116,7 @@ description: "Voyez comment Beonux règle le processeur, le noyau, la mémoire c
 keywords: "cachyos bore, sysctl, zram, wayland"
 translation_key: "config"
 headline: "Ce que Beonux règle pour vous"
-lead: "Rien ici ne demande votre attention. Si vous aimez savoir ce qui est réglé, et où, cette page le liste. Nous n'avons encore publié aucun test de vitesse."
+lead: "Rien ici ne demande votre attention. Si vous aimez savoir ce qui est réglé, et où, cette page le liste. Nous n’avons encore publié aucun test de vitesse."
 crumb: "Vitesse et réglages"
 group_label: "Bureau et matériel"
 toc_1: "Une version pour votre processeur"
@@ -154,11 +154,11 @@ Elle tourne sur le noyau CachyOS BORE. Son ordonnanceur est conçu pour favorise
 
 Beonux ajoute un seul fichier de règles, `/usr/lib/sysctl.d/99-beonux-hardening.conf`. Il cache les adresses du noyau, et seul un administrateur peut regarder dans une app ouverte.
 
-Il fixe aussi `vm.max_map_count = 2147483642` pour les apps qui projettent beaucoup de fichiers en mémoire, comme l'IA locale.
+Il fixe aussi `vm.max_map_count = 2147483642` pour les apps qui projettent beaucoup de fichiers en mémoire, comme l’IA locale.
 
 ## Mémoire et swap
 
-Quand la mémoire manque, Beonux compresse les données inactives avec `zstd` et les garde en mémoire (zram). Cet espace est aussi grand que votre mémoire, jusqu'à 16 Go. Beonux règle Hugepages sur `madvise` : une app en reçoit quand elle en demande.
+Quand la mémoire manque, Beonux compresse les données inactives avec `zstd` et les garde en mémoire (zram). Cet espace est aussi grand que votre mémoire, jusqu’à 16 Go. Beonux règle Hugepages sur `madvise` : une app en reçoit quand elle en demande.
 
 ## Wayland et terminal
 

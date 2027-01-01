@@ -27,7 +27,7 @@ label_docs: "Manuel"
 label_docs_nav: "Sections du manuel Beonux"
 label_footer_nav: "Manuel"
 label_project: "Projet"
-label_crumbs: "Fil d'Ariane"
+label_crumbs: "Fil d’Ariane"
 label_pager: "Page suivante et précédente"
 label_prev: "Précédent"
 label_next: "Suivant"
@@ -56,7 +56,7 @@ find_no_answer: "Pas de réponse directe. Voir les guides proches."
 find_count: "{n} sections trouvées"
 find_hint: "Entrée pour ouvrir, Échap pour fermer"
 find_close: "Fermer"
-find_loading: "Chargement de l'index"
+find_loading: "Chargement de l’index"
 nav_home: "Accueil"
 nav_start: "Installer"
 nav_guides: "Guides"
@@ -140,8 +140,8 @@ related_1_href: "/fr/quickstart/"
 related_1_label: "Premiers pas"
 related_2_href: "/fr/installation/"
 related_2_label: "Installer Beonux"
-related_3_href: "/fr/architecture/"
-related_3_label: "Mises à jour"
+related_3_href: "/fr/hardware/"
+related_3_label: "Mac et Zen 4"
 ---
 
 ## Lire les erreurs du démarrage
@@ -156,7 +156,7 @@ systemctl --user --failed
 
 ## Démarrer la version qui marchait
 
-Maintenez **Espace** au démarrage. Une liste s'ouvre : choisissez la version précédente de Beonux. Une fois la session ouverte, faites de cette version celle qui démarre :
+Maintenez **Espace** au démarrage. Une liste s’ouvre : choisissez la version précédente de Beonux. Une fois la session ouverte, faites de cette version celle qui démarre :
 
 ```bash
 beonux-update --keep

@@ -10,7 +10,7 @@
 
 Install Beonux on a real computer rather than in a virtual machine. It must start with UEFI. You need 30 GB of disk space and a USB stick of 16 GB or more.
 
-We advise 8 GB of memory, and we test with 4 GB in a virtual machine. NVIDIA's own driver is not included yet, and no NVIDIA card has been tried.
+We advise 8 GB of memory, and we test with 4 GB in a virtual machine. NVIDIA cards are not supported yet.
 
 **On a PC with Windows, do this first.** Find your BitLocker recovery key and keep it somewhere other than this PC. Then [add the Beonux key once](#add-the-beonux-key-once).
 
@@ -18,7 +18,7 @@ We advise 8 GB of memory, and we test with 4 GB in a virtual machine. NVIDIA's o
 | --- | --- | --- |
 | CPU | 64-bit `x86-64-v3` (Intel Haswell or newer; Intel Macs are not tested yet) | AMD Ryzen or Intel Core |
 | Memory | 4 GB (the least we test) | 8 GB or more |
-| Graphics | Intel or AMD | Intel or AMD |
+| Graphics | Intel or AMD, not NVIDIA yet | Intel or AMD |
 | Disk | 30 GB | 50 GB+ SSD or NVMe |
 | USB stick | 16 GB | 16 GB or more, USB 3.0 |
 | Network | None to install | Wired LAN or Wi-Fi |
@@ -262,7 +262,7 @@ OS updates and rollbacks never touch your Distrobox setups or home files.
 
 ## Apps that need X11
 
-Beonux leaves out X11, an older display system. Steam and other apps that need it won't open, whichever way you install them.
+Beonux leaves out X11, an older display system. Steam and other apps that need it won’t open, whichever way you install them.
 
 ## Add system layers with sysext
 
@@ -279,24 +279,24 @@ sudo systemd-sysext refresh
 
 ## Intel Macs with a T2 chip
 
-Nobody has tried Beonux on one of these Macs yet. Keep macOS, and try Beonux from a USB key before you install anything.
+Nobody has tried Beonux on one of these Macs yet. Keep macOS, and try Beonux from a USB stick before you install anything.
 
-Many Macs from 2018 to 2020 have Apple's T2 chip. As it comes, it starts only macOS and Windows. You change that once:
+Many Macs from 2018 to 2020 have Apple’s T2 chip. As it comes, it starts only macOS and Windows. You change that once:
 
 1. Start the Mac while you hold **Cmd + R**, and enter your macOS password.
 2. In the menu bar, open **Utilities**, then **Startup Security Utility**.
 3. Choose **No Security**, and allow booting from external media.
-4. Restart, hold **Option**, and choose the USB key.
+4. Restart, hold **Option**, and choose the USB stick.
 
 **What No Security means:** your Mac no longer checks what starts, and that includes macOS. Somebody with your Mac in hand could start another system on it.
 
 **To undo it:** open the same window, choose **Full Security** and disallow external media. macOS starts as before, and Beonux no longer does. Apple explains [each setting](https://support.apple.com/en-gb/102522).
 
-Wi-Fi needs files that belong to Apple. A [small script](https://github.com/beonux/beonux-core/blob/main/docs/MAC.md) copies them from your macOS to the USB key, so run it before you erase macOS. The speakers may sound wrong, and Touch ID does not work. Keep a USB keyboard and mouse at hand.
+Wi-Fi needs files that belong to Apple. A [small script](https://github.com/beonux/beonux-core/blob/main/docs/MAC.md) copies them from your macOS to the USB stick, so run it before you erase macOS. The speakers may sound wrong, and Touch ID does not work. Keep a USB keyboard and mouse at hand.
 
 ## AMD Ryzen Zen 4 and newer
 
-The one Beonux image is for PCs with an AMD Ryzen 7000, 8000 or 9000 processor too. It has the open `amdgpu` and Mesa Vulkan drivers. No such PC has been tested with Beonux on its own disk yet.
+The one Beonux image is for PCs with an AMD Ryzen 7000, 8000 or 9000 processor too. It has the open `amdgpu` and Mesa Vulkan drivers. NVIDIA cards are not supported yet. No such PC has been tested with Beonux on its own disk yet.
 
 ## Sharp Retina and 4K screens
 
@@ -466,7 +466,7 @@ Beonux uses `ntpd-rs` with Network Time Security (NTS) to set your clock. NTS pr
 
 Your router looks up the addresses of websites. For encrypted lookups (DNS-over-TLS) at Cloudflare, open System Settings, then **Privacy & security**, and turn on **Private lookups**.
 
-While it is on, Beonux may not find devices at home or at work by name. Turn it off to reach the sign-in page of a hotel's Wi-Fi.
+While it is on, Beonux may not find devices at home or at work by name. Turn it off to reach the sign-in page of a hotel’s Wi-Fi.
 
 ## Locked root and kernel guards
 
@@ -496,7 +496,7 @@ beonux-update --keep
 
 ## Fix a blank screen
 
-If the screen stays dark after an update, [start the version that worked](#start-the-version-that-worked). If it was dark from the first start, try another port or cable for the screen.
+If the screen stays dark after an update, [start the version that worked](#start-the-version-that-worked). If it was dark from the first start, try another port or cable for the screen. NVIDIA cards are not supported yet.
 
 Can you open a terminal with **Super + Enter**? Then look for the graphics chip, and read what the desktop wrote:
 
@@ -566,7 +566,7 @@ Most Beonux repos have `make check`. It runs their checks and leaves your system
 Beonux 0.0.1 is not out yet. This is what it will hold:
 
 - **Safe A/B core:** Read-only EROFS + `dm-verity` `/usr`, a Btrfs volume for your files, and the Rust `beonux-upgrade` tool.
-- **One image to try and to install:** Start it from a USB key, look around, then install the same system. It has the drivers for Macs with a T2 chip (not tested yet).
+- **One image to try and to install:** Start it from a USB stick, look around, then install the same system. It has the drivers for Macs with a T2 chip (not tested yet).
 - **The desktop:** Our own scrolling window manager, Beonux Shell in Dusk and Porcelain, HiDPI `b` Plymouth splash, and our own sysctl, udev and zram settings.
 - **Apps and local AI:** AppImages in `~/Applications`, Distrobox for AUR, FTS5 search, and `Qwen2.5-1.5B`.
 - **Strong defaults:** Zero open ports, default-deny `nftables`, post-quantum SSH keys, NTS time sync, and locked root.

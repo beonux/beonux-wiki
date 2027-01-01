@@ -14,7 +14,7 @@ systemctl --user --failed
 
 ## Démarrer la version qui marchait
 
-Maintenez **Espace** au démarrage. Une liste s'ouvre : choisissez la version précédente de Beonux. Une fois la session ouverte, faites de cette version celle qui démarre :
+Maintenez **Espace** au démarrage. Une liste s’ouvre : choisissez la version précédente de Beonux. Une fois la session ouverte, faites de cette version celle qui démarre :
 
 ```bash
 beonux-update --keep

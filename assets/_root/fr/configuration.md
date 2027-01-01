@@ -1,6 +1,6 @@
 # Ce que Beonux règle pour vous
 
-> Rien ici ne demande votre attention. Si vous aimez savoir ce qui est réglé, et où, cette page le liste. Nous n'avons encore publié aucun test de vitesse.
+> Rien ici ne demande votre attention. Si vous aimez savoir ce qui est réglé, et où, cette page le liste. Nous n’avons encore publié aucun test de vitesse.
 
 ## Une version pour votre processeur
 
@@ -12,11 +12,11 @@ Elle tourne sur le noyau CachyOS BORE. Son ordonnanceur est conçu pour favorise
 
 Beonux ajoute un seul fichier de règles, `/usr/lib/sysctl.d/99-beonux-hardening.conf`. Il cache les adresses du noyau, et seul un administrateur peut regarder dans une app ouverte.
 
-Il fixe aussi `vm.max_map_count = 2147483642` pour les apps qui projettent beaucoup de fichiers en mémoire, comme l'IA locale.
+Il fixe aussi `vm.max_map_count = 2147483642` pour les apps qui projettent beaucoup de fichiers en mémoire, comme l’IA locale.
 
 ## Mémoire et swap
 
-Quand la mémoire manque, Beonux compresse les données inactives avec `zstd` et les garde en mémoire (zram). Cet espace est aussi grand que votre mémoire, jusqu'à 16 Go. Beonux règle Hugepages sur `madvise` : une app en reçoit quand elle en demande.
+Quand la mémoire manque, Beonux compresse les données inactives avec `zstd` et les garde en mémoire (zram). Cet espace est aussi grand que votre mémoire, jusqu’à 16 Go. Beonux règle Hugepages sur `madvise` : une app en reçoit quand elle en demande.
 
 ## Wayland et terminal
 

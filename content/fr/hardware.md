@@ -27,7 +27,7 @@ label_docs: "Manuel"
 label_docs_nav: "Sections du manuel Beonux"
 label_footer_nav: "Manuel"
 label_project: "Projet"
-label_crumbs: "Fil d'Ariane"
+label_crumbs: "Fil d’Ariane"
 label_pager: "Page suivante et précédente"
 label_prev: "Précédent"
 label_next: "Suivant"
@@ -56,7 +56,7 @@ find_no_answer: "Pas de réponse directe. Voir les guides proches."
 find_count: "{n} sections trouvées"
 find_hint: "Entrée pour ouvrir, Échap pour fermer"
 find_close: "Fermer"
-find_loading: "Chargement de l'index"
+find_loading: "Chargement de l’index"
 nav_home: "Accueil"
 nav_start: "Installer"
 nav_guides: "Guides"
@@ -116,7 +116,7 @@ description: "Beonux avec un AMD Ryzen, un écran très net et le Wi-Fi, et ce q
 keywords: "macbook air 2019 linux, apple t2, amd zen 4, iwd"
 translation_key: "hardware"
 headline: "Matériel Mac et Zen 4"
-lead: "Beonux n'est testé que dans des machines virtuelles pour l'instant. Cette page dit à quoi s'attendre sur un vrai Mac ou PC."
+lead: "Beonux n’est testé que dans des machines virtuelles pour l’instant. Cette page dit à quoi s’attendre sur un vrai Mac ou PC."
 crumb: "Mac et Zen 4"
 group_label: "Bureau et matériel"
 toc_1: "Mac Intel avec une puce T2"
@@ -140,15 +140,15 @@ related_1_href: "/fr/installation/"
 related_1_label: "Installer Beonux"
 related_2_href: "/fr/changelog/"
 related_2_label: "Notes de version"
-related_3_href: "/fr/quickstart/"
-related_3_label: "Premiers pas"
+related_3_href: "/fr/troubleshooting/"
+related_3_label: "Dépannage"
 ---
 
 ## Mac Intel avec une puce T2
 
-Personne n'a encore essayé Beonux sur un de ces Mac. Gardez macOS, et essayez Beonux depuis une clé USB avant toute installation.
+Personne n’a encore essayé Beonux sur un de ces Mac. Gardez macOS, et essayez Beonux depuis une clé USB avant toute installation.
 
-Beaucoup de Mac de 2018 à 2020 ont la puce T2 d'Apple. À l'origine, elle ne démarre que macOS et Windows. Vous changez cela une seule fois :
+Beaucoup de Mac de 2018 à 2020 ont la puce T2 d’Apple. À l’origine, elle ne démarre que macOS et Windows. Vous changez cela une seule fois :
 
 1. Démarrez le Mac en tenant **Cmd + R**, puis entrez votre mot de passe macOS.
 2. Dans la barre des menus, ouvrez **Utilitaires**, puis **Utilitaire Sécurité au démarrage**.
@@ -159,7 +159,7 @@ Beaucoup de Mac de 2018 à 2020 ont la puce T2 d'Apple. À l'origine, elle ne d�
 
 **Pour revenir en arrière :** ouvrez la même fenêtre, choisissez **Sécurité maximale** et interdisez les supports externes. macOS démarre comme avant, et Beonux ne démarre plus. Apple explique [chaque réglage](https://support.apple.com/fr-fr/102522).
 
-Le Wi-Fi demande des fichiers qui sont à Apple. Un [petit script](https://github.com/beonux/beonux-core/blob/main/docs/MAC.md) les copie de votre macOS vers la clé USB : lancez-le avant d'effacer macOS. Le son peut être mauvais, et Touch ID ne marche pas. Gardez un clavier et une souris USB.
+Le Wi-Fi demande des fichiers qui sont à Apple. Un [petit script](https://github.com/beonux/beonux-core/blob/main/docs/MAC.md) les copie de votre macOS vers la clé USB : lancez-le avant d’effacer macOS. Le son peut être mauvais, et Touch ID ne marche pas. Gardez un clavier et une souris USB.
 
 ## AMD Ryzen Zen 4 et plus récents
 
@@ -167,7 +167,7 @@ L’unique image de Beonux est aussi faite pour les PC à processeur AMD Ryzen 7
 
 ## Écrans Retina et 4K
 
-L'écran de démarrage charge le logo `@2x` dès `2200×1350`. Le **b** reste net sur Mac Retina et sur écran 4K. Réglez l'échelle de chaque écran dans `~/.config/niri/config.kdl`.
+L’écran de démarrage charge le logo `@2x` dès `2200×1350`. Le **b** reste net sur Mac Retina et sur écran 4K. Réglez l’échelle de chaque écran dans `~/.config/niri/config.kdl`.
 
 ## Wi-Fi avec iwd
 

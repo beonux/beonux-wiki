@@ -1,4 +1,4 @@
-# Mettez à jour. Changez d'avis. Revenez.
+# Mettez à jour. Changez d’avis. Revenez.
 
 > Beonux garde deux copies du système. La mise à jour va dans celle de rechange, et la version que vous connaissez reste là.
 
@@ -16,7 +16,7 @@ Une mise à jour change `/usr` et les fichiers qui le démarrent, un retour arri
 
 ## Lancer une mise à jour
 
-Aucune version n'est encore sortie : il n'y a rien à mettre à jour aujourd'hui. Plus tard, ouvrez **Paramètres système**, **Général**, puis **Mises à jour**. Choisissez **Chercher maintenant**, puis **Installer**, et redémarrez pour essayer la nouvelle version.
+Aucune version n’est encore sortie : il n’y a rien à mettre à jour aujourd’hui. Plus tard, ouvrez **Paramètres système**, **Général**, puis **Mises à jour**. Choisissez **Chercher maintenant**, puis **Installer**, et redémarrez pour essayer la nouvelle version.
 
 Dans un terminal, `beonux-update --try-once` fait la même chose.
 
@@ -32,11 +32,11 @@ Votre session active ne bouge pas avant le prochain redémarrage.
 
 ## Revenir en arrière
 
-Après un redémarrage, Beonux vérifie que la nouvelle version marche avant de la garder. Si l'écran reste figé, éteignez puis rallumez le PC.
+Après un redémarrage, Beonux vérifie que la nouvelle version marche avant de la garder. Si l’écran reste figé, éteignez puis rallumez le PC.
 
-Une version venue de `beonux-upgrade apply` a droit à trois démarrages. S'ils échouent tous, Beonux lance l'ancienne.
+Une version venue de `beonux-upgrade apply` a droit à trois démarrages. S’ils échouent tous, Beonux lance l’ancienne.
 
-Une version venue de `beonux-update --try-once` n'a droit qu'à un démarrage. Au redémarrage suivant, l'ancienne revient. Pour garder la nouvelle, lancez `beonux-update --keep`.
+Une version venue de `beonux-update --try-once` n’a droit qu’à un démarrage. Au redémarrage suivant, l’ancienne revient. Pour garder la nouvelle, lancez `beonux-update --keep`.
 
 Vous pouvez aussi revenir à la main :
 

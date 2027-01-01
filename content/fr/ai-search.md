@@ -27,7 +27,7 @@ label_docs: "Manuel"
 label_docs_nav: "Sections du manuel Beonux"
 label_footer_nav: "Manuel"
 label_project: "Projet"
-label_crumbs: "Fil d'Ariane"
+label_crumbs: "Fil d’Ariane"
 label_pager: "Page suivante et précédente"
 label_prev: "Précédent"
 label_next: "Suivant"
@@ -56,7 +56,7 @@ find_no_answer: "Pas de réponse directe. Voir les guides proches."
 find_count: "{n} sections trouvées"
 find_hint: "Entrée pour ouvrir, Échap pour fermer"
 find_close: "Fermer"
-find_loading: "Chargement de l'index"
+find_loading: "Chargement de l’index"
 nav_home: "Accueil"
 nav_start: "Installer"
 nav_guides: "Guides"
@@ -116,7 +116,7 @@ description: "Trouvez vos apps avec Super + Espace, obtenez des idées de comman
 keywords: "beonux-assist, beonux-search, sqlite fts5, qwen2.5"
 translation_key: "ai-search"
 headline: "Demandez et trouvez, sur votre PC"
-lead: "Beonux a un assistant, mais il vous attend. Vous le téléchargez vous-même, et il ne lit vos fichiers que si vous l'autorisez."
+lead: "Beonux a un assistant, mais il vous attend. Vous le téléchargez vous-même, et il ne lit vos fichiers que si vous l’autorisez."
 crumb: "IA locale et recherche"
 group_label: "Le fonctionnement"
 toc_1: "Activer le modèle local"
@@ -144,7 +144,7 @@ related_3_label: "Premiers pas"
 
 ## Activer le modèle local
 
-L'assistant est éteint tant que vous ne l'installez pas. Son modèle tourne sur votre ordinateur, avec `llama.cpp`.
+L’assistant est éteint tant que vous ne l’installez pas. Son modèle tourne sur votre ordinateur, avec `llama.cpp`.
 
 Cette commande télécharge le modèle **Qwen2.5-1.5B-Instruct**, le vérifie avec SHA-256 et lance le service :
 
@@ -161,9 +161,9 @@ Cinq minutes après votre dernière question, le modèle quitte la mémoire. La 
 
 ## Demander avec Super + Espace
 
-Appuyez sur **Super + Espace** sur le bureau. Tapez le nom d'une app pour l'ouvrir. Commencez par `?` pour poser une question à votre assistant local.
+Appuyez sur **Super + Espace** sur le bureau. Tapez le nom d’une app pour l’ouvrir. Commencez par `?` pour poser une question à votre assistant local.
 
-Le même `?` trouve aussi vos fichiers, si vous l'autorisez. Ouvrez Paramètres système, puis **Beonux AI**, et activez **Lire vos fichiers**. Avant cela, aucun fichier n'est lu.
+Le même `?` trouve aussi vos fichiers, si vous l’autorisez. Ouvrez Paramètres système, puis **Beonux AI**, et activez **Lire vos fichiers**. Avant cela, aucun fichier n’est lu.
 
 ## Gérer la recherche et la vie privée
 
@@ -176,4 +176,4 @@ beonux-assist policy --allow-read false
 beonux-assist policy --exclude "~/Prive"
 ```
 
-La recherche ne lit aucun fichier avant votre accord. Même après, elle laisse de côté les dossiers cachés, `~/.ssh`, `~/.gnupg` et les fichiers en `.key`, `.pem` ou `.kdbx`. Pour en écarter d'autres, notez leurs noms dans un fichier `.aiignore` de votre dossier personnel.
+La recherche ne lit aucun fichier avant votre accord. Même après, elle laisse de côté les dossiers cachés, `~/.ssh`, `~/.gnupg` et les fichiers en `.key`, `.pem` ou `.kdbx`. Pour en écarter d’autres, notez leurs noms dans un fichier `.aiignore` de votre dossier personnel.

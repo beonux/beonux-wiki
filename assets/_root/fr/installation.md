@@ -1,8 +1,8 @@
 # Installer Beonux
 
-> Essayez Beonux depuis une clé USB, sans toucher à votre disque. Installez-le ensuite s'il vous convient.
+> Essayez Beonux depuis une clé USB, sans toucher à votre disque. Installez-le ensuite s’il vous convient.
 
-## Ce qu'il vous faut
+## Ce qu’il vous faut
 
 Installez Beonux sur un vrai ordinateur plutôt que dans une machine virtuelle. Il doit démarrer en UEFI. Prévoyez 30 Go de disque et une clé USB de 16 Go ou plus.
 
@@ -100,7 +100,7 @@ Pour savoir si Beonux convient à cet ordinateur, ouvrez un terminal et tapez la
 sudo beonux-install --dry-run
 ```
 
-## Lancer l'installateur
+## Lancer l’installateur
 
 **Tout le disque est effacé, avec chaque système et chaque fichier, Windows compris.** Faites d’abord une sauvegarde. Branchez votre portable, et gardez du papier et un stylo.
 

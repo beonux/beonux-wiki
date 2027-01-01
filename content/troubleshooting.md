@@ -140,8 +140,8 @@ related_1_href: "/quickstart/"
 related_1_label: "First steps"
 related_2_href: "/architecture/"
 related_2_label: "Updates"
-related_3_href: "/manuals/plymouth/"
-related_3_label: "Beonux Plymouth"
+related_3_href: "/installation/"
+related_3_label: "Install Beonux"
 ---
 
 ## Read boot error logs

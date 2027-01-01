@@ -27,7 +27,7 @@ label_docs: "Manuel"
 label_docs_nav: "Sections du manuel Beonux"
 label_footer_nav: "Manuel"
 label_project: "Projet"
-label_crumbs: "Fil d'Ariane"
+label_crumbs: "Fil d’Ariane"
 label_pager: "Page suivante et précédente"
 label_prev: "Précédent"
 label_next: "Suivant"
@@ -56,7 +56,7 @@ find_no_answer: "Pas de réponse directe. Voir les guides proches."
 find_count: "{n} sections trouvées"
 find_hint: "Entrée pour ouvrir, Échap pour fermer"
 find_close: "Fermer"
-find_loading: "Chargement de l'index"
+find_loading: "Chargement de l’index"
 nav_home: "Accueil"
 nav_start: "Installer"
 nav_guides: "Guides"
@@ -116,10 +116,10 @@ description: "Vérifiez votre PC et le téléchargement, créez la clé USB, pui
 keywords: "installer beonux, cle usb, ventoy, rufus"
 translation_key: "install"
 headline: "Installer Beonux"
-lead: "Essayez Beonux depuis une clé USB, sans toucher à votre disque. Installez-le ensuite s'il vous convient."
+lead: "Essayez Beonux depuis une clé USB, sans toucher à votre disque. Installez-le ensuite s’il vous convient."
 crumb: "Installer Beonux"
 group_label: "Démarrer"
-toc_1: "Ce qu'il vous faut"
+toc_1: "Ce qu’il vous faut"
 toc_1_id: "ce-qu-il-vous-faut"
 toc_2: "Vérifier le fichier téléchargé"
 toc_2_id: "verifier-le-fichier-telecharge"
@@ -127,7 +127,7 @@ toc_3: "Écrire la clé USB"
 toc_3_id: "ecrire-la-cle-usb"
 toc_4: "Lancer la session Live"
 toc_4_id: "lancer-la-session-live"
-toc_5: "Lancer l'installateur"
+toc_5: "Lancer l’installateur"
 toc_5_id: "lancer-l-installateur"
 prev_href: "/fr/"
 prev_label: "Accueil"
@@ -146,7 +146,7 @@ related_3_href: "/fr/quickstart/"
 related_3_label: "Premiers pas"
 ---
 
-## Ce qu'il vous faut
+## Ce qu’il vous faut
 
 Installez Beonux sur un vrai ordinateur plutôt que dans une machine virtuelle. Il doit démarrer en UEFI. Prévoyez 30 Go de disque et une clé USB de 16 Go ou plus.
 
@@ -245,7 +245,7 @@ Pour savoir si Beonux convient à cet ordinateur, ouvrez un terminal et tapez la
 sudo beonux-install --dry-run
 ```
 
-## Lancer l'installateur
+## Lancer l’installateur
 
 **Tout le disque est effacé, avec chaque système et chaque fichier, Windows compris.** Faites d’abord une sauvegarde. Branchez votre portable, et gardez du papier et un stylo.
 

@@ -6,7 +6,7 @@
 
 Nobody has tried Beonux on one of these Macs yet. Keep macOS, and try Beonux from a USB stick before you install anything.
 
-Many Macs from 2018 to 2020 have Apple's T2 chip. As it comes, it starts only macOS and Windows. You change that once:
+Many Macs from 2018 to 2020 have Apple’s T2 chip. As it comes, it starts only macOS and Windows. You change that once:
 
 1. Start the Mac while you hold **Cmd + R**, and enter your macOS password.
 2. In the menu bar, open **Utilities**, then **Startup Security Utility**.

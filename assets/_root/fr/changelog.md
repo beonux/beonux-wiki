@@ -1,10 +1,10 @@
 # Notes de version
 
-> Découvrez ce que contiendra Beonux 0.0.1. Il n'est pas encore sorti.
+> Découvrez ce que contiendra Beonux 0.0.1. Il n’est pas encore sorti.
 
 ## Nouveautés de la 0.0.1
 
-Beonux 0.0.1 n'est pas encore sorti. Voici ce qu'il contiendra :
+Beonux 0.0.1 n’est pas encore sorti. Voici ce qu’il contiendra :
 
 - **Cœur A/B sûr :** `/usr` en lecture seule EROFS + `dm-verity`, un volume Btrfs pour vos fichiers, outil Rust `beonux-upgrade`.
 - **Une image pour essayer et installer :** Démarrez-la depuis une clé USB, regardez, puis installez le même système. Elle contient les pilotes des Mac à puce T2 (pas encore testés).

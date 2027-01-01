@@ -27,7 +27,7 @@ label_docs: "Manuel"
 label_docs_nav: "Sections du manuel Beonux"
 label_footer_nav: "Manuel"
 label_project: "Projet"
-label_crumbs: "Fil d'Ariane"
+label_crumbs: "Fil d’Ariane"
 label_pager: "Page suivante et précédente"
 label_prev: "Précédent"
 label_next: "Suivant"
@@ -56,7 +56,7 @@ find_no_answer: "Pas de réponse directe. Voir les guides proches."
 find_count: "{n} sections trouvées"
 find_hint: "Entrée pour ouvrir, Échap pour fermer"
 find_close: "Fermer"
-find_loading: "Chargement de l'index"
+find_loading: "Chargement de l’index"
 nav_home: "Accueil"
 nav_start: "Installer"
 nav_guides: "Guides"
@@ -116,7 +116,7 @@ description: "Voyez ce que contiendra la première version, Beonux 0.0.1 : le sy
 keywords: "beonux 0.0.1, notes de version, changelog"
 translation_key: "changelog"
 headline: "Notes de version"
-lead: "Découvrez ce que contiendra Beonux 0.0.1. Il n'est pas encore sorti."
+lead: "Découvrez ce que contiendra Beonux 0.0.1. Il n’est pas encore sorti."
 crumb: "Notes de version"
 group_label: "Aide et code source"
 toc_1: "Nouveautés de la 0.0.1"
@@ -134,15 +134,15 @@ changefreq: "weekly"
 layout: "doc"
 related_1_href: "/fr/hardware/"
 related_1_label: "Mac et Zen 4"
-related_2_href: "/fr/architecture/"
-related_2_label: "Mises à jour"
-related_3_href: "/fr/building/"
-related_3_label: "Compiler les sources"
+related_2_href: "/fr/building/"
+related_2_label: "Compiler les sources"
+related_3_href: "/fr/architecture/"
+related_3_label: "Mises à jour"
 ---
 
 ## Nouveautés de la 0.0.1
 
-Beonux 0.0.1 n'est pas encore sorti. Voici ce qu'il contiendra :
+Beonux 0.0.1 n’est pas encore sorti. Voici ce qu’il contiendra :
 
 - **Cœur A/B sûr :** `/usr` en lecture seule EROFS + `dm-verity`, un volume Btrfs pour vos fichiers, outil Rust `beonux-upgrade`.
 - **Une image pour essayer et installer :** Démarrez-la depuis une clé USB, regardez, puis installez le même système. Elle contient les pilotes des Mac à puce T2 (pas encore testés).

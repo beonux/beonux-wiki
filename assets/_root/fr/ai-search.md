@@ -1,10 +1,10 @@
 # Demandez et trouvez, sur votre PC
 
-> Beonux a un assistant, mais il vous attend. Vous le téléchargez vous-même, et il ne lit vos fichiers que si vous l'autorisez.
+> Beonux a un assistant, mais il vous attend. Vous le téléchargez vous-même, et il ne lit vos fichiers que si vous l’autorisez.
 
 ## Activer le modèle local
 
-L'assistant est éteint tant que vous ne l'installez pas. Son modèle tourne sur votre ordinateur, avec `llama.cpp`.
+L’assistant est éteint tant que vous ne l’installez pas. Son modèle tourne sur votre ordinateur, avec `llama.cpp`.
 
 Cette commande télécharge le modèle **Qwen2.5-1.5B-Instruct**, le vérifie avec SHA-256 et lance le service :
 
@@ -21,9 +21,9 @@ Cinq minutes après votre dernière question, le modèle quitte la mémoire. La 
 
 ## Demander avec Super + Espace
 
-Appuyez sur **Super + Espace** sur le bureau. Tapez le nom d'une app pour l'ouvrir. Commencez par `?` pour poser une question à votre assistant local.
+Appuyez sur **Super + Espace** sur le bureau. Tapez le nom d’une app pour l’ouvrir. Commencez par `?` pour poser une question à votre assistant local.
 
-Le même `?` trouve aussi vos fichiers, si vous l'autorisez. Ouvrez Paramètres système, puis **Beonux AI**, et activez **Lire vos fichiers**. Avant cela, aucun fichier n'est lu.
+Le même `?` trouve aussi vos fichiers, si vous l’autorisez. Ouvrez Paramètres système, puis **Beonux AI**, et activez **Lire vos fichiers**. Avant cela, aucun fichier n’est lu.
 
 ## Gérer la recherche et la vie privée
 
@@ -36,4 +36,4 @@ beonux-assist policy --allow-read false
 beonux-assist policy --exclude "~/Prive"
 ```
 
-La recherche ne lit aucun fichier avant votre accord. Même après, elle laisse de côté les dossiers cachés, `~/.ssh`, `~/.gnupg` et les fichiers en `.key`, `.pem` ou `.kdbx`. Pour en écarter d'autres, notez leurs noms dans un fichier `.aiignore` de votre dossier personnel.
+La recherche ne lit aucun fichier avant votre accord. Même après, elle laisse de côté les dossiers cachés, `~/.ssh`, `~/.gnupg` et les fichiers en `.key`, `.pem` ou `.kdbx`. Pour en écarter d’autres, notez leurs noms dans un fichier `.aiignore` de votre dossier personnel.

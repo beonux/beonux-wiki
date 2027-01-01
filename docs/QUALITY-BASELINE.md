@@ -18,9 +18,9 @@ Measured **76** built pages (38 EN, 38 FR). Failing pages: **0**.
 | `/fr/building/` | FR | 95.0 | 13w | 2 | 15w | 0.0% | y=155..321 | **PASS** | — |
 | `/fr/changelog/` | FR | 103.9 | 10w | 2 | 13w | 0.0% | y=155..321 | **PASS** | — |
 | `/fr/configuration/` | FR | 91.1 | 18w | 3 | 28w | 12.5% | y=155..424 | **PASS** | — |
-| `/fr/hardware/` | FR | 88.5 | 18w | 4 | 22w | 8.3% | y=155..353 | **PASS** | — |
+| `/fr/hardware/` | FR | 89.3 | 18w | 4 | 22w | 8.0% | y=155..353 | **PASS** | — |
 | `/fr/` | FR | 88.7 | 12w | 3 | 22w | 0.0% | y=156..360 | **PASS** | — |
-| `/fr/installation/` | FR | 84.8 | 18w | 4 | 16w | 3.0% | y=155..353 | **PASS** | — |
+| `/fr/installation/` | FR | 85.0 | 18w | 4 | 16w | 2.0% | y=155..353 | **PASS** | — |
 | `/fr/manuals/ai/` | FR | 93.5 | 9w | 2 | 14w | 0.0% | y=155..321 | **PASS** | — |
 | `/fr/manuals/calculator/` | FR | 87.5 | 12w | 1 | 12w | 0.0% | y=155..288 | **PASS** | — |
 | `/fr/manuals/calendar/` | FR | 77.3 | 13w | 1 | 13w | 0.0% | y=155..321 | **PASS** | — |
@@ -48,10 +48,10 @@ Measured **76** built pages (38 EN, 38 FR). Failing pages: **0**.
 | `/fr/manuals/wallpapers/` | FR | 98.8 | 11w | 1 | 11w | 0.0% | y=155..288 | **PASS** | — |
 | `/fr/quickstart/` | FR | 93.3 | 19w | 4 | 19w | 0.0% | y=155..353 | **PASS** | — |
 | `/fr/security/` | FR | 87.6 | 17w | 4 | 19w | 0.0% | y=155..353 | **PASS** | — |
-| `/fr/troubleshooting/` | FR | 82.2 | 16w | 3 | 22w | 0.0% | y=155..391 | **PASS** | — |
-| `/hardware/` | EN | 85.3 | 19w | 4 | 20w | 8.3% | y=155..359 | **PASS** | — |
+| `/fr/troubleshooting/` | FR | 84.0 | 16w | 3 | 22w | 0.0% | y=155..391 | **PASS** | — |
+| `/hardware/` | EN | 85.5 | 19w | 4 | 20w | 8.0% | y=155..359 | **PASS** | — |
 | `/` | EN | 88.2 | 14w | 3 | 23w | 0.0% | y=156..360 | **PASS** | — |
-| `/installation/` | EN | 89.0 | 19w | 4 | 15w | 3.0% | y=155..321 | **PASS** | — |
+| `/installation/` | EN | 89.1 | 19w | 4 | 15w | 2.0% | y=155..321 | **PASS** | — |
 | `/manuals/ai/` | EN | 86.2 | 19w | 4 | 14w | 3.4% | y=155..288 | **PASS** | — |
 | `/manuals/calculator/` | EN | 91.8 | 19w | 4 | 11w | 0.0% | y=155..288 | **PASS** | — |
 | `/manuals/calendar/` | EN | 94.2 | 19w | 4 | 13w | 6.5% | y=155..288 | **PASS** | — |
@@ -79,4 +79,4 @@ Measured **76** built pages (38 EN, 38 FR). Failing pages: **0**.
 | `/manuals/wallpapers/` | EN | 85.4 | 16w | 3 | 10w | 4.3% | y=155..288 | **PASS** | — |
 | `/quickstart/` | EN | 90.5 | 17w | 4 | 16w | 0.0% | y=155..321 | **PASS** | — |
 | `/security/` | EN | 75.5 | 17w | 3 | 20w | 0.0% | y=155..353 | **PASS** | — |
-| `/troubleshooting/` | EN | 84.9 | 19w | 3 | 19w | 0.0% | y=155..359 | **PASS** | — |
+| `/troubleshooting/` | EN | 85.2 | 19w | 3 | 19w | 0.0% | y=155..359 | **PASS** | — |

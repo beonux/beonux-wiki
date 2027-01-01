@@ -171,7 +171,7 @@ Beonux uses `ntpd-rs` with Network Time Security (NTS) to set your clock. NTS pr
 
 Your router looks up the addresses of websites. For encrypted lookups (DNS-over-TLS) at Cloudflare, open System Settings, then **Privacy & security**, and turn on **Private lookups**.
 
-While it is on, Beonux may not find devices at home or at work by name. Turn it off to reach the sign-in page of a hotel's Wi-Fi.
+While it is on, Beonux may not find devices at home or at work by name. Turn it off to reach the sign-in page of a hotel’s Wi-Fi.
 
 ## Locked root and kernel guards
 

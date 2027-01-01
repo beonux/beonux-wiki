@@ -1,12 +1,12 @@
 # Premiers pas
 
-> Vos dix premières minutes : ouvrez une session, passez d'une fenêtre à l'autre et choisissez un thème clair ou sombre.
+> Vos dix premières minutes : ouvrez une session, passez d’une fenêtre à l’autre et choisissez un thème clair ou sombre.
 
 ## Votre première session
 
 Au démarrage, vous voyez le logo **b** et une fine barre. Appuyez sur **Échap** pour lire les messages de démarrage.
 
-À la première connexion, Beonux crée `~/Applications` et copie les réglages de base. Il ne remplace jamais vos propres fichiers. Cette première session se passe de réseau. S'il y en a un, Beonux va en ligne pour l'heure, les mises à jour et la météo.
+À la première connexion, Beonux crée `~/Applications` et copie les réglages de base. Il ne remplace jamais vos propres fichiers. Cette première session se passe de réseau. S’il y en a un, Beonux va en ligne pour l’heure, les mises à jour et la météo.
 
 ## Raccourcis clés du bureau
 
@@ -19,16 +19,16 @@ Vos fenêtres se suivent sur une longue rangée. Ouvrez-en une autre : les premi
 | `Super + Alt + E` | Ouvrir Fichiers |
 | `Super + Alt + ←` ou `→` | Aller à la fenêtre de gauche ou de droite |
 | `Ctrl + Super + Alt + ←` ou `→` | Déplacer la fenêtre à gauche ou à droite |
-| `Super + Alt + F` | Changer la largeur de la fenêtre : un quart, la moitié, environ deux tiers, tout l'écran |
+| `Super + Alt + F` | Changer la largeur de la fenêtre : un quart, la moitié, environ deux tiers, tout l’écran |
 | `Super + Tab` | Voir toutes les fenêtres à la fois |
 | `Super + Alt + V` | Revoir vos copies |
 | `Super + Alt + I` | Lire vos notifications |
 | `Super + Alt + Espace` | Ouvrir le Centre de contrôle |
-| `Super + Maj + 4` | Capturer une partie de l'écran |
+| `Super + Maj + 4` | Capturer une partie de l’écran |
 | `Super + Q` | Fermer la fenêtre |
-| `Super + Échap` | Verrouiller l'écran |
+| `Super + Échap` | Verrouiller l’écran |
 
-Super est la touche Windows d'un clavier PC et la touche Commande d'un clavier Mac.
+Super est la touche Windows d’un clavier PC et la touche Commande d’un clavier Mac.
 
 ## Utiliser le terminal
 

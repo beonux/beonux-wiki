@@ -27,7 +27,7 @@ label_docs: "Manuel"
 label_docs_nav: "Sections du manuel Beonux"
 label_footer_nav: "Manuel"
 label_project: "Projet"
-label_crumbs: "Fil d'Ariane"
+label_crumbs: "Fil d’Ariane"
 label_pager: "Page suivante et précédente"
 label_prev: "Précédent"
 label_next: "Suivant"
@@ -56,7 +56,7 @@ find_no_answer: "Pas de réponse directe. Voir les guides proches."
 find_count: "{n} sections trouvées"
 find_hint: "Entrée pour ouvrir, Échap pour fermer"
 find_close: "Fermer"
-find_loading: "Chargement de l'index"
+find_loading: "Chargement de l’index"
 nav_home: "Accueil"
 nav_start: "Installer"
 nav_guides: "Guides"
@@ -115,7 +115,7 @@ title: "Mises à jour A/B | Beonux Wiki"
 description: "Voyez comment Beonux découpe le disque, garde le système en lecture seule, essaie une mise à jour et revient à l’ancienne version."
 keywords: "erofs, dm-verity, a/b, beonux-upgrade, btrfs"
 translation_key: "architecture"
-headline: "Mettez à jour. Changez d'avis. Revenez."
+headline: "Mettez à jour. Changez d’avis. Revenez."
 lead: "Beonux garde deux copies du système. La mise à jour va dans celle de rechange, et la version que vous connaissez reste là."
 crumb: "Mises à jour"
 group_label: "Le fonctionnement"
@@ -156,7 +156,7 @@ Une mise à jour change `/usr` et les fichiers qui le démarrent, un retour arri
 
 ## Lancer une mise à jour
 
-Aucune version n'est encore sortie : il n'y a rien à mettre à jour aujourd'hui. Plus tard, ouvrez **Paramètres système**, **Général**, puis **Mises à jour**. Choisissez **Chercher maintenant**, puis **Installer**, et redémarrez pour essayer la nouvelle version.
+Aucune version n’est encore sortie : il n’y a rien à mettre à jour aujourd’hui. Plus tard, ouvrez **Paramètres système**, **Général**, puis **Mises à jour**. Choisissez **Chercher maintenant**, puis **Installer**, et redémarrez pour essayer la nouvelle version.
 
 Dans un terminal, `beonux-update --try-once` fait la même chose.
 
@@ -172,11 +172,11 @@ Votre session active ne bouge pas avant le prochain redémarrage.
 
 ## Revenir en arrière
 
-Après un redémarrage, Beonux vérifie que la nouvelle version marche avant de la garder. Si l'écran reste figé, éteignez puis rallumez le PC.
+Après un redémarrage, Beonux vérifie que la nouvelle version marche avant de la garder. Si l’écran reste figé, éteignez puis rallumez le PC.
 
-Une version venue de `beonux-upgrade apply` a droit à trois démarrages. S'ils échouent tous, Beonux lance l'ancienne.
+Une version venue de `beonux-upgrade apply` a droit à trois démarrages. S’ils échouent tous, Beonux lance l’ancienne.
 
-Une version venue de `beonux-update --try-once` n'a droit qu'à un démarrage. Au redémarrage suivant, l'ancienne revient. Pour garder la nouvelle, lancez `beonux-update --keep`.
+Une version venue de `beonux-update --try-once` n’a droit qu’à un démarrage. Au redémarrage suivant, l’ancienne revient. Pour garder la nouvelle, lancez `beonux-update --keep`.
 
 Vous pouvez aussi revenir à la main :
 

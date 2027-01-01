@@ -173,7 +173,7 @@ OS updates and rollbacks never touch your Distrobox setups or home files.
 
 ## Apps that need X11
 
-Beonux leaves out X11, an older display system. Steam and other apps that need it won't open, whichever way you install them.
+Beonux leaves out X11, an older display system. Steam and other apps that need it won’t open, whichever way you install them.
 
 ## Add system layers with sysext
 

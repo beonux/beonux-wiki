@@ -27,7 +27,7 @@ label_docs: "Manuel"
 label_docs_nav: "Sections du manuel Beonux"
 label_footer_nav: "Manuel"
 label_project: "Projet"
-label_crumbs: "Fil d'Ariane"
+label_crumbs: "Fil d’Ariane"
 label_pager: "Page suivante et précédente"
 label_prev: "Précédent"
 label_next: "Suivant"
@@ -56,7 +56,7 @@ find_no_answer: "Pas de réponse directe. Voir les guides proches."
 find_count: "{n} sections trouvées"
 find_hint: "Entrée pour ouvrir, Échap pour fermer"
 find_close: "Fermer"
-find_loading: "Chargement de l'index"
+find_loading: "Chargement de l’index"
 nav_home: "Accueil"
 nav_start: "Installer"
 nav_guides: "Guides"
@@ -116,7 +116,7 @@ description: "Ouvrez votre première session, apprenez les raccourcis, passez du
 keywords: "raccourcis beonux, fenêtres défilantes, dusk porcelaine"
 translation_key: "quickstart"
 headline: "Premiers pas"
-lead: "Vos dix premières minutes : ouvrez une session, passez d'une fenêtre à l'autre et choisissez un thème clair ou sombre."
+lead: "Vos dix premières minutes : ouvrez une session, passez d’une fenêtre à l’autre et choisissez un thème clair ou sombre."
 crumb: "Premiers pas"
 group_label: "Démarrer"
 toc_1: "Votre première session"
@@ -148,7 +148,7 @@ related_3_label: "Modes d’emploi"
 
 Au démarrage, vous voyez le logo **b** et une fine barre. Appuyez sur **Échap** pour lire les messages de démarrage.
 
-À la première connexion, Beonux crée `~/Applications` et copie les réglages de base. Il ne remplace jamais vos propres fichiers. Cette première session se passe de réseau. S'il y en a un, Beonux va en ligne pour l'heure, les mises à jour et la météo.
+À la première connexion, Beonux crée `~/Applications` et copie les réglages de base. Il ne remplace jamais vos propres fichiers. Cette première session se passe de réseau. S’il y en a un, Beonux va en ligne pour l’heure, les mises à jour et la météo.
 
 ## Raccourcis clés du bureau
 
@@ -161,16 +161,16 @@ Vos fenêtres se suivent sur une longue rangée. Ouvrez-en une autre : les premi
 | `Super + Alt + E` | Ouvrir Fichiers |
 | `Super + Alt + ←` ou `→` | Aller à la fenêtre de gauche ou de droite |
 | `Ctrl + Super + Alt + ←` ou `→` | Déplacer la fenêtre à gauche ou à droite |
-| `Super + Alt + F` | Changer la largeur de la fenêtre : un quart, la moitié, environ deux tiers, tout l'écran |
+| `Super + Alt + F` | Changer la largeur de la fenêtre : un quart, la moitié, environ deux tiers, tout l’écran |
 | `Super + Tab` | Voir toutes les fenêtres à la fois |
 | `Super + Alt + V` | Revoir vos copies |
 | `Super + Alt + I` | Lire vos notifications |
 | `Super + Alt + Espace` | Ouvrir le Centre de contrôle |
-| `Super + Maj + 4` | Capturer une partie de l'écran |
+| `Super + Maj + 4` | Capturer une partie de l’écran |
 | `Super + Q` | Fermer la fenêtre |
-| `Super + Échap` | Verrouiller l'écran |
+| `Super + Échap` | Verrouiller l’écran |
 
-Super est la touche Windows d'un clavier PC et la touche Commande d'un clavier Mac.
+Super est la touche Windows d’un clavier PC et la touche Commande d’un clavier Mac.
 
 ## Utiliser le terminal
 

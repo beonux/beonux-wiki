@@ -27,7 +27,7 @@ label_docs: "Manuel"
 label_docs_nav: "Sections du manuel Beonux"
 label_footer_nav: "Manuel"
 label_project: "Projet"
-label_crumbs: "Fil d'Ariane"
+label_crumbs: "Fil d’Ariane"
 label_pager: "Page suivante et précédente"
 label_prev: "Précédent"
 label_next: "Suivant"
@@ -56,7 +56,7 @@ find_no_answer: "Pas de réponse directe. Voir les guides proches."
 find_count: "{n} sections trouvées"
 find_hint: "Entrée pour ouvrir, Échap pour fermer"
 find_close: "Fermer"
-find_loading: "Chargement de l'index"
+find_loading: "Chargement de l’index"
 nav_home: "Accueil"
 nav_start: "Installer"
 nav_guides: "Guides"
@@ -116,7 +116,7 @@ description: "Voyez ce qui protège un ordinateur Beonux : aucun port ouvert, un
 keywords: "nftables, zero port, ssh post-quantique, mlkem768, ntpd-rs"
 translation_key: "security"
 headline: "Sécurité et SSH"
-lead: "Personne n'ouvre de session sur votre ordinateur depuis le réseau. Voici ce que Beonux ferme, et comment le vérifier."
+lead: "Personne n’ouvre de session sur votre ordinateur depuis le réseau. Voici ce que Beonux ferme, et comment le vérifier."
 crumb: "Sécurité et SSH"
 group_label: "Le fonctionnement"
 toc_1: "Zéro port réseau ouvert"
@@ -157,7 +157,7 @@ sudo nft list ruleset
 
 ## Clés SSH post-quantiques
 
-Pour vos appels SSH sortants, Beonux préfère `mlkem768x25519-sha256`. Cet échange de clés associe ML-KEM-768 et X25519. Il protège les sessions d'aujourd'hui contre un déchiffrement plus tard. Les vieux serveurs gardent un repli classique X25519.
+Pour vos appels SSH sortants, Beonux préfère `mlkem768x25519-sha256`. Cet échange de clés associe ML-KEM-768 et X25519. Il protège les sessions d’aujourd’hui contre un déchiffrement plus tard. Les vieux serveurs gardent un repli classique X25519.
 
 Vérifiez la règle active en une ligne :
 
@@ -167,11 +167,11 @@ ssh -G example.invalid | grep '^kexalgorithms '
 
 ## Heure signée et noms des sites
 
-Beonux règle l'heure avec `ntpd-rs` et Network Time Security (NTS). NTS prouve que la réponse vient bien du serveur de temps. Il coupe aussi LLMNR et mDNS.
+Beonux règle l’heure avec `ntpd-rs` et Network Time Security (NTS). NTS prouve que la réponse vient bien du serveur de temps. Il coupe aussi LLMNR et mDNS.
 
 Votre box cherche les adresses des sites. Cloudflare peut le faire par une connexion chiffrée (DNS-over-TLS). Ouvrez Paramètres système, puis **Confidentialité et sécurité**, et activez **DNS privé**.
 
-Beonux peut alors ne plus trouver par leur nom les appareils de la maison ou du bureau. Désactivez-le pour ouvrir la page de connexion du Wi-Fi d'un hôtel.
+Beonux peut alors ne plus trouver par leur nom les appareils de la maison ou du bureau. Désactivez-le pour ouvrir la page de connexion du Wi-Fi d’un hôtel.
 
 ## Compte root verrouillé
 
