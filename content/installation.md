@@ -71,7 +71,7 @@ side_install: "Install Beonux"
 side_quickstart: "First steps"
 side_config: "Speed and tuning"
 side_apps: "Apps and containers"
-side_hardware: "Mac and Zen 4"
+side_hardware: "PCs and Macs"
 side_manuals: "Manuals"
 side_arch: "Updates"
 side_ai: "Local AI and search"
@@ -123,10 +123,10 @@ toc_1: "What you need"
 toc_1_id: "what-you-need"
 toc_2: "Check the file you downloaded"
 toc_2_id: "check-the-file-you-downloaded"
-toc_3: "Flash a USB stick"
-toc_3_id: "flash-a-usb-stick"
-toc_4: "Boot the live desktop"
-toc_4_id: "boot-the-live-desktop"
+toc_3: "Write the USB stick"
+toc_3_id: "write-the-usb-stick"
+toc_4: "Start from the stick"
+toc_4_id: "start-from-the-stick"
 toc_5: "Run the installer"
 toc_5_id: "run-the-installer"
 prev_href: "/"
@@ -138,10 +138,10 @@ edit_href: "https://github.com/beonux/beonux-wiki/blob/main/content/installation
 schema: "page"
 changefreq: "weekly"
 layout: "doc"
-related_1_href: "/changelog/"
-related_1_label: "Release notes"
-related_2_href: "/hardware/"
-related_2_label: "Mac and Zen 4"
+related_1_href: "/hardware/"
+related_1_label: "PCs and Macs"
+related_2_href: "/changelog/"
+related_2_label: "Release notes"
 related_3_href: "/manuals/mac/"
 related_3_label: "Mac app"
 ---
@@ -184,7 +184,7 @@ GnuPG also warns that it does not know this key yet. That is normal. On Windows 
 
 The list has a second signature, meant to hold against quantum computers as well. To check both, see [Check who signed it](https://github.com/beonux/beonux-core/blob/c0bdbacfc6bcfff07c88d47b22ca37d8a77de816/docs/VERIFYING.md).
 
-## Flash a USB stick
+## Write the USB stick
 
 On Windows or a Mac, follow the [USB guide on beonux.com](https://beonux.com/live-usb/#usb). The commands below are for Linux.
 
@@ -200,9 +200,11 @@ zstd -dc "$image" | sudo dd of=/dev/sdX bs=4M iflag=fullblock conv=fsync status=
 
 Secure Boot lets your PC start only what it knows. It doesn’t know Beonux yet, so you add our key to its list. You do this once. Secure Boot stays on, and Windows keeps its own keys.
 
+Is Secure Boot off already, or does your computer have none? Then leave out this part.
+
 **Before you start.** On a PC with Windows, find your [BitLocker recovery key](https://support.microsoft.com/en-us/windows/find-your-bitlocker-recovery-key-6b71ad27-0b89-ea08-f143-056f5ab347d6). Keep it somewhere other than this PC. Windows can ask for it after this change.
 
-1. Put the Beonux stick in. Start your PC and open its startup settings.
+1. Put the Beonux stick in. Start your PC and open its startup settings, which many call BIOS. Press the key that the screen names, often F2 or Delete.
 2. Open **Secure Boot**, then the page with its keys.
 3. Find the list called **db** or **Authorized Signatures**. Some menus show it only after you choose **Custom**.
 
@@ -231,11 +233,15 @@ Each maker names this menu in its own way, so yours will look different.
 
 **On an Intel Mac with a T2 chip,** there is no way to add a key. See [Intel Macs with a T2 chip](/hardware/#intel-macs-with-a-t2-chip).
 
-## Boot the live desktop
+## Start from the stick
 
-Select the USB stick in the UEFI boot menu. On an Intel Mac, hold Option at startup.
+Switch the computer on with the stick in, and open its startup menu. On most PCs you press F12, F11, F9 or Escape at once. On an Intel Mac, hold Option. Then choose the stick.
 
 Type the password `beonux`. The screen then asks for a new one, twice. It is for the stick only.
+
+The stick starts in English, with a US keyboard. On another keyboard, some letters and signs of your new password are elsewhere.
+
+To change both, open **System Settings**. **Layout** is under Keyboard, and **Language** under General. The language changes when you sign in again.
 
 Try the keyboard, display, sound and network. Your disk stays as it is until you install. **What you save on the stick is not encrypted.** Use it to try and to install, not to work.
 

@@ -1,6 +1,12 @@
-# Mac and Zen 4 hardware
+# Beonux on your computer
 
 > Beonux is tested in virtual machines so far. This page says what to expect on a real Mac or PC.
+
+## PCs with Intel or AMD
+
+There is one Beonux file for all of them. Your PC needs an Intel Core processor from 2013 or later, or an AMD Ryzen. The drivers for Intel and AMD graphics are inside. NVIDIA cards are not supported yet.
+
+Nobody has installed Beonux on the disk of a real PC yet. Start from the USB stick first, and try your own screen, sound and Wi-Fi.
 
 ## Intel Macs with a T2 chip
 
@@ -18,10 +24,6 @@ Many Macs from 2018 to 2020 have Apple’s T2 chip. As it comes, it starts only 
 **To undo it:** open the same window, choose **Full Security** and disallow external media. macOS starts as before, and Beonux no longer does. Apple explains [each setting](https://support.apple.com/en-gb/102522).
 
 Wi-Fi needs files that belong to Apple. A [small script](https://github.com/beonux/beonux-core/blob/main/docs/MAC.md) copies them from your macOS to the USB stick, so run it before you erase macOS. The speakers may sound wrong, and Touch ID does not work. Keep a USB keyboard and mouse at hand.
-
-## AMD Ryzen Zen 4 and newer
-
-The one Beonux image is for PCs with an AMD Ryzen 7000, 8000 or 9000 processor too. It has the open `amdgpu` and Mesa Vulkan drivers. NVIDIA cards are not supported yet. No such PC has been tested with Beonux on its own disk yet.
 
 ## Sharp Retina and 4K screens
 

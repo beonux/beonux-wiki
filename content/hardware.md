@@ -71,7 +71,7 @@ side_install: "Install Beonux"
 side_quickstart: "First steps"
 side_config: "Speed and tuning"
 side_apps: "Apps and containers"
-side_hardware: "Mac and Zen 4"
+side_hardware: "PCs and Macs"
 side_manuals: "Manuals"
 side_arch: "Updates"
 side_ai: "Local AI and search"
@@ -111,18 +111,18 @@ cur_security: ""
 cur_trouble: ""
 cur_build: ""
 cur_changes: ""
-title: "Mac and Zen 4 Hardware | Beonux Wiki"
+title: "Beonux on Your PC or Mac | Beonux Wiki"
 description: "See how Beonux handles AMD Ryzen, sharp screens and Wi-Fi, and what to know before you try it on an Intel Mac with a T2 chip."
 keywords: "intel mac linux, apple t2, amd zen 4, iwd wifi"
 translation_key: "hardware"
-headline: "Mac and Zen 4 hardware"
+headline: "Beonux on your computer"
 lead: "Beonux is tested in virtual machines so far. This page says what to expect on a real Mac or PC."
-crumb: "Mac and Zen 4"
+crumb: "PCs and Macs"
 group_label: "Desktop and hardware"
-toc_1: "Intel Macs with a T2 chip"
-toc_1_id: "intel-macs-with-a-t2-chip"
-toc_2: "AMD Ryzen Zen 4 and newer"
-toc_2_id: "amd-ryzen-zen-4-and-newer"
+toc_1: "PCs with Intel or AMD"
+toc_1_id: "pcs-with-intel-or-amd"
+toc_2: "Intel Macs with a T2 chip"
+toc_2_id: "intel-macs-with-a-t2-chip"
 toc_3: "Sharp Retina and 4K screens"
 toc_3_id: "sharp-retina-and-4k-screens"
 toc_4: "Connect Wi-Fi with iwd"
@@ -144,6 +144,12 @@ related_3_href: "/changelog/"
 related_3_label: "Release notes"
 ---
 
+## PCs with Intel or AMD
+
+There is one Beonux file for all of them. Your PC needs an Intel Core processor from 2013 or later, or an AMD Ryzen. The drivers for Intel and AMD graphics are inside. NVIDIA cards are not supported yet.
+
+Nobody has installed Beonux on the disk of a real PC yet. Start from the USB stick first, and try your own screen, sound and Wi-Fi.
+
 ## Intel Macs with a T2 chip
 
 Nobody has tried Beonux on one of these Macs yet. Keep macOS, and try Beonux from a USB stick before you install anything.
@@ -160,10 +166,6 @@ Many Macs from 2018 to 2020 have Apple’s T2 chip. As it comes, it starts only 
 **To undo it:** open the same window, choose **Full Security** and disallow external media. macOS starts as before, and Beonux no longer does. Apple explains [each setting](https://support.apple.com/en-gb/102522).
 
 Wi-Fi needs files that belong to Apple. A [small script](https://github.com/beonux/beonux-core/blob/main/docs/MAC.md) copies them from your macOS to the USB stick, so run it before you erase macOS. The speakers may sound wrong, and Touch ID does not work. Keep a USB keyboard and mouse at hand.
-
-## AMD Ryzen Zen 4 and newer
-
-The one Beonux image is for PCs with an AMD Ryzen 7000, 8000 or 9000 processor too. It has the open `amdgpu` and Mesa Vulkan drivers. NVIDIA cards are not supported yet. No such PC has been tested with Beonux on its own disk yet.
 
 ## Sharp Retina and 4K screens
 

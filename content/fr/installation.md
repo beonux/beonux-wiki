@@ -71,7 +71,7 @@ side_install: "Installer Beonux"
 side_quickstart: "Premiers pas"
 side_config: "Vitesse et réglages"
 side_apps: "Apps et conteneurs"
-side_hardware: "Mac et Zen 4"
+side_hardware: "PC et Mac"
 side_manuals: "Modes d’emploi"
 side_arch: "Mises à jour"
 side_ai: "IA locale et recherche"
@@ -125,8 +125,8 @@ toc_2: "Vérifier le fichier téléchargé"
 toc_2_id: "verifier-le-fichier-telecharge"
 toc_3: "Écrire la clé USB"
 toc_3_id: "ecrire-la-cle-usb"
-toc_4: "Lancer la session Live"
-toc_4_id: "lancer-la-session-live"
+toc_4: "Démarrer sur la clé USB"
+toc_4_id: "demarrer-sur-la-cle-usb"
 toc_5: "Lancer l’installateur"
 toc_5_id: "lancer-l-installateur"
 prev_href: "/fr/"
@@ -139,11 +139,11 @@ schema: "page"
 changefreq: "weekly"
 layout: "doc"
 related_1_href: "/fr/hardware/"
-related_1_label: "Mac et Zen 4"
+related_1_label: "PC et Mac"
 related_2_href: "/fr/changelog/"
 related_2_label: "Notes de version"
-related_3_href: "/fr/ai-search/"
-related_3_label: "IA locale et recherche"
+related_3_href: "/fr/quickstart/"
+related_3_label: "Premiers pas"
 ---
 
 ## Ce qu’il vous faut
@@ -200,9 +200,11 @@ zstd -dc "$image" | sudo dd of=/dev/sdX bs=4M iflag=fullblock conv=fsync status=
 
 Le démarrage sécurisé (Secure Boot) ne laisse démarrer que ce que votre PC connaît. Il ne connaît pas encore Beonux : vous ajoutez donc notre clé à sa liste. Une seule fois suffit. Le démarrage sécurisé reste activé, et Windows garde ses propres clés.
 
+Secure Boot est déjà désactivé, ou votre ordinateur n’en a pas ? Passez cette partie.
+
 **Avant de commencer.** Sur un PC avec Windows, retrouvez votre [clé de récupération BitLocker](https://support.microsoft.com/fr-fr/windows/find-your-bitlocker-recovery-key-6b71ad27-0b89-ea08-f143-056f5ab347d6). Gardez-la ailleurs que sur ce PC. Windows peut la demander après ce changement.
 
-1. Branchez la clé USB de Beonux. Démarrez votre PC et ouvrez ses réglages de démarrage.
+1. Branchez la clé USB de Beonux. Démarrez votre PC et ouvrez ses réglages de démarrage, souvent appelés BIOS. Appuyez sur la touche que l’écran indique, souvent F2 ou Suppr.
 2. Ouvrez **Secure Boot**, puis la page de ses clés.
 3. Cherchez la liste nommée **db** ou **Authorized Signatures**. Certains menus ne la montrent qu’après le choix **Custom**.
 
@@ -231,11 +233,15 @@ Chaque fabricant nomme ce menu à sa façon : le vôtre sera différent.
 
 **Sur un Mac Intel avec une puce T2,** on ne peut pas ajouter de clé. Voyez [Mac Intel avec une puce T2](/fr/hardware/#mac-intel-avec-une-puce-t2).
 
-## Lancer la session Live
+## Démarrer sur la clé USB
 
-Choisissez la clé dans le menu UEFI. Sur un Mac Intel, maintenez Option au démarrage.
+Allumez l’ordinateur avec la clé USB branchée, et ouvrez son menu de démarrage. Sur la plupart des PC, appuyez aussitôt sur F12, F11, F9 ou Échap. Sur un Mac Intel, maintenez Option. Choisissez ensuite la clé USB.
 
-Tapez le mot de passe `beonux`. L’écran en demande ensuite un nouveau, deux fois. Il ne sert que pour la clé.
+Tapez le mot de passe `beonux`. L’écran en demande ensuite un nouveau, deux fois. Il ne sert que pour la clé USB.
+
+Beonux démarre en anglais, avec un clavier américain. Dans ce premier mot de passe, évitez donc A, Q, Z, W, M et les chiffres.
+
+Pour passer au français, ouvrez **System Settings**. Choisissez **Layout** sous Keyboard, et **Language** sous General. La langue change à la prochaine connexion.
 
 Essayez le clavier, l’écran, le son et le réseau. Votre disque reste tel quel jusqu’à l’installation. **Ce que vous enregistrez sur la clé n’est pas chiffré.** Elle sert à essayer et à installer, pas à travailler.
 
@@ -249,9 +255,9 @@ sudo beonux-install --dry-run
 
 **Tout le disque est effacé, avec chaque système et chaque fichier, Windows compris.** Faites d’abord une sauvegarde. Branchez votre portable, et gardez du papier et un stylo.
 
-Choisissez **Installer Beonux** dans la fenêtre d’accueil, ou ouvrez-le depuis le lanceur. Dans un terminal, tapez `sudo beonux-install`. Il vous demande ensuite, étape par étape :
+Choisissez **Installer Beonux** dans la fenêtre d’accueil, ou ouvrez-le depuis le lanceur. En anglais, le bouton s’appelle **Install Beonux**. Dans un terminal, tapez `sudo beonux-install`. Il vous demande ensuite, étape par étape :
 
-1. **Votre mot de passe.** Celui que vous avez choisi sur la clé. La clé est ensuite vérifiée, en une minute ou deux.
+1. **Votre mot de passe.** Celui que vous avez choisi sur la clé. La clé USB est ensuite vérifiée, en une minute ou deux.
 2. **Le disque.** Vous choisissez s’il y en a plusieurs, ou si le seul est branché en USB. Chacun montre son numéro, sa taille et son nom.
 3. **Le clavier.** Tapez son nom court, comme `us`, `gb`, `fr` ou `de`. Tapez ensuite quelques lettres pour l’essayer. Si elles sont justes, appuyez sur Entrée. Sinon, tapez `non` et choisissez de nouveau.
 4. **Une phrase secrète, deux fois.** Elle ouvre le disque à chaque démarrage. Prenez au moins 8 caractères, sans accents, et sans `^`, `` ` `` ni `~`.

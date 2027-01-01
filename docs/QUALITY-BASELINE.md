@@ -18,9 +18,9 @@ Measured **76** built pages (38 EN, 38 FR). Failing pages: **0**.
 | `/fr/building/` | FR | 95.0 | 13w | 2 | 15w | 0.0% | y=155..321 | **PASS** | none |
 | `/fr/changelog/` | FR | 111.2 | 16w | 3 | 21w | 0.0% | y=155..321 | **PASS** | none |
 | `/fr/configuration/` | FR | 91.1 | 18w | 3 | 28w | 12.5% | y=155..424 | **PASS** | none |
-| `/fr/hardware/` | FR | 89.3 | 18w | 4 | 22w | 8.0% | y=155..353 | **PASS** | none |
+| `/fr/hardware/` | FR | 89.5 | 18w | 4 | 22w | 7.4% | y=155..391 | **PASS** | none |
 | `/fr/` | FR | 88.7 | 12w | 3 | 22w | 0.0% | y=156..360 | **PASS** | none |
-| `/fr/installation/` | FR | 85.0 | 18w | 4 | 16w | 2.0% | y=155..353 | **PASS** | none |
+| `/fr/installation/` | FR | 84.6 | 18w | 4 | 16w | 1.8% | y=155..353 | **PASS** | none |
 | `/fr/manuals/ai/` | FR | 93.5 | 9w | 2 | 14w | 0.0% | y=155..321 | **PASS** | none |
 | `/fr/manuals/calculator/` | FR | 87.5 | 12w | 1 | 12w | 0.0% | y=155..288 | **PASS** | none |
 | `/fr/manuals/calendar/` | FR | 77.3 | 13w | 1 | 13w | 0.0% | y=155..321 | **PASS** | none |
@@ -49,9 +49,9 @@ Measured **76** built pages (38 EN, 38 FR). Failing pages: **0**.
 | `/fr/quickstart/` | FR | 93.4 | 19w | 4 | 19w | 0.0% | y=155..353 | **PASS** | none |
 | `/fr/security/` | FR | 87.6 | 17w | 4 | 19w | 0.0% | y=155..353 | **PASS** | none |
 | `/fr/troubleshooting/` | FR | 84.0 | 16w | 3 | 22w | 0.0% | y=155..391 | **PASS** | none |
-| `/hardware/` | EN | 85.5 | 19w | 4 | 20w | 8.0% | y=155..359 | **PASS** | none |
+| `/hardware/` | EN | 85.0 | 19w | 4 | 20w | 3.7% | y=155..359 | **PASS** | none |
 | `/` | EN | 88.2 | 14w | 3 | 23w | 0.0% | y=156..360 | **PASS** | none |
-| `/installation/` | EN | 89.1 | 19w | 4 | 15w | 2.0% | y=155..321 | **PASS** | none |
+| `/installation/` | EN | 88.6 | 19w | 4 | 15w | 1.8% | y=155..321 | **PASS** | none |
 | `/manuals/ai/` | EN | 86.2 | 19w | 4 | 14w | 3.4% | y=155..288 | **PASS** | none |
 | `/manuals/calculator/` | EN | 91.8 | 19w | 4 | 11w | 0.0% | y=155..288 | **PASS** | none |
 | `/manuals/calendar/` | EN | 94.2 | 19w | 4 | 13w | 6.5% | y=155..288 | **PASS** | none |

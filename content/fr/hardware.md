@@ -71,7 +71,7 @@ side_install: "Installer Beonux"
 side_quickstart: "Premiers pas"
 side_config: "Vitesse et réglages"
 side_apps: "Apps et conteneurs"
-side_hardware: "Mac et Zen 4"
+side_hardware: "PC et Mac"
 side_manuals: "Modes d’emploi"
 side_arch: "Mises à jour"
 side_ai: "IA locale et recherche"
@@ -111,18 +111,18 @@ cur_security: ""
 cur_trouble: ""
 cur_build: ""
 cur_changes: ""
-title: "Matériel Mac et Zen 4 | Beonux Wiki"
+title: "Beonux sur votre PC ou Mac | Beonux Wiki"
 description: "Beonux avec un AMD Ryzen, un écran très net et le Wi-Fi, et ce qu’il faut savoir avant de l’essayer sur un MacBook Air Intel de 2019."
 keywords: "macbook air 2019 linux, apple t2, amd zen 4, iwd"
 translation_key: "hardware"
-headline: "Matériel Mac et Zen 4"
+headline: "Beonux sur votre ordinateur"
 lead: "Beonux n’est testé que dans des machines virtuelles pour l’instant. Cette page dit à quoi s’attendre sur un vrai Mac ou PC."
-crumb: "Mac et Zen 4"
+crumb: "PC et Mac"
 group_label: "Bureau et matériel"
-toc_1: "Mac Intel avec une puce T2"
-toc_1_id: "mac-intel-avec-une-puce-t2"
-toc_2: "AMD Ryzen Zen 4 et plus récents"
-toc_2_id: "amd-ryzen-zen-4-et-plus-recents"
+toc_1: "PC avec Intel ou AMD"
+toc_1_id: "pc-avec-intel-ou-amd"
+toc_2: "Mac Intel avec une puce T2"
+toc_2_id: "mac-intel-avec-une-puce-t2"
 toc_3: "Écrans Retina et 4K"
 toc_3_id: "ecrans-retina-et-4k"
 toc_4: "Wi-Fi avec iwd"
@@ -144,6 +144,12 @@ related_3_href: "/fr/troubleshooting/"
 related_3_label: "Dépannage"
 ---
 
+## PC avec Intel ou AMD
+
+Un seul fichier Beonux convient à tous. Il faut à votre PC un processeur Intel Core de 2013 ou plus récent, ou un AMD Ryzen. Les pilotes graphiques Intel et AMD sont inclus. Les cartes NVIDIA ne sont pas encore prises en charge.
+
+Personne n’a encore installé Beonux sur le disque d’un vrai PC. Démarrez d’abord sur la clé USB, et essayez votre écran, le son et le Wi-Fi.
+
 ## Mac Intel avec une puce T2
 
 Personne n’a encore essayé Beonux sur un de ces Mac. Gardez macOS, et essayez Beonux depuis une clé USB avant toute installation.
@@ -160,10 +166,6 @@ Beaucoup de Mac de 2018 à 2020 ont la puce T2 d’Apple. À l’origine, elle n
 **Pour revenir en arrière :** ouvrez la même fenêtre, choisissez **Sécurité maximale** et interdisez les supports externes. macOS démarre comme avant, et Beonux ne démarre plus. Apple explique [chaque réglage](https://support.apple.com/fr-fr/102522).
 
 Le Wi-Fi demande des fichiers qui sont à Apple. Un [petit script](https://github.com/beonux/beonux-core/blob/main/docs/MAC.md) les copie de votre macOS vers la clé USB : lancez-le avant d’effacer macOS. Le son peut être mauvais, et Touch ID ne marche pas. Gardez un clavier et une souris USB.
-
-## AMD Ryzen Zen 4 et plus récents
-
-L’unique image de Beonux est aussi faite pour les PC à processeur AMD Ryzen 7000, 8000 ou 9000. Elle contient les pilotes libres `amdgpu` et Vulkan de Mesa. Les cartes NVIDIA ne sont pas encore prises en charge. Aucun de ces PC n’a encore été testé avec Beonux sur son propre disque.
 
 ## Écrans Retina et 4K
 

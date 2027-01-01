@@ -13,7 +13,7 @@ Official Beonux documentation served at https://docs.beonux.com. Every link belo
 
 - [What Beonux tunes for you](configuration.md): Nothing here needs your attention. If you like to know what is set, and where, this page lists it. We have published no speed test yet.
 - [Apps and containers](apps.md): Get most apps from the store. For the others, use one file, or an Arch box of their own.
-- [Mac and Zen 4 hardware](hardware.md): Beonux is tested in virtual machines so far. This page says what to expect on a real Mac or PC.
+- [Beonux on your computer](hardware.md): Beonux is tested in virtual machines so far. This page says what to expect on a real Mac or PC.
 - [Manuals](manuals.md): One page for each app and part that we make.
 
 ## How it works
