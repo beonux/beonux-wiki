@@ -70,7 +70,7 @@ Measured **76** built pages (38 EN, 38 FR). Failing pages: **0**.
 | `/manuals/preview/` | EN | 90.7 | 18w | 4 | 10w | 0.0% | y=155..288 | **PASS** | none |
 | `/manuals/qr/` | EN | 94.9 | 18w | 3 | 13w | 5.9% | y=155..288 | **PASS** | none |
 | `/manuals/recovery/` | EN | 91.8 | 18w | 4 | 12w | 6.7% | y=155..288 | **PASS** | none |
-| `/manuals/settings/` | EN | 89.0 | 19w | 4 | 14w | 4.5% | y=155..288 | **PASS** | none |
+| `/manuals/settings/` | EN | 88.7 | 19w | 4 | 14w | 6.0% | y=155..288 | **PASS** | none |
 | `/manuals/shell/` | EN | 91.5 | 19w | 4 | 8w | 2.9% | y=155..326 | **PASS** | none |
 | `/manuals/terminal/` | EN | 92.7 | 19w | 4 | 12w | 1.8% | y=155..288 | **PASS** | none |
 | `/manuals/typography/` | EN | 94.6 | 17w | 3 | 13w | 12.5% | y=155..326 | **PASS** | none |

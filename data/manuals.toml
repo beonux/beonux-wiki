@@ -55,9 +55,9 @@ en = ["Terminal", "Type commands, see at once which one failed, and run it again
 fr = ["Terminal", "Tapez vos commandes, voyez tout de suite celle qui a échoué et relancez-la."]
 
 [manuals.settings]
-commit = "5ca41a2626d5906838e23a246250947e90d1f6b1"
-file = "5daa82200b86dca2df5edadb17d08bd104c795b4"
-copy = "3d70a5cb480518605977c1f1538d3701ac42deb2"
+commit = "ad1f67fb78cff7f381ba312fd547661a7c3893a1"
+file = "d22da9635cea037e7bb948f8f938297bed535075"
+copy = "9f8a0946c2f8caca79cf0026f97e9ecf0dd97957"
 en = ["System Settings", "Find a setting by its name, and make Beonux look and work your way."]
 fr = ["Paramètres système", "Trouvez un réglage par son nom et adaptez Beonux à votre façon de faire."]
 
@@ -74,8 +74,8 @@ en = ["Mac app", "Put Beonux beside macOS. In preparation."]
 fr = ["App Mac", "Placez Beonux à côté de macOS. En préparation."]
 
 [manuals.upgrade]
-commit = "7c4107deafae7befe0b8a3e169ceac19fa11942b"
-file = "bbde8c760a6d151b93939014ccc4c4c6b1d58618"
+commit = "7efa4ad11070281cd9add567c008d53ec6217a5a"
+file = "21102d5ab043b8bd315f5a273052eb6f4bc1319c"
 en = ["Updates", "Try a new version of Beonux, then keep it or go back."]
 fr = ["Mises à jour", "Essayez une nouvelle version de Beonux, puis gardez-la ou revenez en arrière."]
 
