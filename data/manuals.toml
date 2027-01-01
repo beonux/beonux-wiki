@@ -23,8 +23,8 @@ en = ["Calendar", "Plan your days, set recurring events, and keep it all on this
 fr = ["Calendrier", "Planifiez vos journées, répétez ce qui revient et gardez tout sur cet ordinateur."]
 
 [manuals.clock]
-commit = "cc71e841f509d048f85ec6726ad3c8c0411cd6b3"
-file = "da9ec9d30ec931b4a50d4ac4bea11620328ada12"
+commit = "f08b04a653bc51ce6b9500ad1c54324e050e2f1c"
+file = "b24b841d38b776d833bb61ea5167d988bbd17429"
 en = ["Clock", "Follow the time in other cities, set alarms, and time anything."]
 fr = ["Horloge", "Suivez l’heure d’autres villes, réglez vos alarmes et chronométrez tout."]
 

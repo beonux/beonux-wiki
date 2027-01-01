@@ -33,6 +33,8 @@ Turn the wheels to the hours, minutes and seconds, and press the round start but
 
 Several timers run at once, each for up to 24 hours. They are at the top, with a ring that shows how much is left. The button in the ring lets one stand still, and go on. Press its line to let it run a minute longer or to end it.
 
+A sleeping computer is not woken for a timer either. The timer rings as soon as the computer wakes, however late it is.
+
 Below the wheels are the last eight timers that you started. Their round button starts one again, with the same name and sound. Press a line to find Remove.
 
 ## Stopwatch

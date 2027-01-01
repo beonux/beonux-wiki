@@ -56,7 +56,7 @@ Measured **78** built pages (39 EN, 39 FR). Failing pages: **0**.
 | `/manuals/ai/` | EN | 86.2 | 19w | 4 | 14w | 3.4% | y=155..288 | **PASS** | none |
 | `/manuals/calculator/` | EN | 91.8 | 19w | 4 | 11w | 0.0% | y=155..288 | **PASS** | none |
 | `/manuals/calendar/` | EN | 95.5 | 19w | 4 | 13w | 5.4% | y=155..288 | **PASS** | none |
-| `/manuals/clock/` | EN | 94.8 | 17w | 4 | 11w | 3.9% | y=155..288 | **PASS** | none |
+| `/manuals/clock/` | EN | 93.7 | 17w | 4 | 11w | 3.8% | y=155..288 | **PASS** | none |
 | `/manuals/common/` | EN | 91.1 | 18w | 4 | 12w | 2.0% | y=155..321 | **PASS** | none |
 | `/manuals/decisions/` | EN | 89.6 | 18w | 4 | 9w | 10.8% | y=155..288 | **PASS** | none |
 | `/manuals/fonts/` | EN | 88.2 | 19w | 4 | 13w | 0.0% | y=155..288 | **PASS** | none |
