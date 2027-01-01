@@ -165,7 +165,7 @@ Nous conseillons 8 Go de mémoire, et nous testons avec 4 Go dans une machine vi
 
 ## Vérifier le fichier téléchargé
 
-Dès la publication, ouvrez les [versions de Beonux](https://github.com/beonux/beonux-core/releases). Prenez quatre fichiers : l’image `beonux-v3_0.0.1.raw.zst`, `SHA256SUMS`, `SHA256SUMS.asc` et notre clé publique, `beonux-release.pub`. Mettez-les dans un même dossier. Sur Linux, ouvrez-y un terminal et tapez :
+Dès la publication, ouvrez les [versions de Beonux](https://github.com/beonux/beonux-core/releases). Prenez quatre fichiers : l’image `beonux-v3_0.0.1.raw.xz`, `SHA256SUMS`, `SHA256SUMS.asc` et notre clé publique, `beonux-release.pub`. Mettez-les dans un même dossier. Sur Linux, ouvrez-y un terminal et tapez :
 
 ```bash
 gpg --import beonux-release.pub
@@ -192,8 +192,8 @@ Sous Windows ou sur un Mac, suivez le [guide USB sur beonux.com](https://beonux.
 
 ```bash
 lsblk -d -o NAME,SIZE,MODEL,TRAN
-image=beonux-v3_0.0.1.raw.zst
-zstd -dc "$image" | sudo dd of=/dev/sdX bs=4M iflag=fullblock conv=fsync status=progress
+image=beonux-v3_0.0.1.raw.xz
+xz -dc "$image" | sudo dd of=/dev/sdX bs=4M iflag=fullblock conv=fsync status=progress
 ```
 
 ## Ajoutez la clé de Beonux, une seule fois

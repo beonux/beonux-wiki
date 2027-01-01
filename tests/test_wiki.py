@@ -49,7 +49,7 @@ class TestBeonuxWiki(unittest.TestCase):
                 self.assertNotIn(old, text, page)
         for folder in ("content", "content/fr"):
             steps = (ROOT / folder / "installation.md").read_text(encoding="utf-8")
-            for name in ("SHA256SUMS.asc", "beonux-release.pub", ".raw.zst"):
+            for name in ("SHA256SUMS.asc", "beonux-release.pub", ".raw.xz"):
                 self.assertIn(name, steps, folder)
 
     def test_the_search_index_and_the_agent_list_hold_every_page(self) -> None:

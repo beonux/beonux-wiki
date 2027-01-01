@@ -29,7 +29,7 @@ class TestImage(unittest.TestCase):
 
     def test_a_handbook_whose_names_are_all_listed_passes(self):
         """Addresses, files of a person and the size of a picture are no claims about the image."""
-        page = PAGE + "`@2x`, `~/.config/niri/config.kdl`, `https://x.org/usr/lib/a` and `beonux-v3_0.0.1.raw.zst`\n"
+        page = PAGE + "`@2x`, `~/.config/niri/config.kdl`, `https://x.org/usr/lib/a` and `beonux-v3_0.0.1.raw.xz`\n"
         self.assertEqual(list(image.page_faults(self.site(page=page), LISTED)), [])
 
     def test_a_volume_a_file_or_a_program_that_is_not_listed_is_named(self):
