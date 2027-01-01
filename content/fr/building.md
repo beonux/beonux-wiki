@@ -138,8 +138,8 @@ related_1_href: "/fr/architecture/"
 related_1_label: "Mises à jour"
 related_2_href: "/fr/manuals/"
 related_2_label: "Modes d’emploi"
-related_3_href: "/fr/quickstart/"
-related_3_label: "Premiers pas"
+related_3_href: "/fr/installation/"
+related_3_label: "Installer Beonux"
 ---
 
 ## Les dépôts Beonux
@@ -154,7 +154,7 @@ Nous rangeons Beonux en petits dépôts clairs sous `github.com/beonux` pour lir
 | `beonux-plymouth` | Écran de démarrage `b` Dusk et Porcelaine |
 | `beonux-upgrade` | Outil Rust de mise à jour A/B et secours |
 | `beonux-recovery` | Outils de secours EFI pour le démarrage et les instantanés |
-| `beonux-decisions` | Règles de mise à jour et de retour arrière, avec preuves |
+| `beonux-decisions` | Règles pour mettre à jour et pour effacer un disque, avec preuves |
 | `beonux-shell` | Bureau Beonux Shell |
 | `beonux-makiniri` | Le gestionnaire de fenêtres défilantes |
 | `beonux-icons` | Logo `b` pur et thèmes d’icônes |

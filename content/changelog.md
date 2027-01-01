@@ -112,19 +112,19 @@ cur_trouble: ""
 cur_build: ""
 cur_changes: " aria-current=\"page\""
 title: "Release Notes | Beonux Wiki"
-description: "See what Beonux 0.0.1 will bring, and what it cannot do yet: windows in one row, a way back from each update, and help that stays on your computer."
+description: "See what Beonux 0.0.1 will bring: windows in one row, updates that wait for you, one file to try and install, and help that stays on your computer."
 keywords: "beonux 0.0.1, release notes, changelog"
 translation_key: "changelog"
 headline: "Release notes"
-lead: "See what the first release, Beonux 0.0.1, will bring, and what it cannot do yet. It is not out yet."
+lead: "See what the first release, Beonux 0.0.1, will bring. It is not out yet."
 crumb: "Release notes"
 group_label: "Help and source"
 toc_1: "What comes in 0.0.1"
 toc_1_id: "what-comes-in-0-0-1"
-toc_2: "What it cannot do yet"
-toc_2_id: "what-it-cannot-do-yet"
-toc_3: "What the numbers mean"
-toc_3_id: "what-the-numbers-mean"
+toc_2: "What the numbers mean"
+toc_2_id: "what-the-numbers-mean"
+toc_3: ""
+toc_3_id: ""
 prev_href: "/building/"
 prev_label: "Build from source"
 next_href: ""
@@ -134,12 +134,12 @@ edit_href: "https://github.com/beonux/beonux-wiki/blob/main/content/changelog.md
 schema: "page"
 changefreq: "weekly"
 layout: "doc"
-related_1_href: "/installation/"
-related_1_label: "Install Beonux"
-related_2_href: "/troubleshooting/"
-related_2_label: "Fix common issues"
-related_3_href: "/manuals/upgrade/"
-related_3_label: "Updates"
+related_1_href: "/manuals/"
+related_1_label: "Manuals"
+related_2_href: "/manuals/upgrade/"
+related_2_label: "Updates"
+related_3_href: "/installation/"
+related_3_label: "Install Beonux"
 ---
 
 ## What comes in 0.0.1
@@ -147,21 +147,11 @@ related_3_label: "Updates"
 Beonux 0.0.1 is not out yet. This is what it will bring:
 
 - **Windows in one row.** Open another one, and those you have keep their size.
-- **A way back.** An update sits beside the version you know. If you don’t like it, go back.
+- **Updates that wait.** An update goes beside the version you use. Beonux installs it only when you ask.
 - **One file to try and to install.** Start it from a USB stick and look around. Then install the same system.
 - **Apps to begin with.** Look at pictures and PDF files, watch films and play your music. Find more in Bazaar, the app store.
 - **Help that stays with you.** Beonux AI answers on your own computer. It is off until you turn it on.
 - **Your files, locked.** The installer encrypts the disk, and you need no account.
-
-## What it cannot do yet
-
-- **Be your only computer.** This is our first release, so please keep a second one.
-- **Use an NVIDIA card.** NVIDIA cards are not supported yet.
-- **Start on a Mac with an M chip.** Support for Macs with an M1 or M2 chip is coming.
-- **Share your screen in a call.** Keep your other computer for that.
-- **Run Steam.** For a gaming PC, choose another system.
-
-Not sure about your computer? [See which ones work](/hardware/).
 
 ## What the numbers mean
 

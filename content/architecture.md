@@ -112,10 +112,10 @@ cur_trouble: ""
 cur_build: ""
 cur_changes: ""
 title: "Updates | Beonux Wiki"
-description: "See how Beonux splits your disk, keeps the system read-only, tries an update beside the old version and goes back when it fails."
-keywords: "erofs, dm-verity, a/b updates, beonux-upgrade, rollback, btrfs"
+description: "See how Beonux splits your disk, keeps the system read-only, and puts an update beside the version that you use."
+keywords: "erofs, dm-verity, a/b updates, beonux-upgrade, btrfs"
 translation_key: "architecture"
-headline: "Update. Change your mind. Go back."
+headline: "An update goes beside, not over."
 lead: "Beonux keeps two copies of the system. An update goes into the spare one, so the version you know is still there."
 crumb: "Updates"
 group_label: "How it works"
@@ -123,8 +123,8 @@ toc_1: "How the disk splits data"
 toc_1_id: "how-the-disk-splits-data"
 toc_2: "Run an atomic update"
 toc_2_id: "run-an-atomic-update"
-toc_3: "Roll back a bad boot"
-toc_3_id: "roll-back-a-bad-boot"
+toc_3: "If a new version does not start"
+toc_3_id: "if-a-new-version-does-not-start"
 prev_href: "/manuals/"
 prev_label: "Manuals"
 next_href: "/ai-search/"
@@ -138,8 +138,8 @@ related_1_href: "/manuals/upgrade/"
 related_1_label: "Updates"
 related_2_href: "/building/"
 related_2_label: "Build from source"
-related_3_href: "/troubleshooting/"
-related_3_label: "Fix common issues"
+related_3_href: "/manuals/recovery/"
+related_3_label: "Recovery"
 ---
 
 ## How the disk splits data
@@ -152,7 +152,7 @@ Beonux keeps system files apart from your own. Your `/usr` folder stays read-onl
 | Slot A & B | `EROFS` + `dm-verity` | `/usr` | Read-only OS images |
 | Your part | `Btrfs` | `/` | Your files in `/home`, settings in `/etc`, logs and containers in `/var` |
 
-An update changes `/usr` and the files that start it, and so does going back. Your part of the disk stays as it is.
+An update changes `/usr` and the files that start it. Your part of the disk stays as it is.
 
 ## Run an atomic update
 
@@ -170,16 +170,8 @@ sudo beonux-upgrade apply
 
 Nothing changes in the version you are using until you restart.
 
-## Roll back a bad boot
+## If a new version does not start
 
-After a restart, Beonux checks that the new version works before it keeps it. If the screen hangs, turn the PC off and on yourself.
+If a new version does not start, the computer starts the one before. We have tested this in virtual computers.
 
-A version from `beonux-upgrade apply` gets three starts. If all three fail, Beonux starts the old one.
-
-A version from `beonux-update --try-once` gets one start only. The next restart brings the old version back. To keep the new one, run `beonux-update --keep`.
-
-You can also roll back by hand any time:
-
-```bash
-sudo beonux-upgrade rollback
-```
+If the screen hangs, turn the PC off and on yourself. What each command does stands in the manual of [Updates](/manuals/upgrade/).

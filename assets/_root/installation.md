@@ -21,7 +21,7 @@ We advise 8 GB of memory, and we test with 4 GB in a virtual machine. NVIDIA car
 
 ## Check the file you downloaded
 
-Once the release is out, open the [Beonux releases](https://github.com/beonux/beonux-core/releases). Take four files: the image `beonux-v3_0.0.1.raw.xz`, `SHA256SUMS`, `SHA256SUMS.asc` and our public key, `beonux-release.pub`. Put them in one folder. On Linux, open a terminal there and type:
+Once the release is out, open the [Beonux releases](https://github.com/beonux/beonux-core/releases). Take four files: the image `beonux-v0.0.1.raw.xz`, `SHA256SUMS`, `SHA256SUMS.asc` and our public key, `beonux-release.pub`. Put them in one folder. On Linux, open a terminal there and type:
 
 ```bash
 gpg --import beonux-release.pub
@@ -48,7 +48,7 @@ On Windows or a Mac, follow the [USB guide on beonux.com](https://beonux.com/liv
 
 ```bash
 lsblk -d -o NAME,SIZE,MODEL,TRAN
-image=beonux-v3_0.0.1.raw.xz
+image=beonux-v0.0.1.raw.xz
 xz -dc "$image" | sudo dd of=/dev/sdX bs=4M iflag=fullblock conv=fsync status=progress
 ```
 

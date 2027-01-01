@@ -112,19 +112,19 @@ cur_trouble: ""
 cur_build: ""
 cur_changes: " aria-current=\"page\""
 title: "Notes de version | Beonux Wiki"
-description: "Ce qu’apportera la première version, Beonux 0.0.1, et ce qu’elle ne sait pas encore faire. Une rangée de fenêtres, et un retour après chaque mise à jour."
+description: "Ce qu’apportera la première version, Beonux 0.0.1 : une rangée de fenêtres, des mises à jour qui vous attendent et un seul fichier à installer."
 keywords: "beonux 0.0.1, notes de version, changelog"
 translation_key: "changelog"
 headline: "Notes de version"
-lead: "Découvrez ce que Beonux 0.0.1 apportera, et ce qu’il ne sait pas encore faire. Il n’est pas encore sorti."
+lead: "Découvrez ce que Beonux 0.0.1 apportera. Il n’est pas encore sorti."
 crumb: "Notes de version"
 group_label: "Aide et code source"
 toc_1: "Ce qu’apporte la 0.0.1"
 toc_1_id: "ce-qu-apporte-la-0-0-1"
-toc_2: "Ce qu’elle ne sait pas encore faire"
-toc_2_id: "ce-qu-elle-ne-sait-pas-encore-faire"
-toc_3: "Le sens des numéros"
-toc_3_id: "le-sens-des-numeros"
+toc_2: "Le sens des numéros"
+toc_2_id: "le-sens-des-numeros"
+toc_3: ""
+toc_3_id: ""
 prev_href: "/fr/building/"
 prev_label: "Compiler les sources"
 next_href: ""
@@ -136,10 +136,10 @@ changefreq: "weekly"
 layout: "doc"
 related_1_href: "/fr/installation/"
 related_1_label: "Installer Beonux"
-related_2_href: "/fr/hardware/"
-related_2_label: "PC et Mac"
-related_3_href: "/fr/troubleshooting/"
-related_3_label: "Dépannage"
+related_2_href: "/fr/manuals/"
+related_2_label: "Modes d’emploi"
+related_3_href: "/fr/architecture/"
+related_3_label: "Mises à jour"
 ---
 
 ## Ce qu’apporte la 0.0.1
@@ -147,21 +147,11 @@ related_3_label: "Dépannage"
 Beonux 0.0.1 n’est pas encore sorti. Voici ce qu’il apportera :
 
 - **Vos fenêtres sur une rangée.** Ouvrez-en une autre : celles que vous avez gardent leur taille.
-- **Un retour possible.** Une mise à jour s’installe à côté de la version que vous connaissez. Elle ne vous plaît pas ? Revenez en arrière.
+- **Des mises à jour qui attendent.** Une mise à jour s’installe à côté de la version que vous utilisez, et seulement si vous le demandez.
 - **Un seul fichier pour essayer et installer.** Démarrez-le depuis une clé USB et regardez. Installez ensuite le même système.
 - **Des apps pour commencer.** Ouvrez images et PDF, regardez vos films, écoutez votre musique. Trouvez-en d’autres dans Bazaar, la boutique.
 - **Une aide qui reste chez vous.** Beonux AI répond sur votre propre ordinateur. Il reste éteint tant que vous ne l’activez pas.
 - **Vos fichiers, protégés.** L’installation chiffre le disque, et aucun compte n’est nécessaire.
-
-## Ce qu’elle ne sait pas encore faire
-
-- **Être votre seul ordinateur.** C’est notre première version : gardez un second ordinateur.
-- **Utiliser une carte NVIDIA.** Les cartes NVIDIA ne sont pas encore prises en charge.
-- **Démarrer sur un Mac avec une puce M.** La prise en charge des Mac avec une puce M1 ou M2 arrive.
-- **Partager votre écran pendant un appel.** Gardez votre autre ordinateur pour cela.
-- **Lancer Steam.** Pour un PC de jeu, choisissez un autre système.
-
-Un doute sur votre ordinateur ? [Voyez lesquels conviennent](/fr/hardware/).
 
 ## Le sens des numéros
 

@@ -25,7 +25,7 @@ We advise 8 GB of memory, and we test with 4 GB in a virtual machine. NVIDIA car
 
 ## Check the file you downloaded
 
-Once the release is out, open the [Beonux releases](https://github.com/beonux/beonux-core/releases). Take four files: the image `beonux-v3_0.0.1.raw.xz`, `SHA256SUMS`, `SHA256SUMS.asc` and our public key, `beonux-release.pub`. Put them in one folder. On Linux, open a terminal there and type:
+Once the release is out, open the [Beonux releases](https://github.com/beonux/beonux-core/releases). Take four files: the image `beonux-v0.0.1.raw.xz`, `SHA256SUMS`, `SHA256SUMS.asc` and our public key, `beonux-release.pub`. Put them in one folder. On Linux, open a terminal there and type:
 
 ```bash
 gpg --import beonux-release.pub
@@ -52,7 +52,7 @@ On Windows or a Mac, follow the [USB guide on beonux.com](https://beonux.com/liv
 
 ```bash
 lsblk -d -o NAME,SIZE,MODEL,TRAN
-image=beonux-v3_0.0.1.raw.xz
+image=beonux-v0.0.1.raw.xz
 xz -dc "$image" | sudo dd of=/dev/sdX bs=4M iflag=fullblock conv=fsync status=progress
 ```
 
@@ -150,7 +150,7 @@ At startup you see the **b** mark and a thin bar. Press **Esc** to read the star
 
 When you sign in the first time, Beonux creates `~/Applications` and copies the basic settings. It never touches files you edit later.
 
-This first sign-in needs no network. When there is one, Beonux goes online for the time and updates. The weather is off until you turn it on.
+This first sign-in needs no network. When there is one, Beonux goes online for the time and updates.
 
 ## Key desktop shortcuts
 
@@ -266,7 +266,7 @@ sudo pacman -Syu base-devel git
 distrobox-export --app code
 ```
 
-OS updates and rollbacks never touch your Distrobox setups or home files.
+OS updates never touch your Distrobox setups or home files.
 
 ## Apps that need X11
 
@@ -359,7 +359,7 @@ iwctl station wlan0 connect "YourNetwork"
 - [Build apps for Beonux](/manuals/common/). Start with the same controls, colours, and security that power our own.
 - [Decide updates safely](/manuals/decisions/). Ask which version is newer, what to keep and when to go back.
 
-# Update. Change your mind. Go back.
+# An update goes beside, not over.
 
 > Beonux keeps two copies of the system. An update goes into the spare one, so the version you know is still there.
 
@@ -373,7 +373,7 @@ Beonux keeps system files apart from your own. Your `/usr` folder stays read-onl
 | Slot A & B | `EROFS` + `dm-verity` | `/usr` | Read-only OS images |
 | Your part | `Btrfs` | `/` | Your files in `/home`, settings in `/etc`, logs and containers in `/var` |
 
-An update changes `/usr` and the files that start it, and so does going back. Your part of the disk stays as it is.
+An update changes `/usr` and the files that start it. Your part of the disk stays as it is.
 
 ## Run an atomic update
 
@@ -391,19 +391,11 @@ sudo beonux-upgrade apply
 
 Nothing changes in the version you are using until you restart.
 
-## Roll back a bad boot
+## If a new version does not start
 
-After a restart, Beonux checks that the new version works before it keeps it. If the screen hangs, turn the PC off and on yourself.
+If a new version does not start, the computer starts the one before. We have tested this in virtual computers.
 
-A version from `beonux-upgrade apply` gets three starts. If all three fail, Beonux starts the old one.
-
-A version from `beonux-update --try-once` gets one start only. The next restart brings the old version back. To keep the new one, run `beonux-update --keep`.
-
-You can also roll back by hand any time:
-
-```bash
-sudo beonux-upgrade rollback
-```
+If the screen hangs, turn the PC off and on yourself. What each command does stands in the manual of [Updates](/manuals/upgrade/).
 
 # Ask and find, on your own PC
 
@@ -484,7 +476,7 @@ Beonux locks the `root` account at build and install time. Your user account run
 
 # Something wrong? Start here.
 
-> Read what went wrong, go back to the version that worked, fix a dark screen or reset the desktop.
+> Read what went wrong, fix a dark screen or reset the desktop.
 
 ## Read boot error logs
 
@@ -496,17 +488,9 @@ systemctl --failed
 systemctl --user --failed
 ```
 
-## Start the version that worked
-
-Hold **Space** as the computer starts. A list opens: choose the previous version of Beonux. Once you have signed in, make that version the one that starts:
-
-```bash
-beonux-update --keep
-```
-
 ## Fix a blank screen
 
-If the screen stays dark after an update, [start the version that worked](#start-the-version-that-worked). If it was dark from the first start, try another port or cable for the screen. NVIDIA cards are not supported yet.
+Does the screen stay dark? Try another port or cable for the screen. NVIDIA cards are not supported yet.
 
 Can you open a terminal with **Super + Enter**? Then look for the graphics chip, and read what the desktop wrote:
 
@@ -540,7 +524,7 @@ We split Beonux into clear, small repos under `github.com/beonux` so anyone can 
 | `beonux-plymouth` | Dusk and Porcelain centred `b` boot splash |
 | `beonux-upgrade` | Rust A/B update and recovery tool |
 | `beonux-recovery` | EFI recovery tools for boot slots and snapshots |
-| `beonux-decisions` | Rules for updates and rollback, with proofs |
+| `beonux-decisions` | Rules for updates and for erasing a disk, with proofs |
 | `beonux-shell` | Beonux Shell |
 | `beonux-makiniri` | The scrolling window manager |
 | `beonux-icons` | Plain `b` logo and Dusk/Porcelain icons |
@@ -569,28 +553,18 @@ Most Beonux repos have `make check`. It runs their checks and leaves your system
 
 # Release notes
 
-> See what the first release, Beonux 0.0.1, will bring, and what it cannot do yet. It is not out yet.
+> See what the first release, Beonux 0.0.1, will bring. It is not out yet.
 
 ## What comes in 0.0.1
 
 Beonux 0.0.1 is not out yet. This is what it will bring:
 
 - **Windows in one row.** Open another one, and those you have keep their size.
-- **A way back.** An update sits beside the version you know. If you don’t like it, go back.
+- **Updates that wait.** An update goes beside the version you use. Beonux installs it only when you ask.
 - **One file to try and to install.** Start it from a USB stick and look around. Then install the same system.
 - **Apps to begin with.** Look at pictures and PDF files, watch films and play your music. Find more in Bazaar, the app store.
 - **Help that stays with you.** Beonux AI answers on your own computer. It is off until you turn it on.
 - **Your files, locked.** The installer encrypts the disk, and you need no account.
-
-## What it cannot do yet
-
-- **Be your only computer.** This is our first release, so please keep a second one.
-- **Use an NVIDIA card.** NVIDIA cards are not supported yet.
-- **Start on a Mac with an M chip.** Support for Macs with an M1 or M2 chip is coming.
-- **Share your screen in a call.** Keep your other computer for that.
-- **Run Steam.** For a gaming PC, choose another system.
-
-Not sure about your computer? [See which ones work](/hardware/).
 
 ## What the numbers mean
 

@@ -8,7 +8,7 @@ At startup you see the **b** mark and a thin bar. Press **Esc** to read the star
 
 When you sign in the first time, Beonux creates `~/Applications` and copies the basic settings. It never touches files you edit later.
 
-This first sign-in needs no network. When there is one, Beonux goes online for the time and updates. The weather is off until you turn it on.
+This first sign-in needs no network. When there is one, Beonux goes online for the time and updates.
 
 ## Key desktop shortcuts
 

@@ -14,7 +14,7 @@ We split Beonux into clear, small repos under `github.com/beonux` so anyone can 
 | `beonux-plymouth` | Dusk and Porcelain centred `b` boot splash |
 | `beonux-upgrade` | Rust A/B update and recovery tool |
 | `beonux-recovery` | EFI recovery tools for boot slots and snapshots |
-| `beonux-decisions` | Rules for updates and rollback, with proofs |
+| `beonux-decisions` | Rules for updates and for erasing a disk, with proofs |
 | `beonux-shell` | Beonux Shell |
 | `beonux-makiniri` | The scrolling window manager |
 | `beonux-icons` | Plain `b` logo and Dusk/Porcelain icons |

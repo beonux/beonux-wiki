@@ -140,10 +140,10 @@ changefreq: "weekly"
 layout: "doc"
 related_1_href: "/fr/hardware/"
 related_1_label: "PC et Mac"
-related_2_href: "/fr/changelog/"
-related_2_label: "Notes de version"
-related_3_href: "/fr/quickstart/"
-related_3_label: "Premiers pas"
+related_2_href: "/fr/quickstart/"
+related_2_label: "Premiers pas"
+related_3_href: "/fr/ai-search/"
+related_3_label: "IA locale et recherche"
 ---
 
 ## Ce qu’il vous faut
@@ -165,7 +165,7 @@ Nous conseillons 8 Go de mémoire, et nous testons avec 4 Go dans une machine vi
 
 ## Vérifier le fichier téléchargé
 
-Dès la publication, ouvrez les [versions de Beonux](https://github.com/beonux/beonux-core/releases). Prenez quatre fichiers : l’image `beonux-v3_0.0.1.raw.xz`, `SHA256SUMS`, `SHA256SUMS.asc` et notre clé publique, `beonux-release.pub`. Mettez-les dans un même dossier. Sur Linux, ouvrez-y un terminal et tapez :
+Dès la publication, ouvrez les [versions de Beonux](https://github.com/beonux/beonux-core/releases). Prenez quatre fichiers : l’image `beonux-v0.0.1.raw.xz`, `SHA256SUMS`, `SHA256SUMS.asc` et notre clé publique, `beonux-release.pub`. Mettez-les dans un même dossier. Sur Linux, ouvrez-y un terminal et tapez :
 
 ```bash
 gpg --import beonux-release.pub
@@ -192,7 +192,7 @@ Sous Windows ou sur un Mac, suivez le [guide USB sur beonux.com](https://beonux.
 
 ```bash
 lsblk -d -o NAME,SIZE,MODEL,TRAN
-image=beonux-v3_0.0.1.raw.xz
+image=beonux-v0.0.1.raw.xz
 xz -dc "$image" | sudo dd of=/dev/sdX bs=4M iflag=fullblock conv=fsync status=progress
 ```
 

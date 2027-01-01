@@ -14,7 +14,7 @@ Nous rangeons Beonux en petits dépôts clairs sous `github.com/beonux` pour lir
 | `beonux-plymouth` | Écran de démarrage `b` Dusk et Porcelaine |
 | `beonux-upgrade` | Outil Rust de mise à jour A/B et secours |
 | `beonux-recovery` | Outils de secours EFI pour le démarrage et les instantanés |
-| `beonux-decisions` | Règles de mise à jour et de retour arrière, avec preuves |
+| `beonux-decisions` | Règles pour mettre à jour et pour effacer un disque, avec preuves |
 | `beonux-shell` | Bureau Beonux Shell |
 | `beonux-makiniri` | Le gestionnaire de fenêtres défilantes |
 | `beonux-icons` | Logo `b` pur et thèmes d’icônes |

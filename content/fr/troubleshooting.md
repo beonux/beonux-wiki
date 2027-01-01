@@ -112,21 +112,21 @@ cur_trouble: " aria-current=\"page\""
 cur_build: ""
 cur_changes: ""
 title: "Dépannage | Beonux Wiki"
-description: "Réparez un ordinateur Beonux qui ne démarre pas : lisez le journal, revenez à la bonne version, corrigez un écran noir ou le bureau."
-keywords: "depannage, journalctl, rollback, nomodeset"
+description: "Réparez un ordinateur Beonux qui ne démarre pas : lisez le journal, corrigez un écran noir ou rendez au bureau ses réglages d’origine."
+keywords: "depannage, journalctl, nomodeset"
 translation_key: "troubleshooting"
 headline: "Un souci ? Commencez ici."
-lead: "Lisez ce qui a échoué et revenez à la version qui marchait. Réglez un écran noir ou remettez le bureau à neuf."
+lead: "Lisez ce qui a échoué. Réglez un écran noir ou remettez le bureau à neuf."
 crumb: "Dépannage"
 group_label: "Aide et code source"
 toc_1: "Lire les erreurs du démarrage"
 toc_1_id: "lire-les-erreurs-du-demarrage"
-toc_2: "Démarrer la version qui marchait"
-toc_2_id: "demarrer-la-version-qui-marchait"
-toc_3: "Corriger un écran noir"
-toc_3_id: "corriger-un-ecran-noir"
-toc_4: "Remettre le bureau à neuf"
-toc_4_id: "remettre-le-bureau-a-neuf"
+toc_2: "Corriger un écran noir"
+toc_2_id: "corriger-un-ecran-noir"
+toc_3: "Remettre le bureau à neuf"
+toc_3_id: "remettre-le-bureau-a-neuf"
+toc_4: ""
+toc_4_id: ""
 prev_href: "/fr/security/"
 prev_label: "Sécurité et SSH"
 next_href: "/fr/building/"
@@ -138,8 +138,8 @@ changefreq: "weekly"
 layout: "doc"
 related_1_href: "/fr/quickstart/"
 related_1_label: "Premiers pas"
-related_2_href: "/fr/changelog/"
-related_2_label: "Notes de version"
+related_2_href: "/fr/hardware/"
+related_2_label: "PC et Mac"
 related_3_href: "/fr/installation/"
 related_3_label: "Installer Beonux"
 ---
@@ -154,17 +154,9 @@ systemctl --failed
 systemctl --user --failed
 ```
 
-## Démarrer la version qui marchait
-
-Maintenez **Espace** au démarrage. Une liste s’ouvre : choisissez la version précédente de Beonux. Une fois la session ouverte, faites de cette version celle qui démarre :
-
-```bash
-beonux-update --keep
-```
-
 ## Corriger un écran noir
 
-Si l’écran reste noir après une mise à jour, [démarrez la version qui marchait](#demarrer-la-version-qui-marchait). S’il l’était dès le premier démarrage, essayez une autre prise ou un autre câble pour l’écran. Les cartes NVIDIA ne sont pas encore prises en charge.
+L’écran reste noir ? Essayez une autre prise ou un autre câble pour l’écran. Les cartes NVIDIA ne sont pas encore prises en charge.
 
 Vous pouvez ouvrir un terminal avec **Super + Entrée** ? Cherchez alors la puce graphique, et lisez ce que le bureau a écrit :
 

@@ -1,4 +1,4 @@
-# Mettez à jour. Changez d’avis. Revenez.
+# La mise à jour se met à côté.
 
 > Beonux garde deux copies du système. La mise à jour va dans celle de rechange, et la version que vous connaissez reste là.
 
@@ -12,7 +12,7 @@ Beonux sépare les fichiers système des vôtres. Le dossier `/usr` reste en lec
 | Slot A & B | `EROFS` + `dm-verity` | `/usr` | Images OS en lecture seule |
 | Votre partie | `Btrfs` | `/` | Vos fichiers dans `/home`, les réglages dans `/etc`, les journaux et conteneurs dans `/var` |
 
-Une mise à jour change `/usr` et les fichiers qui le démarrent, un retour arrière aussi. Votre partie du disque reste telle quelle.
+Une mise à jour change `/usr` et les fichiers qui le démarrent. Votre partie du disque reste telle quelle.
 
 ## Lancer une mise à jour
 
@@ -30,16 +30,8 @@ sudo beonux-upgrade apply
 
 Votre session active ne bouge pas avant le prochain redémarrage.
 
-## Revenir en arrière
+## Si elle ne démarre pas
 
-Après un redémarrage, Beonux vérifie que la nouvelle version marche avant de la garder. Si l’écran reste figé, éteignez puis rallumez le PC.
+Si une nouvelle version ne démarre pas, l’ordinateur lance la précédente. Nous l’avons testé dans des machines virtuelles.
 
-Une version venue de `beonux-upgrade apply` a droit à trois démarrages. S’ils échouent tous, Beonux lance l’ancienne.
-
-Une version venue de `beonux-update --try-once` n’a droit qu’à un démarrage. Au redémarrage suivant, l’ancienne revient. Pour garder la nouvelle, lancez `beonux-update --keep`.
-
-Vous pouvez aussi revenir à la main :
-
-```bash
-sudo beonux-upgrade rollback
-```
+Si l’écran reste figé, éteignez puis rallumez le PC. Le manuel [Mises à jour](/fr/manuals/upgrade/) explique chaque commande.

@@ -134,10 +134,10 @@ changefreq: "weekly"
 layout: "doc"
 related_1_href: "/manuals/video/"
 related_1_label: "Video Player"
-related_2_href: "/manuals/music/"
-related_2_label: "Audio Player"
-related_3_href: "/manuals/settings/"
-related_3_label: "System Settings"
+related_2_href: "/changelog/"
+related_2_label: "Release notes"
+related_3_href: "/manuals/music/"
+related_3_label: "Audio Player"
 ---
 
 ## Apps

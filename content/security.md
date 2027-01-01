@@ -138,10 +138,10 @@ changefreq: "weekly"
 layout: "doc"
 related_1_href: "/manuals/settings/"
 related_1_label: "System Settings"
-related_2_href: "/quickstart/"
-related_2_label: "First steps"
-related_3_href: "/ai-search/"
-related_3_label: "Local AI and search"
+related_2_href: "/ai-search/"
+related_2_label: "Local AI and search"
+related_3_href: "/quickstart/"
+related_3_label: "First steps"
 ---
 
 ## Zero open network ports

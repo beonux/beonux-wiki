@@ -1,4 +1,4 @@
-# Update. Change your mind. Go back.
+# An update goes beside, not over.
 
 > Beonux keeps two copies of the system. An update goes into the spare one, so the version you know is still there.
 
@@ -12,7 +12,7 @@ Beonux keeps system files apart from your own. Your `/usr` folder stays read-onl
 | Slot A & B | `EROFS` + `dm-verity` | `/usr` | Read-only OS images |
 | Your part | `Btrfs` | `/` | Your files in `/home`, settings in `/etc`, logs and containers in `/var` |
 
-An update changes `/usr` and the files that start it, and so does going back. Your part of the disk stays as it is.
+An update changes `/usr` and the files that start it. Your part of the disk stays as it is.
 
 ## Run an atomic update
 
@@ -30,16 +30,8 @@ sudo beonux-upgrade apply
 
 Nothing changes in the version you are using until you restart.
 
-## Roll back a bad boot
+## If a new version does not start
 
-After a restart, Beonux checks that the new version works before it keeps it. If the screen hangs, turn the PC off and on yourself.
+If a new version does not start, the computer starts the one before. We have tested this in virtual computers.
 
-A version from `beonux-upgrade apply` gets three starts. If all three fail, Beonux starts the old one.
-
-A version from `beonux-update --try-once` gets one start only. The next restart brings the old version back. To keep the new one, run `beonux-update --keep`.
-
-You can also roll back by hand any time:
-
-```bash
-sudo beonux-upgrade rollback
-```
+If the screen hangs, turn the PC off and on yourself. What each command does stands in the manual of [Updates](/manuals/upgrade/).

@@ -112,21 +112,21 @@ cur_trouble: " aria-current=\"page\""
 cur_build: ""
 cur_changes: ""
 title: "Fix Common Issues | Beonux Wiki"
-description: "Fix a Beonux computer that will not start: read the boot log, return to the last good version, cure a blank screen or reset the desktop."
-keywords: "troubleshooting, journalctl, rollback, nomodeset, reset config"
+description: "Fix a Beonux computer that will not start: read the boot log, cure a blank screen, or put the desktop back to its first settings."
+keywords: "troubleshooting, journalctl, nomodeset, reset config"
 translation_key: "troubleshooting"
 headline: "Something wrong? Start here."
-lead: "Read what went wrong, go back to the version that worked, fix a dark screen or reset the desktop."
+lead: "Read what went wrong, fix a dark screen or reset the desktop."
 crumb: "Fix common issues"
 group_label: "Help and source"
 toc_1: "Read boot error logs"
 toc_1_id: "read-boot-error-logs"
-toc_2: "Start the version that worked"
-toc_2_id: "start-the-version-that-worked"
-toc_3: "Fix a blank screen"
-toc_3_id: "fix-a-blank-screen"
-toc_4: "Reset your desktop settings"
-toc_4_id: "reset-your-desktop-settings"
+toc_2: "Fix a blank screen"
+toc_2_id: "fix-a-blank-screen"
+toc_3: "Reset your desktop settings"
+toc_3_id: "reset-your-desktop-settings"
+toc_4: ""
+toc_4_id: ""
 prev_href: "/security/"
 prev_label: "Security and SSH"
 next_href: "/building/"
@@ -136,12 +136,12 @@ edit_href: "https://github.com/beonux/beonux-wiki/blob/main/content/troubleshoot
 schema: "page"
 changefreq: "weekly"
 layout: "doc"
-related_1_href: "/changelog/"
-related_1_label: "Release notes"
-related_2_href: "/quickstart/"
-related_2_label: "First steps"
-related_3_href: "/architecture/"
-related_3_label: "Updates"
+related_1_href: "/quickstart/"
+related_1_label: "First steps"
+related_2_href: "/hardware/"
+related_2_label: "PCs and Macs"
+related_3_href: "/manuals/plymouth/"
+related_3_label: "Beonux Plymouth"
 ---
 
 ## Read boot error logs
@@ -154,17 +154,9 @@ systemctl --failed
 systemctl --user --failed
 ```
 
-## Start the version that worked
-
-Hold **Space** as the computer starts. A list opens: choose the previous version of Beonux. Once you have signed in, make that version the one that starts:
-
-```bash
-beonux-update --keep
-```
-
 ## Fix a blank screen
 
-If the screen stays dark after an update, [start the version that worked](#start-the-version-that-worked). If it was dark from the first start, try another port or cable for the screen. NVIDIA cards are not supported yet.
+Does the screen stay dark? Try another port or cable for the screen. NVIDIA cards are not supported yet.
 
 Can you open a terminal with **Super + Enter**? Then look for the graphics chip, and read what the desktop wrote:
 

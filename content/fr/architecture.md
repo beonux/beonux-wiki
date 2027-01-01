@@ -112,10 +112,10 @@ cur_trouble: ""
 cur_build: ""
 cur_changes: ""
 title: "Mises à jour A/B | Beonux Wiki"
-description: "Voyez comment Beonux découpe le disque, garde le système en lecture seule, essaie une mise à jour et revient à l’ancienne version."
+description: "Voyez comment Beonux découpe le disque, garde le système en lecture seule et place une mise à jour à côté de la version que vous utilisez."
 keywords: "erofs, dm-verity, a/b, beonux-upgrade, btrfs"
 translation_key: "architecture"
-headline: "Mettez à jour. Changez d’avis. Revenez."
+headline: "La mise à jour se met à côté."
 lead: "Beonux garde deux copies du système. La mise à jour va dans celle de rechange, et la version que vous connaissez reste là."
 crumb: "Mises à jour"
 group_label: "Le fonctionnement"
@@ -123,8 +123,8 @@ toc_1: "Découpage du disque"
 toc_1_id: "decoupage-du-disque"
 toc_2: "Lancer une mise à jour"
 toc_2_id: "lancer-une-mise-a-jour"
-toc_3: "Revenir en arrière"
-toc_3_id: "revenir-en-arriere"
+toc_3: "Si elle ne démarre pas"
+toc_3_id: "si-elle-ne-demarre-pas"
 prev_href: "/fr/manuals/"
 prev_label: "Modes d’emploi"
 next_href: "/fr/ai-search/"
@@ -136,8 +136,8 @@ changefreq: "weekly"
 layout: "doc"
 related_1_href: "/fr/building/"
 related_1_label: "Compiler les sources"
-related_2_href: "/fr/manuals/upgrade/"
-related_2_label: "Mises à jour"
+related_2_href: "/fr/changelog/"
+related_2_label: "Notes de version"
 related_3_href: "/fr/installation/"
 related_3_label: "Installer Beonux"
 ---
@@ -152,7 +152,7 @@ Beonux sépare les fichiers système des vôtres. Le dossier `/usr` reste en lec
 | Slot A & B | `EROFS` + `dm-verity` | `/usr` | Images OS en lecture seule |
 | Votre partie | `Btrfs` | `/` | Vos fichiers dans `/home`, les réglages dans `/etc`, les journaux et conteneurs dans `/var` |
 
-Une mise à jour change `/usr` et les fichiers qui le démarrent, un retour arrière aussi. Votre partie du disque reste telle quelle.
+Une mise à jour change `/usr` et les fichiers qui le démarrent. Votre partie du disque reste telle quelle.
 
 ## Lancer une mise à jour
 
@@ -170,16 +170,8 @@ sudo beonux-upgrade apply
 
 Votre session active ne bouge pas avant le prochain redémarrage.
 
-## Revenir en arrière
+## Si elle ne démarre pas
 
-Après un redémarrage, Beonux vérifie que la nouvelle version marche avant de la garder. Si l’écran reste figé, éteignez puis rallumez le PC.
+Si une nouvelle version ne démarre pas, l’ordinateur lance la précédente. Nous l’avons testé dans des machines virtuelles.
 
-Une version venue de `beonux-upgrade apply` a droit à trois démarrages. S’ils échouent tous, Beonux lance l’ancienne.
-
-Une version venue de `beonux-update --try-once` n’a droit qu’à un démarrage. Au redémarrage suivant, l’ancienne revient. Pour garder la nouvelle, lancez `beonux-update --keep`.
-
-Vous pouvez aussi revenir à la main :
-
-```bash
-sudo beonux-upgrade rollback
-```
+Si l’écran reste figé, éteignez puis rallumez le PC. Le manuel [Mises à jour](/fr/manuals/upgrade/) explique chaque commande.

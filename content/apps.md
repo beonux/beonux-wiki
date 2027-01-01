@@ -169,7 +169,7 @@ sudo pacman -Syu base-devel git
 distrobox-export --app code
 ```
 
-OS updates and rollbacks never touch your Distrobox setups or home files.
+OS updates never touch your Distrobox setups or home files.
 
 ## Apps that need X11
 

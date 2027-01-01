@@ -136,10 +136,10 @@ changefreq: "weekly"
 layout: "doc"
 related_1_href: "/fr/installation/"
 related_1_label: "Installer Beonux"
-related_2_href: "/fr/manuals/ai/"
-related_2_label: "Beonux AI"
-related_3_href: "/fr/changelog/"
-related_3_label: "Notes de version"
+related_2_href: "/fr/changelog/"
+related_2_label: "Notes de version"
+related_3_href: "/fr/manuals/ai/"
+related_3_label: "Beonux AI"
 ---
 
 ## Activer le modèle local
