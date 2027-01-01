@@ -1,6 +1,6 @@
 # Decide updates safely
 
-> Ask which version is newer, what to keep and when to go back.
+> Ask which version is newer, and what to keep.
 
 This library answers seven questions with yes, no or an order. Your program finds out the facts and passes them in. The library reads no file and changes nothing.
 

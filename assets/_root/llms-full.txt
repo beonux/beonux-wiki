@@ -337,12 +337,13 @@ iwctl station wlan0 connect "YourNetwork"
 - [Audio Player](/manuals/music/). Put your songs into Music, find any of them in a few letters, and play.
 - [Terminal](/manuals/terminal/). Type commands, see at once which one failed, and run it again.
 - [System Settings](/manuals/settings/). Find a setting by its name, and make Beonux look and work your way.
+- [Passkeys](/manuals/passkey/). Sign in to websites without a password for each one.
 - [Beonux AI](/manuals/ai/). Ask a question without the internet. It stays off until you set it up.
 - [Mac app](/manuals/mac/). Put Beonux beside macOS. In preparation.
 
 ## Updates and repair
 
-- [Updates](/manuals/upgrade/). Try a new version of Beonux, then keep it or go back.
+- [Updates](/manuals/upgrade/). Look for a new version of Beonux, and install it.
 - [Recovery](/manuals/recovery/). See what is wrong when Beonux does not start, and repair it.
 
 ## Parts
@@ -357,7 +358,7 @@ iwctl station wlan0 connect "YourNetwork"
 - [Beonux i18n](/manuals/i18n/). Check your French texts against the English before your readers do.
 - [Read and write the fonts site](/manuals/typography/). Find a page, change a text and check it before anyone sees it.
 - [Build apps for Beonux](/manuals/common/). Start with the same controls, colours, and security that power our own.
-- [Decide updates safely](/manuals/decisions/). Ask which version is newer, what to keep and when to go back.
+- [Decide updates safely](/manuals/decisions/). Ask which version is newer, and what to keep.
 
 # An update goes beside, not over.
 
@@ -1039,7 +1040,7 @@ The "b" on the menu button is the mark of Beonux. The licence does not cover it.
 
 # Decide updates safely
 
-> Ask which version is newer, what to keep and when to go back.
+> Ask which version is newer, and what to keep.
 
 This library answers seven questions with yes, no or an order. Your program finds out the facts and passes them in. The library reads no file and changes nothing.
 
@@ -1708,6 +1709,57 @@ Audio Player sends nothing to the internet.
 
 `~/.local/share/beonux-music` holds your playlists and the list of your songs in `index`, and an older copy in `index.old`. Keep these two when you move to another computer. The files `colours`, `look` and `equalizer` hold your choices. Your music stays in its own folder.
 
+# Passkeys
+
+> Sign in to websites without a password for each one.
+
+A passkey signs you in to a website without a password for that website. Beonux keeps it inside the security chip of your computer.
+
+## Before the first one
+
+**Your passkeys stay on this computer.** When it breaks, or its security chip is cleared, they are gone. Nobody can bring them back.
+
+So give every website a second way in:
+
+- a passkey on your phone
+- a security key
+- the codes that the website offers for that case
+
+In this version passkeys are for websites. You sign in to the computer itself with its password, as before.
+
+## Make a passkey
+
+1. Go to the settings of your account on the website and choose to make a passkey. Websites also call it a security key.
+2. When the browser asks where to keep it, choose the security key.
+3. A window of the computer asks **Make a passkey for this website?** and shows the name of the website. Read the name. When it is right, type the password of the computer.
+
+With a fingerprint reader that is set up, the window should take your finger as well. That was not tried yet.
+
+You have 60 seconds. After that the question goes away, and you can start again.
+
+## Sign in
+
+Choose to sign in with a passkey. The window asks **Sign in to this website?** Read the name, and type the password of the computer.
+
+The window comes every time, so nobody can sign in while you are away. **When it comes and you did not ask for it, cancel it.**
+
+The end of the name says whose website it is: `bank.com.login.example.org` belongs to `example.org`, not to a bank.
+
+## See and remove passkeys
+
+System Settings lists your passkeys, and removes one after it asked for your password. Remove it on the website as well, otherwise the website keeps asking for it.
+
+## When something does not work
+
+| What happens | What it means |
+| :--- | :--- |
+| The browser finds no security key | The computer has no TPM 2.0, or it is turned off in the settings that come before the system starts. Macs with a T2 chip have none that Linux can use. Use a phone or a security key |
+| The browser asks for a security key, and no window of the computer comes | This computer has no passkey for that website. Touch the security key that has it, or cancel and sign in another way |
+| The website does not know the passkey | It was removed there. Remove it here too, and make a new one |
+| System Settings speaks of an earlier account | The passkeys are from before your home folder was made. An administrator decides whether they are yours |
+
+Technicians find more in the journal: `journalctl -u beonux-passkey`. It names no website and no account.
+
 # Beonux Plymouth
 
 > Choose what your computer shows while it starts, in light or dark.
@@ -2057,6 +2109,7 @@ A page that your computer cannot use yet is not shown. `beonux-system-settings p
 - What concerns only you counts at once. There is no button to save.
 - What concerns the whole computer asks for the password of an administrator. One such question is open at a time. If you close it, nothing is changed.
 - Two screens side by side share one row of windows. Turn off **One row across both screens** in Displays, and each has its own row.
+- A second display extends the main one, which has the dock. **Use as** in Displays makes another one the main display.
 - A new place or size of a display asks whether to keep it. Without an answer it goes back after 15 seconds.
 
 ## Tools for agents
@@ -2361,7 +2414,7 @@ We make the fonts in [beonux-fonts](https://github.com/beonux/beonux-fonts), nev
 
 # Updates
 
-> Try a new version of Beonux, then keep it or go back.
+> Look for a new version of Beonux, and install it.
 
 An update puts a new version of Beonux beside the one you use. You try it, and then you keep it or go back. Your files stay as they are.
 

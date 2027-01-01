@@ -1,6 +1,6 @@
 # Décidez des mises à jour sans risque
 
-> Demandez quelle version est plus récente, laquelle garder et quand revenir en arrière.
+> Demandez quelle version est plus récente, et laquelle garder.
 
 This library answers seven questions with yes, no or an order. Your program finds out the facts and passes them in. The library reads no file and changes nothing.
 

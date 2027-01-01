@@ -132,10 +132,10 @@ edit_href: "https://github.com/beonux/beonux-wiki/blob/main/content/manuals.md"
 schema: "page"
 changefreq: "weekly"
 layout: "doc"
-related_1_href: "/manuals/video/"
-related_1_label: "Video Player"
-related_2_href: "/changelog/"
-related_2_label: "Release notes"
+related_1_href: "/changelog/"
+related_1_label: "Release notes"
+related_2_href: "/manuals/video/"
+related_2_label: "Video Player"
 related_3_href: "/manuals/music/"
 related_3_label: "Audio Player"
 ---
@@ -151,12 +151,13 @@ related_3_label: "Audio Player"
 - [Audio Player](/manuals/music/). Put your songs into Music, find any of them in a few letters, and play.
 - [Terminal](/manuals/terminal/). Type commands, see at once which one failed, and run it again.
 - [System Settings](/manuals/settings/). Find a setting by its name, and make Beonux look and work your way.
+- [Passkeys](/manuals/passkey/). Sign in to websites without a password for each one.
 - [Beonux AI](/manuals/ai/). Ask a question without the internet. It stays off until you set it up.
 - [Mac app](/manuals/mac/). Put Beonux beside macOS. In preparation.
 
 ## Updates and repair
 
-- [Updates](/manuals/upgrade/). Try a new version of Beonux, then keep it or go back.
+- [Updates](/manuals/upgrade/). Look for a new version of Beonux, and install it.
 - [Recovery](/manuals/recovery/). See what is wrong when Beonux does not start, and repair it.
 
 ## Parts
@@ -171,4 +172,4 @@ related_3_label: "Audio Player"
 - [Beonux i18n](/manuals/i18n/). Check your French texts against the English before your readers do.
 - [Read and write the fonts site](/manuals/typography/). Find a page, change a text and check it before anyone sees it.
 - [Build apps for Beonux](/manuals/common/). Start with the same controls, colours, and security that power our own.
-- [Decide updates safely](/manuals/decisions/). Ask which version is newer, what to keep and when to go back.
+- [Decide updates safely](/manuals/decisions/). Ask which version is newer, and what to keep.

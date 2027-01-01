@@ -1,6 +1,6 @@
 # Beonux Wiki · Readability & Layout Baseline
 
-Measured **76** built pages (38 EN, 38 FR). Failing pages: **0**.
+Measured **78** built pages (39 EN, 39 FR). Failing pages: **0**.
 
 | Route | Lang | Ease (≥60) | Max Sent (<20) | Max Para (≤4) | Open (≤50w) | Passive (≤15%) | Phone H1/Lead Fold | Status | Responsible |
 | :--- | :---: | ---: | ---: | ---: | ---: | ---: | :---: | :---: | :--- |
@@ -26,7 +26,7 @@ Measured **76** built pages (38 EN, 38 FR). Failing pages: **0**.
 | `/fr/manuals/calendar/` | FR | 77.3 | 13w | 1 | 13w | 0.0% | y=155..321 | **PASS** | none |
 | `/fr/manuals/clock/` | FR | 88.5 | 10w | 1 | 10w | 0.0% | y=155..288 | **PASS** | none |
 | `/fr/manuals/common/` | FR | 88.9 | 13w | 1 | 13w | 0.0% | y=155..359 | **PASS** | none |
-| `/fr/manuals/decisions/` | FR | 81.1 | 13w | 1 | 13w | 0.0% | y=155..359 | **PASS** | none |
+| `/fr/manuals/decisions/` | FR | 86.5 | 9w | 1 | 9w | 0.0% | y=155..326 | **PASS** | none |
 | `/fr/manuals/fonts/` | FR | 85.0 | 13w | 1 | 13w | 0.0% | y=155..321 | **PASS** | none |
 | `/fr/manuals/i18n/` | FR | 88.5 | 10w | 1 | 10w | 0.0% | y=155..288 | **PASS** | none |
 | `/fr/manuals/icons/` | FR | 86.5 | 14w | 1 | 14w | 0.0% | y=155..359 | **PASS** | none |
@@ -35,6 +35,7 @@ Measured **76** built pages (38 EN, 38 FR). Failing pages: **0**.
 | `/fr/manuals/mac/` | FR | 81.3 | 6w | 2 | 8w | 0.0% | y=155..288 | **PASS** | none |
 | `/fr/manuals/makiniri/` | FR | 101.3 | 9w | 1 | 9w | 0.0% | y=155..326 | **PASS** | none |
 | `/fr/manuals/music/` | FR | 72.8 | 11w | 1 | 11w | 0.0% | y=155..321 | **PASS** | none |
+| `/fr/manuals/passkey/` | FR | 98.8 | 11w | 1 | 11w | 0.0% | y=155..288 | **PASS** | none |
 | `/fr/manuals/plymouth/` | FR | 85.0 | 13w | 1 | 13w | 0.0% | y=155..321 | **PASS** | none |
 | `/fr/manuals/preview/` | FR | 91.4 | 9w | 1 | 9w | 0.0% | y=155..288 | **PASS** | none |
 | `/fr/manuals/qr/` | FR | 98.2 | 15w | 1 | 15w | 0.0% | y=155..321 | **PASS** | none |
@@ -43,7 +44,7 @@ Measured **76** built pages (38 EN, 38 FR). Failing pages: **0**.
 | `/fr/manuals/shell/` | FR | 72.8 | 11w | 1 | 11w | 0.0% | y=155..359 | **PASS** | none |
 | `/fr/manuals/terminal/` | FR | 92.8 | 13w | 1 | 13w | 0.0% | y=155..321 | **PASS** | none |
 | `/fr/manuals/typography/` | FR | 95.6 | 12w | 1 | 12w | 0.0% | y=155..326 | **PASS** | none |
-| `/fr/manuals/upgrade/` | FR | 79.3 | 12w | 1 | 12w | 0.0% | y=155..321 | **PASS** | none |
+| `/fr/manuals/upgrade/` | FR | 79.0 | 8w | 1 | 8w | 0.0% | y=155..288 | **PASS** | none |
 | `/fr/manuals/video/` | FR | 90.1 | 11w | 1 | 11w | 0.0% | y=155..288 | **PASS** | none |
 | `/fr/manuals/wallpapers/` | FR | 98.8 | 11w | 1 | 11w | 0.0% | y=155..288 | **PASS** | none |
 | `/fr/quickstart/` | FR | 93.4 | 19w | 4 | 19w | 0.0% | y=155..353 | **PASS** | none |
@@ -57,7 +58,7 @@ Measured **76** built pages (38 EN, 38 FR). Failing pages: **0**.
 | `/manuals/calendar/` | EN | 94.2 | 19w | 4 | 13w | 6.5% | y=155..288 | **PASS** | none |
 | `/manuals/clock/` | EN | 94.8 | 17w | 4 | 11w | 3.9% | y=155..288 | **PASS** | none |
 | `/manuals/common/` | EN | 90.9 | 18w | 4 | 12w | 2.7% | y=155..321 | **PASS** | none |
-| `/manuals/decisions/` | EN | 89.7 | 18w | 4 | 13w | 10.8% | y=155..288 | **PASS** | none |
+| `/manuals/decisions/` | EN | 89.6 | 18w | 4 | 9w | 10.8% | y=155..288 | **PASS** | none |
 | `/manuals/fonts/` | EN | 88.2 | 19w | 4 | 13w | 0.0% | y=155..288 | **PASS** | none |
 | `/manuals/i18n/` | EN | 91.9 | 18w | 2 | 11w | 0.0% | y=155..288 | **PASS** | none |
 | `/manuals/icons/` | EN | 88.3 | 15w | 4 | 15w | 3.8% | y=155..321 | **PASS** | none |
@@ -66,6 +67,7 @@ Measured **76** built pages (38 EN, 38 FR). Failing pages: **0**.
 | `/manuals/mac/` | EN | 89.3 | 19w | 3 | 6w | 4.0% | y=155..288 | **PASS** | none |
 | `/manuals/makiniri/` | EN | 88.5 | 18w | 4 | 7w | 3.0% | y=155..288 | **PASS** | none |
 | `/manuals/music/` | EN | 84.7 | 17w | 4 | 15w | 0.0% | y=155..288 | **PASS** | none |
+| `/manuals/passkey/` | EN | 83.6 | 16w | 3 | 10w | 8.7% | y=155..288 | **PASS** | none |
 | `/manuals/plymouth/` | EN | 84.1 | 15w | 3 | 12w | 0.0% | y=155..288 | **PASS** | none |
 | `/manuals/preview/` | EN | 90.7 | 18w | 4 | 10w | 0.0% | y=155..288 | **PASS** | none |
 | `/manuals/qr/` | EN | 94.9 | 18w | 3 | 13w | 5.9% | y=155..288 | **PASS** | none |
@@ -74,7 +76,7 @@ Measured **76** built pages (38 EN, 38 FR). Failing pages: **0**.
 | `/manuals/shell/` | EN | 91.5 | 19w | 4 | 8w | 2.9% | y=155..326 | **PASS** | none |
 | `/manuals/terminal/` | EN | 92.7 | 19w | 4 | 12w | 1.8% | y=155..288 | **PASS** | none |
 | `/manuals/typography/` | EN | 94.6 | 17w | 3 | 13w | 12.5% | y=155..326 | **PASS** | none |
-| `/manuals/upgrade/` | EN | 88.3 | 18w | 3 | 12w | 0.0% | y=155..288 | **PASS** | none |
+| `/manuals/upgrade/` | EN | 87.6 | 18w | 3 | 10w | 0.0% | y=155..288 | **PASS** | none |
 | `/manuals/video/` | EN | 88.1 | 18w | 4 | 11w | 4.5% | y=155..288 | **PASS** | none |
 | `/manuals/wallpapers/` | EN | 85.4 | 16w | 3 | 10w | 4.3% | y=155..288 | **PASS** | none |
 | `/quickstart/` | EN | 90.7 | 17w | 4 | 16w | 0.0% | y=155..321 | **PASS** | none |

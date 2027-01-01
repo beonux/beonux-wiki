@@ -138,10 +138,10 @@ changefreq: "weekly"
 layout: "doc"
 related_1_href: "/fr/installation/"
 related_1_label: "Installer Beonux"
-related_2_href: "/fr/quickstart/"
-related_2_label: "Premiers pas"
-related_3_href: "/fr/troubleshooting/"
-related_3_label: "Dépannage"
+related_2_href: "/fr/troubleshooting/"
+related_2_label: "Dépannage"
+related_3_href: "/fr/quickstart/"
+related_3_label: "Premiers pas"
 ---
 
 ## PC avec Intel ou AMD

@@ -142,8 +142,8 @@ related_1_href: "/fr/hardware/"
 related_1_label: "PC et Mac"
 related_2_href: "/fr/quickstart/"
 related_2_label: "Premiers pas"
-related_3_href: "/fr/ai-search/"
-related_3_label: "IA locale et recherche"
+related_3_href: "/fr/changelog/"
+related_3_label: "Notes de version"
 ---
 
 ## Ce qu’il vous faut

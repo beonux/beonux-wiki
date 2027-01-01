@@ -55,9 +55,9 @@ en = ["Terminal", "Type commands, see at once which one failed, and run it again
 fr = ["Terminal", "Tapez vos commandes, voyez tout de suite celle qui a échoué et relancez-la."]
 
 [manuals.settings]
-commit = "ad1f67fb78cff7f381ba312fd547661a7c3893a1"
-file = "d22da9635cea037e7bb948f8f938297bed535075"
-copy = "9f8a0946c2f8caca79cf0026f97e9ecf0dd97957"
+commit = "3eb68c0eac457543d1b327051a7e60ed07812245"
+file = "e1a9c6d96ca438b417bad5eaea164f6682456d63"
+copy = "96f2f4f78f5251e58d4eeb292fadfe6dce414a2d"
 en = ["System Settings", "Find a setting by its name, and make Beonux look and work your way."]
 fr = ["Paramètres système", "Trouvez un réglage par son nom et adaptez Beonux à votre façon de faire."]
 
@@ -73,11 +73,17 @@ file = "2bce40a1c251bd38af005893ada34a6c60099675"
 en = ["Mac app", "Put Beonux beside macOS. In preparation."]
 fr = ["App Mac", "Placez Beonux à côté de macOS. En préparation."]
 
+[manuals.passkey]
+commit = "83d7bf5a696bad66c4ee92afbfb68252286864a9"
+file = "7b2af25ac91be9368e86a19889420cc919919c3e"
+en = ["Passkeys", "Sign in to websites without a password for each one."]
+fr = ["Clés d’accès", "Connectez-vous aux sites web sans un mot de passe pour chacun."]
+
 [manuals.upgrade]
 commit = "7efa4ad11070281cd9add567c008d53ec6217a5a"
 file = "21102d5ab043b8bd315f5a273052eb6f4bc1319c"
-en = ["Updates", "Try a new version of Beonux, then keep it or go back."]
-fr = ["Mises à jour", "Essayez une nouvelle version de Beonux, puis gardez-la ou revenez en arrière."]
+en = ["Updates", "Look for a new version of Beonux, and install it."]
+fr = ["Mises à jour", "Cherchez une nouvelle version de Beonux, et installez-la."]
 
 [manuals.recovery]
 commit = "adb746f755ffed1651f98483693287f38d1f0a7e"
@@ -148,5 +154,5 @@ fr = ["Créez des apps pour Beonux", "Appuyez-vous sur les commandes, les couleu
 [manuals.decisions]
 commit = "1585f06a36b1b5cfa31047670af48fc29c8a022b"
 file = "27ef998e550232600e787511956341f72d071148"
-en = ["Decide updates safely", "Ask which version is newer, what to keep and when to go back."]
-fr = ["Décidez des mises à jour sans risque", "Demandez quelle version est plus récente, laquelle garder et quand revenir en arrière."]
+en = ["Decide updates safely", "Ask which version is newer, and what to keep."]
+fr = ["Décidez des mises à jour sans risque", "Demandez quelle version est plus récente, et laquelle garder."]

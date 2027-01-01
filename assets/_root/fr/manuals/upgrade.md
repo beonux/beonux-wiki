@@ -1,6 +1,6 @@
 # Mises à jour
 
-> Essayez une nouvelle version de Beonux, puis gardez-la ou revenez en arrière.
+> Cherchez une nouvelle version de Beonux, et installez-la.
 
 An update puts a new version of Beonux beside the one you use. You try it, and then you keep it or go back. Your files stay as they are.
 

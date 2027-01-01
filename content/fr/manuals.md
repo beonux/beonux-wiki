@@ -153,12 +153,13 @@ Le texte de ces pages est en anglais.
 - [Lecteur audio](/fr/manuals/music/). Déposez vos morceaux dans Musique, retrouvez-les en quelques lettres et écoutez.
 - [Terminal](/fr/manuals/terminal/). Tapez vos commandes, voyez tout de suite celle qui a échoué et relancez-la.
 - [Paramètres système](/fr/manuals/settings/). Trouvez un réglage par son nom et adaptez Beonux à votre façon de faire.
+- [Clés d’accès](/fr/manuals/passkey/). Connectez-vous aux sites web sans un mot de passe pour chacun.
 - [Beonux AI](/fr/manuals/ai/). Posez une question sans internet. Il reste éteint tant que vous ne l’installez pas.
 - [App Mac](/fr/manuals/mac/). Placez Beonux à côté de macOS. En préparation.
 
 ## Mises à jour et réparation
 
-- [Mises à jour](/fr/manuals/upgrade/). Essayez une nouvelle version de Beonux, puis gardez-la ou revenez en arrière.
+- [Mises à jour](/fr/manuals/upgrade/). Cherchez une nouvelle version de Beonux, et installez-la.
 - [Récupération](/fr/manuals/recovery/). Voyez ce qui bloque quand Beonux ne démarre pas, et réparez-le.
 
 ## Composants
@@ -173,4 +174,4 @@ Le texte de ces pages est en anglais.
 - [Beonux i18n](/fr/manuals/i18n/). Vérifiez vos textes français face à l’anglais, avant vos lecteurs.
 - [Lire et modifier le site des polices](/fr/manuals/typography/). Trouvez une page, changez un texte et vérifiez-le avant tout le monde.
 - [Créez des apps pour Beonux](/fr/manuals/common/). Appuyez-vous sur les commandes, les couleurs et la sécurité de nos propres apps.
-- [Décidez des mises à jour sans risque](/fr/manuals/decisions/). Demandez quelle version est plus récente, laquelle garder et quand revenir en arrière.
+- [Décidez des mises à jour sans risque](/fr/manuals/decisions/). Demandez quelle version est plus récente, et laquelle garder.

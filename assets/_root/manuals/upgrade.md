@@ -1,6 +1,6 @@
 # Updates
 
-> Try a new version of Beonux, then keep it or go back.
+> Look for a new version of Beonux, and install it.
 
 An update puts a new version of Beonux beside the one you use. You try it, and then you keep it or go back. Your files stay as they are.
 
