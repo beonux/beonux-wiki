@@ -134,10 +134,10 @@ edit_href: "https://github.com/beonux/beonux-wiki/blob/main/content/architecture
 schema: "page"
 changefreq: "weekly"
 layout: "doc"
-related_1_href: "/manuals/upgrade/"
-related_1_label: "Updates"
-related_2_href: "/building/"
-related_2_label: "Build from source"
+related_1_href: "/building/"
+related_1_label: "Build from source"
+related_2_href: "/manuals/upgrade/"
+related_2_label: "Updates"
 related_3_href: "/manuals/recovery/"
 related_3_label: "Recovery"
 ---
@@ -163,8 +163,8 @@ In a terminal, `beonux-update --try-once` does the same.
 For specialists, there is `beonux-upgrade`. It checks each file and fills the spare copy while you work.
 
 ```bash
-beonux-upgrade status
-beonux-upgrade check
+sudo beonux-upgrade status
+sudo beonux-upgrade check
 sudo beonux-upgrade apply
 ```
 

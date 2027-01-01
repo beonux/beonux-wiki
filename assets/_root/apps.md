@@ -23,7 +23,12 @@ Need full Arch `pacman` or AUR tools? Create an Arch box inside your home folder
 ```bash
 distrobox create --name dev --image docker.io/library/archlinux:latest
 distrobox enter dev
-sudo pacman -Syu base-devel git
+```
+
+Your terminal is now in the box. Install your tools there. The last line puts the editor Code into your launcher:
+
+```bash
+sudo pacman -Syu base-devel git code
 distrobox-export --app code
 ```
 

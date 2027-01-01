@@ -23,8 +23,8 @@ Dans un terminal, `beonux-update --try-once` fait la même chose.
 Pour les spécialistes, il y a `beonux-upgrade`. Il contrôle chaque fichier et remplit la copie libre pendant que vous travaillez.
 
 ```bash
-beonux-upgrade status
-beonux-upgrade check
+sudo beonux-upgrade status
+sudo beonux-upgrade check
 sudo beonux-upgrade apply
 ```
 

@@ -26,15 +26,14 @@ Nous rangeons Beonux en petits dépôts clairs sous `github.com/beonux` pour lir
 
 ## Créer l’image disque OS
 
-Clonez `beonux-core`, chargez le shell et les icônes, lancez les tests puis `mkosi` :
+Prenez une machine Linux d’essai avec les outils que cite le [README](https://github.com/beonux/beonux-core#requirements). La dernière ligne démarre la nouvelle image dans un ordinateur virtuel et la teste :
 
 ```bash
 git clone https://github.com/beonux/beonux-core.git
 cd beonux-core
-./scripts/fetch-beonux-shell.sh
-./scripts/fetch-beonux-icons.sh
 make test
-sudo mkosi --profile x86-64-v3 build
+make build PROFILE=x86-64-v3
+make test-vm PROFILE=x86-64-v3
 ```
 
 ## Lancer les tests

@@ -140,8 +140,8 @@ related_1_href: "/fr/architecture/"
 related_1_label: "Mises à jour"
 related_2_href: "/fr/changelog/"
 related_2_label: "Notes de version"
-related_3_href: "/fr/ai-search/"
-related_3_label: "IA locale et recherche"
+related_3_href: "/fr/building/"
+related_3_label: "Compiler les sources"
 ---
 
 ## Apps bureau en AppImage
@@ -165,7 +165,12 @@ Besoin de `pacman` ou d’outils AUR ? Créez un conteneur Arch dans votre dossi
 ```bash
 distrobox create --name dev --image docker.io/library/archlinux:latest
 distrobox enter dev
-sudo pacman -Syu base-devel git
+```
+
+Votre terminal est maintenant dans le conteneur. Installez-y vos outils. La dernière ligne ajoute l’éditeur Code à votre lanceur :
+
+```bash
+sudo pacman -Syu base-devel git code
 distrobox-export --app code
 ```
 

@@ -154,7 +154,7 @@ At startup you see the **b** mark and a thin bar. Press **Esc** to read the star
 
 When you sign in the first time, Beonux creates `~/Applications` and copies the basic settings. It never touches files you edit later.
 
-This first sign-in needs no network. When there is one, Beonux goes online for the time and updates.
+This first sign-in needs no network. When there is one, Beonux goes online for the time, updates and the list of apps.
 
 ## Key desktop shortcuts
 
@@ -210,12 +210,14 @@ Prefer a dark screen at night? Press **Super + Alt + Space** to open the Control
 Press **Super + Enter** to open Terminal and run three fast checks:
 
 ```bash
-beonux-upgrade status
+sudo beonux-upgrade status
 ss -tulnp
 ssh -G example.invalid | grep '^kexalgorithms '
 ```
 
-A clean system shows your active boot slot, zero open ports, and `mlkem768x25519-sha256` at the front of SSH.
+The first line shows the version that runs, and the last one begins with `mlkem768x25519-sha256`.
+
+`ss -tulnp` shows what listens. Nothing listens to other computers. On a healthy system, every line names 127.0.0.53 or 127.0.0.54. That part looks up names for your own programs.
 
 # What Beonux tunes for you
 
@@ -266,7 +268,12 @@ Need full Arch `pacman` or AUR tools? Create an Arch box inside your home folder
 ```bash
 distrobox create --name dev --image docker.io/library/archlinux:latest
 distrobox enter dev
-sudo pacman -Syu base-devel git
+```
+
+Your terminal is now in the box. Install your tools there. The last line puts the editor Code into your launcher:
+
+```bash
+sudo pacman -Syu base-devel git code
 distrobox-export --app code
 ```
 
@@ -389,8 +396,8 @@ In a terminal, `beonux-update --try-once` does the same.
 For specialists, there is `beonux-upgrade`. It checks each file and fills the spare copy while you work.
 
 ```bash
-beonux-upgrade status
-beonux-upgrade check
+sudo beonux-upgrade status
+sudo beonux-upgrade check
 sudo beonux-upgrade apply
 ```
 
@@ -417,7 +424,7 @@ beonux-assist setup
 systemctl --user status beonux-ai.service
 ```
 
-You can also click **Set Up Beonux AI** in the launcher when you start from the USB stick. Even before you download a model, `beonux-assist` answers core OS questions from its built-in guide.
+You can also click **Set Up Beonux AI** in the launcher. Even before you download a model, `beonux-assist` answers core OS questions from its built-in guide.
 
 The model runs under your own account, not as a system service. It has no network port, so other computers cannot reach it. It answers through one private file, in a folder only your account can open.
 
@@ -446,7 +453,7 @@ Search reads no file until you allow it. Even then it leaves out hidden folders,
 
 > Nobody signs in to your computer from the network. Here is what Beonux closes, and how to check it yourself.
 
-## Zero open network ports
+## Nothing listens to other computers
 
 Beonux ships with `sshd` off and a strict `nftables` firewall in `/etc/nftables.conf`. The firewall drops all unknown inbound packets by default.
 
@@ -456,6 +463,8 @@ Verify your live socket list and firewall rules any time:
 ss -tulnp
 sudo nft list ruleset
 ```
+
+On a healthy system, every line names 127.0.0.53 or 127.0.0.54. That part looks up names for your own programs.
 
 ## Post-quantum SSH client keys
 
@@ -541,15 +550,14 @@ We split Beonux into clear, small repos under `github.com/beonux` so anyone can 
 
 ## Build the OS disk image
 
-Clone `beonux-core`, pull the shell and icon assets, run the checks, and build with `mkosi`:
+Use a disposable Linux machine with the tools that the [README](https://github.com/beonux/beonux-core#requirements) lists. The last line starts the new image in a virtual computer and tests it:
 
 ```bash
 git clone https://github.com/beonux/beonux-core.git
 cd beonux-core
-./scripts/fetch-beonux-shell.sh
-./scripts/fetch-beonux-icons.sh
 make test
-sudo mkosi --profile x86-64-v3 build
+make build PROFILE=x86-64-v3
+make test-vm PROFILE=x86-64-v3
 ```
 
 ## Run automated tests

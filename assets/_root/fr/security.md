@@ -2,7 +2,7 @@
 
 > Personne n’ouvre de session sur votre ordinateur depuis le réseau. Voici ce que Beonux ferme, et comment le vérifier.
 
-## Zéro port réseau ouvert
+## Rien n’écoute les autres ordinateurs
 
 Beonux coupe `sshd` et charge un pare-feu `nftables` strict dans `/etc/nftables.conf`. Le pare-feu jette tout trafic entrant inconnu.
 
@@ -12,6 +12,8 @@ Contrôlez vos ports actifs et vos règles quand vous voulez :
 ss -tulnp
 sudo nft list ruleset
 ```
+
+Sur un système sain, chaque ligne nomme 127.0.0.53 ou 127.0.0.54. Cette partie cherche des noms pour vos propres programmes.
 
 ## Clés SSH post-quantiques
 

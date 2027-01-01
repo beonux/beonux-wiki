@@ -2,7 +2,7 @@
 
 > Nobody signs in to your computer from the network. Here is what Beonux closes, and how to check it yourself.
 
-## Zero open network ports
+## Nothing listens to other computers
 
 Beonux ships with `sshd` off and a strict `nftables` firewall in `/etc/nftables.conf`. The firewall drops all unknown inbound packets by default.
 
@@ -12,6 +12,8 @@ Verify your live socket list and firewall rules any time:
 ss -tulnp
 sudo nft list ruleset
 ```
+
+On a healthy system, every line names 127.0.0.53 or 127.0.0.54. That part looks up names for your own programs.
 
 ## Post-quantum SSH client keys
 

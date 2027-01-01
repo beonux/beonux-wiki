@@ -136,12 +136,12 @@ edit_href: "https://github.com/beonux/beonux-wiki/blob/main/content/troubleshoot
 schema: "page"
 changefreq: "weekly"
 layout: "doc"
-related_1_href: "/quickstart/"
-related_1_label: "First steps"
-related_2_href: "/hardware/"
-related_2_label: "PCs and Macs"
-related_3_href: "/manuals/plymouth/"
-related_3_label: "Beonux Plymouth"
+related_1_href: "/hardware/"
+related_1_label: "PCs and Macs"
+related_2_href: "/manuals/plymouth/"
+related_2_label: "Beonux Plymouth"
+related_3_href: "/installation/"
+related_3_label: "Install Beonux"
 ---
 
 ## Read boot error logs

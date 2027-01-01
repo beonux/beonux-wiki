@@ -138,10 +138,10 @@ changefreq: "weekly"
 layout: "doc"
 related_1_href: "/changelog/"
 related_1_label: "Release notes"
-related_2_href: "/architecture/"
-related_2_label: "Updates"
-related_3_href: "/manuals/settings/"
-related_3_label: "System Settings"
+related_2_href: "/manuals/settings/"
+related_2_label: "System Settings"
+related_3_href: "/architecture/"
+related_3_label: "Updates"
 ---
 
 ## Desktop apps with AppImage
@@ -165,7 +165,12 @@ Need full Arch `pacman` or AUR tools? Create an Arch box inside your home folder
 ```bash
 distrobox create --name dev --image docker.io/library/archlinux:latest
 distrobox enter dev
-sudo pacman -Syu base-devel git
+```
+
+Your terminal is now in the box. Install your tools there. The last line puts the editor Code into your launcher:
+
+```bash
+sudo pacman -Syu base-devel git code
 distrobox-export --app code
 ```
 

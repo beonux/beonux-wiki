@@ -26,15 +26,14 @@ We split Beonux into clear, small repos under `github.com/beonux` so anyone can 
 
 ## Build the OS disk image
 
-Clone `beonux-core`, pull the shell and icon assets, run the checks, and build with `mkosi`:
+Use a disposable Linux machine with the tools that the [README](https://github.com/beonux/beonux-core#requirements) lists. The last line starts the new image in a virtual computer and tests it:
 
 ```bash
 git clone https://github.com/beonux/beonux-core.git
 cd beonux-core
-./scripts/fetch-beonux-shell.sh
-./scripts/fetch-beonux-icons.sh
 make test
-sudo mkosi --profile x86-64-v3 build
+make build PROFILE=x86-64-v3
+make test-vm PROFILE=x86-64-v3
 ```
 
 ## Run automated tests

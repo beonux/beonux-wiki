@@ -8,7 +8,7 @@ At startup you see the **b** mark and a thin bar. Press **Esc** to read the star
 
 When you sign in the first time, Beonux creates `~/Applications` and copies the basic settings. It never touches files you edit later.
 
-This first sign-in needs no network. When there is one, Beonux goes online for the time and updates.
+This first sign-in needs no network. When there is one, Beonux goes online for the time, updates and the list of apps.
 
 ## Key desktop shortcuts
 
@@ -64,9 +64,11 @@ Prefer a dark screen at night? Press **Super + Alt + Space** to open the Control
 Press **Super + Enter** to open Terminal and run three fast checks:
 
 ```bash
-beonux-upgrade status
+sudo beonux-upgrade status
 ss -tulnp
 ssh -G example.invalid | grep '^kexalgorithms '
 ```
 
-A clean system shows your active boot slot, zero open ports, and `mlkem768x25519-sha256` at the front of SSH.
+The first line shows the version that runs, and the last one begins with `mlkem768x25519-sha256`.
+
+`ss -tulnp` shows what listens. Nothing listens to other computers. On a healthy system, every line names 127.0.0.53 or 127.0.0.54. That part looks up names for your own programs.

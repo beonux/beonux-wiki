@@ -119,8 +119,8 @@ headline: "Sécurité et SSH"
 lead: "Personne n’ouvre de session sur votre ordinateur depuis le réseau. Voici ce que Beonux ferme, et comment le vérifier."
 crumb: "Sécurité et SSH"
 group_label: "Le fonctionnement"
-toc_1: "Zéro port réseau ouvert"
-toc_1_id: "zero-port-reseau-ouvert"
+toc_1: "Rien n’écoute les autres ordinateurs"
+toc_1_id: "rien-n-ecoute-les-autres-ordinateurs"
 toc_2: "Clés SSH post-quantiques"
 toc_2_id: "cles-ssh-post-quantiques"
 toc_3: "Heure signée et noms des sites"
@@ -138,13 +138,13 @@ changefreq: "weekly"
 layout: "doc"
 related_1_href: "/fr/quickstart/"
 related_1_label: "Premiers pas"
-related_2_href: "/fr/ai-search/"
-related_2_label: "IA locale et recherche"
+related_2_href: "/fr/installation/"
+related_2_label: "Installer Beonux"
 related_3_href: "/fr/changelog/"
 related_3_label: "Notes de version"
 ---
 
-## Zéro port réseau ouvert
+## Rien n’écoute les autres ordinateurs
 
 Beonux coupe `sshd` et charge un pare-feu `nftables` strict dans `/etc/nftables.conf`. Le pare-feu jette tout trafic entrant inconnu.
 
@@ -154,6 +154,8 @@ Contrôlez vos ports actifs et vos règles quand vous voulez :
 ss -tulnp
 sudo nft list ruleset
 ```
+
+Sur un système sain, chaque ligne nomme 127.0.0.53 ou 127.0.0.54. Cette partie cherche des noms pour vos propres programmes.
 
 ## Clés SSH post-quantiques
 

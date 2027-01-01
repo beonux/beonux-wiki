@@ -119,8 +119,8 @@ headline: "Security and SSH"
 lead: "Nobody signs in to your computer from the network. Here is what Beonux closes, and how to check it yourself."
 crumb: "Security and SSH"
 group_label: "How it works"
-toc_1: "Zero open network ports"
-toc_1_id: "zero-open-network-ports"
+toc_1: "Nothing listens to other computers"
+toc_1_id: "nothing-listens-to-other-computers"
 toc_2: "Post-quantum SSH client keys"
 toc_2_id: "post-quantum-ssh-client-keys"
 toc_3: "Signed time and name lookups"
@@ -136,15 +136,15 @@ edit_href: "https://github.com/beonux/beonux-wiki/blob/main/content/security.md"
 schema: "page"
 changefreq: "weekly"
 layout: "doc"
-related_1_href: "/manuals/settings/"
-related_1_label: "System Settings"
-related_2_href: "/quickstart/"
-related_2_label: "First steps"
+related_1_href: "/quickstart/"
+related_1_label: "First steps"
+related_2_href: "/manuals/settings/"
+related_2_label: "System Settings"
 related_3_href: "/ai-search/"
 related_3_label: "Local AI and search"
 ---
 
-## Zero open network ports
+## Nothing listens to other computers
 
 Beonux ships with `sshd` off and a strict `nftables` firewall in `/etc/nftables.conf`. The firewall drops all unknown inbound packets by default.
 
@@ -154,6 +154,8 @@ Verify your live socket list and firewall rules any time:
 ss -tulnp
 sudo nft list ruleset
 ```
+
+On a healthy system, every line names 127.0.0.53 or 127.0.0.54. That part looks up names for your own programs.
 
 ## Post-quantum SSH client keys
 

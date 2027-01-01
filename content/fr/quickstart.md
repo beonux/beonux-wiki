@@ -136,10 +136,10 @@ edit_href: "https://github.com/beonux/beonux-wiki/blob/main/content/fr/quickstar
 schema: "page"
 changefreq: "weekly"
 layout: "doc"
-related_1_href: "/fr/troubleshooting/"
-related_1_label: "Dépannage"
-related_2_href: "/fr/installation/"
-related_2_label: "Installer Beonux"
+related_1_href: "/fr/installation/"
+related_1_label: "Installer Beonux"
+related_2_href: "/fr/troubleshooting/"
+related_2_label: "Dépannage"
 related_3_href: "/fr/manuals/"
 related_3_label: "Modes d’emploi"
 ---
@@ -150,7 +150,7 @@ Au démarrage, vous voyez le logo **b** et une fine barre. Appuyez sur **Échap*
 
 À la première connexion, Beonux crée `~/Applications` et copie les réglages de base. Il ne remplace jamais vos propres fichiers.
 
-Cette première session se passe de réseau. S’il y en a un, Beonux va en ligne pour l’heure et les mises à jour.
+Cette première session se passe de réseau. S’il y en a un, Beonux y prend l’heure, les mises à jour et la liste des apps.
 
 ## Raccourcis clés du bureau
 
@@ -206,9 +206,11 @@ Un écran sombre le soir ? Faites **Super + Alt + Espace** pour ouvrir le Centre
 Ouvrez Terminal (**Super + Entrée**) et lancez ces trois commandes :
 
 ```bash
-beonux-upgrade status
+sudo beonux-upgrade status
 ss -tulnp
 ssh -G example.invalid | grep '^kexalgorithms '
 ```
 
-Un PC sain affiche le slot actif, zéro port ouvert et `mlkem768x25519-sha256` en tête de SSH.
+La première commande montre la version active, et la dernière commence par `mlkem768x25519-sha256`.
+
+`ss -tulnp` montre ce qui écoute. Rien n’écoute les autres ordinateurs. Sur un système sain, chaque ligne nomme 127.0.0.53 ou 127.0.0.54. Cette partie cherche des noms pour vos propres programmes.

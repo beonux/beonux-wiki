@@ -23,7 +23,12 @@ Besoin de `pacman` ou d’outils AUR ? Créez un conteneur Arch dans votre dossi
 ```bash
 distrobox create --name dev --image docker.io/library/archlinux:latest
 distrobox enter dev
-sudo pacman -Syu base-devel git
+```
+
+Votre terminal est maintenant dans le conteneur. Installez-y vos outils. La dernière ligne ajoute l’éditeur Code à votre lanceur :
+
+```bash
+sudo pacman -Syu base-devel git code
 distrobox-export --app code
 ```
 
