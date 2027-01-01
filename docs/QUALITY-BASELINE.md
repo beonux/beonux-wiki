@@ -63,7 +63,7 @@ Measured **76** built pages (38 EN, 38 FR). Failing pages: **0**.
 | `/manuals/icons/` | EN | 88.3 | 15w | 4 | 15w | 3.8% | y=155..321 | **PASS** | none |
 | `/manuals/` | EN | 112.1 | 10w | 1 | 10w | 0.0% | y=155..288 | **PASS** | none |
 | `/manuals/inventory/` | EN | 98.0 | 18w | 4 | 10w | 0.0% | y=155..326 | **PASS** | none |
-| `/manuals/mac/` | EN | 90.0 | 19w | 3 | 6w | 5.0% | y=155..288 | **PASS** | none |
+| `/manuals/mac/` | EN | 89.3 | 19w | 3 | 6w | 4.0% | y=155..288 | **PASS** | none |
 | `/manuals/makiniri/` | EN | 88.5 | 18w | 4 | 7w | 3.0% | y=155..288 | **PASS** | none |
 | `/manuals/music/` | EN | 84.7 | 17w | 4 | 15w | 0.0% | y=155..288 | **PASS** | none |
 | `/manuals/plymouth/` | EN | 84.1 | 15w | 3 | 12w | 0.0% | y=155..288 | **PASS** | none |

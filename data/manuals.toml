@@ -68,8 +68,8 @@ en = ["Beonux AI", "Ask a question without the internet. It stays off until you 
 fr = ["Beonux AI", "Posez une question sans internet. Il reste éteint tant que vous ne l’installez pas."]
 
 [manuals.mac]
-commit = "0ff40419c3574e7710719a443a5a69a2488ab718"
-file = "92135ce4526861da99589d8b1b6e530f898551bf"
+commit = "57f08b96807226c25c98163085c7cddfea2cc8b2"
+file = "2bce40a1c251bd38af005893ada34a6c60099675"
 en = ["Mac app", "Put Beonux beside macOS. In preparation."]
 fr = ["App Mac", "Placez Beonux à côté de macOS. En préparation."]
 

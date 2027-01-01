@@ -138,10 +138,10 @@ changefreq: "weekly"
 layout: "doc"
 related_1_href: "/installation/"
 related_1_label: "Install Beonux"
-related_2_href: "/hardware/"
-related_2_label: "PCs and Macs"
-related_3_href: "/manuals/mac/"
-related_3_label: "Mac app"
+related_2_href: "/manuals/mac/"
+related_2_label: "Mac app"
+related_3_href: "/hardware/"
+related_3_label: "PCs and Macs"
 ---
 
 ## One build for your processor
