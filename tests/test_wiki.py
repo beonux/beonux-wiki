@@ -45,11 +45,12 @@ class TestBeonuxWiki(unittest.TestCase):
         """No page sends a reader to the old ISO, its scripts or its signature files."""
         for page in sorted((ROOT / "content").rglob("*.md")):
             text = page.read_text(encoding="utf-8")
-            for old in (".iso", ".sha256", "verify-iso", "flash-usb", "beonux-iso", "beonux-calamares"):
+            self.assertNotRegex(text, r"(?<!beonux-v0\.0\.1)(?<!\s)\.iso\b", page)
+            for old in (".sha256", "verify-iso", "flash-usb", "beonux-iso", "beonux-calamares"):
                 self.assertNotIn(old, text, page)
         for folder in ("content", "content/fr"):
             steps = (ROOT / folder / "installation.md").read_text(encoding="utf-8")
-            for name in ("SHA256SUMS.asc", "beonux-release.pub", ".raw.xz"):
+            for name in ("SHA256SUMS.asc", "beonux-release.pub", ".raw.xz", "`beonux-v0.0.1.iso.xz`"):
                 self.assertIn(name, steps, folder)
 
     def test_the_search_index_and_the_agent_list_hold_every_page(self) -> None:

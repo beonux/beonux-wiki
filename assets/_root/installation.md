@@ -40,6 +40,10 @@ GnuPG also warns that it does not know this key yet. That is normal. On Windows 
 
 The list has a second signature, meant to hold against quantum computers as well. To check both, see [Check who signed it](https://github.com/beonux/beonux-core/blob/e42d34ae2e7c83e36478153ef6f44c7c6c7c746f/docs/VERIFYING.md).
 
+Does your virtual machine ask for an .iso? Take `beonux-v0.0.1.iso.xz` instead: it is the same file under another name.
+
+Unpack it, and you get one file: `beonux-v0.0.1.iso`. Choose it as the disc image, and choose UEFI. What you change there is gone when you turn the machine off.
+
 ## Write the USB stick
 
 On Windows or a Mac, follow the [USB guide on beonux.com](https://beonux.com/live-usb/#usb). The commands below are for Linux.

@@ -40,6 +40,10 @@ GnuPG prévient aussi qu’il ne connaît pas encore cette clé. C’est normal.
 
 La liste porte une seconde signature, conçue pour résister aussi aux ordinateurs quantiques. Pour vérifier les deux, voyez [qui a signé](https://github.com/beonux/beonux-core/blob/e42d34ae2e7c83e36478153ef6f44c7c6c7c746f/docs/VERIFYING.md) (en anglais).
 
+Votre machine virtuelle demande un .iso ? Prenez plutôt `beonux-v0.0.1.iso.xz` : c’est le même fichier sous un autre nom.
+
+Décompressez-le : vous obtenez un seul fichier, `beonux-v0.0.1.iso`. Choisissez-le comme image disque, et choisissez UEFI. Ce que vous y changez disparaît quand vous éteignez la machine.
+
 ## Écrire la clé USB
 
 Sous Windows ou sur un Mac, suivez le [guide USB sur beonux.com](https://beonux.com/fr/live-usb/#usb). Les commandes ci-dessous sont pour Linux.

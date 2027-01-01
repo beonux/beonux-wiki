@@ -20,7 +20,7 @@ Measured **78** built pages (39 EN, 39 FR). Failing pages: **0**.
 | `/fr/configuration/` | FR | 91.1 | 18w | 3 | 28w | 12.5% | y=155..424 | **PASS** | none |
 | `/fr/hardware/` | FR | 89.5 | 18w | 4 | 22w | 7.4% | y=155..391 | **PASS** | none |
 | `/fr/` | FR | 93.5 | 14w | 3 | 24w | 0.0% | y=156..360 | **PASS** | none |
-| `/fr/installation/` | FR | 84.6 | 18w | 4 | 16w | 1.8% | y=155..353 | **PASS** | none |
+| `/fr/installation/` | FR | 84.4 | 18w | 4 | 16w | 1.7% | y=155..353 | **PASS** | none |
 | `/fr/manuals/ai/` | FR | 93.5 | 9w | 2 | 14w | 0.0% | y=155..321 | **PASS** | none |
 | `/fr/manuals/calculator/` | FR | 87.5 | 12w | 1 | 12w | 0.0% | y=155..288 | **PASS** | none |
 | `/fr/manuals/calendar/` | FR | 77.3 | 13w | 1 | 13w | 0.0% | y=155..321 | **PASS** | none |
@@ -52,7 +52,7 @@ Measured **78** built pages (39 EN, 39 FR). Failing pages: **0**.
 | `/fr/troubleshooting/` | FR | 87.3 | 13w | 3 | 15w | 0.0% | y=155..359 | **PASS** | none |
 | `/hardware/` | EN | 85.0 | 19w | 4 | 20w | 3.7% | y=155..359 | **PASS** | none |
 | `/` | EN | 88.3 | 13w | 3 | 24w | 0.0% | y=156..360 | **PASS** | none |
-| `/installation/` | EN | 88.8 | 19w | 4 | 15w | 1.8% | y=155..321 | **PASS** | none |
+| `/installation/` | EN | 88.9 | 19w | 4 | 15w | 1.7% | y=155..321 | **PASS** | none |
 | `/manuals/ai/` | EN | 86.2 | 19w | 4 | 14w | 3.4% | y=155..288 | **PASS** | none |
 | `/manuals/calculator/` | EN | 91.8 | 19w | 4 | 11w | 0.0% | y=155..288 | **PASS** | none |
 | `/manuals/calendar/` | EN | 95.5 | 19w | 4 | 13w | 5.4% | y=155..288 | **PASS** | none |

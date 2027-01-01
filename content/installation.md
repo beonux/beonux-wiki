@@ -142,8 +142,8 @@ related_1_href: "/hardware/"
 related_1_label: "PCs and Macs"
 related_2_href: "/manuals/mac/"
 related_2_label: "Mac app"
-related_3_href: "/manuals/recovery/"
-related_3_label: "Recovery"
+related_3_href: "/changelog/"
+related_3_label: "Release notes"
 ---
 
 ## What you need
@@ -183,6 +183,10 @@ E6A8 C8FD EBD4 A081 C22C
 GnuPG also warns that it does not know this key yet. That is normal. On Windows or a Mac, follow the [steps on beonux.com](https://beonux.com/release/#verify).
 
 The list has a second signature, meant to hold against quantum computers as well. To check both, see [Check who signed it](https://github.com/beonux/beonux-core/blob/e42d34ae2e7c83e36478153ef6f44c7c6c7c746f/docs/VERIFYING.md).
+
+Does your virtual machine ask for an .iso? Take `beonux-v0.0.1.iso.xz` instead: it is the same file under another name.
+
+Unpack it, and you get one file: `beonux-v0.0.1.iso`. Choose it as the disc image, and choose UEFI. What you change there is gone when you turn the machine off.
 
 ## Write the USB stick
 
