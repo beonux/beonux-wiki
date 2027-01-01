@@ -150,7 +150,7 @@ related_3_label: "Premiers pas"
 
 Installez Beonux sur un vrai ordinateur plutôt que dans une machine virtuelle. Il doit démarrer en UEFI. Prévoyez 30 Go de disque et une clé USB de 16 Go ou plus.
 
-Nous conseillons 8 Go de mémoire, et nous testons avec 4 Go dans une machine virtuelle. Le pilote de NVIDIA n'est pas encore inclus, et aucune carte NVIDIA n'a été essayée.
+Nous conseillons 8 Go de mémoire, et nous testons avec 4 Go dans une machine virtuelle. Les cartes NVIDIA ne sont pas encore prises en charge.
 
 **Sur un PC avec Windows, commencez par ceci.** Trouvez votre clé de récupération BitLocker et gardez-la ailleurs que sur ce PC. [Ajoutez ensuite la clé de Beonux](#ajoutez-la-cle-de-beonux-une-seule-fois), une seule fois.
 
@@ -158,7 +158,7 @@ Nous conseillons 8 Go de mémoire, et nous testons avec 4 Go dans une machine vi
 | --- | --- | --- |
 | CPU | `x86-64-v3`, 64 bits (Intel Haswell ou plus récent ; Mac Intel pas encore testés) | AMD Ryzen ou Intel Core |
 | Mémoire | 4 Go (le minimum testé) | 8 Go ou plus |
-| Carte graphique | Intel ou AMD | Intel ou AMD |
+| Carte graphique | Intel ou AMD, pas encore NVIDIA | Intel ou AMD |
 | Disque | 30 Go | SSD / NVMe 50 Go+ |
 | Clé USB | 16 Go | 16 Go ou plus, USB 3.0 |
 | Réseau | Aucun pour installer | Câble ou Wi-Fi |

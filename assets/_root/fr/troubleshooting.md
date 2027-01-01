@@ -22,7 +22,7 @@ beonux-update --keep
 
 ## Corriger un écran noir
 
-Si l'écran reste noir après une mise à jour, [démarrez la version qui marchait](#demarrer-la-version-qui-marchait). S'il l'était dès le premier démarrage, essayez une autre prise ou un autre câble pour l'écran.
+Si l’écran reste noir après une mise à jour, [démarrez la version qui marchait](#demarrer-la-version-qui-marchait). S’il l’était dès le premier démarrage, essayez une autre prise ou un autre câble pour l’écran. Les cartes NVIDIA ne sont pas encore prises en charge.
 
 Vous pouvez ouvrir un terminal avec **Super + Entrée** ? Cherchez alors la puce graphique, et lisez ce que le bureau a écrit :
 

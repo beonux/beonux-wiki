@@ -150,7 +150,7 @@ related_3_label: "Recovery"
 
 Install Beonux on a real computer rather than in a virtual machine. It must start with UEFI. You need 30 GB of disk space and a USB stick of 16 GB or more.
 
-We advise 8 GB of memory, and we test with 4 GB in a virtual machine. NVIDIA's own driver is not included yet, and no NVIDIA card has been tried.
+We advise 8 GB of memory, and we test with 4 GB in a virtual machine. NVIDIA cards are not supported yet.
 
 **On a PC with Windows, do this first.** Find your BitLocker recovery key and keep it somewhere other than this PC. Then [add the Beonux key once](#add-the-beonux-key-once).
 
@@ -158,7 +158,7 @@ We advise 8 GB of memory, and we test with 4 GB in a virtual machine. NVIDIA's o
 | --- | --- | --- |
 | CPU | 64-bit `x86-64-v3` (Intel Haswell or newer; Intel Macs are not tested yet) | AMD Ryzen or Intel Core |
 | Memory | 4 GB (the least we test) | 8 GB or more |
-| Graphics | Intel or AMD | Intel or AMD |
+| Graphics | Intel or AMD, not NVIDIA yet | Intel or AMD |
 | Disk | 30 GB | 50 GB+ SSD or NVMe |
 | USB stick | 16 GB | 16 GB or more, USB 3.0 |
 | Network | None to install | Wired LAN or Wi-Fi |

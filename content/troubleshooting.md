@@ -164,7 +164,7 @@ beonux-update --keep
 
 ## Fix a blank screen
 
-If the screen stays dark after an update, [start the version that worked](#start-the-version-that-worked). If it was dark from the first start, try another port or cable for the screen.
+If the screen stays dark after an update, [start the version that worked](#start-the-version-that-worked). If it was dark from the first start, try another port or cable for the screen. NVIDIA cards are not supported yet.
 
 Can you open a terminal with **Super + Enter**? Then look for the graphics chip, and read what the desktop wrote:
 

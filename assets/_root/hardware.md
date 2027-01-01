@@ -21,7 +21,7 @@ Wi-Fi needs files that belong to Apple. A [small script](https://github.com/beon
 
 ## AMD Ryzen Zen 4 and newer
 
-The one Beonux image is for PCs with an AMD Ryzen 7000, 8000 or 9000 processor too. It has the open `amdgpu` and Mesa Vulkan drivers. No such PC has been tested with Beonux on its own disk yet.
+The one Beonux image is for PCs with an AMD Ryzen 7000, 8000 or 9000 processor too. It has the open `amdgpu` and Mesa Vulkan drivers. NVIDIA cards are not supported yet. No such PC has been tested with Beonux on its own disk yet.
 
 ## Sharp Retina and 4K screens
 

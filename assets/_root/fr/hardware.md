@@ -21,7 +21,7 @@ Le Wi-Fi demande des fichiers qui sont à Apple. Un [petit script](https://githu
 
 ## AMD Ryzen Zen 4 et plus récents
 
-L’unique image de Beonux est aussi faite pour les PC à processeur AMD Ryzen 7000, 8000 ou 9000. Elle contient les pilotes libres `amdgpu` et Vulkan de Mesa. Aucun de ces PC n'a encore été testé avec Beonux sur son propre disque.
+L’unique image de Beonux est aussi faite pour les PC à processeur AMD Ryzen 7000, 8000 ou 9000. Elle contient les pilotes libres `amdgpu` et Vulkan de Mesa. Les cartes NVIDIA ne sont pas encore prises en charge. Aucun de ces PC n’a encore été testé avec Beonux sur son propre disque.
 
 ## Écrans Retina et 4K
 
