@@ -4,13 +4,13 @@
 
 Makiniri arranges your windows in a row, side by side. A new window opens beside the one you have, and nothing gets smaller.
 
-In Beonux, Makiniri starts when you sign in, and there is nothing to set up. Beonux has a bar, a dock and more keys around it: read [Using the shell](https://github.com/beonux/beonux-shell/blob/main/docs/USER-MANUAL.md) instead. On a Mac, read [Makiniri on the Mac](https://github.com/beonux/beonux-makiniri/blob/2c1cd6c3f9233c9f27491459a3d4e9d2fb46fe30/docs/MAC.md).
+In Beonux, Makiniri starts when you sign in, and there is nothing to set up. Beonux has a bar, a dock and more keys around it: read [Using the shell](https://github.com/beonux/beonux-shell/blob/main/docs/USER-MANUAL.md) instead. On a Mac, read [Makiniri on the Mac](https://github.com/beonux/beonux-makiniri/blob/7c460cb7d561915ebb34e3f25b221863628166f7/docs/MAC.md).
 
 This page is for another Linux system. There, Makiniri comes with these few keys and nothing else on the screen. It was not tried on a computer with another system so far, only its tests ran there.
 
 ## Start it
 
-Build and install it as the [README](https://github.com/beonux/beonux-makiniri/blob/2c1cd6c3f9233c9f27491459a3d4e9d2fb46fe30/README.md#quick-start) shows. Then sign out, choose the session **Beonux** on the login screen, and sign in. You see an empty desktop: press **Super + Enter** for a terminal. Super is the key with the Windows sign, or Command.
+Build and install it as the [README](https://github.com/beonux/beonux-makiniri/blob/7c460cb7d561915ebb34e3f25b221863628166f7/README.md#quick-start) shows. Then sign out, choose the session **Beonux** on the login screen, and sign in. You see an empty desktop: press **Super + Enter** for a terminal. Super is the key with the Windows sign, or Command.
 
 Nothing you had is changed. To go back, leave with **Control + Alt + Delete** and choose your earlier session.
 
@@ -24,7 +24,7 @@ Nothing you had is changed. To go back, leave with **Control + Alt + Delete** an
 | Move the window left or right | Super + Alt + Control + ← or → |
 | Change its width | Super + Alt + R |
 | Let it float over the others, or put it back | Super + Alt + Enter |
-| Put it away | Super + M |
+| Put it away. Super + Tab shows it again, beside the workspaces | Super + M |
 | Close it | Super + Q |
 | Show the desktop | Super + Alt + D |
 | Go to the workspace above or below | Super + Alt + Page Up or Page Down |
@@ -36,7 +36,7 @@ With two screens side by side, the row goes on from one to the other. `layout { 
 
 ## Choose your own keys and programs
 
-Write `~/.config/makiniri/config.kdl`. It takes the place of the keys above. So begin with a copy of [the list that holds without a file](https://github.com/beonux/beonux-makiniri/blob/2c1cd6c3f9233c9f27491459a3d4e9d2fb46fe30/linux/src/default.kdl). A small file looks like this:
+Write `~/.config/makiniri/config.kdl`. It takes the place of the keys above. So begin with a copy of [the list that holds without a file](https://github.com/beonux/beonux-makiniri/blob/7c460cb7d561915ebb34e3f25b221863628166f7/linux/src/default.kdl). A small file looks like this:
 
 ```kdl
 spawn-at-startup "waybar"
@@ -63,7 +63,7 @@ A change counts as soon as you save it. If the file has a mistake, the last good
 makiniri validate
 ```
 
-It names each line that does nothing here, with the reason. [What is read](https://github.com/beonux/beonux-makiniri/blob/2c1cd6c3f9233c9f27491459a3d4e9d2fb46fe30/docs/CONFIG.md) lists every setting.
+It names each line that does nothing here, with the reason. [What is read](https://github.com/beonux/beonux-makiniri/blob/7c460cb7d561915ebb34e3f25b221863628166f7/docs/CONFIG.md) lists every setting.
 
 ## When you come from niri
 
@@ -72,7 +72,7 @@ It names each line that does nothing here, with the reason. [What is read](https
 3. Sign in to the session **Beonux**. Your session of niri stays on the login screen, beside it.
 4. To change something for Makiniri alone, copy the file to `~/.config/makiniri/config.kdl`. From then on only that one counts here.
 
-`makiniri msg` takes the place of `niri msg`, with the same requests, and programs made for niri find it by themselves. [What differs from niri](https://github.com/beonux/beonux-makiniri/blob/2c1cd6c3f9233c9f27491459a3d4e9d2fb46fe30/docs/COMPARISON.md) says what you gain and what you lose.
+`makiniri msg` takes the place of `niri msg`, with the same requests, and programs made for niri find it by themselves. [What differs from niri](https://github.com/beonux/beonux-makiniri/blob/7c460cb7d561915ebb34e3f25b221863628166f7/docs/COMPARISON.md) says what you gain and what you lose.
 
 ## When you come from another desktop
 

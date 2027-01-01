@@ -182,7 +182,7 @@ E6A8 C8FD EBD4 A081 C22C
 
 GnuPG prévient aussi qu’il ne connaît pas encore cette clé. C’est normal. Sous Windows ou sur un Mac, suivez les [étapes sur beonux.com](https://beonux.com/fr/release/#verify).
 
-La liste porte une seconde signature, conçue pour résister aussi aux ordinateurs quantiques. Pour vérifier les deux, voyez [qui a signé](https://github.com/beonux/beonux-core/blob/c0bdbacfc6bcfff07c88d47b22ca37d8a77de816/docs/VERIFYING.md) (en anglais).
+La liste porte une seconde signature, conçue pour résister aussi aux ordinateurs quantiques. Pour vérifier les deux, voyez [qui a signé](https://github.com/beonux/beonux-core/blob/e42d34ae2e7c83e36478153ef6f44c7c6c7c746f/docs/VERIFYING.md) (en anglais).
 
 ## Écrire la clé USB
 
@@ -277,6 +277,6 @@ Ouvrez ensuite la session avec le mot de passe `beonux`, et choisissez-en un nou
 
 Vos fichiers et vos réglages restent sur la clé. Seuls la langue et le clavier suivent, et les fichiers du Wi-Fi sur un Mac.
 
-**Gardez la clé de récupération en lieu sûr.** Elle ouvre le disque si vous oubliez la phrase secrète. Si vous perdez les deux, personne ne peut l’ouvrir.
+**Gardez la clé de récupération en lieu sûr.** Elle ouvre le disque si vous oubliez la phrase secrète. Tapez-la dans le même champ, en minuscules et avec ses tirets. Si vous perdez les deux, personne ne peut l’ouvrir.
 
 **Ne copiez pas la clé USB à la main sur un disque.** L’ordinateur ne saurait plus les distinguer. L’installateur donne à chaque disque ses propres numéros.

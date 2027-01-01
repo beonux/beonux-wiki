@@ -19,7 +19,7 @@ A new window opens beside the one you have, and nothing gets smaller. The small 
 | See all windows | Super + Tab |
 | Go to the window on the left or right | Super + Alt + ← or → |
 | Change its width | Super + Alt + F |
-| Put it into the dock | Super + M |
+| Put it into the dock. A click on it there brings it back | Super + M |
 | Close it | Super + Q |
 | Fill the screen | Super + Ctrl + F |
 
@@ -27,7 +27,7 @@ A new window opens beside the one you have, and nothing gets smaller. The small 
 
 - The **b** on the left opens the launcher. The numbers beside it are your workspaces: a workspace is a desk of its own for one task.
 - The symbols on the right open the control centre: network, sound, brightness, light and dark. **Super + Alt + Space** does the same.
-- The clock opens the calendar with your next events and alarms, the weather, and a small calculator.
+- The clock opens the calendar with your next events and alarms, and a small calculator. It shows the weather too, once you turn that on in System Settings.
 
 ## The Wiser One
 
@@ -65,7 +65,7 @@ When you share your screen, the others see no message, nothing from the clipboar
 | macOS: the menu bar of an app | The menus are in the window of the app |
 | GNOME or KDE: windows that lie over each other | Windows stand in a row, side by side. Super + Alt + Enter lets one float over the others |
 | GNOME: the shell's extensions | They do not run here. Plugins of Dux Shell do |
-| Dux Shell | Your settings stay: see [coming from another version](https://github.com/beonux/beonux-shell/blob/64758780242d7f6437ee9cb49b3ffc0998a823c2/docs/MIGRATION.md) |
+| Dux Shell | Your settings stay: see [coming from another version](https://github.com/beonux/beonux-shell/blob/5bad805c4654a9d1a8971391ef71d5b61fa64599/docs/MIGRATION.md) |
 
 **The first five minutes.** Open two apps from the launcher. Go from one to the other with Super + Alt + ← and →. Press Super + Tab to see both, and Super + Q to close one.
 
@@ -79,4 +79,4 @@ That is all you need to work.
 
 Open **System Settings** from the launcher and type what you want to change. Light and dark can follow the sun where you are.
 
-Something does not work? See [when something is wrong](https://github.com/beonux/beonux-shell/blob/64758780242d7f6437ee9cb49b3ffc0998a823c2/docs/RUNBOOK.md).
+Something does not work? See [when something is wrong](https://github.com/beonux/beonux-shell/blob/5bad805c4654a9d1a8971391ef71d5b61fa64599/docs/RUNBOOK.md).

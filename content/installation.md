@@ -182,7 +182,7 @@ E6A8 C8FD EBD4 A081 C22C
 
 GnuPG also warns that it does not know this key yet. That is normal. On Windows or a Mac, follow the [steps on beonux.com](https://beonux.com/release/#verify).
 
-The list has a second signature, meant to hold against quantum computers as well. To check both, see [Check who signed it](https://github.com/beonux/beonux-core/blob/c0bdbacfc6bcfff07c88d47b22ca37d8a77de816/docs/VERIFYING.md).
+The list has a second signature, meant to hold against quantum computers as well. To check both, see [Check who signed it](https://github.com/beonux/beonux-core/blob/e42d34ae2e7c83e36478153ef6f44c7c6c7c746f/docs/VERIFYING.md).
 
 ## Write the USB stick
 
@@ -277,6 +277,6 @@ Then sign in with the password `beonux`, and choose a new one. The one from the 
 
 Your files and settings stay on the stick. Only the language and the keyboard come along, and the Wi-Fi files on a Mac.
 
-**Keep the recovery key somewhere safe.** It opens the disk if you forget the passphrase. If you lose both, nobody can open it.
+**Keep the recovery key somewhere safe.** It opens the disk if you forget the passphrase. Type it in the same field, in small letters and with its dashes. If you lose both, nobody can open it.
 
 **Don’t copy the stick to a disk by hand.** The computer could not tell the two apart. The installer gives each disk its own numbers.

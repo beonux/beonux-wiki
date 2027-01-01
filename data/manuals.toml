@@ -5,8 +5,8 @@
 branch = "night/2026-12-31"
 
 [manuals.shell]
-commit = "64758780242d7f6437ee9cb49b3ffc0998a823c2"
-file = "3117009721b38e0d3b653674c724c62b7c730750"
+commit = "5bad805c4654a9d1a8971391ef71d5b61fa64599"
+file = "0168355f8b0d6d8d73343a94f917957d7fbb76f6"
 en = ["Get around your desktop", "Navigate apps, manage your windows, and master shortcuts."]
 fr = ["Prenez en main votre bureau", "Naviguez entre vos apps, organisez vos fenêtres et maîtrisez les raccourcis."]
 
@@ -74,8 +74,8 @@ en = ["Mac app", "Put Beonux beside macOS. In preparation."]
 fr = ["App Mac", "Placez Beonux à côté de macOS. En préparation."]
 
 [manuals.upgrade]
-commit = "a6aad48658a976f08a60f3c7f4942ff0852b837d"
-file = "0a15296f551ede869576126a7ecc27ea6a2ec6b6"
+commit = "7c4107deafae7befe0b8a3e169ceac19fa11942b"
+file = "bbde8c760a6d151b93939014ccc4c4c6b1d58618"
 en = ["Updates", "Try a new version of Beonux, then keep it or go back."]
 fr = ["Mises à jour", "Essayez une nouvelle version de Beonux, puis gardez-la ou revenez en arrière."]
 
@@ -86,8 +86,8 @@ en = ["Recovery", "See what is wrong when Beonux does not start, and repair it."
 fr = ["Récupération", "Voyez ce qui bloque quand Beonux ne démarre pas, et réparez-le."]
 
 [manuals.makiniri]
-commit = "2c1cd6c3f9233c9f27491459a3d4e9d2fb46fe30"
-file = "0e131c366a330a28002c9178e63f68d5c8ccea16"
+commit = "7c460cb7d561915ebb34e3f25b221863628166f7"
+file = "f1410066b6e04a1442262ae6d8014cfa6f1268af"
 en = ["Window manager", "Arrange your windows and move between them."]
 fr = ["Gestionnaire de fenêtres", "Rangez vos fenêtres et passez de l’une à l’autre."]
 
@@ -110,8 +110,8 @@ en = ["Wallpapers", "Choose one of six pictures, each for light and dark."]
 fr = ["Fonds d’écran", "Choisissez l’une des six images, chacune en clair et en sombre."]
 
 [manuals.plymouth]
-commit = "e512b3dfea8d51ef368950fefb5bdc94092c5ffb"
-file = "f2b880b64636c9a2ce7719d0ff9cfeb5b92283e9"
+commit = "0deff877e97454275d1aebe79c0e2ac12eb13271"
+file = "f2e2a014dff97b9cb247104f2dea38025737b940"
 en = ["Beonux Plymouth", "Choose what your computer shows while it starts, in light or dark."]
 fr = ["Beonux Plymouth", "Choisissez ce que votre ordinateur affiche au démarrage, en clair ou en sombre."]
 

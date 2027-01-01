@@ -25,7 +25,7 @@ Nothing you had is changed. To go back, leave with **Control + Alt + Delete** an
 | Move the window left or right | Super + Alt + Control + ← or → |
 | Change its width | Super + Alt + R |
 | Let it float over the others, or put it back | Super + Alt + Enter |
-| Put it away | Super + M |
+| Put it away. Super + Tab shows it again, beside the workspaces | Super + M |
 | Close it | Super + Q |
 | Show the desktop | Super + Alt + D |
 | Go to the workspace above or below | Super + Alt + Page Up or Page Down |

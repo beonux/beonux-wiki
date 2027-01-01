@@ -52,7 +52,8 @@ To follow the default of your system again, whatever it is: `sudo plymouth-set-d
 - The bar fills as the start goes on.
 - **Esc** shows the messages of the system, and hides them again.
 - An encrypted disk asks for its passphrase. Type it and press **Enter**. Each letter shows as a dot.
-- The screen says when the answer was wrong, and when **Caps Lock** is on. A recovery key works in the same field.
+- The screen says when the answer was wrong, and when **Caps Lock** is on. A recovery key works in the same field. Type it in small letters and with its dashes.
+- The words are English. They are French when any picture stands at `/run/beonux/french.png` before Plymouth starts; on Beonux the system puts it there.
 
 ## Go Back
 
@@ -78,4 +79,4 @@ It takes away only the files that `make install` brought. A file of your own in 
 | The old picture | The start files are the old ones. Run the command that chooses a theme again, with `-R`. |
 | The picture is small on a sharp screen | The large pictures are used from 2200 by 1350 points on. |
 
-Report anything else in [the issues](https://github.com/beonux/beonux-plymouth/issues). [SECURITY.md](https://github.com/beonux/beonux-plymouth/blob/e512b3dfea8d51ef368950fefb5bdc94092c5ffb/SECURITY.md) says how to report a vulnerability.
+Report anything else in [the issues](https://github.com/beonux/beonux-plymouth/issues). [SECURITY.md](https://github.com/beonux/beonux-plymouth/blob/0deff877e97454275d1aebe79c0e2ac12eb13271/SECURITY.md) says how to report a vulnerability.

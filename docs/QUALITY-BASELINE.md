@@ -51,7 +51,7 @@ Measured **76** built pages (38 EN, 38 FR). Failing pages: **0**.
 | `/fr/troubleshooting/` | FR | 84.0 | 16w | 3 | 22w | 0.0% | y=155..391 | **PASS** | none |
 | `/hardware/` | EN | 85.0 | 19w | 4 | 20w | 3.7% | y=155..359 | **PASS** | none |
 | `/` | EN | 88.2 | 14w | 3 | 23w | 0.0% | y=156..360 | **PASS** | none |
-| `/installation/` | EN | 88.6 | 19w | 4 | 15w | 1.8% | y=155..321 | **PASS** | none |
+| `/installation/` | EN | 88.8 | 19w | 4 | 15w | 1.8% | y=155..321 | **PASS** | none |
 | `/manuals/ai/` | EN | 86.2 | 19w | 4 | 14w | 3.4% | y=155..288 | **PASS** | none |
 | `/manuals/calculator/` | EN | 91.8 | 19w | 4 | 11w | 0.0% | y=155..288 | **PASS** | none |
 | `/manuals/calendar/` | EN | 94.2 | 19w | 4 | 13w | 6.5% | y=155..288 | **PASS** | none |
@@ -74,7 +74,7 @@ Measured **76** built pages (38 EN, 38 FR). Failing pages: **0**.
 | `/manuals/shell/` | EN | 91.5 | 19w | 4 | 8w | 2.9% | y=155..326 | **PASS** | none |
 | `/manuals/terminal/` | EN | 92.7 | 19w | 4 | 12w | 1.8% | y=155..288 | **PASS** | none |
 | `/manuals/typography/` | EN | 94.6 | 17w | 3 | 13w | 12.5% | y=155..326 | **PASS** | none |
-| `/manuals/upgrade/` | EN | 89.5 | 18w | 3 | 12w | 0.0% | y=155..288 | **PASS** | none |
+| `/manuals/upgrade/` | EN | 88.3 | 18w | 3 | 12w | 0.0% | y=155..288 | **PASS** | none |
 | `/manuals/video/` | EN | 88.1 | 18w | 4 | 11w | 4.5% | y=155..288 | **PASS** | none |
 | `/manuals/wallpapers/` | EN | 85.4 | 16w | 3 | 10w | 4.3% | y=155..288 | **PASS** | none |
 | `/quickstart/` | EN | 90.7 | 17w | 4 | 16w | 0.0% | y=155..321 | **PASS** | none |

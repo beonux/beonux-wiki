@@ -42,7 +42,7 @@ E6A8 C8FD EBD4 A081 C22C
 
 GnuPG also warns that it does not know this key yet. That is normal. On Windows or a Mac, follow the [steps on beonux.com](https://beonux.com/release/#verify).
 
-The list has a second signature, meant to hold against quantum computers as well. To check both, see [Check who signed it](https://github.com/beonux/beonux-core/blob/c0bdbacfc6bcfff07c88d47b22ca37d8a77de816/docs/VERIFYING.md).
+The list has a second signature, meant to hold against quantum computers as well. To check both, see [Check who signed it](https://github.com/beonux/beonux-core/blob/e42d34ae2e7c83e36478153ef6f44c7c6c7c746f/docs/VERIFYING.md).
 
 ## Write the USB stick
 
@@ -136,7 +136,7 @@ Then sign in with the password `beonux`, and choose a new one. The one from the 
 
 Your files and settings stay on the stick. Only the language and the keyboard come along, and the Wi-Fi files on a Mac.
 
-**Keep the recovery key somewhere safe.** It opens the disk if you forget the passphrase. If you lose both, nobody can open it.
+**Keep the recovery key somewhere safe.** It opens the disk if you forget the passphrase. Type it in the same field, in small letters and with its dashes. If you lose both, nobody can open it.
 
 **Don’t copy the stick to a disk by hand.** The computer could not tell the two apart. The installer gives each disk its own numbers.
 
@@ -1572,13 +1572,13 @@ Ask in the [discussions](https://github.com/orgs/beonux/discussions), or tell us
 
 Makiniri arranges your windows in a row, side by side. A new window opens beside the one you have, and nothing gets smaller.
 
-In Beonux, Makiniri starts when you sign in, and there is nothing to set up. Beonux has a bar, a dock and more keys around it: read [Using the shell](https://github.com/beonux/beonux-shell/blob/main/docs/USER-MANUAL.md) instead. On a Mac, read [Makiniri on the Mac](https://github.com/beonux/beonux-makiniri/blob/2c1cd6c3f9233c9f27491459a3d4e9d2fb46fe30/docs/MAC.md).
+In Beonux, Makiniri starts when you sign in, and there is nothing to set up. Beonux has a bar, a dock and more keys around it: read [Using the shell](https://github.com/beonux/beonux-shell/blob/main/docs/USER-MANUAL.md) instead. On a Mac, read [Makiniri on the Mac](https://github.com/beonux/beonux-makiniri/blob/7c460cb7d561915ebb34e3f25b221863628166f7/docs/MAC.md).
 
 This page is for another Linux system. There, Makiniri comes with these few keys and nothing else on the screen. It was not tried on a computer with another system so far, only its tests ran there.
 
 ## Start it
 
-Build and install it as the [README](https://github.com/beonux/beonux-makiniri/blob/2c1cd6c3f9233c9f27491459a3d4e9d2fb46fe30/README.md#quick-start) shows. Then sign out, choose the session **Beonux** on the login screen, and sign in. You see an empty desktop: press **Super + Enter** for a terminal. Super is the key with the Windows sign, or Command.
+Build and install it as the [README](https://github.com/beonux/beonux-makiniri/blob/7c460cb7d561915ebb34e3f25b221863628166f7/README.md#quick-start) shows. Then sign out, choose the session **Beonux** on the login screen, and sign in. You see an empty desktop: press **Super + Enter** for a terminal. Super is the key with the Windows sign, or Command.
 
 Nothing you had is changed. To go back, leave with **Control + Alt + Delete** and choose your earlier session.
 
@@ -1592,7 +1592,7 @@ Nothing you had is changed. To go back, leave with **Control + Alt + Delete** an
 | Move the window left or right | Super + Alt + Control + ← or → |
 | Change its width | Super + Alt + R |
 | Let it float over the others, or put it back | Super + Alt + Enter |
-| Put it away | Super + M |
+| Put it away. Super + Tab shows it again, beside the workspaces | Super + M |
 | Close it | Super + Q |
 | Show the desktop | Super + Alt + D |
 | Go to the workspace above or below | Super + Alt + Page Up or Page Down |
@@ -1604,7 +1604,7 @@ With two screens side by side, the row goes on from one to the other. `layout { 
 
 ## Choose your own keys and programs
 
-Write `~/.config/makiniri/config.kdl`. It takes the place of the keys above. So begin with a copy of [the list that holds without a file](https://github.com/beonux/beonux-makiniri/blob/2c1cd6c3f9233c9f27491459a3d4e9d2fb46fe30/linux/src/default.kdl). A small file looks like this:
+Write `~/.config/makiniri/config.kdl`. It takes the place of the keys above. So begin with a copy of [the list that holds without a file](https://github.com/beonux/beonux-makiniri/blob/7c460cb7d561915ebb34e3f25b221863628166f7/linux/src/default.kdl). A small file looks like this:
 
 ```kdl
 spawn-at-startup "waybar"
@@ -1631,7 +1631,7 @@ A change counts as soon as you save it. If the file has a mistake, the last good
 makiniri validate
 ```
 
-It names each line that does nothing here, with the reason. [What is read](https://github.com/beonux/beonux-makiniri/blob/2c1cd6c3f9233c9f27491459a3d4e9d2fb46fe30/docs/CONFIG.md) lists every setting.
+It names each line that does nothing here, with the reason. [What is read](https://github.com/beonux/beonux-makiniri/blob/7c460cb7d561915ebb34e3f25b221863628166f7/docs/CONFIG.md) lists every setting.
 
 ## When you come from niri
 
@@ -1640,7 +1640,7 @@ It names each line that does nothing here, with the reason. [What is read](https
 3. Sign in to the session **Beonux**. Your session of niri stays on the login screen, beside it.
 4. To change something for Makiniri alone, copy the file to `~/.config/makiniri/config.kdl`. From then on only that one counts here.
 
-`makiniri msg` takes the place of `niri msg`, with the same requests, and programs made for niri find it by themselves. [What differs from niri](https://github.com/beonux/beonux-makiniri/blob/2c1cd6c3f9233c9f27491459a3d4e9d2fb46fe30/docs/COMPARISON.md) says what you gain and what you lose.
+`makiniri msg` takes the place of `niri msg`, with the same requests, and programs made for niri find it by themselves. [What differs from niri](https://github.com/beonux/beonux-makiniri/blob/7c460cb7d561915ebb34e3f25b221863628166f7/docs/COMPARISON.md) says what you gain and what you lose.
 
 ## When you come from another desktop
 
@@ -1784,7 +1784,8 @@ To follow the default of your system again, whatever it is: `sudo plymouth-set-d
 - The bar fills as the start goes on.
 - **Esc** shows the messages of the system, and hides them again.
 - An encrypted disk asks for its passphrase. Type it and press **Enter**. Each letter shows as a dot.
-- The screen says when the answer was wrong, and when **Caps Lock** is on. A recovery key works in the same field.
+- The screen says when the answer was wrong, and when **Caps Lock** is on. A recovery key works in the same field. Type it in small letters and with its dashes.
+- The words are English. They are French when any picture stands at `/run/beonux/french.png` before Plymouth starts; on Beonux the system puts it there.
 
 ## Go Back
 
@@ -1810,7 +1811,7 @@ It takes away only the files that `make install` brought. A file of your own in 
 | The old picture | The start files are the old ones. Run the command that chooses a theme again, with `-R`. |
 | The picture is small on a sharp screen | The large pictures are used from 2200 by 1350 points on. |
 
-Report anything else in [the issues](https://github.com/beonux/beonux-plymouth/issues). [SECURITY.md](https://github.com/beonux/beonux-plymouth/blob/e512b3dfea8d51ef368950fefb5bdc94092c5ffb/SECURITY.md) says how to report a vulnerability.
+Report anything else in [the issues](https://github.com/beonux/beonux-plymouth/issues). [SECURITY.md](https://github.com/beonux/beonux-plymouth/blob/0deff877e97454275d1aebe79c0e2ac12eb13271/SECURITY.md) says how to report a vulnerability.
 
 # Preview
 
@@ -2157,7 +2158,7 @@ A new window opens beside the one you have, and nothing gets smaller. The small 
 | See all windows | Super + Tab |
 | Go to the window on the left or right | Super + Alt + ← or → |
 | Change its width | Super + Alt + F |
-| Put it into the dock | Super + M |
+| Put it into the dock. A click on it there brings it back | Super + M |
 | Close it | Super + Q |
 | Fill the screen | Super + Ctrl + F |
 
@@ -2165,7 +2166,7 @@ A new window opens beside the one you have, and nothing gets smaller. The small 
 
 - The **b** on the left opens the launcher. The numbers beside it are your workspaces: a workspace is a desk of its own for one task.
 - The symbols on the right open the control centre: network, sound, brightness, light and dark. **Super + Alt + Space** does the same.
-- The clock opens the calendar with your next events and alarms, the weather, and a small calculator.
+- The clock opens the calendar with your next events and alarms, and a small calculator. It shows the weather too, once you turn that on in System Settings.
 
 ## The Wiser One
 
@@ -2203,7 +2204,7 @@ When you share your screen, the others see no message, nothing from the clipboar
 | macOS: the menu bar of an app | The menus are in the window of the app |
 | GNOME or KDE: windows that lie over each other | Windows stand in a row, side by side. Super + Alt + Enter lets one float over the others |
 | GNOME: the shell's extensions | They do not run here. Plugins of Dux Shell do |
-| Dux Shell | Your settings stay: see [coming from another version](https://github.com/beonux/beonux-shell/blob/64758780242d7f6437ee9cb49b3ffc0998a823c2/docs/MIGRATION.md) |
+| Dux Shell | Your settings stay: see [coming from another version](https://github.com/beonux/beonux-shell/blob/5bad805c4654a9d1a8971391ef71d5b61fa64599/docs/MIGRATION.md) |
 
 **The first five minutes.** Open two apps from the launcher. Go from one to the other with Super + Alt + ← and →. Press Super + Tab to see both, and Super + Q to close one.
 
@@ -2217,7 +2218,7 @@ That is all you need to work.
 
 Open **System Settings** from the launcher and type what you want to change. Light and dark can follow the sun where you are.
 
-Something does not work? See [when something is wrong](https://github.com/beonux/beonux-shell/blob/64758780242d7f6437ee9cb49b3ffc0998a823c2/docs/RUNBOOK.md).
+Something does not work? See [when something is wrong](https://github.com/beonux/beonux-shell/blob/5bad805c4654a9d1a8971391ef71d5b61fa64599/docs/RUNBOOK.md).
 
 # Terminal
 
@@ -2414,7 +2415,7 @@ sudo beonux-upgrade apply --version 0.0.2
 | What is the newest version made of? | `beonux-upgrade parts` |
 | Did this computer start well? | `sudo beonux-upgrade verify --json` |
 
-`man beonux-upgrade` lists every command and what each number at the end means.
+`beonux-upgrade --help` lists every command. On other systems `man beonux-upgrade` also says what each number at the end means; Beonux itself has no `man`.
 
 ## When something goes wrong
 
@@ -2423,7 +2424,9 @@ sudo beonux-upgrade apply --version 0.0.2
 | "The search for an update did not work" | Look whether the computer is online, and try again later |
 | "The version you use now is not kept yet" | Keep it first. Otherwise there would be no way back |
 | "The second signature of this update is not right" | Do not install it by other means. Please [tell us](https://github.com/beonux/beonux-upgrade/security/advisories/new) |
-| "no older, verified copy" | There is nothing to go back to |
+| "There is no older version on this computer" | There is nothing to go back to |
+| "There is no room for the update" | Type `sudo beonux-upgrade clean`, which takes old parts away, and try again |
+| "Another update is at work" | Wait until it has ended. Only one runs at a time |
 | The computer does not start at all | Use [beonux-recovery](https://github.com/beonux/beonux-recovery) from a USB key |
 
 # Video Player
